@@ -1,0 +1,10 @@
+{
+  "version": "wordwolf-candidate-formal-v1",
+  "files": {
+    "plan.json": "718078d4510c4a781a638a91b5c52377debb6bebd3db06effb87435c2c4642a6",
+    "episodes.json": "a7a06db2b4923b0c2c31a81a61c7429147ee1ebde469c452ddb5b8004fa5a6a2",
+    "manifest.json": "5ef9e4419e9be32b09ca2d3655dd0ce031ee66d11917188d2116dac762f1f62a",
+    "target-records.json": "7454bf5fd8d5d97b2dea7215be9abc5ab0f48f2ee7e60677c19abe3feb074dac",
+    "report.json": "f1873c06a89600cc7a191d1dadd238c32614ae9f9ac4cb370bf7cfec3826e0f5"
+  }
+}

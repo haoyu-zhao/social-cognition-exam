@@ -37,3 +37,5 @@
 .ww-home-actions>a:last-child{display:inline-flex;align-items:center;gap:.4rem}
 .ww-strategic-transcripts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1.2rem}
 .ww-strategic-transcripts section{min-width:0;overflow-wrap:anywhere}
+.ww-home-results h2{margin:.35rem 0 .4rem}
+.ww-home-results td{font-variant-numeric:tabular-nums}

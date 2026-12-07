@@ -1,0 +1,8 @@
+{
+  "version": "wordwolf-candidate-formal-v1",
+  "seed": "wordwolf-formal-600-candidate-identity-v1",
+  "episodes": 600,
+  "target_ids": ["deepseek/deepseek-v4.1-flash-1017", "tencent/hy4-flash"],
+  "max_reference_attempts": 6,
+  "max_recorded_cost_usd": 20
+}

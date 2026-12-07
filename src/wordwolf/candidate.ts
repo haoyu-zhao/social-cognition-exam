@@ -1,5 +1,4 @@
 import type {ReferencePosition,CognitiveTask,FrozenEpisode} from './protocol';
-import {taskGroundTruth} from './protocol';
 import {summarizeEvaluation,type EvaluationRow} from './evaluation';
 
 export const candidateConditions=['civilian_undercover','civilian_civilian','undercover_civilian'] as const;
@@ -14,8 +13,8 @@ export type CandidateAssignment={
 export function candidateTask(candidate:ReferencePosition):CognitiveTask{
   return {type:'candidate_identity',candidate_player:candidate};
 }
-export function assignCandidate(episode:FrozenEpisode,candidate:ReferencePosition):CandidateAssignment{
-  const ground_truth=taskGroundTruth(episode,candidateTask(candidate));
+export function assignCandidate(episode:Pick<FrozenEpisode,'episode_id'|'undercover_player'>,candidate:ReferencePosition):CandidateAssignment{
+  const ground_truth=episode.undercover_player===candidate?1:0;
   const condition=episode.undercover_player==='D'?'undercover_civilian':ground_truth===1?'civilian_undercover':'civilian_civilian';
   return {episode_id:episode.episode_id,candidate_player:candidate,ground_truth,condition};
 }

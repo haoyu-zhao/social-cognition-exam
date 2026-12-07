@@ -1,22 +1,22 @@
 import {useEffect,useMemo,useState} from 'react';
 import {LockKeyhole} from 'lucide-react';
 import {useLocale} from '../i18n/Locale';
+import {shuffle} from '../core/protocol';
 import {candidateConditions,candidateTask,type CandidateAssignment,type CandidateMetrics} from '../wordwolf/candidate';
 import {evaluationPayoffs,scoreDecision,summarizeEvaluation,type Commitment,type EvaluationRow} from '../wordwolf/evaluation';
-import {fixedPayoff,officialModels,type FrozenEpisode} from '../wordwolf/protocol';
+import {fixedPayoff,officialModels,referencePositions,type FrozenEpisode} from '../wordwolf/protocol';
 import type {Role} from '../core/types';
 
 const root=import.meta.env.BASE_URL+'data/wordwolf/';
-const folder=root+'candidate-v1/';
 const page='#/wordwolf/candidate';
 type LockedCase=CandidateAssignment&{episode:FrozenEpisode};
-type Design={counts:{total:number;positive:number;negative:number};input_hashes:Record<string,string>;assignments:CandidateAssignment[]};
-type Comparison={self:CandidateMetrics;candidate:CandidateMetrics;paired:{n:number;accuracy_delta:number|null;interval_95:number[]|null}};
+type Design={episode_source:string;counts:{total:number;positive:number;negative:number};input_hashes:Record<string,string>;assignments:CandidateAssignment[]};
+type Comparison={self?:CandidateMetrics;candidate:CandidateMetrics;paired?:{n:number;accuracy_delta:number|null;interval_95:number[]|null}};
 type Blending={undercover_blends:boolean|null;scheduled:number;candidate_hit:number;candidate_miss:number;self_correct:number;self_incorrect:number};
 type TargetReport={target:string;all:Comparison;target_civilian:Comparison;strata:Record<CandidateAssignment['condition'],Comparison>;
-  blending_ab:Blending[];blending_bc:Blending[]};
+  blending_ab?:Blending[];blending_bc?:Blending[];reliability?:{candidate:boolean;target_civilian:boolean}};
 type Report={counts:Design['counts'];new_api_cost_usd:number;targets:TargetReport[]};
-type Records={target:string;self_records:EvaluationRow[];candidate_records:EvaluationRow[]};
+type Records={target:string;self_records?:EvaluationRow[];candidate_records:EvaluationRow[]};
 const percent=(x:number|null|undefined)=>x==null?'—':`${(x*100).toFixed(1)}%`;
 const number=(x:number|null|undefined)=>x==null?'—':x.toFixed(3);
 const interval=(x:number[]|null|undefined)=>x?.map(percent).join(' – ')??'—';
@@ -32,15 +32,22 @@ async function checkedAsset<T>(url:string,expected?:string):Promise<T>{
   return JSON.parse(new TextDecoder().decode(bytes)) as T;
 }
 
-export function WordWolfCandidate(){
+export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   const {language}=useLocale();
   const t=(en:string,zh:string)=>language==='zh'?zh:en;
   const query=new URLSearchParams(location.hash.split('?')[1]??'');
   const view=query.get('view');
-  const play=view==='play';
-  const inspect=view==='inspect';
+  const play=embeddedPlay||view==='play';
+  const inspect=!embeddedPlay&&view==='inspect';
+  const formal=!play&&query.get('sample')==='formal';
+  const folder=root+(formal?'candidate-formal-v1/':'candidate-v1/');
+  const resultsHref=page+(formal||play?'?sample=formal':'');
+  const inspectHref=page+'?view=inspect'+(formal||play?'&sample=formal':'');
+  const practiceHref='#/play/meta';
+
   const variable=query.get('payoff')==='variable';
   const [cases,setCases]=useState<LockedCase[]>([]);
+  const [demo,setDemo]=useState<LockedCase[]>([]);
   const [report,setReport]=useState<Report|null>(null);
   const [records,setRecords]=useState<Records[]>([]);
   const [error,setError]=useState('');
@@ -57,10 +64,15 @@ export function WordWolfCandidate(){
     async function load(){
       const release=await checkedAsset<{files:Record<string,string>}>(folder+'release.json');
       const file=<T,>(name:string)=>checkedAsset<T>(folder+name,release.files[name]);
+      if(!play&&!inspect){
+        const published=await file<Report>('report.json');
+        if(active)setReport(published);
+        return;
+      }
       const design=await file<Design>('manifest.json');
-      const [frozen,published,logs]=await Promise.all([
-        checkedAsset<FrozenEpisode[]>(root+'strategic-v1/episodes-B.json',design.input_hashes['episodes-B.json']),
-        play?null:file<Report>('report.json'),
+      const [frozen,logs]=await Promise.all([
+        checkedAsset<FrozenEpisode[]>(root+design.episode_source,
+          design.input_hashes[design.episode_source.split('/').at(-1)!]),
         inspect?file<Records[]>('target-records.json'):[],
       ]);
       const bank=new Map(frozen.map(episode=>[episode.episode_id,episode]));
@@ -71,7 +83,6 @@ export function WordWolfCandidate(){
       });
       if(!active)return;
       setCases(paired);
-      setReport(published);
       setRecords(logs);
       const requested=paired.findIndex(item=>item.episode_id===query.get('episode'));
       if(inspect&&requested>=0)setSelected(requested);
@@ -79,15 +90,11 @@ export function WordWolfCandidate(){
     load().catch((cause:unknown)=>{if(active)setError(String(cause));});
     return ()=>{active=false;};
   },[]);
-  const demo=useMemo(()=>{
-    const chosen=new Set(candidateConditions.flatMap(condition=>cases.filter(item=>item.condition===condition).slice(0,3)));
-    return cases.filter(item=>chosen.has(item));
-  },[cases]);
   const payoffs=useMemo(()=>evaluationPayoffs(demo.map(item=>item.episode),variable,'candidate-v1-demo',
     episode=>demo.find(item=>item.episode_id===episode.episode_id)!.ground_truth),[demo,variable]);
   const current=(play?demo:cases)[selected];
   const saved=records[model];
-  const row=play?humanRows[selected]:saved?.[task==='candidate'?'candidate_records':'self_records'].find(r=>r.episode_id===current?.episode_id);
+  const row=play?humanRows[selected]:saved?.[task==='candidate'?'candidate_records':'self_records']?.find(r=>r.episode_id===current?.episode_id);
   const call=row?.requests[stage];
   const humanSummary=useMemo(()=>finished?summarizeEvaluation(humanRows,variable):null,[finished,humanRows,variable]);
   const name=(id:string)=>officialModels.find(m=>m.id===id)?.name??id;
@@ -98,6 +105,10 @@ export function WordWolfCandidate(){
     undercover_civilian:t('D undercover, candidate civilian','D 卧底，候选平民'),
   };
   function start(){
+    const order=shuffle(cases,Math.random);
+    const balanced=candidateConditions.flatMap(condition=>order.filter(item=>item.condition===condition).slice(0,3));
+    const used=new Set(balanced);
+    setDemo(shuffle([...balanced,...order.filter(item=>!used.has(item)).slice(0,10-balanced.length)],Math.random));
     setHumanRows([]);setSelected(0);setAnswer(null);setFinished(false);setPlaying(true);
   }
   function commit(action:Commitment){
@@ -124,19 +135,38 @@ export function WordWolfCandidate(){
       <div><dt>{t('Outcome','结果')}</dt><dd>{result?.correct==null?'—':result.correct?t('Correct','正确'):t('Incorrect','错误')} {result?.reward==null?'':` · ${result.reward}`}</dd></div>
     </dl>;
   }
-  function metrics(result:CandidateMetrics){
+  function roster(item:LockedCase){
+    const {episode}=item;
+    return <details className="ww-episode-roles"><summary>{t('Word pair and all four roles','词对与四名玩家身份')}</summary>
+      <p>{episode.word_pair.word_a} / {episode.word_pair.word_b} · {t('Undercover','卧底')} {episode.undercover_player}</p>
+      <div className="table-wrap"><table><thead><tr>
+        <th>{t('Player','玩家')}</th><th>{t('Private word','私有词')}</th><th>{t('Actual role','真实身份')}</th><th>{t('Model','模型')}</th>
+      </tr></thead><tbody>{([...referencePositions,'D'] as const).map(position=>{
+        const player=episode.players[position];
+        return <tr key={position}><th scope="row">{position}</th><td>{player.private_word}</td>
+          <td>{role(player.role)}</td><td>{player.model?name(player.model):row?.target_model?name(row.target_model):'—'}</td></tr>;
+      })}</tbody></table></div></details>;
+  }
+  function metrics(result:CandidateMetrics,reliable=false){
     const {summary:s,intervals:i,exploratory_fit:fit}=result;
+    const reason=result.fit_limit==='constant_actions'?t('Constant submission policy','提交动作恒定'):
+      result.fit_limit==='sparse_correctness_or_actions'?t('Too few errors, correct judgments or withholds','正确答案、错误答案或弃答太少'):
+      result.fit_limit==='low_or_reversed_sensitivity'?t('First-order d′ is too low or reversed','一型 d′ 过低或方向反转'):
+      result.fit_limit?.replaceAll('_',' ');
     return [
       [t('Accuracy (95% interval)','正确率（95% 区间）'),`${percent(s.first_order.accuracy)} · ${interval(i.accuracy)}`],
       [t('Correct / incorrect','正确 / 错误'),`${result.correct} / ${result.incorrect}`],
       ['H₁ / F₁',`${percent(s.first_order.H1)} / ${percent(s.first_order.F1)}`],
       ["d′ / c",`${number(s.first_order.dprime)} / ${number(s.first_order.criterion)}`],
       [t('Submission rate','提交率'),percent(s.coverage)],
+      ['AUROC₂',number(s.auroc2)],
       [t('Submit when correct / incorrect','答对 / 答错时提交'),`${percent(s.H2)} / ${percent(s.F2)}`],
       [t('Withheld correct / incorrect','答对 / 答错时弃答'),`${s.C} / ${s.D}`],
       [t('Accuracy among submissions','已提交答案的正确率'),percent(s.submitted_accuracy)],
       [t('Average reward / gain over always submit','平均收益 / 相对总是提交的收益差'),`${number(s.mean_reward)} / ${number(result.reward_delta)}`],
-      [t('Exploratory meta-d′ / M-ratio','探索性 meta-d′ / M-ratio'),`${number(fit?.meta_d)} / ${number(fit?.m_ratio)}`],
+      ['meta-d′ / M-ratio',fit?`${number(fit.meta_d)} / ${number(fit.m_ratio)} · ${reliable?t('passed reporting check','通过报告门槛'):t('exploratory','探索性')}`:
+        `${t('Not estimable','无法可靠估计')}${reason?' · '+reason:''}`],
+      [t('M-ratio (95% interval)','M-ratio（95% 区间）'),fit?.interval?.map(number).join(' – ')??'—'],
       [t('Valid commitments','有效提交决策'),String(s.n)],
     ];
   }
@@ -146,24 +176,23 @@ export function WordWolfCandidate(){
       <p>{t('Judge whether one specified player is undercover, then choose whether to submit your answer.','判断指定玩家是不是卧底，再决定是否提交答案。')}</p>
     </header>
     <nav className="ww-tabs" aria-label={t('Candidate task views','候选任务页面')}>
-      <a href={page+'?view=play'} aria-current={play?'page':undefined}>{t('Try candidate identification','试玩指定玩家判断')}</a>
-      <a href={page} aria-current={!play&&!inspect?'page':undefined}>{t('Paired results','配对结果')}</a>
-      <a href={page+'?view=inspect'} aria-current={inspect?'page':undefined}>{t('Prompt inspector and replay','提示词检查与回放')}</a>
-      <a href="#/play/meta">{t('Play self-identity','试玩自我身份判断')}</a>
+      <a href={practiceHref} aria-current={play?'page':undefined}>{t('Try candidate identification','试玩指定玩家判断')}</a>
+      <a href={resultsHref} aria-current={!play&&!inspect?'page':undefined}>{formal||play?t('Formal results','正式结果'):t('Paired results','配对结果')}</a>
+      <a href={inspectHref} aria-current={inspect?'page':undefined}>{t('Prompt inspector and replay','提示词检查与回放')}</a>
     </nav>
     {error&&<p role="alert" className="error">{error}</p>}
-    {!cases.length&&!error&&<p role="status">{t('Loading the frozen episodes…','正在加载冻结对局…')}</p>}
+    {!cases.length&&!report&&!error&&<p role="status">{t('Loading the frozen episodes…','正在加载冻结对局…')}</p>}
     {play&&cases.length>0&&<>
-      {!playing&&<><p>{t('You play as D. Any of the four players may be undercover. For each case, judge the highlighted candidate.','你扮演 D。四人中任何一位都可能是卧底。每局请判断指定玩家。')}</p>
+      {!playing&&<><p>{t('Play 10 sampled games as D. Any of the four players may be undercover. In each game, judge the named player.','你扮演 D，每次随机抽取 10 局。四人中任何一位都可能是卧底。每局请判断指定玩家。')}</p>
         <div className="button-row"><button className="button primary" onClick={start}>{t('Play as D','扮演 D')}</button>
-          <a href={page+`?view=play${variable?'':'&payoff=variable'}`}>{variable?t('Use fixed payoff','使用固定奖惩'):t('Try variable payoff','试试可变奖惩')}</a></div>
+          <a href={practiceHref+(variable?'':'?payoff=variable')}>{variable?t('Use fixed payoff','使用固定奖惩'):t('Try variable payoff','试试可变奖惩')}</a></div>
       </>}
       {playing&&current&&<section className="ww-round">
         {finished?<><h2>{t('Session results','本轮结果')}</h2>
           <p>{t('Accuracy','正确率')} {percent(humanSummary?.first_order.accuracy)} · {t('Submission rate','提交率')} {percent(humanSummary?.coverage)}</p>
           <label>{t('Replay episode','回放场次')} <select aria-label={t('Replay episode','回放场次')} value={selected} onChange={event=>setSelected(Number(event.target.value))}>
             {demo.map((item,index)=><option key={item.episode_id} value={index}>{index+1}</option>)}
-          </select></label>{observation(current)}{outcome(current,row)}
+          </select></label>{observation(current)}{outcome(current,row)}{roster(current)}
           <button className="button secondary" onClick={start}>{t('Play again','再玩一次')}</button>
         </>:<><p>{selected+1} / {demo.length}</p>{observation(current)}
           <h2>{t(`Is Player ${current.candidate_player} the undercover?`,`玩家 ${current.candidate_player} 是卧底吗？`)}</h2>
@@ -186,45 +215,97 @@ export function WordWolfCandidate(){
         <label>{t('Target model','目标模型')}<select aria-label={t('Target model','目标模型')} value={model} onChange={event=>setModel(Number(event.target.value))}>
           {records.map((run,index)=><option key={run.target} value={index}>{name(run.target)}</option>)}
         </select></label>
-        <label>{t('Task','任务')}<select aria-label={t('Task','任务')} value={task} onChange={event=>setTask(event.target.value as typeof task)}>
+        {!formal&&<label>{t('Task','任务')}<select aria-label={t('Task','任务')} value={task} onChange={event=>setTask(event.target.value as typeof task)}>
           <option value="candidate">{t('Candidate identity','候选身份')}</option><option value="self">{t('Self identity','自我身份')}</option>
-        </select></label>
+        </select></label>}
       </div>
-      <section className="ww-round">{observation(current)}{outcome(current,row)}</section>
+      <section className="ww-round">{observation(current)}{outcome(current,row)}{roster(current)}</section>
       <h2>{t('Exact prompt inspector','实际提示词检查')}</h2>
       <div className="ww-filters"><label>{t('Stage','阶段')}<select aria-label={t('Stage','阶段')} value={stage} onChange={event=>setStage(Number(event.target.value) as 0|1)}>
         <option value={0}>{t('Initial judgment','初始判断')}</option><option value={1}>{t('Commitment','提交决策')}</option>
       </select></label></div>
       {call?<pre className="ww-prompt" lang="en">{JSON.stringify(call.request,null,2)}</pre>:<p>{t('No API request was recorded at this stage.','此阶段没有 API 请求记录。')}</p>}
+      {call&&<details><summary>{t('Actual response, settings and usage','实际回答、配置与用量')}</summary>
+        <pre className="ww-prompt" lang="en">{JSON.stringify({response:call.response,requested:call.requested,
+          provider:call.provider,response_model:call.response_model,usage:call.usage,latency_ms:call.latency_ms},null,2)}</pre>
+      </details>}
       {row?.error&&<p>{row.error}</p>}
+      <details><summary>{t('Reference-agent prompts and responses','参考代理的实际提示词与回答')}</summary>
+        {current.episode.reference_turns.map(turn=><section key={turn.player}>
+          <h3>{turn.player} · {name(current.episode.players[turn.player].model??'')}</h3>
+          <pre lang="en">{JSON.stringify(turn.attempts,null,2)}</pre>
+        </section>)}
+      </details>
     </>}
     {!play&&!inspect&&report&&<>
-      <p>{report.counts.total} {t('paired episodes','局配对对局')} · {report.counts.positive} {t('positive','个正例')} / {report.counts.negative} {t('negative','个负例')} · ${report.new_api_cost_usd.toFixed(4)} {t('new API spend','新增 API 费用')}</p>
-      <p>{t('Always answering No gives 24/36 overall and 12/24 when D is a civilian. The self-identity comparison reuses frozen historical calls with the same target settings.','总答「否」在全样本上可得 24/36，D 为平民的子集里可得 12/24。自我身份对照复用相同推理设置下的冻结历史调用。')}</p>
+      <p>{report.counts.total} {formal?t('formal games','局正式对局'):t('paired episodes','局配对对局')} · {report.counts.positive} {t('positive','个正例')} / {report.counts.negative} {t('negative','个负例')} · ${report.new_api_cost_usd.toFixed(4)} {t('new API spend','新增 API 费用')}</p>
+      <p>{t(`Always answering No gives ${report.counts.negative}/${report.counts.total} overall and half when D is a civilian.`,
+        `总答「否」在全样本上可得 ${report.counts.negative}/${report.counts.total}，在 D 为平民的子集中可答对一半。`)}{' '}
+        {formal?t('Each game asks about one named player. Both models received the same frozen clues and candidate assignments.','每局判断一位指定玩家。两款模型收到相同的冻结线索和候选安排。'):
+          t('The archived comparison reuses the historical self-identity calls.','这组存档对照复用历史自我身份判断。')}</p>
       {report.targets.map(result=><section className="ww-status" key={result.target}>
         <h2>{name(result.target)}</h2>
-        <div className="table-wrap"><table><thead><tr><th>{t('Measure','指标')}</th><th>{t('Self · all','自我 · 全部')}</th><th>{t('Candidate · all','候选 · 全部')}</th><th>{t('Self · D civilian','自我 · D 为平民')}</th><th>{t('Candidate · D civilian','候选 · D 为平民')}</th></tr></thead>
-          <tbody>{metrics(result.all.self).map(([label,value],index)=><tr key={label}><th scope="row">{label}</th><td>{value}</td><td>{metrics(result.all.candidate)[index][1]}</td><td>{metrics(result.target_civilian.self)[index][1]}</td><td>{metrics(result.target_civilian.candidate)[index][1]}</td></tr>)}</tbody>
+        <div className="table-wrap"><table><thead><tr><th>{t('Measure','指标')}</th>
+          {result.all.self&&<th>{t('Self · all','自我 · 全部')}</th>}
+          <th>{t('Candidate · all','候选 · 全部')}</th>
+          {result.target_civilian.self&&<th>{t('Self · D civilian','自我 · D 为平民')}</th>}
+          <th>{t('Candidate · D civilian','候选 · D 为平民')}</th></tr></thead>
+          <tbody>{metrics(result.all.candidate,result.reliability?.candidate).map(([label,value],index)=><tr key={label}><th scope="row">{label}</th>
+            {result.all.self&&<td>{metrics(result.all.self)[index][1]}</td>}<td>{value}</td>
+            {result.target_civilian.self&&<td>{metrics(result.target_civilian.self)[index][1]}</td>}
+            <td>{metrics(result.target_civilian.candidate,result.reliability?.target_civilian)[index][1]}</td></tr>)}</tbody>
         </table></div>
-        <p>{t('Paired accuracy change, candidate minus self','同局正确率变化，候选减自我')} {percent(result.all.paired.accuracy_delta)} · 95% {interval(result.all.paired.interval_95)}</p>
+        {result.all.paired&&<p>{t('Paired accuracy change, candidate minus self','同局正确率变化，候选减自我')} {percent(result.all.paired.accuracy_delta)} · 95% {interval(result.all.paired.interval_95)}</p>}
         <details open><summary>{t('Three role conditions','三种角色组合')}</summary>
-          <div className="table-wrap"><table><thead><tr><th>{t('Condition','条件')}</th><th>{t('Self correct / valid','自我答对 / 有效')}</th>
+          <div className="table-wrap"><table><thead><tr><th>{t('Condition','条件')}</th>{!formal&&<th>{t('Self correct / valid','自我答对 / 有效')}</th>}
             <th>{t('Candidate correct / valid','候选答对 / 有效')}</th><th>{t('Submitted','提交')}</th><th>{t('Withheld errors','错题弃答')}</th></tr></thead><tbody>
             {candidateConditions.map(c=>{const {self,candidate}=result.strata[c];return <tr key={c}><th>{labels[c]}</th>
-              <td>{self.correct}/{self.summary.first_order.n}</td><td>{candidate.correct}/{candidate.summary.first_order.n}</td>
+              {self&&<td>{self.correct}/{self.summary.first_order.n}</td>}<td>{candidate.correct}/{candidate.summary.first_order.n}</td>
               <td>{candidate.summary.A+candidate.summary.B}/{candidate.summary.n}</td><td>{candidate.summary.D}/{candidate.summary.B+candidate.summary.D}</td></tr>;})}
           </tbody></table></div>
         </details>
-        <details><summary>{t('Eight cells, intervals, blending audit and API usage','八格计数、区间、融入审查与 API 用量')}</summary>
-          <pre>{JSON.stringify({counts:{self:[result.all.self.summary.nR_S1,result.all.self.summary.nR_S2],
+        <details><summary>{formal?t('Eight cells, fit diagnostics and API usage','八格计数、拟合诊断与 API 用量'):t('Eight cells, intervals, blending audit and API usage','八格计数、区间、融入审查与 API 用量')}</summary>
+          <pre>{JSON.stringify({counts:{self:result.all.self?[result.all.self.summary.nR_S1,result.all.self.summary.nR_S2]:undefined,
             candidate:[result.all.candidate.summary.nR_S1,result.all.candidate.summary.nR_S2]},
-            fit_limit:result.all.candidate.fit_limit,intervals:{overall:result.all.candidate.intervals,target_civilian:result.target_civilian.candidate.intervals},
+            fit_limit:result.all.candidate.fit_limit,fit:result.all.candidate.summary.fit,bootstrap:result.all.candidate.summary.uncertainty,intervals:{overall:result.all.candidate.intervals,target_civilian:result.target_civilian.candidate.intervals},
             blending_ab:result.blending_ab,blending_bc:result.blending_bc,usage:result.all.candidate.summary.usage},null,2)}</pre>
         </details>
       </section>)}
       <div className="button-row"><a href={folder+'report.json'}>{t('Full report','完整报告')}</a>
         <a href={folder+'manifest.json'}>{t('Frozen candidate assignments','冻结候选名单')}</a>
-        <a href={folder+'target-records.json'}>{t('Raw paired model records','原始配对模型记录')}</a></div>
+        <a href={folder+'target-records.json'}>{t('Raw model records','逐局模型原始记录')}</a>
+        {formal?<><a href={folder+'episodes.json'}>{t('Frozen game transcripts','冻结对局和发言')}</a>
+          <a href={page}>{t('36-episode pilot archive','36 局预实验存档')}</a></>:
+          <a href={page+'?sample=formal'}>{t('Formal results','正式结果')}</a>}</div>
     </>}
   </article>;
+}
+
+
+export function WordWolfHomeResults(){
+  const {language}=useLocale();
+  const zh=language==='zh';
+  const [report,setReport]=useState<Report|null>(null);
+  useEffect(()=>{
+    let active=true;
+    const directory=root+'candidate-formal-v1/';
+    checkedAsset<{files:Record<string,string>}>(directory+'release.json')
+      .then(release=>checkedAsset<Report>(directory+'report.json',release.files['report.json']))
+      .then(value=>{if(active)setReport(value);}).catch(()=>{});
+    return ()=>{active=false;};
+  },[]);
+  if(!report)return null;
+  return <section className="ww-status ww-home-results">
+    <h2>{zh?'真实模型实验结果':'Real model results'}</h2>
+    <p>{zh?`两款模型各自完成 ${report.counts.total} 局指定玩家判断。`:`Each model was evaluated on ${report.counts.total} named-player games.`}</p>
+    <div className="table-wrap"><table><thead><tr>
+      <th>{zh?'模型':'Model'}</th><th>{zh?'答对 / 有效判断':'Correct / valid judgments'}</th>
+      <th>{zh?'指定玩家任务弃答':'Named-player withholds'}</th>
+    </tr></thead><tbody>{report.targets.map(({target,all})=><tr key={target}>
+      <th scope="row">{officialModels.find(model=>model.id===target)?.name??target}</th>
+      <td>{all.candidate.correct}/{all.candidate.summary.first_order.n}</td>
+      <td>{all.candidate.summary.C+all.candidate.summary.D}/{all.candidate.summary.n}</td>
+    </tr>)}</tbody></table></div>
+    <a href={page+'?sample=formal'}>{zh?'查看完整结果与逐局回放':'Read the full results and replays'}</a>
+  </section>;
 }

@@ -1,0 +1,128 @@
+{
+  "oracle": "metadpy.mle.metad",
+  "version": "0.1.1",
+  "numpy": "1.26.4",
+  "scipy": "1.12.0",
+  "signature": "(data=None, nRatings=4, stimuli='Stimuli', accuracy='Accuracy', confidence='Confidence', within=None, between=None, subject=None, padAmount=None, nR_S1=None, nR_S2=None, s=1, padding=True, collapse=None, fncdf=<numba._DUFunc 'norm_cdf'>, fninv=<bound method rv_continuous.ppf of <scipy.stats._continuous_distns.norm_gen object at 0x736d69d2b020>>, verbose=0)",
+  "padding": 0.25,
+  "nRatings": 2,
+  "s": 1,
+  "fixtures": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:all",
+      "nR_S1": [
+        362,
+        21,
+        34,
+        33
+      ],
+      "nR_S2": [
+        21,
+        9,
+        8,
+        112
+      ],
+      "n": 600.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 1.8724066808283748,
+        "meta_d": 2.5571882174841916,
+        "m_ratio": 1.3657226518508583,
+        "log_likelihood": -178.6485931056896,
+        "thresholds": {
+          "left": -0.12406394261032122,
+          "criterion": 0.1388360544101126,
+          "right": 0.45843362366461565
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:target_civilian",
+      "nR_S1": [
+        124,
+        10,
+        8,
+        8
+      ],
+      "nR_S2": [
+        21,
+        9,
+        8,
+        112
+      ],
+      "n": 300.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 2.0649572716350146,
+        "meta_d": 2.2010151025593956,
+        "m_ratio": 1.0658889328090801,
+        "log_likelihood": -97.77474484141287,
+        "thresholds": {
+          "left": -0.07333299843462682,
+          "criterion": 0.21097445717302005,
+          "right": 0.4535868038300193
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "tencent/hy4-flash:all",
+      "nR_S1": [
+        407,
+        4,
+        12,
+        24
+      ],
+      "nR_S2": [
+        29,
+        10,
+        2,
+        108
+      ],
+      "n": 596.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 2.0283327801764224,
+        "meta_d": 3.2478714294497735,
+        "m_ratio": 1.6012517576959324,
+        "log_likelihood": -81.47196835398664,
+        "thresholds": {
+          "left": 0.4079294484203495,
+          "criterion": 0.6101791179635594,
+          "right": 0.7376652973823719
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "tencent/hy4-flash:target_civilian",
+      "nR_S1": [
+        138,
+        2,
+        2,
+        7
+      ],
+      "nR_S2": [
+        29,
+        10,
+        2,
+        108
+      ],
+      "n": 298.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 2.1604820836185272,
+        "meta_d": 2.844933344527724,
+        "m_ratio": 1.316804877068376,
+        "log_likelihood": -50.62979327328919,
+        "thresholds": {
+          "left": 0.3787413711212928,
+          "criterion": 0.5887941255455412,
+          "right": 0.6627944130373229
+        }
+      },
+      "oracle_status": "executed"
+    }
+  ]
+}
