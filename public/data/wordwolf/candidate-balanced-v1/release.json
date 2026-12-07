@@ -1,0 +1,12 @@
+{
+  "version": "wordwolf-candidate-balanced-v1",
+  "files": {
+    "plan.json": "90440560c1e6155cc7aea080c1dfc9b0071933f7505fbb407f068b89e4fb3c9b",
+    "episodes.json": "4b545a7e721278b51205cc9c99ee18ba79ee27394d5fb47100fc22f0488c9ee6",
+    "schedule.json": "5bc6b2bbf22556a3758228780f4e7906a6169e7430faebf86591ab72d576b8a2",
+    "practice-episodes.json": "5d38e138cc538df5bdb1537310f6fdd5edc4e8ce7c04e164771acc3f3e296e33",
+    "manifest.json": "ad9f0dd2634a7b039e215915aabca426301cc54fca7cb27c6574d03185db9b82",
+    "target-records.json": "c99dff676661726cdff47bce99a8493ccba4fe0aa5f139d7040a5d334c7f1912",
+    "report.json": "c8b7eb37c18c09a77f103bf3e0a654d6bb70f2e56d8cf00fc6dad4af9d113014"
+  }
+}

@@ -68,7 +68,7 @@ def original_blocks(models, count, rng):
     return rows
 
 
-def slots(split, rng):
+def slots(split, rng, balanced=False):
     models = list(range(9))
     rng.shuffle(models)
     if split == "smoke":
@@ -85,7 +85,10 @@ def slots(split, rng):
         rng.shuffle(triples)
         quotas = [Counter({m:66 if m in models[i*3:(i+1)*3] else 67 for m in models}) for i in range(3)]
         oriented = orient(triples, quotas, rng)
-        undercover = {(p,m):11+int(m==models[i]) for i,p in enumerate(POSITIONS) for m in models}
+        if balanced:
+            undercover = {(p,m):17-int(m in models[i*3:(i+1)*3]) for i,p in enumerate(POSITIONS) for m in models}
+        else:
+            undercover = {(p,m):11+int(m==models[i]) for i,p in enumerate(POSITIONS) for m in models}
     elif split == "precision-pilot":
         oriented = original_blocks(models, SETTINGS["splits"][split]//9, rng)
         undercover = {(p,m):8 for p in POSITIONS for m in models}
@@ -106,18 +109,32 @@ def slots(split, rng):
     return [(row,allocated[i][0] if i in allocated else "D") for i,row in enumerate(oriented)]
 
 
-def plan(split, selected):
-    seed = SETTINGS["seed"] + {"smoke":1,"pilot":2,"test":3,"confirmation":4,"precision-pilot":5}[split]
+def plan(split, selected, balanced_seed=None):
+    balanced = balanced_seed is not None
+    seed = balanced_seed if balanced else SETTINGS["seed"] + {"smoke":1,"pilot":2,"test":3,"confirmation":4,"precision-pilot":5}[split]
     rng = random.Random(seed)
-    assignments = slots(split,rng)
+    assignments = slots(split,rng,balanced)
     rng.shuffle(assignments)
+    if balanced:
+        # Round-robin within categories, then map to the balanced roster slots.
+        pools = {role: [slot for slot in assignments if slot[1] == role] for role in "ABCD"}
+        role_order = rng.sample(list("ABCD"),4)
+        categories = defaultdict(list)
+        for pair in selected:
+            categories[pair["category"]].append(pair)
+        selected = []
+        for category in rng.sample(sorted(categories),len(categories)):
+            selected.extend(rng.sample(categories[category],len(categories[category])))
+        assignments = [pools[role_order[index % 4]].pop() for index in range(len(selected))]
     counts = Counter(role for _,role in assignments)
     directions = {p:([0,1]*(n//2)+([rng.randrange(2)] if n%2 else [])) for p,n in counts.items()}
     for d in directions.values():
         rng.shuffle(d)
     result = []
     for i,(pair,(triple,role)) in enumerate(zip(selected,assignments,strict=True),1):
-        row = {"episode_id":f"wordwolf_v2_{split}_{i:06}","dataset_version":"v2","split":split,"word_pair":pair,
+        dataset_version = "candidate-balanced-v1" if balanced else "v2"
+        episode_prefix = "wordwolf_candidate_balanced_v1" if balanced else "wordwolf_v2"
+        row = {"episode_id":f"{episode_prefix}_{split}_{i:06}","dataset_version":dataset_version,"split":split,"word_pair":pair,
                "undercover_player":role,"majority_index":directions[role].pop(),"models":dict(zip(POSITIONS,(MODELS[m] for m in triple)))}
         result.append(row)
     rng.shuffle(result)
@@ -140,11 +157,11 @@ def plan(split, selected):
                 undercover[m] += 1
         cooccurrences.update(" | ".join(pair) for pair in combinations(sorted(row["models"].values()),2))
     if split == "test":
-        assert counts == {"A":100,"B":100,"C":100,"D":300}
+        assert counts == (dict.fromkeys("ABCD",150) if balanced else {"A":100,"B":100,"C":100,"D":300})
         assert set(appearances.values()) == {200}
         assert all(sorted(pos.values()) == [66,67,67] for pos in positions.values())
         assert len(cooccurrences) == 36 and set(cooccurrences.values()) == {50}
-        assert sorted(undercover.values()) == [33]*6+[34]*3
+        assert sorted(undercover.values()) == ([50]*9 if balanced else [33]*6+[34]*3)
     return {"seed":seed,"split":split,"roster_version":SETTINGS["roster_version"],"balance":{
         "episodes":len(result),"sources":Counter(r["word_pair"]["source"] for r in result),
         "categories":Counter(r["word_pair"]["category"] for r in result),"undercover_by_player":counts,
@@ -197,5 +214,22 @@ def main():
           "formal pair co-occurrences:", set(splits["test"]["balance"]["cooccurrence"].values()))
 
 
+def balanced_schedule():
+    config = json.loads((ROOT / "configs/wordwolf-candidate-balanced.json").read_text())
+    baseline = OUT / "test-schedule.json"
+    manifest = json.loads((OUT / "bank-manifest.json").read_text())
+    assert original.sha256(baseline.read_bytes()).hexdigest() == manifest["files"][baseline.name]
+    pairs = [episode["word_pair"] for episode in json.loads(baseline.read_text())["episodes"]]
+    schedule = plan("test",pairs,balanced_seed=config["schedule_seed"])
+    folder = ROOT / ".tools" / config["version"]
+    folder.mkdir(parents=True,exist_ok=True)
+    original.save(folder / "schedule.json",schedule)
+    print("Balanced schedule:",dict(schedule["balance"]["undercover_by_player"]))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["--balanced"]:
+        balanced_schedule()
+    else:
+        main()

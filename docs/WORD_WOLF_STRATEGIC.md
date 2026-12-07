@@ -126,3 +126,24 @@ Type-1 metrics include every parseable initial judgment. Commitment metrics use 
 The formal schedule includes 441 CK-Arena pairs (Apache-2.0) and 159 MASJV pairs (MIT), spanning 28 source categories and 1,127 case-normalised word forms. The original restricted-access v2 reference roster contains nine models, each appearing 200 times. Reference generation and target evaluation used 1,803 and 2,409 API requests respectively, including retries. OpenRouter recorded a total of **$2.12247** for the formal run. One identical request was attempted again for each transport timeout. Its original failure remains in the row's `timed_out_request` field. Other invalid outputs are recorded as exclusions.
 
 Both models passed the prespecified fit-precision screen for the full sample and the D-civilian subset. All four estimates agreed with the [metadpy 0.1.1 reference fits](../reference/wordwolf-candidate-formal-metadpy.json) to within 0.000001 for d′, meta-d′ and M-ratio on the same eight cells. The reported first-order d′ uses all valid initial judgments. For M-ratio, the denominator uses the observations with both valid decisions, matching the count vectors supplied to the fit. Hy4 retained 600 initial judgments and 596 commitments, with three timeouts and one response without text at commitment. DeepSeek retained all 600 judgments and commitments.
+
+## Balanced 600-game release
+
+The [balanced study](https://haoyu-zhao.github.io/social-cognition-exam/#/wordwolf/candidate?sample=balanced) constructs 600 fresh sequential transcripts and evaluates both targets from scratch. It reuses the same 600 licensed word-pair records and the prior model configuration. None of the old clues, target decisions or rewards is carried into the new study. The previous [600-game release](https://haoyu-zhao.github.io/social-cognition-exam/#/wordwolf/candidate?sample=formal) remains available under its original identifiers.
+
+Each of A, B, C and D is the undercover in 150 games, including 75 games in each word orientation. Each pair of reference models co-occurs 50 times. Each reference model appears in 200 games and is undercover 50 times. Within a category, the four undercover-position counts differ by at most one. Candidate A, B and C are each asked about 200 times. Each candidate has 100 positive and 100 negative ground-truth labels. When D is civilian, the 450 games contain 300 positive and 150 negative labels. When D is undercover, all 150 candidate labels are negative. These design quotas describe the sampling protocol and are absent from model prompts.
+
+Generate the balanced schedule with `python scripts/wordwolf-plan-v2.py --balanced` and freeze candidate assignments with `node --import tsx scripts/wordwolf-candidate-formal.ts --balanced --plan`. The owner-operated runner uses the same `--balanced` option without `--plan`. It stops before network calls if the requested release has already been frozen. Each target stage automatically retries up to twice on timeouts or missing response text. The retry reuses the exact messages and model settings. Failed attempts are recorded in `retry_attempts` and included in usage. A nonempty malformed response remains invalid. The archive keeps its original retry policy and records.
+
+The human demo randomly draws five positive and five negative games from the new frozen transcripts without replacement. In both the demo and model replay, initial judgment precedes payoff and commitment. The model replay shows the stored decision and reveals the outcome, alternate word, and private player roles afterward. Human sessions are practice and remain separate from the model scores.
+
+### Balanced study results
+
+| Target | Scope | Correct / judgments | Valid commitments | d′ | Withheld correct / incorrect | Submit if correct / incorrect | AUROC₂ | meta-d′ | M-ratio and 95% interval |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | --- |
+| DeepSeek V4.1 Flash 1017 | All games | 509/600 | 600/600 | 2.100 | 23 / 33 | 95.5% / 63.7% | 0.659 | 2.589 | 1.233 [0.909, 1.541] |
+| DeepSeek V4.1 Flash 1017 | D civilian | 377/450 | 450/450 | 2.213 | 19 / 21 | 95.0% / 71.2% | 0.619 | 1.933 | 0.874 [0.452, 1.405] |
+| Hy4 Flash | All games | 502/600 | 598/600 | 2.090 | 14 / 35 | 97.2% / 63.5% | 0.668 | 3.249 | 1.543 [1.214, 2.050] |
+| Hy4 Flash | D civilian | 364/450 | 448/450 | 2.103 | 12 / 25 | 96.7% / 70.2% | 0.632 | 2.867 | 1.353 [0.903, 2.115] |
+
+The balanced run used 1,803 reference requests and 2,409 target requests. It recorded 9 target retries and **$2.07286** in API charges. The [metadpy validation](../reference/wordwolf-candidate-balanced-metadpy.json) covers 4 estimable fits. The largest absolute difference in d′, meta-d′ or M-ratio was 1e-06. Type-1 performance counts all valid initial decisions. The M-ratio denominator uses records with both valid decisions.

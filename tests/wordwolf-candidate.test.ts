@@ -125,3 +125,70 @@ it('matches the 600 formal games, preserves sequential prompts and records only 
     }
   }
 });
+
+it('releases 600 freshly generated games with balanced roles and binary labels',()=>{
+  const root='public/data/wordwolf/candidate-balanced-v1/';
+  const asset=<T,>(name:string)=>JSON.parse(readFileSync(root+name,'utf8')) as T;
+  const release=asset<{files:Record<string,string>}>('release.json');
+  for(const [name,fingerprint] of Object.entries(release.files)){
+    expect(createHash('sha256').update(readFileSync(root+name)).digest('hex')).toBe(fingerprint);
+  }
+  const schedule=asset<Schedule>('schedule.json');
+  const plan=asset<{formal_schedule_sha256:string;reference_prompt:string;assignments:CandidateAssignment[]}>('plan.json');
+  const manifest=asset<{assignments:CandidateAssignment[];counts:{total:number;positive:number;negative:number}}>('manifest.json');
+  const frozenGames=asset<FrozenEpisode[]>('episodes.json');
+  const practice=asset<FrozenEpisode[]>('practice-episodes.json');
+  const old=JSON.parse(readFileSync('public/data/wordwolf/candidate-formal-v1/episodes.json','utf8')) as FrozenEpisode[];
+  const oldRequests=new Set(old.flatMap(episode=>episode.reference_turns.flatMap(turn=>turn.attempts.map(call=>call.generation_id).filter(Boolean))));
+  expect(createHash('sha256').update(readFileSync(root+'schedule.json')).digest('hex')).toBe(plan.formal_schedule_sha256);
+  expect(manifest.assignments).toEqual(plan.assignments);
+  expect(manifest.counts).toMatchObject({total:600,positive:300,negative:300});
+  expect(schedule.balance).toMatchObject({undercover_by_player:{A:150,B:150,C:150,D:150},
+    majority_direction_by_undercover:Object.fromEntries('ABCD'.split('').map(position=>[position,{0:75,1:75}]))});
+  const scheduled=new Map(schedule.episodes.map(episode=>[episode.episode_id,episode]));
+  expect(new Set(frozenGames.map(episode=>episode.word_pair.pair_id)).size).toBe(600);
+  expect(frozenGames).toHaveLength(600);
+  expect(practice).toEqual(frozenGames.map(episode=>({...episode,reference_turns:[]})));
+  for(const position of referencePositions){
+    const selected=manifest.assignments.filter(item=>item.candidate_player===position);
+    expect(selected).toHaveLength(200);
+    expect(selected.filter(item=>item.ground_truth===1)).toHaveLength(100);
+  }
+  for(const [i,episode] of frozenGames.entries()){
+    const assignment=manifest.assignments[i],slot=scheduled.get(episode.episode_id)!;
+    expect(episode.episode_id).not.toMatch(/^wordwolf_v2_/);
+    expect(episode.undercover_player).toBe(slot.undercover_player);
+    expect(assignment).toEqual(assignCandidate(episode,assignment.candidate_player));
+    expect(episode.reference_turns).toHaveLength(3);
+    for(const [index,turn] of episode.reference_turns.entries()){
+      const last=turn.attempts.at(-1)!;
+      expect(turn.player).toBe(referencePositions[index]);
+      expect(last.model).toBe(slot.models[turn.player]);
+      expect(last.generation_id).toBeTruthy();
+      expect(oldRequests.has(last.generation_id)).toBe(false);
+      expect(last.request.messages[0].content).toBe(plan.reference_prompt);
+      expect(JSON.parse(last.request.messages[1].content)).toEqual({
+        player:turn.player,private_word:episode.players[turn.player].private_word,
+        previous_descriptions:episode.public_history.slice(0,index),
+      });
+    }
+  }
+  const rows=asset<{target:string;candidate_records:EvaluationRow[]}[]>('target-records.json');
+  expect(rows.map(run=>run.target)).toEqual(['deepseek/deepseek-v4.1-flash-1017','tencent/hy4-flash']);
+  for(const run of rows){
+    expect(run.candidate_records).toHaveLength(600);
+    for(const [index,row] of run.candidate_records.entries()){
+      const item=manifest.assignments[index],episode=frozenGames[index];
+      expect(row).toMatchObject({episode_id:item.episode_id,ground_truth:item.ground_truth,
+        cognitive_task:'candidate_identity',candidate_player:item.candidate_player});
+      const messages=judgmentMessages(episode.target_observation,candidateTask(item.candidate_player));
+      expect(row.requests[0].request.messages).toEqual(messages);
+      if(row.requests[1])expect(row.requests[1].request.messages)
+        .toEqual(actionMessages(messages,row.requests[0].response,fixedPayoff));
+      for(const attempt of row.retry_attempts??[]){
+        expect(attempt.call.request).toEqual(row.requests[attempt.stage].request);
+        expect(attempt.call.requested).toEqual(row.requests[attempt.stage].requested);
+      }
+    }
+  }
+});

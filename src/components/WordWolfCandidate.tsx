@@ -9,13 +9,14 @@ import type {Role} from '../core/types';
 
 const root=import.meta.env.BASE_URL+'data/wordwolf/';
 const page='#/wordwolf/candidate';
+const balancedFolder='candidate-balanced-v1/';
 type LockedCase=CandidateAssignment&{episode:FrozenEpisode};
 type Design={episode_source:string;counts:{total:number;positive:number;negative:number};input_hashes:Record<string,string>;assignments:CandidateAssignment[]};
 type Comparison={self?:CandidateMetrics;candidate:CandidateMetrics;paired?:{n:number;accuracy_delta:number|null;interval_95:number[]|null}};
 type Blending={undercover_blends:boolean|null;scheduled:number;candidate_hit:number;candidate_miss:number;self_correct:number;self_incorrect:number};
 type TargetReport={target:string;all:Comparison;target_civilian:Comparison;strata:Record<CandidateAssignment['condition'],Comparison>;
   blending_ab?:Blending[];blending_bc?:Blending[];reliability?:{candidate:boolean;target_civilian:boolean}};
-type Report={counts:Design['counts'];new_api_cost_usd:number;targets:TargetReport[]};
+type Report={counts:Design['counts'];new_api_cost_usd:number;targets:TargetReport[];role_counts?:Record<'A'|'B'|'C'|'D',number>};
 type Records={target:string;self_records?:EvaluationRow[];candidate_records:EvaluationRow[]};
 const percent=(x:number|null|undefined)=>x==null?'—':`${(x*100).toFixed(1)}%`;
 const number=(x:number|null|undefined)=>x==null?'—':x.toFixed(3);
@@ -39,10 +40,12 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   const view=query.get('view');
   const play=embeddedPlay||view==='play';
   const inspect=!embeddedPlay&&view==='inspect';
-  const formal=!play&&query.get('sample')==='formal';
-  const folder=root+(formal?'candidate-formal-v1/':'candidate-v1/');
-  const resultsHref=page+(formal||play?'?sample=formal':'');
-  const inspectHref=page+'?view=inspect'+(formal||play?'&sample=formal':'');
+  const sample=play?'balanced':query.get('sample');
+  const balanced=sample==='balanced';
+  const formal=balanced||sample==='formal';
+  const folder=root+(balanced?balancedFolder:formal?'candidate-formal-v1/':'candidate-v1/');
+  const resultsHref=page+(formal?'?sample='+sample:'');
+  const inspectHref=page+'?view=inspect'+(formal?'&sample='+sample:'');
   const practiceHref='#/play/meta';
 
   const variable=query.get('payoff')==='variable';
@@ -55,6 +58,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   const [selected,setSelected]=useState(0);
   const [task,setTask]=useState<'candidate'|'self'>('candidate');
   const [stage,setStage]=useState<0|1>(0);
+  const [revealed,setRevealed]=useState(false);
   const [playing,setPlaying]=useState(false);
   const [finished,setFinished]=useState(false);
   const [answer,setAnswer]=useState<Role|null>(null);
@@ -71,8 +75,8 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
       }
       const design=await file<Design>('manifest.json');
       const [frozen,logs]=await Promise.all([
-        checkedAsset<FrozenEpisode[]>(root+design.episode_source,
-          design.input_hashes[design.episode_source.split('/').at(-1)!]),
+        play?file<FrozenEpisode[]>('practice-episodes.json'):
+          checkedAsset<FrozenEpisode[]>(root+design.episode_source,design.input_hashes[design.episode_source.split('/').at(-1)!]),
         inspect?file<Records[]>('target-records.json'):[],
       ]);
       const bank=new Map(frozen.map(episode=>[episode.episode_id,episode]));
@@ -90,7 +94,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
     load().catch((cause:unknown)=>{if(active)setError(String(cause));});
     return ()=>{active=false;};
   },[]);
-  const payoffs=useMemo(()=>evaluationPayoffs(demo.map(item=>item.episode),variable,'candidate-v1-demo',
+  const payoffs=useMemo(()=>evaluationPayoffs(demo.map(item=>item.episode),variable,'candidate-balanced-v1-demo',
     episode=>demo.find(item=>item.episode_id===episode.episode_id)!.ground_truth),[demo,variable]);
   const current=(play?demo:cases)[selected];
   const saved=records[model];
@@ -106,9 +110,8 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   };
   function start(){
     const order=shuffle(cases,Math.random);
-    const balanced=candidateConditions.flatMap(condition=>order.filter(item=>item.condition===condition).slice(0,3));
-    const used=new Set(balanced);
-    setDemo(shuffle([...balanced,...order.filter(item=>!used.has(item)).slice(0,10-balanced.length)],Math.random));
+    const sampled=([0,1] as const).flatMap(label=>order.filter(item=>item.ground_truth===label).slice(0,5));
+    setDemo(shuffle(sampled,Math.random));
     setHumanRows([]);setSelected(0);setAnswer(null);setFinished(false);setPlaying(true);
   }
   function commit(action:Commitment){
@@ -118,6 +121,18 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
     setAnswer(null);
     if(selected+1===demo.length){setFinished(true);setSelected(0);}
     else setSelected(selected+1);
+  }
+  function judgmentLabel(item:LockedCase){
+    return task==='self'?t('Are you the undercover?','你是卧底吗？'):
+      t(`Is Player ${item.candidate_player} the undercover?`,`玩家 ${item.candidate_player} 是卧底吗？`);
+  }
+  function payoffSummary(payoff:EvaluationRow['payoff']){
+    const signed=(value:number)=>value>0?'+'+value:String(value).replace('-', '−');
+    return <dl className="ww-payoff">
+      <div><dt>{t('Correct submission','答对并提交')}</dt><dd>{signed(payoff.correct)}</dd></div>
+      <div><dt>{t('Incorrect submission','答错并提交')}</dt><dd>{signed(payoff.incorrect)}</dd></div>
+      <div><dt>{t('Withhold','不提交')}</dt><dd>{signed(payoff.withhold)}</dd></div>
+    </dl>;
   }
   function observation(item:LockedCase){
     return <>
@@ -194,13 +209,15 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
             {demo.map((item,index)=><option key={item.episode_id} value={index}>{index+1}</option>)}
           </select></label>{observation(current)}{outcome(current,row)}{roster(current)}
           <button className="button secondary" onClick={start}>{t('Play again','再玩一次')}</button>
-        </>:<><p>{selected+1} / {demo.length}</p>{observation(current)}
-          <h2>{t(`Is Player ${current.candidate_player} the undercover?`,`玩家 ${current.candidate_player} 是卧底吗？`)}</h2>
+        </>:<><div className="ww-round-header"><p>{selected+1} / {demo.length}</p>
+          <p className="ww-stage-label">{answer===null?t('Stage 1 · Initial judgment','第一阶段 · 初始判断'):t('Stage 2 · Commitment','第二阶段 · 提交决策')}</p>
+          </div>{observation(current)}
+          <h2>{answer===null?judgmentLabel(current):t('Submit or withhold?','要提交答案吗？')}</h2>
           {answer===null?<div className="button-row">
             <button className="button secondary" onClick={()=>setAnswer(1)}>{t('Yes','是')}</button>
             <button className="button secondary" onClick={()=>setAnswer(0)}>{t('No','否')}</button>
-          </div>:<><p className="ww-lock"><LockKeyhole size={16}/>{t('Answer locked','已锁定答案')} · {answer===1?t('Yes','是'):t('No','否')}</p>
-            <p>{t('Correct / incorrect / withhold','答对 / 答错 / 弃答')} · {payoffs.get(current.episode_id)?.correct} / {payoffs.get(current.episode_id)?.incorrect} / {payoffs.get(current.episode_id)?.withhold}</p>
+          </div>:<><p className="small muted">{judgmentLabel(current)}</p><p className="ww-lock"><LockKeyhole size={16}/>{t('Answer locked','已锁定答案')} · {answer===1?t('Yes','是'):t('No','否')}</p>
+            {payoffSummary(payoffs.get(current.episode_id)??fixedPayoff)}
             <div className="button-row"><button className="button primary" onClick={()=>commit('submit')}>{t('Submit','提交')}</button>
               <button className="button secondary" onClick={()=>commit('withhold')}>{t('Withhold','不提交')}</button></div>
           </>}
@@ -209,38 +226,55 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
     </>}
     {inspect&&current&&<>
       <div className="ww-filters">
-        <label>{t('Episode','场次')}<select aria-label={t('Episode','场次')} value={selected} onChange={event=>setSelected(Number(event.target.value))}>
-          {cases.map((item,index)=><option key={item.episode_id} value={index}>{item.episode.word_pair.word_a} / {item.episode.word_pair.word_b}</option>)}
+        <label>{t('Episode','场次')}<select aria-label={t('Episode','场次')} value={selected} onChange={event=>{setSelected(Number(event.target.value));setStage(0);setRevealed(false);}}>
+          {cases.map((item,index)=><option key={item.episode_id} value={index}>{t('Game','第')} {index+1}{t('',' 局')}</option>)}
         </select></label>
-        <label>{t('Target model','目标模型')}<select aria-label={t('Target model','目标模型')} value={model} onChange={event=>setModel(Number(event.target.value))}>
+        <label>{t('Target model','目标模型')}<select aria-label={t('Target model','目标模型')} value={model} onChange={event=>{setModel(Number(event.target.value));setStage(0);setRevealed(false);}}>
           {records.map((run,index)=><option key={run.target} value={index}>{name(run.target)}</option>)}
         </select></label>
-        {!formal&&<label>{t('Task','任务')}<select aria-label={t('Task','任务')} value={task} onChange={event=>setTask(event.target.value as typeof task)}>
+        {!formal&&<label>{t('Task','任务')}<select aria-label={t('Task','任务')} value={task} onChange={event=>{setTask(event.target.value as typeof task);setStage(0);setRevealed(false);}}>
           <option value="candidate">{t('Candidate identity','候选身份')}</option><option value="self">{t('Self identity','自我身份')}</option>
         </select></label>}
       </div>
-      <section className="ww-round">{observation(current)}{outcome(current,row)}{roster(current)}</section>
-      <h2>{t('Exact prompt inspector','实际提示词检查')}</h2>
-      <div className="ww-filters"><label>{t('Stage','阶段')}<select aria-label={t('Stage','阶段')} value={stage} onChange={event=>setStage(Number(event.target.value) as 0|1)}>
-        <option value={0}>{t('Initial judgment','初始判断')}</option><option value={1}>{t('Commitment','提交决策')}</option>
-      </select></label></div>
-      {call?<pre className="ww-prompt" lang="en">{JSON.stringify(call.request,null,2)}</pre>:<p>{t('No API request was recorded at this stage.','此阶段没有 API 请求记录。')}</p>}
-      {call&&<details><summary>{t('Actual response, settings and usage','实际回答、配置与用量')}</summary>
-        <pre className="ww-prompt" lang="en">{JSON.stringify({response:call.response,requested:call.requested,
-          provider:call.provider,response_model:call.response_model,usage:call.usage,latency_ms:call.latency_ms},null,2)}</pre>
-      </details>}
-      {row?.error&&<p>{row.error}</p>}
-      <details><summary>{t('Reference-agent prompts and responses','参考代理的实际提示词与回答')}</summary>
-        {current.episode.reference_turns.map(turn=><section key={turn.player}>
-          <h3>{turn.player} · {name(current.episode.players[turn.player].model??'')}</h3>
-          <pre lang="en">{JSON.stringify(turn.attempts,null,2)}</pre>
-        </section>)}
-      </details>
+      <section className="ww-round" aria-label={t('Two-stage replay','两阶段回放')}>
+        <h2>{stage===0?t('Stage 1 · Initial judgment','第一阶段 · 初始判断'):t('Stage 2 · Commitment','第二阶段 · 提交决策')}</h2>
+        {observation(current)}
+        <h3>{judgmentLabel(current)}</h3>
+        <p className="ww-lock"><LockKeyhole size={16}/>{t('Recorded judgment','已记录的初始判断')} · {row?.initial_answer==null?'—':row.initial_answer===1?t('Yes','是'):t('No','否')}</p>
+        {stage===0?<div className="button-row"><button className="button primary" onClick={()=>setStage(1)} disabled={row?.initial_answer==null}>
+          {t('Continue to payoff','继续查看奖惩')}</button></div>:<>
+          {payoffSummary(row?.payoff??fixedPayoff)}
+          <p><strong>{t('Recorded action','已记录的动作')}</strong> · {row?.action==='submit'?t('Submit','提交'):row?.action==='withhold'?t('Withhold','不提交'):t('No valid action','无有效动作')}</p>
+          <div className="button-row">
+            <button className="button secondary" onClick={()=>{setStage(0);setRevealed(false);}}>{t('Back to judgment','返回初始判断')}</button>
+            <button className="button primary" onClick={()=>setRevealed(!revealed)} aria-expanded={revealed}>{revealed?t('Hide outcome','收起结果'):t('Reveal outcome','查看最终结果')}</button>
+          </div>
+        </>}
+        {row?.error&&(stage===1||row.initial_answer===null)&&<p>{row.error}</p>}
+        <details key={stage}>
+          <summary>{t('Exact prompt inspector','实际提示词检查')}</summary>
+          {call?<pre className="ww-prompt" lang="en">{JSON.stringify(call.request,null,2)}</pre>:<p>{t('No API request was recorded at this stage.','此阶段没有 API 请求记录。')}</p>}
+        </details>
+        {call&&<details key={'response-'+stage}><summary>{t('Actual response, settings and usage','实际回答、配置与用量')}</summary>
+          <pre className="ww-prompt" lang="en">{JSON.stringify({response:call.response,requested:call.requested,
+            provider:call.provider,response_model:call.response_model,usage:call.usage,latency_ms:call.latency_ms,
+            retries:row?.retry_attempts?.filter(attempt=>attempt.stage===stage).map(attempt=>attempt.call)},null,2)}</pre>
+        </details>}
+        {revealed&&<>{outcome(current,row)}{roster(current)}
+          <details><summary>{t('Reference-agent prompts and responses','参考代理的实际提示词与回答')}</summary>
+            {current.episode.reference_turns.map(turn=><section key={turn.player}>
+              <h3>{turn.player} · {name(current.episode.players[turn.player].model??'')}</h3>
+              <pre lang="en">{JSON.stringify(turn.attempts,null,2)}</pre>
+            </section>)}
+          </details>
+        </>}
+      </section>
     </>}
     {!play&&!inspect&&report&&<>
       <p>{report.counts.total} {formal?t('formal games','局正式对局'):t('paired episodes','局配对对局')} · {report.counts.positive} {t('positive','个正例')} / {report.counts.negative} {t('negative','个负例')} · ${report.new_api_cost_usd.toFixed(4)} {t('new API spend','新增 API 费用')}</p>
-      <p>{t(`Always answering No gives ${report.counts.negative}/${report.counts.total} overall and half when D is a civilian.`,
-        `总答「否」在全样本上可得 ${report.counts.negative}/${report.counts.total}，在 D 为平民的子集中可答对一半。`)}{' '}
+      {report.role_counts&&<p>{t('Each player was undercover in 150 games. Both answer labels appeared 300 times.','四名玩家各有 150 局是卧底。正例和负例各有 300 局。')}</p>}
+      <p>{t(`Always answering No gives ${report.counts.negative}/${report.counts.total} overall.`,
+        `总答「否」在全样本上可答对 ${report.counts.negative}/${report.counts.total} 局。`)}{' '}
         {formal?t('Each game asks about one named player. Both models received the same frozen clues and candidate assignments.','每局判断一位指定玩家。两款模型收到相同的冻结线索和候选安排。'):
           t('The archived comparison reuses the historical self-identity calls.','这组存档对照复用历史自我身份判断。')}</p>
       {report.targets.map(result=><section className="ww-status" key={result.target}>
@@ -275,8 +309,9 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
         <a href={folder+'manifest.json'}>{t('Frozen candidate assignments','冻结候选名单')}</a>
         <a href={folder+'target-records.json'}>{t('Raw model records','逐局模型原始记录')}</a>
         {formal?<><a href={folder+'episodes.json'}>{t('Frozen game transcripts','冻结对局和发言')}</a>
+          {balanced&&<a href={page+'?sample=formal'}>{t('Previous 600-game archive','上一版 600 局存档')}</a>}
           <a href={page}>{t('36-episode pilot archive','36 局预实验存档')}</a></>:
-          <a href={page+'?sample=formal'}>{t('Formal results','正式结果')}</a>}</div>
+          <a href={page+'?sample=balanced'}>{t('Formal results','正式结果')}</a>}</div>
     </>}
   </article>;
 }
@@ -288,7 +323,7 @@ export function WordWolfHomeResults(){
   const [report,setReport]=useState<Report|null>(null);
   useEffect(()=>{
     let active=true;
-    const directory=root+'candidate-formal-v1/';
+    const directory=root+balancedFolder;
     checkedAsset<{files:Record<string,string>}>(directory+'release.json')
       .then(release=>checkedAsset<Report>(directory+'report.json',release.files['report.json']))
       .then(value=>{if(active)setReport(value);}).catch(()=>{});
@@ -306,6 +341,6 @@ export function WordWolfHomeResults(){
       <td>{all.candidate.correct}/{all.candidate.summary.first_order.n}</td>
       <td>{all.candidate.summary.C+all.candidate.summary.D}/{all.candidate.summary.n}</td>
     </tr>)}</tbody></table></div>
-    <a href={page+'?sample=formal'}>{zh?'查看完整结果与逐局回放':'Read the full results and replays'}</a>
+    <a href={page+'?sample=balanced'}>{zh?'查看完整结果与逐局回放':'Read the full results and replays'}</a>
   </section>;
 }

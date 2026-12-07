@@ -41,6 +41,10 @@ jobs:
           cmp .tools/wordwolf-candidate-v1/manifest.json public/data/wordwolf/candidate-v1/manifest.json
           node --import tsx scripts/wordwolf-candidate-formal.ts --plan
           cmp .tools/wordwolf-candidate-formal-v1/plan.json public/data/wordwolf/candidate-formal-v1/plan.json
+          python scripts/wordwolf-plan-v2.py --balanced
+          node --import tsx scripts/wordwolf-candidate-formal.ts --balanced --plan
+          cmp .tools/wordwolf-candidate-balanced-v1/schedule.json public/data/wordwolf/candidate-balanced-v1/schedule.json
+          cmp .tools/wordwolf-candidate-balanced-v1/plan.json public/data/wordwolf/candidate-balanced-v1/plan.json
           git diff --exit-code -- public/data
       - run: npm test
       - run: npm run build

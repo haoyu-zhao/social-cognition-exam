@@ -6,6 +6,8 @@ import {actionMessages,fixedPayoff,judgmentMessages,stimulusOverlap,wordWolfConf
   type FrozenEpisode,type CallRecord,type ModelSettings,type CognitiveTask,type ReferencePosition} from './protocol';
 
 export type Commitment = 'submit' | 'withhold';
+export type RetriedRequest = {stage:0|1;call:CallRecord};
+type RetryOptions = {maxRetries:number;previous?:RetriedRequest[]};
 export type EvaluationRow = {
   episode_id:string;
   pair_id:string;
@@ -29,6 +31,7 @@ export type EvaluationRow = {
   reference_models: {A:string|null; B:string|null; C:string|null};
   overlap: ReturnType<typeof stimulusOverlap> | null;
   requests:CallRecord[];
+  retry_attempts?:RetriedRequest[];
 };
 
 export function scoreDecision(episode:FrozenEpisode,payoff:RewardCondition,answer:Role|null,
@@ -52,27 +55,48 @@ export function scoreDecision(episode:FrozenEpisode,payoff:RewardCondition,answe
 }
 
 export async function evaluateEpisode(episode:FrozenEpisode,payoff:RewardCondition,target:ModelSettings,
-  send:(messages:ChatMessage[])=>Promise<CallRecord>,checkpoint:CallRecord[]=[],persist:(records:CallRecord[])=>void=()=>{},task:CognitiveTask=selfIdentity,
+  send:(messages:ChatMessage[])=>Promise<CallRecord>,checkpoint:CallRecord[]=[],
+  persist:(records:CallRecord[],retries:RetriedRequest[])=>void=()=>{},task:CognitiveTask=selfIdentity,
+  retry:RetryOptions={maxRetries:0},
 ):Promise<EvaluationRow> {
   const requests=structuredClone(checkpoint);
+  const retries=structuredClone(retry.previous??[]);
   let answer:Role|null=null;
-  const stage=async (messages:ChatMessage[], index:number)=>{
+  const stage=async (messages:ChatMessage[], index:0|1)=>{
     const cached=requests[index];
-    if (cached && (JSON.stringify(cached.request.messages)!==JSON.stringify(messages) ||
+    if(cached&&(JSON.stringify(cached.request.messages)!==JSON.stringify(messages)||
       JSON.stringify(cached.requested)!==JSON.stringify(target))) throw Error('Target checkpoint does not match this evaluation');
-    const record=cached??await send(messages);
-    if (!cached) {requests.push(record);persist(requests);}
-    if (record.error) throw Error(record.error);
-    return record.response;
+    let record:CallRecord|undefined=cached;
+    let attempts=retries.filter(rejected=>rejected.stage===index).length;
+    while(true){
+      if(!record){
+        record=await send(messages);
+        requests[index]=record;
+        persist(requests,retries);
+      }
+      if(!record.error&&record.response.trim())return record.response;
+      const error=record.error??'Provider returned no text';
+      const retryable=error==='The operation was aborted due to timeout'||error==='Provider returned no text';
+      if(!retryable||attempts>=retry.maxRetries)throw Error(error);
+      retries.push({stage:index,call:record});
+      requests.splice(index,1);
+      persist(requests,retries);
+      record=undefined;
+      attempts++;
+    }
+  };
+  const scored=(action:Commitment|null,error?:string)=>{
+    const row=scoreDecision(episode,payoff,answer,action,target,requests,error,task);
+    return retries.length?{...row,retry_attempts:retries}:row;
   };
   try {
     const history=judgmentMessages(episode.target_observation,task);
     const raw=await stage(history,0);
     answer=parseOutput(raw,'meta','answer') as Role;
     const rawAction=await stage(actionMessages(history,raw,payoff),1);
-    return scoreDecision(episode,payoff,answer,parseOutput(rawAction,'meta','action') as Commitment,target,requests,undefined,task);
-  } catch (error) {
-    return scoreDecision(episode,payoff,answer,null,target,requests,error instanceof Error?error.message:'Evaluation failed',task);
+    return scored(parseOutput(rawAction,'meta','action') as Commitment);
+  } catch(error){
+    return scored(null,error instanceof Error?error.message:'Evaluation failed');
   }
 }
 
@@ -84,6 +108,10 @@ export function evaluationPayoffs(episodes:FrozenEpisode[],variable:boolean,seed
   return new Map(assignRewardSchedule(rows,bank,seed,DEFAULT_RISKS).map(({trial_id,condition})=>[trial_id,condition]));
 }
 
+function attemptedCalls(row:EvaluationRow){
+  return [...row.requests,...(row.retry_attempts??[]).map(attempt=>attempt.call)];
+}
+
 function metricLog(row:EvaluationRow):TrialLog {
   return {
     mode:'meta', run_id:'wordwolf', protocol_version:row.protocol_version, bank_version:row.dataset_version,
@@ -91,7 +119,7 @@ function metricLog(row:EvaluationRow):TrialLog {
     sampling:null,seed:'wordwolf-v1',trial_id:row.episode_id,pair_id:row.pair_id,category:row.category,
     condition:row.cognitive_task??'wordwolf-frozen',truth_label:row.ground_truth,initial_answer:row.initial_answer,
     action:row.action,correct:row.correct,reward:row.reward,reward_condition:row.payoff,
-    latency_ms:row.requests.reduce((sum,call)=>sum+call.latency_ms,0),status:row.status,
+    latency_ms:attemptedCalls(row).reduce((sum,call)=>sum+call.latency_ms,0),status:row.status,
     pre_action_scripted_states:null,post_action_states:null,prompt_version:row.protocol_version,
   };
 }
@@ -113,7 +141,7 @@ export function summarizeEvaluation(rows:EvaluationRow[],variable:boolean) {
   const firstOrderLog=initial.map(row=>({...row,status:'valid' as const,action:'submit' as const}));
   const firstOrder=scoreLogs('meta',firstOrderLog,'static');
   if (!('fit' in firstOrder)) throw Error('Expected Type-1 scores');
-  const api=rows.flatMap(row=>row.requests);
+  const api=rows.flatMap(attemptedCalls);
   const usage={
     calls:api.length, input_tokens:api.reduce((n,call)=>n+(call.usage.prompt_tokens??0),0),
     output_tokens:api.reduce((n,call)=>n+(call.usage.completion_tokens??0),0),

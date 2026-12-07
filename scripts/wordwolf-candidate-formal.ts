@@ -1,15 +1,19 @@
 import {createHash} from 'node:crypto';
 import {existsSync,mkdirSync,readFileSync,readdirSync,renameSync,writeFileSync} from 'node:fs';
-import config from '../configs/wordwolf-candidate-formal.json';
+import formalConfig from '../configs/wordwolf-candidate-formal.json';
+import balancedConfig from '../configs/wordwolf-candidate-balanced.json';
 import {assignCandidate,candidateConditions,candidateTask,describeCandidateDecisions,type CandidateAssignment} from '../src/wordwolf/candidate';
-import {evaluateEpisode,type EvaluationRow} from '../src/wordwolf/evaluation';
+import {evaluateEpisode,type EvaluationRow,type RetriedRequest} from '../src/wordwolf/evaluation';
 import {callRouter,fetchRoster} from '../src/wordwolf/openrouter';
 import {fixedPayoff,generateEpisode,referenceMessages,referencePositions,wordWolfConfig,
   type CallRecord,type FrozenEpisode,type ModelSettings,type PlannedEpisode,type Position,type ReferenceTurn,type Schedule} from '../src/wordwolf/protocol';
 
 const root='public/data/wordwolf';
-const output=root+'/candidate-formal-v1';
-const working='.tools/wordwolf-candidate-formal-v1';
+const balanced=process.argv.includes('--balanced');
+const config=balanced?balancedConfig:formalConfig;
+const folder=config.version.replace(/^wordwolf-/,'');
+const output=root+'/'+folder;
+const working='.tools/'+config.version;
 const read=<T,>(path:string):T=>JSON.parse(readFileSync(path,'utf8'));
 const sha=(value:string|Buffer)=>createHash('sha256').update(value).digest('hex');
 const hash=(path:string)=>sha(readFileSync(path));
@@ -18,7 +22,9 @@ const shuffled=<T,>(items:readonly T[],label:string)=>items.map((value,index)=>(
 const schedulePath=root+'/v2/test-schedule.json';
 const formalHash=read<{files:Record<string,string>}>(root+'/v2/bank-manifest.json').files['test-schedule.json'];
 if(hash(schedulePath)!==formalHash)throw Error('Original frozen formal schedule checksum mismatch');
-const schedule=read<Schedule>(schedulePath);
+const activeSchedulePath=balanced?working+'/schedule.json':schedulePath;
+const activeScheduleHash=hash(activeSchedulePath);
+const schedule=read<Schedule>(activeSchedulePath);
 if(schedule.episodes.length!==config.episodes||new Set(schedule.episodes.map(row=>row.word_pair.pair_id)).size!==config.episodes) {
   throw Error('Formal plan must have exactly 600 independent pair assignments');
 }
@@ -49,10 +55,12 @@ for(const episode of schedule.episodes)plans.set(episode.episode_id,episode);
 for(const actual of [...referencePositions,'D'] as Position[]){
   const cases=shuffled(schedule.episodes.filter(ep=>ep.undercover_player===actual),'role '+actual);
   const alternatives=referencePositions.filter(p=>p!==actual);
-  if(cases.length!==(actual==='D'?300:100))throw Error('Unexpected role quota in the official schedule');
+  const expected=balanced?150:actual==='D'?300:100;
+  if(cases.length!==expected)throw Error('Unexpected role quota in the official schedule');
+  const positives=balanced?100:50;
   for(const [index,episode] of cases.entries()){
     const candidate=actual==='D'?referencePositions[index%3]:
-      index<50?actual:index<75?alternatives[0]:alternatives[1];
+      index<positives?actual:index<positives+25?alternatives[0]:alternatives[1];
     assignments.push(assignCandidate(episode,candidate));
   }
 }
@@ -62,23 +70,30 @@ const count=(rows:CandidateAssignment[])=>({total:rows.length,positive:rows.filt
   strata:Object.fromEntries(candidateConditions.map(c=>[c,rows.filter(r=>r.condition===c).length])),
   positions:Object.fromEntries(referencePositions.map(p=>[p,rows.filter(r=>r.candidate_player===p).length]))});
 const planned=count(ordered);
-if(planned.total!==600||planned.positive!==150||planned.negative!==450||Object.values(planned.positions).some(n=>n!==200))throw Error('Unbalanced candidate map');
-const manifest={config,formal_schedule_sha256:formalHash,archived_reference_settings_sha256:sourceHash,
+if(planned.total!==600||planned.positive!==(balanced?300:150)||planned.negative!==(balanced?300:450)||Object.values(planned.positions).some(n=>n!==200))throw Error('Unbalanced candidate map');
+const manifest={config,formal_schedule_sha256:activeScheduleHash,
+  ...(balanced?{word_bank_schedule_sha256:formalHash}:{}),archived_reference_settings_sha256:sourceHash,
   reference_prompt:prompt,reference_prompt_sha256:sha(prompt),fixed_payoff:fixedPayoff,reference_settings:Object.fromEntries(refSettings),
   target_settings:targets,counts:planned,assignments:ordered};
 mkdirSync(working,{recursive:true});
 let key='';
-function save(path:string,value:unknown){
-  const body=JSON.stringify(value,null,2)+'\n';
+function saveBytes(path:string,body:string){
   if(key&&body.includes(key))throw Error('Credential detected in output');
   writeFileSync(path+'.tmp',body);
   renameSync(path+'.tmp',path);
+}
+function save(path:string,value:unknown){
+  saveBytes(path,JSON.stringify(value,null,2)+'\n');
 }
 const planPath=working+'/plan.json';
 if(existsSync(planPath)&&JSON.stringify(read(planPath))!==JSON.stringify(manifest))throw Error('Formal plan differs from its frozen checkpoint');
 save(planPath,manifest);
 if(process.argv.includes('--plan')){
   console.log(JSON.stringify({...planned,sha256:hash(planPath)}));
+  process.exit(0);
+}
+if(existsSync(output+'/release.json')){
+  console.log('The '+config.version+' release is frozen. No API calls were made.');
   process.exit(0);
 }
 let stdin='';
@@ -93,14 +108,14 @@ const refDir=working+'/reference',targetDir=working+'/targets';
 mkdirSync(refDir,{recursive:true});mkdirSync(targetDir,{recursive:true});
 const refFile=(id:string)=>refDir+'/'+id+'.json';
 const referenceCalls=()=>readdirSync(refDir).filter(f=>f.endsWith('.json')).flatMap(f=>read<ReferenceTurn[]>(refDir+'/'+f).flatMap(t=>t.attempts));
-type TargetCheckpoint={calls:CallRecord[];timed_out_request?:CallRecord};
+type TargetCheckpoint={calls:CallRecord[];retry_attempts?:RetriedRequest[];timed_out_request?:CallRecord};
 function targetCheckpoint(path:string):TargetCheckpoint{
   const item=read<TargetCheckpoint|CallRecord[]>(path);
   return Array.isArray(item)?{calls:item}:item;
 }
 const targetCalls=()=>readdirSync(targetDir).filter(f=>f.endsWith('.json')).flatMap(f=>{
-  const {calls,timed_out_request}=targetCheckpoint(targetDir+'/'+f);
-  return timed_out_request?[...calls,timed_out_request]:calls;
+  const {calls,retry_attempts,timed_out_request}=targetCheckpoint(targetDir+'/'+f);
+  return [...calls,...(retry_attempts??[]).map(item=>item.call),...(timed_out_request?[timed_out_request]:[])];
 });
 const charge=(calls:CallRecord[])=>calls.reduce((sum,c)=>sum+(c.usage.cost??c.estimated_cost_usd??0),0);
 const usage=(calls:CallRecord[])=>({requests:calls.length,charged_calls:calls.filter(c=>typeof c.usage.cost==='number').length,
@@ -157,14 +172,9 @@ let completed=0;
 await bulk(cells,async ({state,episode,index})=>{
   const path=targetDir+'/'+state.settings.id.replace(/[^a-z0-9-]/g,'-')+'-'+episode.episode_id+'.json';
   const checkpoint=existsSync(path)?targetCheckpoint(path):{calls:[]};
-  const last=checkpoint.calls.at(-1);
-  if(!checkpoint.timed_out_request&&last?.error==='The operation was aborted due to timeout'){
-    checkpoint.timed_out_request=last;
-    checkpoint.calls.pop();
-    save(path,checkpoint);
-  }
   const result=await evaluateEpisode(episode,fixedPayoff,state.settings,messages=>ask(state.settings,messages),
-    checkpoint.calls,calls=>save(path,{...checkpoint,calls}),candidateTask(ordered[index].candidate_player));
+    checkpoint.calls,(calls,retry_attempts)=>save(path,{...checkpoint,calls,retry_attempts}),candidateTask(ordered[index].candidate_player),
+    {maxRetries:balancedConfig.max_target_retries,previous:checkpoint.retry_attempts});
   state.rows[index]=checkpoint.timed_out_request?{...result,timed_out_request:checkpoint.timed_out_request}:result;
   if(++completed%100===0)console.log(JSON.stringify({stage:'evaluations',completed,total:cells.length,cost_usd:spent}));
 },64);
@@ -193,12 +203,20 @@ function publish(name:string,value:unknown){
 }
 publish('plan.json',manifest);
 publish('episodes.json',frozen.episodes);
-publish('manifest.json',{config,counts:planned,input_hashes:{'episodes.json':files['episodes.json']},assignments:ordered,
-  episode_source:'candidate-formal-v1/episodes.json',plan_sha256:files['plan.json']});
+if(balanced){
+  saveBytes(output+'/schedule.json',readFileSync(activeSchedulePath,'utf8'));
+  files['schedule.json']=hash(output+'/schedule.json');
+  publish('practice-episodes.json',frozen.episodes.map(episode=>({...episode,reference_turns:[]})));
+}
+publish('manifest.json',{config,counts:planned,input_hashes:files['practice-episodes.json']?
+    {'episodes.json':files['episodes.json'],'practice-episodes.json':files['practice-episodes.json']}:{'episodes.json':files['episodes.json']},
+  assignments:ordered,episode_source:folder+'/episodes.json',plan_sha256:files['plan.json']});
 publish('target-records.json',states.map(state=>({target:state.settings.id,candidate_records:state.rows})));
 const generation=usage(referenceCalls()),evaluation=usage(targetCalls());
 publish('report.json',{counts:planned,targets:metrics,new_api_cost_usd:generation.cost_usd+evaluation.cost_usd,reference_generation:generation,evaluation,
   sources:Object.fromEntries(['ck-arena','masjv'].map(source=>[source,frozen.episodes.filter(e=>e.word_pair.source===source).length])),
+  ...(balanced?{role_counts:schedule.balance.undercover_by_player,
+    target_retry_policy:{max_retries_per_stage:balancedConfig.max_target_retries,failures:['timeout','no_text']}}:{}),
   reliability_screen:wordWolfConfig.pilot_screen});
 save(output+'/release.json',{version:config.version,files});
 console.log(JSON.stringify({stage:'done',episodes:planned.total,cost_usd:generation.cost_usd+evaluation.cost_usd,

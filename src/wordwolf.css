@@ -39,3 +39,8 @@
 .ww-strategic-transcripts section{min-width:0;overflow-wrap:anywhere}
 .ww-home-results h2{margin:.35rem 0 .4rem}
 .ww-home-results td{font-variant-numeric:tabular-nums}
+.ww-stage-label{font-weight:650;color:var(--muted)}
+.ww-payoff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:1rem 0}
+.ww-payoff>div{border-block-start:1px solid var(--border,#ccc);padding:.65rem .2rem}
+.ww-payoff dt{font-size:.83rem;color:var(--muted)}
+.ww-payoff dd{margin:0;font-size:1.5rem;font-weight:650;font-variant-numeric:tabular-nums}

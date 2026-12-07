@@ -83,3 +83,5 @@ continue to identify their original datasets and protocols.
 The [nine-model wordwolf v2 revision](docs/WORD_WOLF_V2.md) records the revised roster, complete schedule and owner-operated evaluation.
 
 The [formal candidate-identification study](docs/WORD_WOLF_STRATEGIC.md#formal-600-game-candidate-experiment) uses the 600-game frozen test schedule. The homepage Play button starts a keyless 10-game practice session with separate development episodes.
+
+The [balanced Word Wolf release](docs/WORD_WOLF_STRATEGIC.md#balanced-600-game-release) uses 600 new live-generated reference conversations, with 150 undercover assignments per player and 300 positive and 300 negative candidate labels.

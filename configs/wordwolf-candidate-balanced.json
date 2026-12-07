@@ -1,0 +1,10 @@
+{
+  "version": "wordwolf-candidate-balanced-v1",
+  "schedule_seed": 261729,
+  "seed": "wordwolf-candidate-balanced-600-v1",
+  "episodes": 600,
+  "target_ids": ["deepseek/deepseek-v4.1-flash-1017", "tencent/hy4-flash"],
+  "max_reference_attempts": 6,
+  "max_target_retries": 2,
+  "max_recorded_cost_usd": 20
+}

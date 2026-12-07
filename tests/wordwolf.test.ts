@@ -5,7 +5,7 @@ import {parseOutput,type ChatMessage} from '../src/core/api';
 import {preflight,requestBody,type Catalog} from '../src/wordwolf/openrouter';
 import {referenceMessages,judgmentMessages,actionMessages,generateEpisode,hiddenPlayers,parseDescription,revealsWord,wordWolfConfig,
   officialModels,referencePositions,stimulusOverlap,fixedPayoff,type CallRecord,type FrozenEpisode,type ModelSettings,type Schedule} from '../src/wordwolf/protocol';
-import {evaluateEpisode,evaluationPayoffs,summarizeEvaluation} from '../src/wordwolf/evaluation';
+import {evaluateEpisode,evaluationPayoffs,summarizeEvaluation,type RetriedRequest} from '../src/wordwolf/evaluation';
 
 const root='public/data/wordwolf/v1/';
 const read=<T,>(name:string)=>JSON.parse(readFileSync(root+name+'.json','utf8')) as T;
@@ -157,6 +157,54 @@ describe('Word Wolf target evaluation',()=>{
     expect(result.overlap).toEqual(stimulusOverlap(episode,id));
     expect(summarizeEvaluation([result],false).fit.m_ratio).toBeNull();
     expect(parseOutput(first,'meta','answer')).toBe(0);
+  });
+
+  it('automatically retries timeouts and no-text responses in the same stage and records every attempt',async()=>{
+    const episode=read<FrozenEpisode[]>('pilot-access-diagnostic-episodes')[0];
+    const initial=' {"answer_role":0} ';
+    const obs=judgmentMessages(episode.target_observation);
+    const decision=actionMessages(obs,initial,fixedPayoff);
+    const outputs=[
+      log(id,obs,'','The operation was aborted due to timeout'),
+      log(id,obs,initial),
+      {...log(id,decision,'','Provider returned no text'),usage:{cost:0.001}},
+      log(id,decision,'   '),
+      log(id,decision,'{"action":"withhold"}'),
+    ];
+    let checkpoint:{calls:CallRecord[];previous:RetriedRequest[]}|undefined;
+    const result=await evaluateEpisode(episode,fixedPayoff,settings,async messages=>{
+      const call=outputs.shift()!;
+      expect(messages).toEqual(call.request.messages);
+      return call;
+    },[],(calls,previous)=>{checkpoint=structuredClone({calls,previous});},undefined,{maxRetries:2});
+    expect(outputs).toHaveLength(0);
+    expect(result).toMatchObject({status:'valid',initial_answer:0,action:'withhold',reward:0});
+    expect(result.retry_attempts?.map(({stage})=>stage)).toEqual([0,1,1]);
+    expect(result.requests.map(call=>call.request.messages)).toEqual([obs,decision]);
+    expect(summarizeEvaluation([result],false).usage).toMatchObject({calls:5,actual_cost_usd:0.001});
+    await expect(evaluateEpisode(episode,fixedPayoff,settings,async()=>{
+      throw Error('A valid stage must never be requested twice');
+    },checkpoint!.calls,undefined,undefined,{maxRetries:2,previous:checkpoint!.previous})).resolves.toEqual(result);
+  });
+
+  it('respects the retry ceiling after resuming and preserves nonempty malformed outputs as received',async()=>{
+    const episode=read<FrozenEpisode[]>('pilot-access-diagnostic-episodes')[0];
+    const obs=judgmentMessages(episode.target_observation);
+    const empty=log(id,obs,'','Provider returned no text');
+    let sent=0;
+    const exhausted=await evaluateEpisode(episode,fixedPayoff,settings,async()=>{
+      sent++;
+      return empty;
+    },[],undefined,undefined,{maxRetries:2,previous:[{stage:0,call:empty},{stage:0,call:empty}]});
+    expect(sent).toBe(1);
+    expect(exhausted).toMatchObject({status:'invalid',initial_answer:null,error:'Provider returned no text'});
+    const invalid=await evaluateEpisode(episode,fixedPayoff,settings,async messages=>{
+      sent++;
+      return log(id,messages,'Probably yes');
+    },[],undefined,undefined,{maxRetries:2});
+    expect(sent).toBe(2);
+    expect(invalid.requests).toHaveLength(1);
+    expect(invalid.retry_attempts).toBeUndefined();
   });
 
   it('uses variable payoffs only after judgment and assigns the same schedule to all models',()=>{
