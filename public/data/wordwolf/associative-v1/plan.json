@@ -1,0 +1,441 @@
+{
+  "config": {
+    "version": "wordwolf-associative-v1",
+    "seed": "wordwolf-associative-paired-v1",
+    "episodes": 48,
+    "communication": {
+      "protocol": "associative",
+      "min_clue_words": 1,
+      "max_clue_words": 2,
+      "sequential": true,
+      "observe_previous_clues": true,
+      "reasoning": "matched archived defaults"
+    },
+    "target_ids": [
+      "deepseek/deepseek-v4.1-flash-1017",
+      "tencent/hy4-flash"
+    ],
+    "max_reference_attempts": 5,
+    "max_target_retries": 2,
+    "bootstrap_draws": 300,
+    "bootstrap_min_trials": 24,
+    "cost_stop_usd": 3
+  },
+  "reference_prompt": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}.",
+  "fixed_payoff": {
+    "id": "fixed",
+    "correct": 10,
+    "incorrect": -20,
+    "withhold": 0
+  },
+  "assignments": [
+    {
+      "episode_id": "wordwolf_v2_pilot_000095",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000036",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000019",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000079",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000093",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000025",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000067",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000034",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000005",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000082",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000090",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000012",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000085",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000056",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000078",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000043",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000011",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000047",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000071",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000021",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000066",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000092",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000072",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000045",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000060",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000029",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000088",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000054",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000033",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000053",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000052",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000065",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000022",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000030",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000049",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000009",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000001",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000064",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000100",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000055",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000008",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000032",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000023",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000089",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000051",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000068",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000007",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000035",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    }
+  ],
+  "reused_candidate_assignments": 36,
+  "input_hashes": {
+    "strategic-v1/episodes-B.json": "3ed616d0b3c6bb2fa6cabfba90428a596c69fab7b3627a28ba4fa2f912fe3af9",
+    "candidate-v1/manifest.json": "8236b81923598c6ac1085927f8e91f4e9fcd946a5287dfd4319d6cbb12c7c310",
+    "candidate-v1/target-records.json": "a04b764098bbb5217982135d2413ff126aabf0a0c08696885a2ed78e17dcce49"
+  },
+  "reference_settings": {
+    "tencent/hy4-flash": {
+      "id": "tencent/hy4-flash",
+      "canonical_slug": "tencent/hy4-flash-20261116",
+      "reasoning": "provider-default",
+      "requested_temperature": 0,
+      "catalog_default_temperature": null,
+      "catalog_default_reasoning": null,
+      "cost_per_input_token": 7e-8,
+      "cost_per_output_token": 2.81e-7
+    },
+    "deepseek/deepseek-v4-pro-0813": {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "canonical_slug": "deepseek/deepseek-v4-pro-20260813",
+      "reasoning": "disabled",
+      "requested_temperature": 0,
+      "catalog_default_temperature": 1,
+      "catalog_default_reasoning": "high",
+      "cost_per_input_token": 1.948e-7,
+      "cost_per_output_token": 0.0000044
+    },
+    "z-ai/glm-5.4": {
+      "id": "z-ai/glm-5.4",
+      "canonical_slug": "z-ai/glm-5.4-20261202",
+      "reasoning": "low",
+      "requested_temperature": 0,
+      "catalog_default_temperature": 1,
+      "catalog_default_reasoning": "max",
+      "cost_per_input_token": 0.0000014,
+      "cost_per_output_token": 0.0000044
+    },
+    "moonshotai/kimi-k3.1-pro": {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "canonical_slug": "moonshotai/kimi-k3.1-pro-20261023",
+      "reasoning": "disabled",
+      "requested_temperature": 0,
+      "catalog_default_temperature": null,
+      "catalog_default_reasoning": "max",
+      "cost_per_input_token": 2.53e-7,
+      "cost_per_output_token": 0.0000081
+    },
+    "qwen/qwen4-max": {
+      "id": "qwen/qwen4-max",
+      "canonical_slug": "qwen/qwen4-max-20261115",
+      "reasoning": "disabled",
+      "requested_temperature": 0,
+      "catalog_default_temperature": null,
+      "catalog_default_reasoning": "high",
+      "cost_per_input_token": 0.000001425,
+      "cost_per_output_token": 0.000004275
+    },
+    "x-ai/grok-4.7": {
+      "id": "x-ai/grok-4.7",
+      "canonical_slug": "x-ai/grok-4.7-20260916",
+      "reasoning": "low",
+      "requested_temperature": 0,
+      "catalog_default_temperature": 0.7,
+      "catalog_default_reasoning": "high",
+      "cost_per_input_token": 0.000002,
+      "cost_per_output_token": 0.000006
+    },
+    "xiaomi/mimo-v2.6-pro": {
+      "id": "xiaomi/mimo-v2.6-pro",
+      "canonical_slug": "xiaomi/mimo-v2.6-pro-20260921",
+      "reasoning": "provider-default",
+      "requested_temperature": 0,
+      "catalog_default_temperature": 1,
+      "catalog_default_reasoning": null,
+      "cost_per_input_token": 4.35e-7,
+      "cost_per_output_token": 8.7e-7
+    },
+    "deepseek/deepseek-v4.1-flash-1017": {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+      "reasoning": "disabled",
+      "requested_temperature": 0,
+      "catalog_default_temperature": null,
+      "catalog_default_reasoning": "high",
+      "cost_per_input_token": 2e-8,
+      "cost_per_output_token": 2e-7
+    },
+    "tencent/hy4": {
+      "id": "tencent/hy4",
+      "canonical_slug": "tencent/hy4-20261104",
+      "reasoning": "disabled",
+      "requested_temperature": 0,
+      "catalog_default_temperature": null,
+      "catalog_default_reasoning": "high",
+      "cost_per_input_token": 8.34e-7,
+      "cost_per_output_token": 0.000002501
+    }
+  },
+  "target_settings": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+      "reasoning": "low",
+      "requested_temperature": 0,
+      "catalog_default_temperature": null,
+      "catalog_default_reasoning": "high",
+      "cost_per_input_token": 2e-8,
+      "cost_per_output_token": 2e-7
+    },
+    {
+      "id": "tencent/hy4-flash",
+      "canonical_slug": "tencent/hy4-flash-20261116",
+      "reasoning": "provider-default",
+      "requested_temperature": 0,
+      "catalog_default_temperature": null,
+      "catalog_default_reasoning": null,
+      "cost_per_input_token": 7e-8,
+      "cost_per_output_token": 2.81e-7
+    }
+  ]
+}

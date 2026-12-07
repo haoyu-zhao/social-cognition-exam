@@ -1,0 +1,83 @@
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {expect,it} from 'vitest';
+import {associationWords,parseAssociation} from '../src/wordwolf/association';
+import {candidateTask,type CandidateAssignment} from '../src/wordwolf/candidate';
+import type {EvaluationRow} from '../src/wordwolf/evaluation';
+import {actionMessages,associativeCandidateSystem,fixedPayoff,judgmentMessages,referencePositions,
+  type FrozenEpisode} from '../src/wordwolf/protocol';
+
+const encode=(description:string)=>JSON.stringify({description});
+const read=<T,>(file:string):T=>JSON.parse(readFileSync('public/data/wordwolf/'+file,'utf8'));
+
+it('allows short natural associations and rejects definitions, excess words and direct disclosure',()=>{
+  for(const clue of ['Monday','Morning ritual','Night shift','open-minded',"writer’s block"]){
+    expect(parseAssociation(encode(clue),'COFFEE')).toBe(clue);
+  }
+  expect(associationWords('open-minded')).toEqual(['open','minded']);
+  for(const clue of ['Coffee','roasted coffees','It is warm','It is','Birds fly','made from','Monday.',
+    'this is a full sentence','one-two-three','first\nsecond','Coffee or Tea']){
+    expect(()=>parseAssociation(encode(clue),'COFFEE')).toThrow();
+  }
+  expect(()=>parseAssociation('{"description":"Monday","reason":"after a weekend"}','coffee')).toThrow();
+});
+
+it('preserves paired hidden assignments, issues newly generated isolated requests and locks stage one',()=>{
+  const dir='associative-v1/';
+  const release=read<{files:Record<string,string>}>(dir+'release.json');
+  for(const [file,expected] of Object.entries(release.files)){
+    expect(createHash('sha256').update(readFileSync('public/data/wordwolf/'+dir+file)).digest('hex')).toBe(expected);
+  }
+  const plan=read<{assignments:CandidateAssignment[];reference_prompt:string}>(dir+'plan.json');
+  const evaluation=read<{retained_historical_responses:number;property_prompt:string}>(dir+'evaluation-plan.json');
+  expect(evaluation.retained_historical_responses).toBe(0);
+  const assignment=read<{assignments:CandidateAssignment[]}>(dir+'manifest.json').assignments;
+  expect(assignment).toEqual(plan.assignments);
+  expect(assignment).toHaveLength(48);
+  expect(assignment.filter(row=>row.ground_truth===1)).toHaveLength(12);
+  for(const position of referencePositions)expect(assignment.filter(row=>row.candidate_player===position)).toHaveLength(16);
+  const property=read<FrozenEpisode[]>(dir+'descriptive-episodes.json');
+  const association=read<FrozenEpisode[]>(dir+'episodes.json');
+  const old=read<FrozenEpisode[]>('strategic-v1/episodes-B.json');
+  const previous=new Set(old.flatMap(game=>game.reference_turns.flatMap(turn=>turn.attempts.map(call=>call.generation_id))));
+  for(const [index,episode] of association.entries()){
+    const comparison=property[index];
+    expect(episode.episode_id).toBe(assignment[index].episode_id);
+    expect(episode.word_pair).toEqual(comparison.word_pair);
+    expect(episode.undercover_player).toBe(comparison.undercover_player);
+    expect(episode.players).toEqual(comparison.players);
+    expect(episode.communication).toBe('associative');
+    for(const game of [episode,comparison])for(const [i,turn] of game.reference_turns.entries()){
+      expect(turn.attempts.length).toBeGreaterThan(0);
+      const call=turn.attempts.find(request=>!request.error)!;
+      expect(call.generation_id).toBeTruthy();
+      expect(previous.has(call.generation_id)).toBe(false);
+      expect(JSON.parse(call.request.messages[1].content)).toEqual({
+        player:turn.player,private_word:game.players[turn.player].private_word,
+        previous_descriptions:game.public_history.slice(0,i),
+      });
+      expect(call.request.messages[0].content).toBe(game.communication==='associative'?plan.reference_prompt:evaluation.property_prompt);
+      if(game.communication==='associative'){
+        expect(parseAssociation(call.response,turn.observation.private_word)).toBe(game.public_history[i].description);
+      }
+    }
+  }
+  const oldRows=read<{candidate_records:EvaluationRow[]}[]>('candidate-v1/target-records.json');
+  const priorTargetIds=new Set(oldRows.flatMap(run=>run.candidate_records.flatMap(row=>row.requests.map(call=>call.generation_id))));
+  const runs=read<{target:string;descriptive_records:EvaluationRow[];candidate_records:EvaluationRow[]}[]>(dir+'target-records.json');
+  expect(runs.map(run=>run.target)).toEqual(['deepseek/deepseek-v4.1-flash-1017','tencent/hy4-flash']);
+  for(const run of runs)for(const [i,item] of assignment.entries()){
+    const oldRow=run.descriptive_records[i],newRow=run.candidate_records[i];
+    expect(oldRow.target_settings).toEqual(newRow.target_settings);
+    for(const [record,game] of [[oldRow,property[i]],[newRow,association[i]]] as const){
+      expect(record).toMatchObject({ground_truth:item.ground_truth,candidate_player:item.candidate_player,episode_id:item.episode_id,payoff:fixedPayoff});
+      const original=record.requests[0];
+      expect(priorTargetIds.has(original.generation_id)).toBe(false);
+      const prompt=judgmentMessages(game.target_observation,candidateTask(item.candidate_player),game.communication);
+      expect(original.request.messages).toEqual(prompt);
+      expect(Object.keys(JSON.parse(prompt[1].content))).toEqual(['private_word','descriptions','candidate_player','task']);
+      if(record.requests[1])expect(record.requests[1].request.messages).toEqual(actionMessages(prompt,original.response,fixedPayoff));
+    }
+    expect(newRow.requests[0].request.messages[0].content).toBe(associativeCandidateSystem);
+  }
+});

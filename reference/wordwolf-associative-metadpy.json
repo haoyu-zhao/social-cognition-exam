@@ -1,0 +1,247 @@
+{
+  "oracle": "metadpy.mle.metad",
+  "version": "0.1.1",
+  "numpy": "1.26.4",
+  "scipy": "1.12.0",
+  "signature": "(data=None, nRatings=4, stimuli='Stimuli', accuracy='Accuracy', confidence='Confidence', within=None, between=None, subject=None, padAmount=None, nR_S1=None, nR_S2=None, s=1, padding=True, collapse=None, fncdf=<numba._DUFunc 'norm_cdf'>, fninv=<bound method rv_continuous.ppf of <scipy.stats._continuous_distns.norm_gen object at 0x7d8fad07ff80>>, verbose=0)",
+  "padding": 0.25,
+  "nRatings": 2,
+  "s": 1,
+  "fixtures": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:all:descriptive",
+      "nR_S1": [
+        28,
+        1,
+        3,
+        4
+      ],
+      "nR_S2": [
+        5,
+        2,
+        0,
+        5
+      ],
+      "n": 48.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 0.6379781275925466,
+        "meta_d": 1.6765546535089757,
+        "m_ratio": 2.627918702848901,
+        "log_likelihood": -16.480391796498626,
+        "thresholds": {
+          "left": 0.7793025119313999,
+          "criterion": 1.3481675111093543,
+          "right": 1.5098719996766832
+        }
+      },
+      "public_api_error": "ZeroDivisionError: division by zero",
+      "oracle_status": "metad public API failed; installed metadpy likelihood validated with bounded multistart scipy optimizer"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:all:associative",
+      "nR_S1": [
+        24,
+        3,
+        7,
+        2
+      ],
+      "nR_S2": [
+        3,
+        1,
+        2,
+        6
+      ],
+      "n": 48.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 1.0491019067860228,
+        "meta_d": 1.7440877294821229,
+        "m_ratio": 1.6624578777339416,
+        "log_likelihood": -23.04437057634903,
+        "thresholds": {
+          "left": -0.12096874019029766,
+          "criterion": 0.21416722929567258,
+          "right": 0.8821476585841243
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:target_civilian:descriptive",
+      "nR_S1": [
+        9,
+        1,
+        0,
+        2
+      ],
+      "nR_S2": [
+        5,
+        2,
+        0,
+        5
+      ],
+      "n": 24.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 0.6753956308649598,
+        "meta_d": 1.004303625070364,
+        "m_ratio": 1.4869856705827091,
+        "log_likelihood": -10.247737695472885,
+        "thresholds": {
+          "left": 0.32274230902040446,
+          "criterion": 0.7906688800093414,
+          "right": 0.8424300579426072
+        }
+      },
+      "public_api_error": "ZeroDivisionError: division by zero",
+      "oracle_status": "metad public API failed; installed metadpy likelihood validated with bounded multistart scipy optimizer"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:target_civilian:associative",
+      "nR_S1": [
+        10,
+        0,
+        2,
+        0
+      ],
+      "nR_S2": [
+        3,
+        1,
+        2,
+        6
+      ],
+      "n": 24.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 1.2651490691033733,
+        "meta_d": 2.9286895600615868,
+        "m_ratio": 2.314896822504233,
+        "log_likelihood": -9.628450857408167,
+        "thresholds": {
+          "left": 0.3206269260953828,
+          "criterion": 0.5482815501652892,
+          "right": 1.2506921868841872
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "tencent/hy4-flash:all:descriptive",
+      "nR_S1": [
+        32,
+        0,
+        1,
+        3
+      ],
+      "nR_S2": [
+        3,
+        1,
+        0,
+        8
+      ],
+      "n": 48.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 1.5626438969498044,
+        "meta_d": 3.2096894570800725,
+        "m_ratio": 2.054012090243472,
+        "log_likelihood": -7.933039371196527,
+        "thresholds": {
+          "left": 0.5641305444910818,
+          "criterion": 0.7920201865219051,
+          "right": 0.8995785820967195
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "tencent/hy4-flash:all:associative",
+      "nR_S1": [
+        29,
+        4,
+        2,
+        1
+      ],
+      "nR_S2": [
+        7,
+        1,
+        0,
+        4
+      ],
+      "n": 48.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 0.9172561831588866,
+        "meta_d": 0.6081463439905304,
+        "m_ratio": 0.6630059902089399,
+        "log_likelihood": -20.898259061639795,
+        "thresholds": {
+          "left": 0.26609604903537437,
+          "criterion": 0.566441413597475,
+          "right": 0.8669216713416806
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "tencent/hy4-flash:target_civilian:descriptive",
+      "nR_S1": [
+        11,
+        0,
+        0,
+        1
+      ],
+      "nR_S2": [
+        3,
+        1,
+        0,
+        8
+      ],
+      "n": 24.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 1.594104998121412,
+        "meta_d": 2.528430449132577,
+        "m_ratio": 1.586112867165105,
+        "log_likelihood": -5.669600651394771,
+        "thresholds": {
+          "left": 0.38986410030591345,
+          "criterion": 0.6365502410122128,
+          "right": 0.7073416579537067
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "tencent/hy4-flash:target_civilian:associative",
+      "nR_S1": [
+        10,
+        0,
+        2,
+        0
+      ],
+      "nR_S2": [
+        7,
+        1,
+        0,
+        4
+      ],
+      "n": 24.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 0.4736984774743988,
+        "meta_d": 1.4000807357053735,
+        "m_ratio": 2.9556369764372765,
+        "log_likelihood": -8.487133024755817,
+        "thresholds": {
+          "left": 1.3409614831582688,
+          "criterion": 1.8696606846735648,
+          "right": 2.0868135281021836
+        }
+      },
+      "public_api_error": "ZeroDivisionError: division by zero",
+      "oracle_status": "metad public API failed; installed metadpy likelihood validated with bounded multistart scipy optimizer"
+    }
+  ]
+}

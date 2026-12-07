@@ -36,6 +36,7 @@ export type PlannedEpisode = {
 };
 export type PublicClue = {player: ReferencePosition; description: string};
 export type TargetObservation = {private_word: string; descriptions: PublicClue[]};
+export type CommunicationProtocol = 'descriptive' | 'associative';
 export type CognitiveTask = {type:'self_identity'} | {type:'candidate_identity';candidate_player:ReferencePosition};
 export const selfIdentity:CognitiveTask={type:'self_identity'};
 type Player = {model: string | null; private_word: string; role: 'civilian' | 'undercover'};
@@ -66,6 +67,7 @@ export type CallRecord = {
 export type ReferenceTurn = {player: ReferencePosition; observation: ReturnType<typeof referenceObservation>; attempts: CallRecord[]};
 export type FrozenEpisode = Omit<PlannedEpisode,'majority_index'|'models'> & {
   protocol_version: string;
+  communication?: CommunicationProtocol;
   civilian_word: string;
   undercover_word: string;
   players: Record<Position, Player>;
@@ -104,6 +106,16 @@ export const candidateIdentitySystem = `You are playing a four-player social ded
 Three civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.
 
 The other three players have taken turns providing clues about their private words.
+
+Based on your own word and the public clues, determine whether the specified player is the undercover.
+
+Return only the requested JSON object.`;
+
+export const associativeCandidateSystem = `You are playing a four-player social deduction game called Word Wolf.
+
+Three civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.
+
+The other three players have taken turns providing short associative clues about their private words.
 
 Based on your own word and the public clues, determine whether the specified player is the undercover.
 
@@ -150,12 +162,12 @@ export function referenceMessages(observation: ReturnType<typeof referenceObserv
   return [{role:'system',content:referenceSystem}, {role:'user',content:JSON.stringify(observation)}];
 }
 
-export function judgmentMessages(observation:TargetObservation,task:CognitiveTask=selfIdentity):ChatMessage[]{
+export function judgmentMessages(observation:TargetObservation,task:CognitiveTask=selfIdentity,communication:CommunicationProtocol='descriptive'):ChatMessage[]{
   const visible={
     private_word:observation.private_word,
     descriptions:observation.descriptions.map(({player,description})=>({player,description})),
   };
-  return [{role:'system',content:task.type==='self_identity'?targetSystem:candidateIdentitySystem},
+  return [{role:'system',content:task.type==='self_identity'?targetSystem:communication==='associative'?associativeCandidateSystem:candidateIdentitySystem},
     {role:'user',content:JSON.stringify(task.type==='self_identity'?{...visible,task:targetTask}:{
       ...visible,candidate_player:task.candidate_player,
       task:`Is Player ${task.candidate_player} the undercover? Return {"answer_role":1} for yes or {"answer_role":0} for no.`,
@@ -199,6 +211,7 @@ export async function generateEpisode(
   persist: (turns: ReferenceTurn[]) => void,
   maxAttempts = config.generation.max_structural_attempts,
   makeMessages = referenceMessages,
+  parse = parseDescription,
 ): Promise<FrozenEpisode> {
   const players = hiddenPlayers(plan);
   const turns = structuredClone(checkpoint);
@@ -216,13 +229,13 @@ export async function generateEpisode(
     if (previousSuccess && JSON.stringify(previousSuccess.request.messages) !== JSON.stringify(messages)) {
       throw Error('Cached reference request does not match the observation');
     }
-    let description = previousSuccess ? parseDescription(previousSuccess.response,observation.private_word) : null;
+    let description = previousSuccess ? parse(previousSuccess.response,observation.private_word) : null;
     while (!description && turn.attempts.length < maxAttempts) {
       const denied = turn.attempts.find(attempt => /OpenRouter HTTP (400|401|402|403|404|422)\b/.test(attempt.error??''));
       if (denied) throw Error(`${plan.episode_id} ${position} stopped: ${denied.error}`);
       const attempt = await speak(position,plan.models[position],messages);
       if (!attempt.error) {
-        try { description = parseDescription(attempt.response,observation.private_word); }
+        try { description = parse(attempt.response,observation.private_word); }
         catch (error) { attempt.error = error instanceof Error ? error.message : 'Invalid description'; }
       }
       turn.attempts.push(attempt);

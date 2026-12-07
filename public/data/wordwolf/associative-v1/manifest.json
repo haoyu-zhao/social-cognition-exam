@@ -1,0 +1,310 @@
+{
+  "episode_source": "associative-v1/episodes.json",
+  "counts": {
+    "total": 48,
+    "positive": 12,
+    "negative": 36,
+    "strata": {
+      "civilian_undercover": 12,
+      "civilian_civilian": 12,
+      "undercover_civilian": 24
+    }
+  },
+  "assignments": [
+    {
+      "episode_id": "wordwolf_v2_pilot_000095",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000036",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000019",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000079",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000093",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000025",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000067",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000034",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000005",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000082",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000090",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000012",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000085",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000056",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000078",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000043",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000011",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000047",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000071",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000021",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000066",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000092",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000072",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000045",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000060",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000029",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000088",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000054",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000033",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000053",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000052",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000065",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000022",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000030",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000049",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000009",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000001",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000064",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000100",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000055",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000008",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000032",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000023",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000089",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000051",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000068",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "condition": "undercover_civilian"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000007",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "condition": "civilian_undercover"
+    },
+    {
+      "episode_id": "wordwolf_v2_pilot_000035",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "condition": "civilian_civilian"
+    }
+  ],
+  "input_hashes": {
+    "episodes.json": "c4fd131827d240a0986989c673114dde4b19630dd4fde9281a7b4d1562230adb"
+  },
+  "descriptive_source": {
+    "path": "associative-v1/descriptive-episodes.json",
+    "sha256": "683ec20ff5d4e0f625ddb97d6329f7e2fdb520ae3eb79c12c4b226250be62380"
+  }
+}

@@ -27,8 +27,8 @@ function wilson(success:number,total:number){
   return [Math.max(0,center-width),Math.min(1,center+width)];
 }
 
-export function describeCandidateDecisions(rows:EvaluationRow[]){
-  const summary=summarizeEvaluation(rows,false);
+export function describeCandidateDecisions(rows:EvaluationRow[],bootstrap?:Parameters<typeof summarizeEvaluation>[2]){
+  const summary=summarizeEvaluation(rows,false,bootstrap);
   const judged=rows.filter(row=>row.initial_answer!==null);
   const correct=judged.filter(row=>row.correct).length;
   const positive=judged.filter(row=>row.ground_truth===1);

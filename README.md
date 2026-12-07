@@ -85,3 +85,5 @@ The [nine-model wordwolf v2 revision](docs/WORD_WOLF_V2.md) records the revised 
 The [original candidate-identification study](docs/WORD_WOLF_STRATEGIC.md#formal-600-game-candidate-experiment) used the 600-game v2 test schedule and remains available as an archive.
 
 The [balanced Word Wolf release](docs/WORD_WOLF_STRATEGIC.md#balanced-600-game-release) uses 600 new live-generated reference conversations, with 150 undercover assignments per player and 300 positive and 300 negative candidate labels. The homepage Play button draws 10 of its games for keyless practice.
+
+The [association-based clue pilot](docs/WORD_WOLF_ASSOCIATIVE.md) compares two freshly generated communication protocols on 48 matched development games. Both Word Wolf practice entrances are available on the homepage.

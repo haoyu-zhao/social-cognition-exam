@@ -1,0 +1,14 @@
+{
+  "version": "wordwolf-associative-v1",
+  "files": {
+    "plan.json": "6af992d391686d2ade7992a3f6e9b56c639f82c6155a69dbdda512748a3447a9",
+    "evaluation-plan.json": "f58fa78723441c2024f46694a48e1b1550835b143e6cfc4c3c0e0504938f187a",
+    "episodes.json": "c4fd131827d240a0986989c673114dde4b19630dd4fde9281a7b4d1562230adb",
+    "descriptive-episodes.json": "683ec20ff5d4e0f625ddb97d6329f7e2fdb520ae3eb79c12c4b226250be62380",
+    "practice-episodes.json": "8d134aef318c0ff82d671c192353b2a09c1fac2ce7085b8e213e715e0d2b5726",
+    "manifest.json": "df499f9b98094a33aab0ab1da8855c12a64c14dba3cd7fbf2a93b3ca2824271e",
+    "failed-references.json": "0ce31c94de1c0f90967f529ddc42abadacba5441d0db8c942f2bea55da468556",
+    "target-records.json": "332167d65822e7b411ae9c02ddc0f70fc933140e150d595d1b0fb7c846e15802",
+    "report.json": "19f5357aef10fd650bc01eb22d7f9d02ba17d43dc0185c424951a095f298306f"
+  }
+}

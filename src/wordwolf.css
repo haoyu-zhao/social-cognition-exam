@@ -44,3 +44,10 @@
 .ww-payoff>div{border-block-start:1px solid var(--border,#ccc);padding:.65rem .2rem}
 .ww-payoff dt{font-size:.83rem;color:var(--muted)}
 .ww-payoff dd{margin:0;font-size:1.5rem;font-weight:650;font-variant-numeric:tabular-nums}
+.ww-communication-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.2rem 2rem;margin:1.4rem 0 1rem}
+.ww-communication-options>section{min-width:0;border-block-start:1px solid var(--border,#ccc);padding-top:.85rem}
+.ww-communication-options h3{margin:0;font-size:1.15rem}
+.ww-communication-options p{margin:.35rem 0 .8rem;color:var(--muted)}
+.ww-method-link{display:inline-flex;align-items:center;gap:.4rem}
+.ww-association-summary{margin-top:1.5rem;border-block-start:1px solid var(--border,#ccc);padding-top:1rem}
+.ww-association-summary h3{margin:.35rem 0}

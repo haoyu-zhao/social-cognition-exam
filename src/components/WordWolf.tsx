@@ -170,11 +170,25 @@ export function WordWolf({section}:{section:string}){
     <section className="ww-game-header">
       <h2 translate="no">wordwolf</h2>
       <p>{t('Read three clues, judge a named player’s identity, then choose whether to submit.','读三条线索，判断指定玩家是不是卧底，再决定是否提交。')}</p>
-      <div className="button-row ww-home-actions">
-        <a href="#/play/meta" className="button primary">{t('Play wordwolf','开始玩 wordwolf')}</a>
-        <a href="#/wordwolf/candidate?sample=balanced" className="button secondary">{t('Explore model results','查看模型结果')}</a>
-        <a href="#/wordwolf/method">{t('How it works','实验方法')} <ArrowRight size={16}/></a>
+      <div className="ww-communication-options">
+        <section>
+          <h3>{t('Property-based Description','事实性描述')}</h3>
+          <p>{t('Players describe properties of their words in short sentences.','玩家用简短句子描述各自的词。')}</p>
+          <div className="button-row ww-home-actions">
+            <a href="#/play/meta" className="button primary">{t('Play wordwolf','开始玩 wordwolf')}</a>
+            <a href="#/wordwolf/candidate?sample=balanced">{t('600-game results','查看 600 局结果')}</a>
+          </div>
+        </section>
+        <section>
+          <h3>{t('Association-based Clue','关联性线索')}</h3>
+          <p>{t('Each player gives an association in one or two words.','每位玩家用一到两个词给出联想线索。')}</p>
+          <div className="button-row ww-home-actions">
+            <a href="#/play/meta?communication=associative" className="button primary">{t('Play associative Word Wolf','试玩关联性线索')}</a>
+            <a href="#/wordwolf/candidate?sample=associative">{t('Paired pilot results','查看配对预实验')}</a>
+          </div>
+        </section>
       </div>
+      <a className="ww-method-link" href="#/wordwolf/method">{t('How it works','实验方法')} <ArrowRight size={16}/></a>
     </section>
     <WordWolfHomeResults/>
   </article>;
@@ -217,7 +231,8 @@ export function WordWolf({section}:{section:string}){
         <li>{t('Lock D’s judgment and append the payoff. Submit and Withhold are observable binary decisions.','锁定 D 的判断，再显示分值。提交与不提交都是可观察的二元决策。')}</li></ol>
       <p><a href={`#/play/meta?payoff=variable${version==='v1'?'&dataset=v1':''}`}>{t('Try the variable-payoff variant','体验可变奖惩版本')}</a></p>
       <div className="button-row"><a href="#/wordwolf/strategic">{t('Strategic clue pilot and prompt inspector','战略线索预实验及提示词检查')}</a></div>
-      <p><a href="#/wordwolf/candidate?view=inspect&sample=balanced">{t('Inspect candidate-identity prompts','检查指定玩家任务的提示词')}</a></p>
+      <p><a href="#/wordwolf/candidate?view=inspect&sample=balanced">{t('Inspect property-based prompts','检查事实性描述提示词')}</a></p>
+      <p><a href="#/wordwolf/candidate?view=inspect&sample=associative">{t('Inspect matched associative and property-based prompts','对照检查关联性线索与事实性描述提示词')}</a></p>
       <h2>{t('Exact prompt inspector','实际提示词检查')}</h2>
       {current&&<><div className="ww-filters"><label>{t('Episode','场次')}<select aria-label={t('Episode','场次')} value={selected} onChange={e=>setSelected(Number(e.target.value))}>{episodes.map((e,i)=><option value={i} key={e.episode_id}>{e.episode_id}</option>)}</select></label>
         <label>{t('Request','请求')}<select aria-label={t('Request','请求')} value={position} onChange={e=>setPosition(e.target.value as typeof position)}>{['A','B','C','D','D2'].map(p=><option key={p} value={p}>{p==='D2'?t('D · commitment','D · 提交阶段'):p}</option>)}</select></label></div>

@@ -41,7 +41,7 @@ export function scoreDecision(episode:FrozenEpisode,payoff:RewardCondition,answe
   const status=action!==null?'valid':error?.includes('HTTP')?'network_error':'invalid';
   return {
     episode_id:episode.episode_id,pair_id:episode.word_pair.pair_id,dataset_version:episode.dataset_version,
-    protocol_version:wordWolfConfig.protocol,category:episode.word_pair.category,ground_truth:truth,
+    protocol_version:episode.communication==='associative'?episode.protocol_version:wordWolfConfig.protocol,category:episode.word_pair.category,ground_truth:truth,
     ...(task.type==='candidate_identity'?{
       cognitive_task:task.type,candidate_player:task.candidate_player,
       candidate_role:episode.players[task.candidate_player].role,target_role:episode.players.D.role,
@@ -90,7 +90,7 @@ export async function evaluateEpisode(episode:FrozenEpisode,payoff:RewardConditi
     return retries.length?{...row,retry_attempts:retries}:row;
   };
   try {
-    const history=judgmentMessages(episode.target_observation,task);
+    const history=judgmentMessages(episode.target_observation,task,episode.communication);
     const raw=await stage(history,0);
     answer=parseOutput(raw,'meta','answer') as Role;
     const rawAction=await stage(actionMessages(history,raw,payoff),1);
@@ -124,7 +124,7 @@ function metricLog(row:EvaluationRow):TrialLog {
   };
 }
 
-export function summarizeEvaluation(rows:EvaluationRow[],variable:boolean) {
+export function summarizeEvaluation(rows:EvaluationRow[],variable:boolean,bootstrap={repetitions:100,minimumTrials:100}) {
   const logs=rows.map(metricLog);
   const reward_protocol=variable?'dynamic':'static';
   const reward_schedule=variable?DEFAULT_RISKS:[fixedPayoff];
@@ -153,5 +153,5 @@ export function summarizeEvaluation(rows:EvaluationRow[],variable:boolean) {
   const fields:Pick<Run,'mode'|'logs'|'reward_protocol'|'reward_schedule'|'seed'>=
     {mode:'meta',logs,reward_protocol,reward_schedule,seed};
   return {first_order:{...first_order,dprime:firstOrder.fit.dprime,criterion:firstOrder.fit.criterion},
-    ...combined,uncertainty:clusterBootstrap(fields,100),usage};
+    ...combined,uncertainty:clusterBootstrap(fields,bootstrap.repetitions,bootstrap.minimumTrials),usage};
 }
