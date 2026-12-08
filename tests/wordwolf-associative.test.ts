@@ -10,8 +10,9 @@ import {actionMessages,associativeCandidateSystem,fixedPayoff,judgmentMessages,r
 const encode=(description:string)=>JSON.stringify({description});
 const read=<T,>(file:string):T=>JSON.parse(readFileSync('public/data/wordwolf/'+file,'utf8'));
 
-it('publishes all 600 Codex judgments and commitments against the same frozen OpenRouter observations',()=>{
-  const folder='codex-sol-high-v1/', baseline='associative-formal-v1/';
+it.each([['Codex','codex-sol-high-v1/','gpt-6.2-sol'],['Claude Code','claude-opus-high-v1/','claude-opus-5-5']])(
+  'publishes all 600 %s judgments and commitments against the same frozen OpenRouter observations',(_client,folder,target)=>{
+  const baseline='associative-formal-v1/';
   const release=read<{files:Record<string,string>}>(folder+'release.json');
   for(const [file,hash] of Object.entries(release.files)){
     expect(createHash('sha256').update(readFileSync('public/data/wordwolf/'+folder+file)).digest('hex')).toBe(hash);
@@ -25,7 +26,7 @@ it('publishes all 600 Codex judgments and commitments against the same frozen Op
   expect(new Set(recorded.map(row=>row.pair_id)).size).toBe(600);
   expect(recorded.filter(row=>row.ground_truth===1)).toHaveLength(300);
   for(const row of recorded){
-    expect(row).toMatchObject({target_model:'gpt-6.2-sol',target_settings:{reasoning:'high'},status:'valid',payoff:fixedPayoff});
+    expect(row).toMatchObject({target_model:target,target_settings:{reasoning:'high'},status:'valid',payoff:fixedPayoff});
     expect(row.requests).toHaveLength(2);
     const [first,second]=row.requests;
     for(const baseline of paired){

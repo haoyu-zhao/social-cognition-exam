@@ -12,7 +12,20 @@ const page='#/wordwolf/candidate';
 const balancedFolder='candidate-balanced-v1/';
 const associativeFolder='associative-v1/';
 const associativeFormalFolder='associative-formal-v1/';
-const codexAssociationFolder='codex-sol-high-v1/';
+// Runs driven through a subscription client on the same 600 frozen association games.
+type ClientRun={key:string;folder:string;target:string;model:string;client:string;short:string;
+  about:{en:string;zh:string};note?:{en:string;zh:string}};
+const clientRuns:ClientRun[]=[
+  {key:'codex',folder:'codex-sol-high-v1/',target:'gpt-6.2-sol',model:'GPT-6.2 Sol',client:'Codex',short:'Codex · high',
+    about:{en:'ChatGPT subscription. The same {n} association-based games, in independent Codex threads.',
+      zh:'使用 ChatGPT 订阅，在独立 Codex 会话中完成相同的 {n} 局关联性线索题。'}},
+  {key:'claude',folder:'claude-opus-high-v1/',target:'claude-opus-5-5',model:'Claude Opus 5.5',client:'Claude Code',short:'Claude Code · high',
+    about:{en:'Claude subscription. The same {n} association-based games, each in a fresh Claude Code session without tools.',
+      zh:'使用 Claude 订阅，在独立、无工具的 Claude Code 会话中完成相同的 {n} 局关联性线索题。'},
+    note:{en:'{k} games were re-run in full because the commitment reply added prose around the JSON object.',
+      zh:'有 {k} 局因第二阶段回复在 JSON 外夹带解释文字而整局重跑。'}},
+];
+const isClientTarget=(id:string|undefined)=>clientRuns.some(run=>run.target===id);
 type LockedCase=CandidateAssignment&{episode:FrozenEpisode};
 type FrozenAsset={path:string;sha256:string};
 type Design={episode_source:string;counts:{total:number;positive:number;negative:number};input_hashes:Record<string,string>;
@@ -33,8 +46,8 @@ type TargetReport={target:string;all:Comparison;target_civilian:Comparison;strat
   blending_ab?:Blending[];blending_bc?:Blending[];reliability?:{candidate:boolean;target_civilian:boolean}};
 type Report={counts:Design['counts'];new_api_cost_usd:number;targets:TargetReport[];role_counts?:Record<'A'|'B'|'C'|'D',number>};
 type Records={target:string;self_records?:EvaluationRow[];candidate_records:EvaluationRow[];descriptive_records?:EvaluationRow[]};
-type CodexAssociationReport={n:number;positive:number;negative:number;
-  targets:(CandidateMetrics&{target:string})[];
+type ClientReport={n:number;positive:number;negative:number;
+  targets:(CandidateMetrics&{target:string})[];format_retried_trials?:{count:number};
   paired:{target:string;codex_only_correct:number;api_only_correct:number;accuracy_delta:number|null;interval_95:number[]|null}[]};
 const percent=(x:number|null|undefined)=>x==null?'—':`${(x*100).toFixed(1)}%`;
 const percentagePoints=(x:number|null|undefined)=>x==null?'—':(x*100).toFixed(1);
@@ -62,22 +75,22 @@ async function checkedAsset<T>(url:string,expected?:string):Promise<T>{
   return JSON.parse(new TextDecoder().decode(bytes)) as T;
 }
 
-async function codexAsset<T>(name:string){
-  const directory=root+codexAssociationFolder;
+async function clientAsset<T>(run:ClientRun,name:string){
+  const directory=root+run.folder;
   const release=await checkedAsset<{files:Record<string,string>}>(directory+'release.json');
   return checkedAsset<T>(directory+name,release.files[name]);
 }
 
-function useCodexAssociationReport(enabled:boolean){
-  const [report,setReport]=useState<CodexAssociationReport|null>(null);
+function useClientReports(enabled:boolean){
+  const [reports,setReports]=useState<(ClientReport|null)[]>(clientRuns.map(()=>null));
   useEffect(()=>{
     if(!enabled)return;
     let active=true;
-    codexAsset<CodexAssociationReport>('report.json')
-      .then(value=>{if(active)setReport(value);}).catch(()=>{});
+    clientRuns.forEach((run,index)=>clientAsset<ClientReport>(run,'report.json')
+      .then(value=>{if(active)setReports(previous=>previous.map((item,i)=>i===index?value:item));}).catch(()=>{}));
     return ()=>{active=false;};
   },[enabled]);
-  return enabled?report:null;
+  return enabled?reports:clientRuns.map(()=>null);
 }
 
 export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
@@ -106,8 +119,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   const [baseline,setBaseline]=useState<Map<string,FrozenEpisode>>(new Map());
   const [report,setReport]=useState<Report|null>(null);
   const [associationReport,setAssociationReport]=useState<AssociationReport|null>(null);
-  const codexReport=useCodexAssociationReport(associativeFormal&&!play&&!inspect);
-  const codexResult=codexReport?.targets.find(result=>result.target==='gpt-6.2-sol');
+  const clientReports=useClientReports(associativeFormal&&!play&&!inspect);
   const [records,setRecords]=useState<Records[]>([]);
   const [error,setError]=useState('');
   const [model,setModel]=useState(0);
@@ -136,14 +148,14 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
         return;
       }
       const design=await file<Design>('manifest.json');
-      const [frozen,logs,descriptive,propertyLogs,codexLogs]=await Promise.all([
+      const [frozen,logs,descriptive,propertyLogs,clientLogs]=await Promise.all([
         play?file<FrozenEpisode[]>('practice-episodes.json'):
           checkedAsset<FrozenEpisode[]>(root+design.episode_source,design.input_hashes[design.episode_source.split('/').at(-1)!]),
         inspect?file<Records[]>('target-records.json'):[],
         inspect&&design.descriptive_source?checkedAsset<FrozenEpisode[]>(root+design.descriptive_source.path,design.descriptive_source.sha256):[],
         inspect&&design.descriptive_records_source?
           checkedAsset<Records[]>(root+design.descriptive_records_source.path,design.descriptive_records_source.sha256):[],
-        inspect&&associativeFormal?codexAsset<EvaluationRow[]>('target-records.json'):[],
+        inspect&&associativeFormal?Promise.all(clientRuns.map(run=>clientAsset<EvaluationRow[]>(run,'target-records.json'))):[],
       ]);
       const bank=new Map(frozen.map(episode=>[episode.episode_id,episode]));
       const paired=design.assignments.map(assignment=>{
@@ -157,10 +169,11 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
       const propertyByTarget=new Map(propertyLogs.map(run=>[run.target,run.candidate_records]));
       setRecords([
         ...logs.map(run=>({...run,descriptive_records:propertyByTarget.get(run.target)??run.descriptive_records})),
-        ...(codexLogs.length?[{target:'gpt-6.2-sol',candidate_records:codexLogs}]:[]),
+        ...clientLogs.map((rows,index)=>({target:clientRuns[index].target,candidate_records:rows})),
       ]);
-      if(codexLogs.length&&query.get('target')==='codex'){
-        setModel(logs.length);
+      const requestedRun=clientRuns.findIndex(run=>run.key===query.get('target'));
+      if(clientLogs.length&&requestedRun>=0){
+        setModel(logs.length+requestedRun);
         setArm('associative');
       }
       const requested=paired.findIndex(item=>item.episode_id===query.get('episode'));
@@ -179,7 +192,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
     ?.find(r=>r.episode_id===current?.episode_id);
   const call=row?.requests[stage];
   const humanSummary=useMemo(()=>finished?summarizeEvaluation(humanRows,variable):null,[finished,humanRows,variable]);
-  const name=(id:string)=>id==='gpt-6.2-sol'?'GPT-6.2 Sol · Codex · high':officialModels.find(m=>m.id===id)?.name??id;
+  const name=(id:string)=>{const run=clientRuns.find(item=>item.target===id);return run?`${run.model} · ${run.short}`:officialModels.find(m=>m.id===id)?.name??id;};
   const role=(value:'civilian'|'undercover')=>value==='undercover'?t('Undercover','卧底'):t('Civilian','平民');
   const labels={
     civilian_undercover:t('D civilian, candidate undercover','D 平民，候选卧底'),
@@ -310,13 +323,13 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
         <label>{t('Target model','目标模型')}<select aria-label={t('Target model','目标模型')} value={model} onChange={event=>{
           const selection=Number(event.target.value);
           setModel(selection);setStage(0);setRevealed(false);
-          if(records[selection]?.target==='gpt-6.2-sol')setArm('associative');
+          if(isClientTarget(records[selection]?.target))setArm('associative');
         }}>
           {records.map((run,index)=><option key={run.target} value={index}>{name(run.target)}</option>)}
         </select></label>
         {associative&&<label>{t('Communication protocol','交流方式')}<select aria-label={t('Communication protocol','交流方式')} value={arm} onChange={event=>{
           setArm(event.target.value as typeof arm);setStage(0);setRevealed(false);
-        }}><option value="descriptive" disabled={saved?.target==='gpt-6.2-sol'}>{t('Property-based Description','事实性描述')}</option>
+        }}><option value="descriptive" disabled={isClientTarget(saved?.target)}>{t('Property-based Description','事实性描述')}</option>
           <option value="associative">{t('Association-based Clue','关联性线索')}</option></select></label>}
         {!formal&&!associative&&<label>{t('Task','任务')}<select aria-label={t('Task','任务')} value={task} onChange={event=>{setTask(event.target.value as typeof task);setStage(0);setRevealed(false);}}>
           <option value="candidate">{t('Candidate identity','候选身份')}</option><option value="self">{t('Self identity','自我身份')}</option>
@@ -401,34 +414,39 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
           })),null,2)}</pre>
         </details>
       </section>)}
-      {codexReport&&codexResult&&codexReport.n===associationReport.counts.total&&<section className="ww-status">
-        <h2>GPT-6.2 Sol · Codex · high</h2>
-        <p>{t(`ChatGPT subscription. The same ${codexReport.n} association-based games, in independent Codex threads.`,
-          `使用 ChatGPT 订阅，在独立 Codex 会话中完成相同的 ${codexReport.n} 局关联性线索题。`)}</p>
+      {clientRuns.map((run,index)=>{
+        const clientReport=clientReports[index];
+        const result=clientReport?.targets.find(item=>item.target===run.target);
+        if(!clientReport||!result||clientReport.n!==associationReport.counts.total)return null;
+        const fill=(text:string)=>text.replace('{n}',String(clientReport.n)).replace('{k}',String(clientReport.format_retried_trials?.count??0));
+        return <section className="ww-status" key={run.key}>
+        <h2>{name(run.target)}</h2>
+        <p>{fill(t(run.about.en,run.about.zh))}</p>
         <div className="table-wrap"><table><thead><tr><th>{t('Measure','指标')}</th>
           <th>{t('Association-based Clue','关联性线索')}</th></tr></thead><tbody>
-          {metrics(codexResult,reliableFormalFit(codexResult)).map(([label,value])=><tr key={label}>
+          {metrics(result,reliableFormalFit(result)).map(([label,value])=><tr key={label}>
             <th scope="row">{label}</th><td>{value}</td>
           </tr>)}
         </tbody></table></div>
         <details><summary>{t('Paired accuracy differences','同局正确率差异')}</summary>
           <div className="table-wrap"><table><thead><tr><th>{t('OpenRouter comparison','OpenRouter 对照')}</th>
-            <th>{t('Codex minus comparison, percentage points (95% interval)','Codex 减去对照，百分点（95% 区间）')}</th>
-            <th>{t('Only Codex / only comparison correct','仅 Codex 答对 / 仅对照答对')}</th></tr></thead>
-            <tbody>{codexReport.paired.map(result=><tr key={result.target}>
-              <th scope="row">{name(result.target)}</th>
-              <td>{percentagePoints(result.accuracy_delta)} · {result.interval_95?.map(percentagePoints).join(' – ')??'—'}</td>
-              <td>{result.codex_only_correct} / {result.api_only_correct}</td>
+            <th>{t(`${run.client} minus comparison, percentage points (95% interval)`,`${run.client} 减去对照，百分点（95% 区间）`)}</th>
+            <th>{t(`Only ${run.client} / only comparison correct`,`仅 ${run.client} 答对 / 仅对照答对`)}</th></tr></thead>
+            <tbody>{clientReport.paired.map(item=><tr key={item.target}>
+              <th scope="row">{name(item.target)}</th>
+              <td>{percentagePoints(item.accuracy_delta)} · {item.interval_95?.map(percentagePoints).join(' – ')??'—'}</td>
+              <td>{item.codex_only_correct} / {item.api_only_correct}</td>
             </tr>)}</tbody>
           </table></div>
         </details>
-        <p>{t('The Codex client and inference settings differ from the OpenRouter runs.','Codex 客户端及推理设置与 OpenRouter 对照不同。')}</p>
+        <p>{t(`The ${run.client} client and inference settings differ from the OpenRouter runs.`,`${run.client} 客户端及推理设置与 OpenRouter 对照不同。`)}
+          {run.note&&<> {fill(t(run.note.en,run.note.zh))}</>}</p>
         <div className="button-row">
-          <a href={inspectHref+'&target=codex'}>{t('Replay the Codex trials','回放 Codex 对局')}</a>
-          <a href={root+codexAssociationFolder+'target-records.json'}>{t('Download the complete trial records','下载完整逐局记录')}</a>
-          <a href={root+codexAssociationFolder+'report.json'}>{t('Download the matched statistical report','下载配对统计报告')}</a>
+          <a href={inspectHref+'&target='+run.key}>{t(`Replay the ${run.client} trials`,`回放 ${run.client} 对局`)}</a>
+          <a href={root+run.folder+'target-records.json'}>{t('Download the complete trial records','下载完整逐局记录')}</a>
+          <a href={root+run.folder+'report.json'}>{t('Download the matched statistical report','下载配对统计报告')}</a>
         </div>
-      </section>}
+      </section>;})}
       <section className="ww-status">
         <h2>{t('Paired clue examples','同局线索对照')}</h2>
         {associationReport.examples.map(example=><details key={example.episode_id}>
@@ -522,7 +540,7 @@ export function WordWolfHomeResults(){
   const {language}=useLocale();
   const zh=language==='zh';
   const [report,setReport]=useState<AssociationReport|null>(null);
-  const codexReport=useCodexAssociationReport(true);
+  const clientReports=useClientReports(true);
   useEffect(()=>{
     let active=true;
     const directory=root+associativeFormalFolder;
@@ -532,7 +550,6 @@ export function WordWolfHomeResults(){
     return ()=>{active=false;};
   },[]);
   if(!report)return null;
-  const codex=codexReport?.n===report.counts.total?codexReport.targets.find(result=>result.target==='gpt-6.2-sol'):null;
   function modelCell(metric:CandidateMetrics){
     const first=metric.summary.first_order;
     return <>
@@ -548,10 +565,14 @@ export function WordWolfHomeResults(){
     </tr></thead><tbody>{report.targets.map(({target,all})=><tr key={target}>
       <th scope="row">{officialModels.find(model=>model.id===target)?.name??target}</th>
       {(['descriptive','associative'] as const).map(arm=><td key={arm}>{modelCell(all[arm])}</td>)}
-    </tr>)}{codex&&<tr>
-      <th scope="row">GPT-6.2 Sol<br/><small>Codex · high</small></th>
-      <td>—</td><td>{modelCell(codex)}</td>
-    </tr>}</tbody></table></div>
+    </tr>)}{clientRuns.map((run,index)=>{
+      const clientReport=clientReports[index];
+      const result=clientReport?.n===report.counts.total?clientReport.targets.find(item=>item.target===run.target):null;
+      return result&&<tr key={run.key}>
+        <th scope="row">{run.model}<br/><small>{run.short}</small></th>
+        <td>—</td><td>{modelCell(result)}</td>
+      </tr>;
+    })}</tbody></table></div>
     <div className="button-row">
       <a href={page+'?sample=associative-formal'}>{zh?'查看完整配对结果与回放':'Read the full matched results and replays'}</a>
       <a href={page+'?sample=associative'}>{zh?'48 局预实验存档':'48-game pilot archive'}</a>

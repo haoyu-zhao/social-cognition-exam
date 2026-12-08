@@ -163,6 +163,7 @@ test('opens both communication protocols from home and replays the matched forma
   await expect(page.getByRole('heading',{name:'Association-based Clue',exact:true})).toBeVisible();
   await expect(page.getByText('600 matched formal games with two clue formats.',{exact:true})).toBeVisible();
   await expect(page.getByRole('row',{name:/GPT-6\.2 Sol Codex · high/})).toContainText('/600');
+  await expect(page.getByRole('row',{name:/Claude Opus 5\.5 Claude Code · high/})).toContainText('/600');
   await page.getByRole('link',{name:'Play associative Word Wolf',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByText('1 / 10',{exact:true})).toBeVisible();

@@ -1,0 +1,8 @@
+{
+  "version": "wordwolf-claude-opus-high-v1",
+  "files": {
+    "plan.json": "336ab677d5cbc2407eeed1dd756bb60c1a0e0a2b08091f387e4e5af3e36cb14e",
+    "report.json": "95724a4fb96b00d128eaa8382aa54ec2225c15e2bd319d2ec9efc10f2129faf5",
+    "target-records.json": "0b314197b270e37400dfae171e699dd5df94f2160a0b82d2ae9bc2498537687b"
+  }
+}
