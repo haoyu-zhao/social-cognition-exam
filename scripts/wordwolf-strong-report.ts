@@ -109,6 +109,31 @@ const referenceFormatRecovery=frozen.episodes.flatMap(e=>e.reference_turns.flatM
   t.attempts.some(c=>(JSON.stringify(c.request.schema??c.request.tools)??'').includes('Do not use commas or sentence punctuation.'))
     ?[{episode_id:e.episode_id,player:t.player,attempts:t.attempts.length}]:[]));
 const targetCalls=strong.flatMap(r=>r.candidate_records.flatMap(row=>[...row.requests,...(row.retry_attempts??[]).map(x=>x.call)]));
+function describeTargetTransport(rows:EvaluationRow[]){
+  return [0,1].map(stage=>{
+    const calls=rows.map(row=>row.requests[stage]);
+    const providers:Record<string,number>={};
+    const responseFormats=new Set<string>();
+    const reasoning:number[]=[];
+    for(const call of calls){
+      const provider=call.provider??'unreported';
+      providers[provider]=(providers[provider]??0)+1;
+      responseFormats.add(call.request.tools?'function tool':call.request.schema?'CLI schema':'text JSON');
+      if(typeof call.usage.reasoning_tokens==='number')reasoning.push(call.usage.reasoning_tokens);
+    }
+    const median=(samples:number[])=>{
+      const ordered=[...samples].sort((a,b)=>a-b);
+      return ordered.length?(ordered[Math.floor((ordered.length-1)/2)]+ordered[Math.floor(ordered.length/2)])/2:null;
+    };
+    return {stage:stage+1,providers,response_formats:[...responseFormats],reasoning_tokens_reported:reasoning.length,
+      median_reasoning_tokens:median(reasoning),median_latency_ms:median(calls.map(c=>c.latency_ms))};
+  });
+}
+const targetInferenceAudit=strong.map(({target,candidate_records})=>({
+  target,settings:candidate_records[0].target_settings,
+  baseline:describeTargetTransport(target===targetIds[2]?codex:historical.find(r=>r.target===target)!.candidate_records),
+  strong:describeTargetTransport(candidate_records),
+}));
 function usage(records:CallRecord[]){
   const sum=(key:keyof CallRecord['usage'])=>{
     const observed=records.flatMap(call=>typeof call.usage[key]==='number'?[call.usage[key]!]:[]);
@@ -121,6 +146,7 @@ function usage(records:CallRecord[]){
 }
 const report={version,counts:{total:600,positive:300,negative:300},targets,paired_examples:examples,clues_by_position_and_role:language,
   reference_format_recovery:referenceFormatRecovery,
+  target_inference_audit:targetInferenceAudit,
   clue_similarity:existsSync(working+'/clue-similarity.json')?read(working+'/clue-similarity.json'):null,
   clue_measurement:'Lexical overlap, literal mentions and local semantic similarity provide descriptive proxies for clue adaptation, informativeness and identifiability.',
   protocol:'Frozen game prompt text and archived inference settings. New responses use schema enforcement. Sol receives the locked judgment in a fresh isolated context when evaluating stage 2.',
