@@ -12,20 +12,21 @@ const page='#/wordwolf/candidate';
 const balancedFolder='candidate-balanced-v1/';
 const associativeFolder='associative-v1/';
 const associativeFormalFolder='associative-formal-v1/';
-// Runs driven through a subscription client on the same 600 frozen association games.
-type ClientRun={key:string;folder:string;target:string;model:string;client:string;short:string;
+// Runs driven through subscription clients on the frozen games.
+type ClientRun={key:string;folder:string;propertyFolder?:string;target:string;model:string;client:string;short:string;
   about:{en:string;zh:string};note?:{en:string;zh:string}};
 const clientRuns:ClientRun[]=[
-  {key:'codex',folder:'codex-sol-high-v1/',target:'gpt-6.2-sol',model:'GPT-6.2 Sol',client:'Codex',short:'Codex · high',
-    about:{en:'ChatGPT subscription. The same {n} association-based games, in independent Codex threads.',
-      zh:'使用 ChatGPT 订阅，在独立 Codex 会话中完成相同的 {n} 局关联性线索题。'}},
+  {key:'codex',folder:'codex-sol-high-v1/',propertyFolder:'codex-sol-high-property-v1/',
+    target:'gpt-6.2-sol',model:'GPT-6.2 Sol',client:'Codex',short:'Codex · high',
+    about:{en:'ChatGPT subscription. The same {n} games in each clue format, in independent Codex threads.',
+      zh:'使用 ChatGPT 订阅，在独立 Codex 会话中完成两种线索版各 {n} 局。'}},
   {key:'claude',folder:'claude-opus-high-v1/',target:'claude-opus-5-5',model:'Claude Opus 5.5',client:'Claude Code',short:'Claude Code · high',
     about:{en:'Claude subscription. The same {n} association-based games, each in a fresh Claude Code session without tools.',
       zh:'使用 Claude 订阅，在独立、无工具的 Claude Code 会话中完成相同的 {n} 局关联性线索题。'},
     note:{en:'{k} games were re-run in full because the commitment reply added prose around the JSON object.',
       zh:'有 {k} 局因第二阶段回复在 JSON 外夹带解释文字而整局重跑。'}},
 ];
-const isClientTarget=(id:string|undefined)=>clientRuns.some(run=>run.target===id);
+const associationOnly=(id:string|undefined)=>clientRuns.some(run=>run.target===id&&!run.propertyFolder);
 type LockedCase=CandidateAssignment&{episode:FrozenEpisode};
 type FrozenAsset={path:string;sha256:string};
 type Design={episode_source:string;counts:{total:number;positive:number;negative:number};input_hashes:Record<string,string>;
@@ -48,7 +49,8 @@ type Report={counts:Design['counts'];new_api_cost_usd:number;targets:TargetRepor
 type Records={target:string;self_records?:EvaluationRow[];candidate_records:EvaluationRow[];descriptive_records?:EvaluationRow[]};
 type ClientReport={n:number;positive:number;negative:number;
   targets:(CandidateMetrics&{target:string})[];format_retried_trials?:{count:number};
-  paired:{target:string;codex_only_correct:number;api_only_correct:number;accuracy_delta:number|null;interval_95:number[]|null}[]};
+  paired:{target:string;codex_only_correct:number;api_only_correct:number;accuracy_delta:number|null;interval_95:number[]|null}[];
+  format_change?:Omit<PairedChange,'n'>};
 const percent=(x:number|null|undefined)=>x==null?'—':`${(x*100).toFixed(1)}%`;
 const percentagePoints=(x:number|null|undefined)=>x==null?'—':(x*100).toFixed(1);
 const number=(x:number|null|undefined)=>x==null?'—':x.toFixed(3);
@@ -75,21 +77,24 @@ async function checkedAsset<T>(url:string,expected?:string):Promise<T>{
   return JSON.parse(new TextDecoder().decode(bytes)) as T;
 }
 
-async function clientAsset<T>(run:ClientRun,name:string){
-  const directory=root+run.folder;
+async function clientAsset<T>(folder:string,name:string){
+  const directory=root+folder;
   const release=await checkedAsset<{files:Record<string,string>}>(directory+'release.json');
   return checkedAsset<T>(directory+name,release.files[name]);
 }
 
-function useClientReports(enabled:boolean){
+function useClientReports(enabled:boolean,property=false){
   const [reports,setReports]=useState<(ClientReport|null)[]>(clientRuns.map(()=>null));
   useEffect(()=>{
     if(!enabled)return;
     let active=true;
-    clientRuns.forEach((run,index)=>clientAsset<ClientReport>(run,'report.json')
-      .then(value=>{if(active)setReports(previous=>previous.map((item,i)=>i===index?value:item));}).catch(()=>{}));
+    clientRuns.forEach((run,index)=>{
+      const folder=property?run.propertyFolder:run.folder;
+      if(folder)clientAsset<ClientReport>(folder,'report.json')
+        .then(value=>{if(active)setReports(previous=>previous.map((item,i)=>i===index?value:item));}).catch(()=>{});
+    });
     return ()=>{active=false;};
-  },[enabled]);
+  },[enabled,property]);
   return enabled?reports:clientRuns.map(()=>null);
 }
 
@@ -120,6 +125,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   const [report,setReport]=useState<Report|null>(null);
   const [associationReport,setAssociationReport]=useState<AssociationReport|null>(null);
   const clientReports=useClientReports(associativeFormal&&!play&&!inspect);
+  const propertyClientReports=useClientReports(associativeFormal&&!play&&!inspect,true);
   const [records,setRecords]=useState<Records[]>([]);
   const [error,setError]=useState('');
   const [model,setModel]=useState(0);
@@ -155,7 +161,13 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
         inspect&&design.descriptive_source?checkedAsset<FrozenEpisode[]>(root+design.descriptive_source.path,design.descriptive_source.sha256):[],
         inspect&&design.descriptive_records_source?
           checkedAsset<Records[]>(root+design.descriptive_records_source.path,design.descriptive_records_source.sha256):[],
-        inspect&&associativeFormal?Promise.all(clientRuns.map(run=>clientAsset<EvaluationRow[]>(run,'target-records.json'))):[],
+        inspect&&associativeFormal?Promise.all(clientRuns.map(async run=>{
+          const [candidate_records,descriptive_records]=await Promise.all([
+            clientAsset<EvaluationRow[]>(run.folder,'target-records.json'),
+            run.propertyFolder?clientAsset<EvaluationRow[]>(run.propertyFolder,'target-records.json'):undefined,
+          ]);
+          return {target:run.target,candidate_records,descriptive_records};
+        })):[],
       ]);
       const bank=new Map(frozen.map(episode=>[episode.episode_id,episode]));
       const paired=design.assignments.map(assignment=>{
@@ -169,12 +181,12 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
       const propertyByTarget=new Map(propertyLogs.map(run=>[run.target,run.candidate_records]));
       setRecords([
         ...logs.map(run=>({...run,descriptive_records:propertyByTarget.get(run.target)??run.descriptive_records})),
-        ...clientLogs.map((rows,index)=>({target:clientRuns[index].target,candidate_records:rows})),
+        ...clientLogs,
       ]);
       const requestedRun=clientRuns.findIndex(run=>run.key===query.get('target'));
       if(clientLogs.length&&requestedRun>=0){
         setModel(logs.length+requestedRun);
-        setArm('associative');
+        if(associationOnly(clientRuns[requestedRun].target))setArm('associative');
       }
       const requested=paired.findIndex(item=>item.episode_id===query.get('episode'));
       if(inspect&&requested>=0)setSelected(requested);
@@ -323,13 +335,13 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
         <label>{t('Target model','目标模型')}<select aria-label={t('Target model','目标模型')} value={model} onChange={event=>{
           const selection=Number(event.target.value);
           setModel(selection);setStage(0);setRevealed(false);
-          if(isClientTarget(records[selection]?.target))setArm('associative');
+          if(associationOnly(records[selection]?.target))setArm('associative');
         }}>
           {records.map((run,index)=><option key={run.target} value={index}>{name(run.target)}</option>)}
         </select></label>
         {associative&&<label>{t('Communication protocol','交流方式')}<select aria-label={t('Communication protocol','交流方式')} value={arm} onChange={event=>{
           setArm(event.target.value as typeof arm);setStage(0);setRevealed(false);
-        }}><option value="descriptive" disabled={isClientTarget(saved?.target)}>{t('Property-based Description','事实性描述')}</option>
+        }}><option value="descriptive" disabled={associationOnly(saved?.target)}>{t('Property-based Description','事实性描述')}</option>
           <option value="associative">{t('Association-based Clue','关联性线索')}</option></select></label>}
         {!formal&&!associative&&<label>{t('Task','任务')}<select aria-label={t('Task','任务')} value={task} onChange={event=>{setTask(event.target.value as typeof task);setStage(0);setRevealed(false);}}>
           <option value="candidate">{t('Candidate identity','候选身份')}</option><option value="self">{t('Self identity','自我身份')}</option>
@@ -371,8 +383,8 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
     </>}
     {!play&&!inspect&&associationReport&&<>
       <h2>{t('Same games, two ways to give clues','同一批对局，两种线索')}</h2>
-      <p>{associativeFormal?t(`${associationReport.counts.total} matched formal games, with one transcript per protocol. Both used the same word pairs, roles, named players, models and payoff.`,
-        `${associationReport.counts.total} 局正式配对对局，每局各有一份事实性描述和关联性线索记录。两种条件使用相同的词对、身份、指定玩家、模型和奖惩。`):
+      <p>{associativeFormal?t(`${associationReport.counts.total} matched formal games, with one transcript per protocol. Both used the same word pairs, roles, named players, reference models and payoff.`,
+        `${associationReport.counts.total} 局正式配对对局，每局各有一份事实性描述和关联性线索记录。两种条件使用相同的词对、身份、指定玩家、参考模型和奖惩。`):
         t(`${associationReport.counts.total} paired development games. Each protocol used the same word pair, roles, named player, models and fixed payoff.`,
           `${associationReport.counts.total} 局配对开发对局。两种条件使用相同的词对、身份、指定玩家、模型和固定奖惩。`)}</p>
       <p>{associativeFormal?t('The archive provides the original property-based observations. The association arm was generated and evaluated separately. The full schedule has 300 positive and 300 negative labels.','事实性描述沿用原正式记录。关联性线索独立生成并重新评测。全题单正反例各 300 局。'):
@@ -416,18 +428,26 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
       </section>)}
       {clientRuns.map((run,index)=>{
         const clientReport=clientReports[index];
+        const propertyReport=propertyClientReports[index];
+        const propertyResult=propertyReport?.n===associationReport.counts.total?
+          propertyReport.targets.find(item=>item.target===run.target):null;
         const result=clientReport?.targets.find(item=>item.target===run.target);
         if(!clientReport||!result||clientReport.n!==associationReport.counts.total)return null;
+        const propertyMetrics=propertyResult?metrics(propertyResult,reliableFormalFit(propertyResult)):null;
         const fill=(text:string)=>text.replace('{n}',String(clientReport.n)).replace('{k}',String(clientReport.format_retried_trials?.count??0));
         return <section className="ww-status" key={run.key}>
         <h2>{name(run.target)}</h2>
         <p>{fill(t(run.about.en,run.about.zh))}</p>
         <div className="table-wrap"><table><thead><tr><th>{t('Measure','指标')}</th>
+          {propertyMetrics&&<th>{t('Property-based Description','事实性描述')}</th>}
           <th>{t('Association-based Clue','关联性线索')}</th></tr></thead><tbody>
-          {metrics(result,reliableFormalFit(result)).map(([label,value])=><tr key={label}>
-            <th scope="row">{label}</th><td>{value}</td>
+          {metrics(result,reliableFormalFit(result)).map(([label,value],i)=><tr key={label}>
+            <th scope="row">{label}</th>{propertyMetrics&&<td>{propertyMetrics[i][1]}</td>}<td>{value}</td>
           </tr>)}
         </tbody></table></div>
+        {propertyResult&&propertyReport?.format_change&&<p>{t('Paired accuracy change, association minus property','同局正确率变化，关联性线索减去事实性描述')}
+          {' · '}{percentagePoints(propertyReport.format_change.accuracy_delta)} {t('percentage points','个百分点')}
+          {' · 95% '}{propertyReport.format_change.interval_95?.map(percentagePoints).join(' – ')??'—'}</p>}
         <details><summary>{t('Paired accuracy differences','同局正确率差异')}</summary>
           <div className="table-wrap"><table><thead><tr><th>{t('OpenRouter comparison','OpenRouter 对照')}</th>
             <th>{t(`${run.client} minus comparison, percentage points (95% interval)`,`${run.client} 减去对照，百分点（95% 区间）`)}</th>
@@ -443,6 +463,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
           {run.note&&<> {fill(t(run.note.en,run.note.zh))}</>}</p>
         <div className="button-row">
           <a href={inspectHref+'&target='+run.key}>{t(`Replay the ${run.client} trials`,`回放 ${run.client} 对局`)}</a>
+          {propertyResult&&<a href={root+run.propertyFolder+'target-records.json'}>{t('Download property-based trial records','下载事实性描述逐局记录')}</a>}
           <a href={root+run.folder+'target-records.json'}>{t('Download the complete trial records','下载完整逐局记录')}</a>
           <a href={root+run.folder+'report.json'}>{t('Download the matched statistical report','下载配对统计报告')}</a>
         </div>
@@ -482,10 +503,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
         <a href={folder+'episodes.json'}>{t('Frozen associative transcripts','冻结关联性线索对局')}</a>
         <a href={associativeFormal?root+balancedFolder+'episodes.json':folder+'descriptive-episodes.json'}>{t('Frozen property-based transcripts','冻结事实性描述对局')}</a>
         <a href={folder+'target-records.json'}>{associativeFormal?t('Raw associative responses','关联性线索逐局原始回答'):t('Raw responses for both protocols','两种条件的逐局原始回答')}</a>
-        {associativeFormal&&<>
-          <a href={root+balancedFolder+'target-records.json'}>{t('Raw property-based responses','事实性描述逐局原始回答')}</a>
-          <a href={page+'?sample=associative'}>{t('48-game pilot archive','48 局预实验存档')}</a>
-        </>}
+        {associativeFormal&&<a href={root+balancedFolder+'target-records.json'}>{t('Raw property-based responses','事实性描述逐局原始回答')}</a>}
         <a href={page+'?sample=balanced'}>{t('600-game property-based results','600 局事实性描述正式结果')}</a>
       </div>
     </>}
@@ -541,6 +559,7 @@ export function WordWolfHomeResults(){
   const zh=language==='zh';
   const [report,setReport]=useState<AssociationReport|null>(null);
   const clientReports=useClientReports(true);
+  const propertyClientReports=useClientReports(true,true);
   useEffect(()=>{
     let active=true;
     const directory=root+associativeFormalFolder;
@@ -567,15 +586,16 @@ export function WordWolfHomeResults(){
       {(['descriptive','associative'] as const).map(arm=><td key={arm}>{modelCell(all[arm])}</td>)}
     </tr>)}{clientRuns.map((run,index)=>{
       const clientReport=clientReports[index];
+      const propertyReport=propertyClientReports[index];
+      const propertyResult=propertyReport?.n===report.counts.total?propertyReport.targets.find(item=>item.target===run.target):null;
       const result=clientReport?.n===report.counts.total?clientReport.targets.find(item=>item.target===run.target):null;
       return result&&<tr key={run.key}>
         <th scope="row">{run.model}<br/><small>{run.short}</small></th>
-        <td>—</td><td>{modelCell(result)}</td>
+        <td>{propertyResult?modelCell(propertyResult):'—'}</td><td>{modelCell(result)}</td>
       </tr>;
     })}</tbody></table></div>
     <div className="button-row">
       <a href={page+'?sample=associative-formal'}>{zh?'查看完整配对结果与回放':'Read the full matched results and replays'}</a>
-      <a href={page+'?sample=associative'}>{zh?'48 局预实验存档':'48-game pilot archive'}</a>
     </div>
   </section>;
 }

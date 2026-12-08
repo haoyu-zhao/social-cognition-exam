@@ -10,9 +10,11 @@ import {actionMessages,associativeCandidateSystem,fixedPayoff,judgmentMessages,r
 const encode=(description:string)=>JSON.stringify({description});
 const read=<T,>(file:string):T=>JSON.parse(readFileSync('public/data/wordwolf/'+file,'utf8'));
 
-it.each([['Codex','codex-sol-high-v1/','gpt-6.2-sol'],['Claude Code','claude-opus-high-v1/','claude-opus-5-5']])(
-  'publishes all 600 %s judgments and commitments against the same frozen OpenRouter observations',(_client,folder,target)=>{
-  const baseline='associative-formal-v1/';
+it.each([
+  ['Codex association','codex-sol-high-v1/','gpt-6.2-sol','associative-formal-v1/'],
+  ['Codex property','codex-sol-high-property-v1/','gpt-6.2-sol','candidate-balanced-v1/'],
+  ['Claude Code association','claude-opus-high-v1/','claude-opus-5-5','associative-formal-v1/'],
+])('publishes all 600 %s judgments and commitments against the same frozen OpenRouter observations',(_client,folder,target,baseline)=>{
   const release=read<{files:Record<string,string>}>(folder+'release.json');
   for(const [file,hash] of Object.entries(release.files)){
     expect(createHash('sha256').update(readFileSync('public/data/wordwolf/'+folder+file)).digest('hex')).toBe(hash);

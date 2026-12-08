@@ -9,8 +9,12 @@ import {candidateTask, describeCandidateDecisions, type CandidateAssignment} fro
 import {scoreDecision, type Commitment, type EvaluationRow} from '../src/wordwolf/evaluation';
 import {actionMessages, fixedPayoff, judgmentMessages, type CallRecord, type FrozenEpisode, type ModelSettings} from '../src/wordwolf/protocol';
 
-const root='public/data/wordwolf/associative-formal-v1';
-const out='.tools/wordwolf-codex-sol-high';
+const property=process.argv.includes('--property');
+const communication=property?'descriptive':'associative';
+const sourceVersion=property?'candidate-balanced-v1':'associative-formal-v1';
+const releaseVersion=property?'codex-sol-high-property-v1':'codex-sol-high-v1';
+const root='public/data/wordwolf/'+sourceVersion;
+const out='.tools/wordwolf-codex-sol-high'+(property?'-property':'');
 const load=<T,>(file:string):T=>JSON.parse(readFileSync(file,'utf8'));
 const sha=(data:Buffer|string)=>createHash('sha256').update(data).digest('hex');
 const release=load<{files:Record<string,string>}>(root+'/release.json');
@@ -24,7 +28,7 @@ const historical=frozen<{target:string;candidate_records:EvaluationRow[]}[]>('ta
 assert.equal(episodes.size,600);
 assert.equal(plans.length,600);
 assert.equal(plans.filter(row=>row.ground_truth===1).length,300);
-const runSeed='wordwolf-codex-sol-high-associative-600-v1';
+const runSeed='wordwolf-codex-sol-high-'+(property?'property':'associative')+'-600-v1';
 const order=[...plans].sort((a,b)=>sha(runSeed+a.episode_id).localeCompare(sha(runSeed+b.episode_id)));
 const requested:ModelSettings={id:model,canonical_slug:model,reasoning:effort,requested_temperature:null,
   catalog_default_temperature:null,catalog_default_reasoning:null,cost_per_input_token:0,cost_per_output_token:0};
@@ -34,7 +38,7 @@ const save=(file:string,data:unknown)=>{
   writeFileSync(filename+'.tmp',JSON.stringify(data,null,2)+'\n');
   renameSync(filename+'.tmp',filename);
 };
-const plan={seed:runSeed, total:600, model, effort, protocol:'associative', source:root,
+const plan={seed:runSeed, total:600, model, effort, protocol:communication, source:root,
   source_hashes:release.files, fixed_payoff:fixedPayoff, assignments:order};
 if(existsSync(out+'/plan.json'))assert.deepEqual(load(out+'/plan.json'),plan);
 else save('plan.json',plan);
@@ -65,8 +69,24 @@ function summarize(){
   const positive=rows.filter(row=>row.ground_truth===1).length;
   const byId=new Map(rows.map(row=>[row.episode_id,row]));
   const paired=selected.slice(0,2).map(({target,rows:other})=>({target,...pairedAccuracy(other,byId,runSeed+target)}));
+  let formatChange;
+  if(property){
+    const association='public/data/wordwolf/codex-sol-high-v1';
+    const manifest=load<{files:Record<string,string>}>(association+'/release.json');
+    const file=association+'/target-records.json';
+    assert.equal(sha(readFileSync(file)),manifest.files['target-records.json']);
+    const associationById=new Map(load<EvaluationRow[]>(file).map(row=>[row.episode_id,row]));
+    for(const row of rows){
+      const alternative=associationById.get(row.episode_id);
+      assert.equal(alternative?.ground_truth,row.ground_truth);
+      assert.equal(alternative?.candidate_player,row.candidate_player);
+    }
+    formatChange=pairedAccuracy(rows,associationById,runSeed+'-association-minus-property');
+  }
   const client=existsSync(out+'/codex-start.json')?load<{agent:string}>(out+'/codex-start.json').agent:null;
   const result={seed:runSeed,n:rows.length,positive,negative:rows.length-positive,paired,
+    ...(formatChange?{format_change:{accuracy_delta:formatChange.accuracy_delta,interval_95:formatChange.interval_95,
+      became_correct:formatChange.codex_only_correct,became_incorrect:formatChange.api_only_correct}}:{}),
     model_settings:{client:'Codex CLI App Server',client_version:client?.match(/social_cognition_exam\/([\d.]+)/)?.[1]??null,
       authentication:'ChatGPT subscription',model,effort,
       request_temperature:'not exposed', provider:'openai', external_tools:false, fresh_thread_per_trial:true},
@@ -83,14 +103,14 @@ if(process.argv.includes('--report')||process.argv.includes('--freeze')) {
   const rows=summarize();
   if(process.argv.includes('--freeze')) {
     assert.equal(rows.length,600,'A published Codex result requires 600 complete trials');
-    const folder='public/data/wordwolf/codex-sol-high-v1';
+    const folder='public/data/wordwolf/'+releaseVersion;
     mkdirSync(folder,{recursive:true});
     const files:Record<string,string>={};
     for(const filename of ['plan.json','report.json','target-records.json']){
       copyFileSync(out+'/'+filename,folder+'/'+filename);
       files[filename]=sha(readFileSync(folder+'/'+filename));
     }
-    writeFileSync(folder+'/release.json',JSON.stringify({version:'wordwolf-codex-sol-high-v1',files},null,2)+'\n');
+    writeFileSync(folder+'/release.json',JSON.stringify({version:releaseVersion,files},null,2)+'\n');
   }
 } else {
   const cap=Number(process.env.WORDWOLF_CODEX_TRIALS??'600');
@@ -110,7 +130,7 @@ if(process.argv.includes('--report')||process.argv.includes('--freeze')) {
       const ep=episodes.get(a.episode_id)!;
       const task=candidateTask(a.candidate_player);
       const history=judgmentMessages(ep.target_observation,task,ep.communication);
-      assert.equal(ep.communication,'associative');
+      assert.equal(ep.communication??'descriptive',communication);
       const baseline=primary.get(a.episode_id)!;
       assert.deepEqual(history,baseline.requests[0]?.request.messages);
       assert.equal(a.ground_truth,baseline.ground_truth);
