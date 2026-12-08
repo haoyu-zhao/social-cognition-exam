@@ -212,6 +212,7 @@ export async function generateEpisode(
   maxAttempts = config.generation.max_structural_attempts,
   makeMessages:(observation:ReturnType<typeof referenceObservation>,attemptIndex:number)=>ChatMessage[]=referenceMessages,
   parse = parseDescription,
+  retryPreviousDenials = false,
 ): Promise<FrozenEpisode> {
   const players = hiddenPlayers(plan);
   const turns = structuredClone(checkpoint);
@@ -232,7 +233,7 @@ export async function generateEpisode(
     let description = previousSuccess ? parse(previousSuccess.response,observation.private_word) : null;
     while (!description && turn.attempts.length < maxAttempts) {
       const denied = turn.attempts.find(attempt => /OpenRouter HTTP (400|401|402|403|404|422)\b/.test(attempt.error??''));
-      if (denied) throw Error(`${plan.episode_id} ${position} stopped: ${denied.error}`);
+      if (denied&&!retryPreviousDenials) throw Error(`${plan.episode_id} ${position} stopped: ${denied.error}`);
       const attempt = await speak(position,plan.models[position],makeMessages(observation,turn.attempts.length));
       if (!attempt.error) {
         try { description = parse(attempt.response,observation.private_word); }

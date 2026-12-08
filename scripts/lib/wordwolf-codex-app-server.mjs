@@ -15,16 +15,24 @@ export class Codex {
   #proc;
   #empty = mkdtempSync(join(tmpdir(),'wordwolf-codex-player-'));
 
-  constructor() {
-    const env = {...process.env};
+  constructor({model: requestedModel = model, isolated = false} = {}) {
+    this.model = requestedModel;
+    this.isolated = isolated;
+    const env = isolated ? Object.fromEntries(Object.entries(process.env)
+      .filter(([key])=>['HOME','PATH','USER','LOGNAME','LANG','TMPDIR','CODEX_HOME'].includes(key))) : {...process.env};
     delete env.OPENAI_API_KEY;
     delete env.CODEX_API_KEY;
     delete env.OPENAI_BASE_URL;
+    delete env.OPENROUTER_API_KEY;
+    delete env.ANTHROPIC_API_KEY;
+    delete env.ANTHROPIC_AUTH_TOKEN;
     this.#proc = spawn(process.env.WORDWOLF_CODEX_BIN ?? 'codex', [
       'app-server', '--listen', 'stdio://', '--disable', 'apps', '--disable', 'plugins',
       '--disable', 'shell_tool', '--disable', 'unified_exec', '--disable', 'memories',
       '--disable', 'skill_search', '-c', 'web_search="disabled"', '-c', 'model_provider="openai"',
-      '-c', 'model_reasoning_effort="high"'
+      '-c', 'model_reasoning_effort="high"',
+      ...(isolated ? ['--disable', 'collaboration_modes', '--disable', 'multi_agent', '--disable', 'hooks',
+        '-c', 'mcp_servers={}', '-c', 'service_tier="standard"'] : []),
     ], {env, cwd: this.#empty, stdio: ['pipe', 'pipe', 'ignore']});
     createInterface({input:this.#proc.stdout}).on('line', line => this.#receive(JSON.parse(line)));
     this.#proc.on('error', error => this.#stop(error));
@@ -93,10 +101,11 @@ export class Codex {
       this.limits(),
     ]);
     assert.equal(account?.type,'chatgpt','The active Codex login must use ChatGPT');
-    const selected = catalog.data.find(item => item.model === model || item.id === model);
+    const selected = catalog.data.find(item => item.model === this.model || item.id === this.model);
     assert(selected?.supportedReasoningEfforts?.some(item => item.reasoningEffort === effort),
       'The active account has not advertised the requested model and effort');
-    return {accountType:account.type, planType:account.planType, model, effort, agent:hello.userAgent,
+    if (this.isolated) assert.equal(limits.ordinaryUsageAllowed,true,'Included Codex subscription usage is unavailable');
+    return {accountType:account.type, planType:account.planType, model:this.model, effort, agent:hello.userAgent,
       limits};
   }
 
@@ -109,15 +118,21 @@ export class Codex {
 
   async open(system) {
     const result = await this.rpc('thread/start', {
-      model, modelProvider:'openai', allowProviderModelFallback:false, approvalPolicy:'never',
+      model:this.model, modelProvider:'openai', allowProviderModelFallback:false, approvalPolicy:'never',
       sandbox:'read-only', ephemeral:true, cwd:this.#empty, baseInstructions:system,
       developerInstructions:'', dynamicTools:[], environments:[]
     });
-    assert.equal(result.model,model);
+    assert.equal(result.model,this.model);
     assert.equal(result.reasoningEffort,effort);
     assert.equal(result.thread.ephemeral,true);
     assert.deepEqual(result.instructionSources,[], 'Local instruction files modified the environment');
     return result.thread.id;
+  }
+
+  async replay(threadId, messages) {
+    await this.rpc('thread/inject_items',{threadId,items:messages.map(({role,content})=>({
+      type:'message',role,content:[{type:role==='assistant'?'output_text':'input_text',text:content}],
+    }))});
   }
 
   // schema: when given, the turn's final message is constrained by Codex structured output (outputSchema).
@@ -132,7 +147,7 @@ export class Codex {
     });
     try {
       const start = this.rpc('turn/start',{
-        threadId,input:[{type:'text',text,text_elements:[]}],model,effort,summary:'none',environments:[],
+        threadId,input:[{type:'text',text,text_elements:[]}],model:this.model,effort,summary:'none',environments:[],
         ...(schema ? {outputSchema:schema} : {})
       });
       const [,output] = await Promise.all([start,completion]);

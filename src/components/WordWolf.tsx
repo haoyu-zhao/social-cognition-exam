@@ -187,6 +187,11 @@ export function WordWolf({section}:{section:string}){
             <a href="#/wordwolf/candidate?sample=associative-formal">{t('600-game paired results','查看 600 局配对结果')}</a>
           </div>
         </section>
+        <section>
+          <h3>{t('Association-based Clue with Strong Reference Agents','强参考模型的关联性线索')}</h3>
+          <p>{t('The same 600 assignments, with DeepSeek V4 Pro, Claude Fable 5.2 and GPT-6.2 Astra giving the clues.','沿用同一批 600 局，由 DeepSeek V4 Pro、Claude Fable 5.2 和 GPT-6.2 Astra 提供线索。')}</p>
+          <a href="#/wordwolf/candidate?sample=associative-strong">{t('Strong-reference experiment','查看强参考模型实验')}</a>
+        </section>
       </div>
       <a className="ww-method-link" href="#/wordwolf/method">{t('How it works','实验方法')} <ArrowRight size={16}/></a>
     </section>

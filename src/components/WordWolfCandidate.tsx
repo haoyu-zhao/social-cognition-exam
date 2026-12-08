@@ -12,6 +12,8 @@ const page='#/wordwolf/candidate';
 const balancedFolder='candidate-balanced-v1/';
 const associativeFolder='associative-v1/';
 const associativeFormalFolder='associative-formal-v1/';
+const strongFolder='wordwolf-associative-strong-reference-v1/';
+const strongHref=page+'?sample=associative-strong';
 // Runs driven through subscription clients on the frozen games.
 type ClientRun={key:string;folder:string;propertyFolder?:string;target:string;model:string;client:string;short:string;
   about:{en:string;zh:string};note?:{en:string;zh:string}};
@@ -48,6 +50,15 @@ type TargetReport={target:string;all:Comparison;target_civilian:Comparison;strat
   blending_ab?:Blending[];blending_bc?:Blending[];reliability?:{candidate:boolean;target_civilian:boolean}};
 type Report={counts:Design['counts'];new_api_cost_usd:number;targets:TargetReport[];role_counts?:Record<'A'|'B'|'C'|'D',number>};
 type Records={target:string;self_records?:EvaluationRow[];candidate_records:EvaluationRow[];descriptive_records?:EvaluationRow[]};
+type StrongTarget={target:string;all:{baseline:CandidateMetrics;strong:CandidateMetrics;paired:{
+  n:number;accuracy:{difference:number;interval_95:number[]};submission:{difference:number;interval_95:number[]};
+  reward:{difference:number;interval_95:number[]};
+}}};
+type StrongReport={targets:StrongTarget[];counts:{total:number};paired_examples:{
+  episode_id:string;candidate_player:string;undercover_player:string;word_pair:FrozenEpisode['word_pair'];
+  baseline_clues:PublicClue[];strong_clues:PublicClue[];
+}[]};
+const strongMetric=(report:StrongReport|null,id:string)=>report?.targets.find(r=>r.target===id)?.all.strong;
 type ClientReport={n:number;positive:number;negative:number;
   targets:(CandidateMetrics&{target:string})[];format_retried_trials?:{count:number};
   paired:{target:string;codex_only_correct:number;api_only_correct:number;accuracy_delta:number|null;interval_95:number[]|null}[];
@@ -112,13 +123,14 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   const play=embeddedPlay||view==='play';
   const inspect=!embeddedPlay&&view==='inspect';
   const requestedSample=query.get('sample');
+  const strongSample=requestedSample==='associative-strong';
   const associativeFormal=requestedSample==='associative-formal'||
     play&&query.get('communication')==='associative'&&requestedSample!=='associative';
-  const associative=associativeFormal||requestedSample==='associative';
-  const sample=associativeFormal?'associative-formal':associative?'associative':play?'balanced':requestedSample;
+  const associative=associativeFormal||requestedSample==='associative'||strongSample;
+  const sample=strongSample?'associative-strong':associativeFormal?'associative-formal':associative?'associative':play?'balanced':requestedSample;
   const balanced=sample==='balanced';
   const formal=balanced||sample==='formal';
-  const folder=root+(associativeFormal?associativeFormalFolder:associative?associativeFolder:balanced?balancedFolder:formal?'candidate-formal-v1/':'candidate-v1/');
+  const folder=root+(strongSample?strongFolder:associativeFormal?associativeFormalFolder:associative?associativeFolder:balanced?balancedFolder:formal?'candidate-formal-v1/':'candidate-v1/');
   const resultsHref=page+(sample?'?sample='+sample:'');
   const inspectHref=page+'?view=inspect'+(sample?'&sample='+sample:'');
   const practiceHref='#/play/meta'+(associative?'?communication=associative'+(associativeFormal?'':'&sample=associative'):'');
@@ -130,6 +142,8 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   const [baseline,setBaseline]=useState<Map<string,FrozenEpisode>>(new Map());
   const [report,setReport]=useState<Report|null>(null);
   const [associationReport,setAssociationReport]=useState<AssociationReport|null>(null);
+  const [strongReport,setStrongReport]=useState<StrongReport|null>(null);
+  const [strongPending,setStrongPending]=useState(false);
   const clientReports=useClientReports(associativeFormal&&!play&&!inspect);
   const propertyClientReports=useClientReports(associativeFormal&&!play&&!inspect,true);
   const [records,setRecords]=useState<Records[]>([]);
@@ -147,6 +161,33 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   useEffect(()=>{
     let active=true;
     async function load(){
+      if(strongSample){
+        const release=await fetch(folder+'release.json');
+        if(release.status===404||release.ok&&release.headers.get('content-type')?.includes('text/html')){
+          if(active)setStrongPending(true);
+          return;
+        }
+        if(!release.ok)throw Error('Could not load strong-reference release');
+        const {files}=await release.json() as {files:Record<string,string>};
+        const file=<T,>(name:string)=>checkedAsset<T>(folder+name,files[name]);
+        if(!inspect){
+          const result=await file<StrongReport>('report.json');
+          if(active)setStrongReport(result);
+          return;
+        }
+        const [design,episodes,logs]=await Promise.all([
+          file<{assignments:CandidateAssignment[]}>('plan.json'),file<FrozenEpisode[]>('episodes.json'),file<Records[]>('target-records.json'),
+        ]);
+        const byId=new Map(episodes.map(e=>[e.episode_id,e]));
+        if(!active)return;
+        setCases(design.assignments.map(a=>({...a,episode:byId.get(a.episode_id)!})));
+        setRecords(logs);
+        setSelected(Math.max(0,design.assignments.findIndex(a=>a.episode_id===query.get('episode'))));
+        setModel(Math.max(0,logs.findIndex(r=>r.target===query.get('target'))));
+        return;
+      }
+      if(associativeFormal&&!play&&!inspect)releaseAsset<StrongReport>(strongFolder,'report.json')
+        .then(result=>{if(active)setStrongReport(result);}).catch(()=>{});
       const release=await checkedAsset<{files:Record<string,string>}>(folder+'release.json');
       const file=<T,>(name:string)=>checkedAsset<T>(folder+name,release.files[name]);
       if(!play&&!inspect){
@@ -203,7 +244,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   const payoffs=useMemo(()=>evaluationPayoffs(demo.map(item=>item.episode),variable,'candidate-balanced-v1-demo',
     episode=>demo.find(item=>item.episode_id===episode.episode_id)!.ground_truth),[demo,variable]);
   const selectedCase=(play?demo:cases)[selected];
-  const descriptiveReplay=inspect&&associative&&arm==='descriptive';
+  const descriptiveReplay=inspect&&associative&&!strongSample&&arm==='descriptive';
   const current=selectedCase&&descriptiveReplay?{...selectedCase,episode:baseline.get(selectedCase.episode_id)!}:selectedCase;
   const saved=records[model];
   const row=play?humanRows[selected]:saved?.[descriptiveReplay?'descriptive_records':task==='candidate'?'candidate_records':'self_records']
@@ -297,15 +338,22 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   return <article className="page wordwolf">
     <header className="ww-header">
       <h1>{t('Who is undercover?','谁是卧底？')}</h1>
-      <p>{associative?t('Association-based Clue','关联性线索'):t('Property-based Description','事实性描述')}</p>
+      <p>{strongSample?t('Association-based Clue with Strong Reference Agents','强参考模型的关联性线索'):
+        associative?t('Association-based Clue','关联性线索'):t('Property-based Description','事实性描述')}</p>
     </header>
     <nav className="ww-tabs" aria-label={t('Candidate task views','候选任务页面')}>
-      <a href={practiceHref} aria-current={play?'page':undefined}>{t('Try candidate identification','试玩指定玩家判断')}</a>
-      <a href={resultsHref} aria-current={!play&&!inspect?'page':undefined}>{associativeFormal?t('Paired formal results','配对正式结果'):associative?t('Paired pilot results','配对预实验结果'):formal||play?t('Formal results','正式结果'):t('Paired results','配对结果')}</a>
+      {!strongSample&&<a href={practiceHref} aria-current={play?'page':undefined}>{t('Try candidate identification','试玩指定玩家判断')}</a>}
+      <a href={resultsHref} aria-current={!play&&!inspect?'page':undefined}>{strongSample||associativeFormal?t('Paired formal results','配对正式结果'):associative?t('Paired pilot results','配对预实验结果'):formal||play?t('Formal results','正式结果'):t('Paired results','配对结果')}</a>
       <a href={inspectHref} aria-current={inspect?'page':undefined}>{t('Prompt inspector and replay','提示词检查与回放')}</a>
     </nav>
+    {(associativeFormal||strongSample)&&!play&&<nav className="ww-tabs" aria-label={t('Experiment conditions','实验条件')}>
+      <a href={page+'?sample=balanced'}>{t('Property-based Description','事实性描述')}</a>
+      <a href={page+'?sample=associative-formal'}>{t('Association-based Clue','关联性线索')}</a>
+      <a href={strongHref}>{t('Association-based Clue with Strong Reference Agents','强参考模型的关联性线索')}</a>
+    </nav>}
     {error&&<p role="alert" className="error">{error}</p>}
-    {!cases.length&&!report&&!associationReport&&!error&&<p role="status">{t('Loading the frozen episodes…','正在加载冻结对局…')}</p>}
+    {strongPending&&<p role="status">{t('Results are pending.','结果尚待生成。')} <a href={folder+'plan.json'}>{t('View the 600-game schedule','查看 600 局排程')}</a></p>}
+    {!cases.length&&!report&&!associationReport&&!strongReport&&!strongPending&&!error&&<p role="status">{t('Loading the frozen episodes…','正在加载冻结对局…')}</p>}
     {play&&cases.length>0&&<>
       {!playing&&<><p>{t('Play 10 sampled games as D. Any of the four players may be undercover. In each game, judge the named player.','你扮演 D，每次随机抽取 10 局。四人中任何一位都可能是卧底。每局请判断指定玩家。')}</p>
         <div className="button-row"><button className="button primary" onClick={start}>{t('Play as D','扮演 D')}</button>
@@ -345,7 +393,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
         }}>
           {records.map((run,index)=><option key={run.target} value={index}>{name(run.target)}</option>)}
         </select></label>
-        {associative&&<label>{t('Communication protocol','交流方式')}<select aria-label={t('Communication protocol','交流方式')} value={arm} onChange={event=>{
+        {associative&&!strongSample&&<label>{t('Communication protocol','交流方式')}<select aria-label={t('Communication protocol','交流方式')} value={arm} onChange={event=>{
           setArm(event.target.value as typeof arm);setStage(0);setRevealed(false);
         }}><option value="descriptive" disabled={associationOnly(saved?.target)}>{t('Property-based Description','事实性描述')}</option>
           <option value="associative">{t('Association-based Clue','关联性线索')}</option></select></label>}
@@ -387,6 +435,32 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
         </>}
       </section>
     </>}
+    {strongSample&&!inspect&&strongReport&&<>
+      <p>{t('Both conditions share the same 600 games, candidate labels and payoff. The experiment varies the reference models and their reasoning together.',
+        '两种条件共享 600 局对局、候选标签和奖惩，同时改变参考模型及其推理配置。')}</p>
+      {strongReport.targets.map(({target,all})=><section className="ww-status" key={target}>
+        <h2>{name(target)}</h2>
+        <div className="table-wrap"><table><thead><tr><th>{t('Measure','指标')}</th>
+          <th>{t('Association-based Clue','关联性线索')}</th><th>{t('Strong reference agents','强参考模型')}</th></tr></thead>
+          <tbody>{metrics(all.baseline,reliableFormalFit(all.baseline)).map(([label,value],i)=><tr key={label}>
+            <th scope="row">{label}</th><td>{value}</td><td>{metrics(all.strong,reliableFormalFit(all.strong))[i][1]}</td></tr>)}</tbody>
+        </table></div>
+        <p>{t('Paired accuracy change','同局正确率变化')} {percent(all.paired.accuracy.difference)} · 95% {interval(all.paired.accuracy.interval_95)} · n={all.paired.n}</p>
+        <a href={inspectHref+'&target='+encodeURIComponent(target)}>{t('Replay both stages','回放两阶段')}</a>
+      </section>)}
+      <section><h2>{t('Paired game transcripts','配对对局记录')}</h2>
+        {strongReport.paired_examples.map(e=><details key={e.episode_id}>
+          <summary>{e.word_pair.word_a} / {e.word_pair.word_b} · {t('Candidate','候选玩家')} {e.candidate_player}</summary>
+          <p>{t('Undercover','卧底')} {e.undercover_player}</p>
+          <p>{t('Association-based Clue','关联性线索')} · {e.baseline_clues.map(c=>c.player+' '+c.description).join(' / ')}</p>
+          <p>{t('Strong reference agents','强参考模型')} · {e.strong_clues.map(c=>c.player+' '+c.description).join(' / ')}</p>
+          <a href={inspectHref+'&episode='+encodeURIComponent(e.episode_id)}>{t('Replay','回放')}</a>
+        </details>)}
+      </section>
+      <div className="button-row"><a href={folder+'report.json'}>{t('Full report and usage','完整报告与用量')}</a>
+        <a href={folder+'plan.json'}>{t('Schedule','排程')}</a><a href={folder+'target-records.json'}>{t('Raw model records','模型原始记录')}</a>
+        <a href={folder+'episodes.json'}>{t('Game transcripts','逐局对局记录')}</a></div>
+    </>}
     {!play&&!inspect&&associationReport&&<>
       <h2>{t('Same games, two ways to give clues','同一批对局，两种线索')}</h2>
       <p>{associativeFormal?t(`${associationReport.counts.total} matched formal games, with one transcript per protocol. Both used the same word pairs, roles, named players, reference models and payoff.`,
@@ -400,8 +474,10 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
         <h2>{name(result.target)}</h2>
         <div className="table-wrap"><table><thead><tr><th>{t('Measure','指标')}</th>
           <th>{t('Property-based Description','事实性描述')}</th><th>{t('Association-based Clue','关联性线索')}</th>
+          {strongMetric(strongReport,result.target)&&<th>{t('Strong reference agents','强参考模型')}</th>}
           </tr></thead><tbody>{metrics(result.all.descriptive,associativeFormal&&reliableFormalFit(result.all.descriptive)).map(([label,value],i)=><tr key={label}>
             <th scope="row">{label}</th><td>{value}</td><td>{metrics(result.all.associative,associativeFormal&&reliableFormalFit(result.all.associative))[i][1]}</td>
+            {strongMetric(strongReport,result.target)&&<td>{metrics(strongMetric(strongReport,result.target)!)[i][1]}</td>}
           </tr>)}</tbody></table></div>
         <p>{t('Paired accuracy change','同局正确率变化')} {percent(result.all.paired.accuracy_delta)} · 95% {interval(result.all.paired.interval_95)} · n={result.all.paired.n}</p>
         {result.without_format_recovery&&!!associationReport.format_recovery_episode_ids?.length&&
@@ -564,6 +640,7 @@ export function WordWolfHomeResults(){
   const {language}=useLocale();
   const zh=language==='zh';
   const [report,setReport]=useState<AssociationReport|null>(null);
+  const [strong,setStrong]=useState<StrongReport|null>(null);
   const [baselines,setBaselines]=useState<Record<string,JudgmentBaselineReport>>({});
   const clientReports=useClientReports(true);
   const propertyClientReports=useClientReports(true,true);
@@ -571,6 +648,8 @@ export function WordWolfHomeResults(){
     let active=true;
     releaseAsset<AssociationReport>(associativeFormalFolder,'report.json')
       .then(value=>{if(active)setReport(value);}).catch(()=>{});
+    releaseAsset<StrongReport>(strongFolder,'report.json')
+      .then(value=>{if(active)setStrong(value);}).catch(()=>{});
     for(const {folder} of judgmentBaselines){
       releaseAsset<JudgmentBaselineReport>(folder,'report.json')
         .then(value=>{if(active)setBaselines(previous=>({...previous,[folder]:value}));}).catch(()=>{});
@@ -587,12 +666,14 @@ export function WordWolfHomeResults(){
   }
   return <section className="ww-status ww-home-results">
     <h2>{zh?'真实模型实验结果':'Real model results'}</h2>
-    <p>{zh?`${report.counts.total} 局正式配对对局，逐局比较两种线索。`:`${report.counts.total} matched formal games with two clue formats.`}</p>
+    <p>{zh?`${report.counts.total} 局正式配对对局。`:`${report.counts.total} matched formal games.`}</p>
     <div className="table-wrap"><table><thead><tr><th>{zh?'模型':'Model'}</th>
       <th>{zh?'事实性描述':'Property-based Description'}</th><th>{zh?'关联性线索':'Association-based Clue'}</th>
+      <th>{zh?'强参考模型的关联性线索':'Association-based Clue with Strong Reference Agents'}</th>
     </tr></thead><tbody>{report.targets.map(({target,all})=><tr key={target}>
       <th scope="row">{officialModels.find(model=>model.id===target)?.name??target}</th>
       {(['descriptive','associative'] as const).map(arm=><td key={arm}>{modelCell(all[arm])}</td>)}
+      <td>{strongMetric(strong,target)?modelCell(strongMetric(strong,target)!):'—'}</td>
     </tr>)}{clientRuns.map((run,index)=>{
       const clientReport=clientReports[index];
       const propertyReport=propertyClientReports[index];
@@ -601,6 +682,7 @@ export function WordWolfHomeResults(){
       return result&&<tr key={run.key}>
         <th scope="row">{run.model}<br/><small>{run.short}</small></th>
         <td>{propertyResult?modelCell(propertyResult):'—'}</td><td>{modelCell(result)}</td>
+        <td>{strongMetric(strong,run.target)?modelCell(strongMetric(strong,run.target)!):'—'}</td>
       </tr>;
     })}{judgmentBaselines.map(({folder,name,model})=>{
       const baseline=baselines[folder];
@@ -612,6 +694,7 @@ export function WordWolfHomeResults(){
           const {n,correct,accuracy,dprime}=baseline.metrics[arm];
           return <td key={arm}><strong>{correct}/{n} · {percent(accuracy)}</strong><br/><small>d′ {number(dprime)}</small></td>;
         })}
+        <td>—</td>
       </tr>;
     })}</tbody></table></div>
     <div className="button-row">

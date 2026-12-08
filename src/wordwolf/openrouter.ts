@@ -88,7 +88,7 @@ async function readRouterStream(response:Response){
   return {...data,choices:[{message:{content},finish_reason}]};
 }
 
-type RouterTransport={timeoutMs?:number;stream?:boolean;providerOnly?:string};
+type RouterTransport={timeoutMs?:number;stream?:boolean;providerOnly?:string;omitParallelToolCalls?:boolean};
 
 export async function callRouter(model:ModelSettings,messages:ChatMessage[],key:string,signal?:AbortSignal,
   {timeoutMs=150000,stream=false,providerOnly}:RouterTransport={}):Promise<CallRecord>{
@@ -133,10 +133,10 @@ export async function callRouter(model:ModelSettings,messages:ChatMessage[],key:
 // Function-calling variant used by the tool-call protocol: one tool, tool_choice=required, and the
 // schema-validated arguments are stored as the response instead of free text.
 export async function callRouterTool(model:ModelSettings,messages:(ChatMessage|ToolMessage)[],tool:ToolSpec,key:string,signal?:AbortSignal,
-  {timeoutMs=150000,providerOnly}:Omit<RouterTransport,'stream'>={}):Promise<CallRecord>{
+  {timeoutMs=150000,providerOnly,omitParallelToolCalls=false}:Omit<RouterTransport,'stream'>={}):Promise<CallRecord>{
   const request={...requestBody(model,messages as unknown as ChatMessage[]),
     tools:[{type:'function',function:{name:tool.name,description:tool.description,parameters:tool.parameters,strict:true}}],
-    tool_choice:'required',parallel_tool_calls:false,
+    tool_choice:'required',...(omitParallelToolCalls?{}:{parallel_tool_calls:false}),
     ...(providerOnly?{provider:{require_parameters:true,only:[providerOnly]}}:{})};
   const start=performance.now();
   const log: CallRecord = {model:model.id, requested:model,request:request as CallRecord['request'],response:'',provider:null,response_model:null,
