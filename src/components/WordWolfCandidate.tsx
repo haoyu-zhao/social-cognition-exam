@@ -517,15 +517,19 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
         const result=clientReport?.targets.find(item=>item.target===run.target);
         if(!clientReport||!result||clientReport.n!==associationReport.counts.total)return null;
         const propertyMetrics=propertyResult?metrics(propertyResult,reliableFormalFit(propertyResult)):null;
+        const strongResult=strongMetric(strongReport,run.target);
+        const strongMetrics=strongResult?metrics(strongResult,reliableFormalFit(strongResult)):null;
         const fill=(text:string)=>text.replace('{n}',String(clientReport.n)).replace('{k}',String(clientReport.format_retried_trials?.count??0));
         return <section className="ww-status" key={run.key}>
         <h2>{name(run.target)}</h2>
         <p>{fill(t(run.about.en,run.about.zh))}</p>
         <div className="table-wrap"><table><thead><tr><th>{t('Measure','指标')}</th>
           {propertyMetrics&&<th>{t('Property-based Description','事实性描述')}</th>}
-          <th>{t('Association-based Clue','关联性线索')}</th></tr></thead><tbody>
+          <th>{t('Association-based Clue','关联性线索')}</th>
+          {strongMetrics&&<th>{t('Strong reference agents','强参考模型')}</th>}</tr></thead><tbody>
           {metrics(result,reliableFormalFit(result)).map(([label,value],i)=><tr key={label}>
             <th scope="row">{label}</th>{propertyMetrics&&<td>{propertyMetrics[i][1]}</td>}<td>{value}</td>
+            {strongMetrics&&<td>{strongMetrics[i][1]}</td>}
           </tr>)}
         </tbody></table></div>
         {propertyResult&&propertyReport?.format_change&&<p>{t('Paired accuracy change, association minus property','同局正确率变化，关联性线索减去事实性描述')}
