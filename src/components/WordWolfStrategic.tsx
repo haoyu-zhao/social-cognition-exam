@@ -89,7 +89,7 @@ export function WordWolfStrategic(){
     </header>
     <nav className="ww-tabs" aria-label={t('Word Wolf research','Word Wolf 研究')}>
       <a href="#/wordwolf/method">{t('Method & prompts','方法与提示词')}</a>
-      <a href="#/wordwolf/results">{t('Previous results','历次预实验')}</a>
+      <a href="#/wordwolf/results?archive=1">{t('Previous results','历次预实验')}</a>
     </nav>
     {error&&<p className="error" role="alert">{error}</p>}
     {!report&&!error&&<p role="status">{t('Loading frozen results…','正在加载冻结结果…')}</p>}

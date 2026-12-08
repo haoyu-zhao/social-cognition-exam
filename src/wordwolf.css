@@ -105,3 +105,5 @@
   .site-header .main-nav{gap:.4rem;align-items:stretch}
   .site-header .main-nav a{font-size:.8rem;min-width:0;text-align:center}
 }
+.ww-research-section{scroll-margin-block-start:.75rem}
+.ww-research .ww-navigation{position:sticky;top:0;z-index:2;background:var(--bg)}

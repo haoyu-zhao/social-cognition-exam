@@ -233,30 +233,37 @@ test('shows all three reference conditions and replays the matched formal study 
   await expect(page.getByText(/48 局配对开发对局/)).toBeVisible();
 });
 
-test('switches between formal experiments within each public section and keeps archives out of the menu',async({page})=>{
+test('unifies results, dataset and method on one Research page for each experiment',async({page})=>{
   await page.goto('/');
-  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Results',exact:true}).click();
+  const main=page.getByRole('navigation',{name:'Main navigation'});
+  await expect(main.getByRole('link')).toHaveText(['Home','Play the game','Research']);
+  await main.getByRole('link',{name:'Research',exact:true}).click();
   const experiments=page.getByRole('navigation',{name:'Switch experiment'});
-  const sections=page.getByRole('navigation',{name:'Experiment pages'});
-  await expect(page.getByRole('heading',{name:'Metacognition results'})).toBeVisible();
-  await expect(page.getByLabel('Dataset version',{exact:true})).toHaveCount(0);
+  const sections=page.getByRole('navigation',{name:'On this page'});
+  await expect(page.getByRole('heading',{name:'Research',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Metacognition results',exact:true})).toBeVisible();
+  await expect(page.locator('.ww-research-section').evaluateAll(items=>items.map(item=>item.id))).resolves.toEqual([
+    'research-results','research-dataset','research-method',
+  ]);
+  await expect(page.getByRole('link',{name:'Inspect strong-reference games',exact:true})).toBeVisible();
+  await sections.getByRole('link',{name:'Dataset',exact:true}).click();
+  await expect(page).toHaveURL(/#\/research\?section=dataset$/);
+  await expect(page.locator('#research-dataset h2')).toBeInViewport();
   await experiments.getByRole('link',{name:'First-order ToM',exact:true}).click();
   await expect(page.getByRole('heading',{name:'First-order ToM leaderboard'})).toBeVisible();
-  await sections.getByRole('link',{name:'Dataset & models',exact:true}).click();
   await expect(page.getByText(/Recipients answered correctly in 381/)).toBeVisible();
-  await experiments.getByRole('link',{name:'Metacognition',exact:true}).click();
-  await expect(page.getByRole('row',{name:/Association-based Clue.*associative-formal-v1/})).toBeVisible();
-  await sections.getByRole('link',{name:'Method & prompts',exact:true}).click();
-  await expect(page.getByRole('link',{name:'Inspect both clue formats and the two decision stages'})).toBeVisible();
-  await experiments.getByRole('link',{name:'First-order ToM',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Methodology',exact:true})).toBeVisible();
-  await sections.getByRole('link',{name:'Play & evaluate',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Send',exact:true})).toBeVisible();
+  await expect(page).toHaveURL(/#\/research\?experiment=tom1&section=dataset$/);
+  await expect(page.locator('#research-dataset h2')).toBeInViewport();
+  await sections.getByRole('link',{name:'Method',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Methodology',exact:true})).toBeInViewport();
+  await expect(page.getByRole('link',{name:'Inspect prompts and replay trials',exact:true})).toBeVisible();
   await expect(page.getByText(/Pilot results|Historical MINDFOLD/)).toHaveCount(0);
-  await experiments.getByRole('link',{name:'Metacognition',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Play as D',exact:true})).toBeVisible();
+  await page.goto('/#/wordwolf/dataset');
+  await expect(page.getByRole('heading',{name:'Research',exact:true})).toBeVisible();
+  await expect(page.getByRole('row',{name:/Association-based Clue.*associative-formal-v1/})).toBeVisible();
+  await expect(page.locator('#research-dataset h2')).toBeInViewport();
   await page.getByRole('button',{name:'切换为中文'}).click();
-  await expect(page.getByRole('navigation',{name:'切换实验'}).getByRole('link',{name:'一阶心智理论'})).toBeVisible();
-  await expect(page.getByRole('navigation',{name:'实验页面'}).getByRole('link',{name:'数据与模型'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'研究',exact:true})).toBeVisible();
+  await expect(page.getByRole('navigation',{name:'研究目录'}).getByRole('link',{name:'数据',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

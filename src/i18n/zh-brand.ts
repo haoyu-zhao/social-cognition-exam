@@ -36,6 +36,7 @@ export const zhBrand:Record<string,string>={
  'The game':'游戏',
  'Home':'首页',
  'Play the game':'试玩游戏',
+ 'Research':'研究',
  'MINDFOLD home':'MINDFOLD 首页',
  'A Game of Hidden Beliefs':'隐藏信念的游戏',
  'Can machines':'机器能否',

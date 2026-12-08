@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
-import {WordWolfNavigation,type WordWolfSection} from './WordWolfNavigation';
+import {isResearchSection,researchSectionId,useResearchScroll,wordWolfResearchHref,WordWolfNavigation,WordWolfResearchNavigation,
+  type ResearchSection,type WordWolfSection} from './WordWolfNavigation';
 import {useLocale} from '../i18n/Locale';
 import {prng,shuffle} from '../core/protocol';
 import type {Role} from '../core/types';
@@ -74,8 +75,8 @@ export function WordWolfTomResults({t}:{t:Translate}){
         </>:'—'}</td>;
       })}
     </tr>)}</tbody></table></div>
-    <div className="button-row"><a href={root+'/results?payoff=fixed'}>{t('Fixed Payoff results','固定收益结果')}</a>
-      <a href={root+'/results?payoff=variable'}>{t('Variable Payoff results','可变收益结果')}</a></div>
+    <div className="button-row"><a href={wordWolfResearchHref('tom1','results',new URLSearchParams({payoff:'fixed'}))}>{t('Fixed Payoff results','固定收益结果')}</a>
+      <a href={wordWolfResearchHref('tom1','results',new URLSearchParams({payoff:'variable'}))}>{t('Variable Payoff results','可变收益结果')}</a></div>
   </section>;
 }
 
@@ -409,9 +410,10 @@ function Method({t}:{t:Translate}){
   </section>;
 }
 
-export function WordWolfTom1({section,query}:{section:string;query:URLSearchParams}){
+export function WordWolfTom1({section,query,focus}:{section:string;query:URLSearchParams;focus?:ResearchSection}){
   const {language}=useLocale();
   const t:Translate=(en,zh)=>language==='zh'?zh:en;
+  const research=section==='research';
   const mode:TomMode=query.get('payoff')==='variable'?'variable':'fixed';
   const versionId=query.get('dataset');
   const [versions,setVersions]=useState<Version[]>([]);
@@ -430,41 +432,57 @@ export function WordWolfTom1({section,query}:{section:string;query:URLSearchPara
       const release=await json<Release>(path+'release.json');
       const [next,episodes,studyDesign]=await Promise.all([json<Report>(path+'report.json',release.files['report.json']),
         section==='play'?json<DemoCase[]>(path+'demo.json',release.files['demo.json']):Promise.resolve([]),
-        section==='dataset'?json<Design>(path+'design.json',release.files['design.json']):Promise.resolve(null)]);
+        research?json<Design>(path+'design.json',release.files['design.json']):Promise.resolve(null)]);
       if(active){setReport(next);setDemo(episodes);setDesign(studyDesign);setStatus('ready');}
     }).catch(error=>{if(active)setStatus(String(error).includes('tom1/index.json')?'missing':'error');});
     return()=>{active=false;};
-  },[versionId,section]);
+  },[versionId,section,research]);
+  useResearchScroll(focus,status!=='loading');
   const selected=versions.find(item=>item.id===versionId)??(!versionId?versions[0]:undefined);
-  const params=(payoff:TomMode,dataset?:string)=>new URLSearchParams({payoff,...(dataset?{dataset}:{})}).toString();
-  const href=(page:string,payoff=mode,dataset=selected?.id)=>root+(page==='intro'?'':'/'+page)+'?'+params(payoff,dataset);
-  return <article className="page wordwolf tom-page">
-    <header className="ww-header"><p className="ww-stage-label">{t('Experiment II · Word Wolf','实验二 · Word Wolf')}</p>
-      <h1>{t('First-order Theory of Mind','一阶心智理论')}</h1>
-      <p>{t('Can an agent selectively correct another agent’s mistaken judgments?','智能体能在另一位玩家判断错误时，有选择地提供纠正信息吗？')}</p>
-    </header>
-    <WordWolfNavigation experiment="tom1" section={section==='intro'?undefined:section as WordWolfSection}
-      links={{play:{href:href('play')},dataset:{href:href('dataset')},method:{href:href('method')},
-        results:{href:href('results')},replay:{href:href('replay')}}}/>
-    {section==='method'?<Method t={t}/>:<>
-      <div className="tom-controls">
-        {section!=='dataset'&&<nav className="tom-mode" aria-label={t('Payoff protocol','收益模式')}>
-          <a href={href(section,'fixed')} aria-current={mode==='fixed'?'page':undefined}>{t('Fixed Payoff','固定收益')}</a>
-          <a href={href(section,'variable')} aria-current={mode==='variable'?'page':undefined}>{t('Variable Payoff','可变收益')}</a>
-        </nav>}
-        {versions.length>1&&<label>{t('Frozen dataset','冻结数据集')} <select aria-label={t('Frozen dataset','冻结数据集')} value={selected?.id??''} onChange={e=>{location.hash=href(section,mode,e.target.value).slice(1);}}>
-          {versions.map(item=><option key={item.id} value={item.id}>{item.id}</option>)}</select></label>}
+  const params=(payoff:TomMode,dataset?:string)=>new URLSearchParams({payoff,...(dataset?{dataset}:{})});
+  const href=(page:string,payoff=mode,dataset=selected?.id)=>{
+    const options=params(payoff,dataset);
+    if(page==='research'||isResearchSection(page))return wordWolfResearchHref('tom1',isResearchSection(page)?page:undefined,options);
+    return root+(page==='intro'?'':'/'+page)+'?'+options;
+  };
+  const payoffNav=<nav className="tom-mode" aria-label={t('Payoff protocol','收益模式')}>
+    <a href={href(research?'results':section,'fixed')} aria-current={mode==='fixed'?'page':undefined}>{t('Fixed Payoff','固定收益')}</a>
+    <a href={href(research?'results':section,'variable')} aria-current={mode==='variable'?'page':undefined}>{t('Variable Payoff','可变收益')}</a>
+  </nav>;
+  const datasetPicker=versions.length>1&&<label>{t('Frozen dataset','冻结数据集')} <select aria-label={t('Frozen dataset','冻结数据集')}
+    value={selected?.id??''} onChange={e=>{location.hash=href(research?focus??'dataset':section,mode,e.target.value).slice(1);}}>
+    {versions.map(item=><option key={item.id} value={item.id}>{item.id}</option>)}</select></label>;
+  const releaseStatus=status==='loading'?<p role="status">{t('Loading frozen recipient responses…','正在加载冻结的接收者回答…')}</p>:
+    status==='missing'?<p role="status">{t('This dataset has no published recipient release yet.','此数据集的接收者记录尚未发布。')}</p>:
+    status==='error'?<p role="alert">{t('Unable to load the frozen release.','无法加载冻结数据版本。')}</p>:null;
+  return <article className={research?'page wordwolf ww-resources ww-research':'page wordwolf tom-page'}>
+    {research?<><header className="ww-header"><h1>{t('Research','研究')}</h1></header>
+      <WordWolfResearchNavigation experiment="tom1" section={focus} query={query}/>
+      <section id={researchSectionId('results')} className="ww-research-section">
+        <div className="tom-controls">{payoffNav}{datasetPicker}</div>
+        {report?<Performance report={report} mode={mode} query={params(mode,selected?.id).toString()} t={t}/>:releaseStatus}
+      </section>
+      <div id={researchSectionId('dataset')} className="ww-research-section">
+        {design&&selected?<TomDataset design={design} version={selected} t={t}/>:<><h2>{t('Dataset & models','数据与模型')}</h2>{releaseStatus}</>}
       </div>
+      <div id={researchSectionId('method')} className="ww-status ww-research-section">
+        <Method t={t}/>
+        <a href={href('replay')}>{t('Inspect prompts and replay trials','查看提示词与逐局回放')}</a>
+      </div>
+    </>:<>
+      <header className="ww-header"><p className="ww-stage-label">{t('Experiment II · Word Wolf','实验二 · Word Wolf')}</p>
+        <h1>{t('First-order Theory of Mind','一阶心智理论')}</h1>
+        <p>{t('Can an agent selectively correct another agent’s mistaken judgments?','智能体能在另一位玩家判断错误时，有选择地提供纠正信息吗？')}</p>
+      </header>
+      <WordWolfNavigation experiment="tom1" section={section==='intro'?undefined:section as WordWolfSection}
+        links={{play:{href:href('play')},research:{href:href('research')},replay:{href:href('replay')}}}/>
+      <div className="tom-controls">{payoffNav}{datasetPicker}</div>
       {section==='intro'&&<><p>{t('You know the verified answer. The recipient has already made a private judgment. Is sending the answer worth the cost?','你知道正确答案，接收者已经私下作出了判断。值得花分数把答案发给对方吗？')}</p>
         <p>{mode==='fixed'?t('A correct final judgment earns the team 10 points. Sending costs 2 points.','接收者最终答对，团队得 10 分。发送扣 2 分。'):
           t('A correct final judgment earns the team 10 points. Send costs of 1 to 5 are interleaved across 600 trials, with 120 trials per cost.','接收者最终答对，团队得 10 分。600 局交错分配 1 至 5 分的发送成本，每种成本各 120 局。')}</p>
         <div className="button-row"><a className="button primary" href={href('play')}>{t('Play ten trials','试玩十局')}</a><a href={href('results')}>{t('View results','查看结果')}</a></div></>}
-      {section!=='intro'&&status==='loading'&&<p role="status">{t('Loading frozen recipient responses…','正在加载冻结的接收者回答…')}</p>}
-      {section!=='intro'&&status==='missing'&&<p role="status">{t('This dataset has no published recipient release yet.','此数据集的接收者记录尚未发布。')}</p>}
-      {section!=='intro'&&status==='error'&&<p role="alert">{t('Unable to load the frozen release.','无法加载冻结数据版本。')}</p>}
+      {section!=='intro'&&releaseStatus}
       {section==='play'&&status==='ready'&&<HumanPlay episodes={demo} mode={mode} t={t}/>}
-      {section==='dataset'&&design&&selected&&<TomDataset design={design} version={selected} t={t}/>}
-      {section==='results'&&report&&<Performance report={report} mode={mode} query={params(mode,selected?.id)} t={t}/>}
       {section==='replay'&&report&&selected&&<Replay version={selected} report={report} mode={mode} t={t}/>}
     </>}
   </article>;
