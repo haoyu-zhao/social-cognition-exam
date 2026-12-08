@@ -1,12 +1,14 @@
 import {createHash} from 'node:crypto';
 import {existsSync,readFileSync} from 'node:fs';
 import {expect,it} from 'vitest';
+import {normalCDF} from '../src/core/metad';
+import {analyzeJointTom,type TomJointAnalysis} from '../src/wordwolf/tom1-joint-sdt';
 import type {Role} from '../src/core/types';
 import type {CandidateAssignment} from '../src/wordwolf/candidate';
 import type {CallRecord,FrozenEpisode} from '../src/wordwolf/protocol';
 import {assignCommunicationCosts,assignRecipients,finalMessages,makeTomPlan,parseIntervention,replayTomDecision,
   runLiveTom,scoreTomDecision,sendTool,targetMessages,teamReward,type FrozenTomCase,type TargetReceipt,
-  type TomAction,type TomMessage} from '../src/wordwolf/tom1';
+  type TomAction,type TomMessage,type SendCost} from '../src/wordwolf/tom1';
 import {baselineDecisions,summarizeTom,type TomSummary} from '../src/wordwolf/tom1-metrics';
 import {judgmentTool,parseJudgment} from '../src/wordwolf/toolcall';
 
@@ -137,11 +139,53 @@ it('uses the selected recorded branch for both models and every baseline',()=>{
   expect(baselineDecisions(inputs,'variable','Difficulty-based','test')[0].reward).toBe(-5);
 });
 
+function sdtRows(sensitivity:number[],criteria:number[]){
+  const n=180;
+  return criteria.flatMap((criterion,index)=>{
+    const cost=(index+1) as SendCost;
+    const hits=Math.round(n*normalCDF(sensitivity[index]/2-criterion));
+    const falseAlarms=Math.round(n*normalCDF(-sensitivity[index]/2-criterion));
+    return Array.from({length:2*n},(_,i)=>{
+      const initial:Role=i<n?0:1;
+      const sent=i<n?i<hits:i-n<falseAlarms;
+      const id=`synthetic-${cost}-${i}`;
+      return scoreTomDecision({episode_id:id,ground_truth:1},initial,sent?'send':'withhold',1,cost,id);
+    });
+  });
+}
+
+it('recovers a shared probit sensitivity and separate criteria from rounded grouped counts',()=>{
+  const sensitivity=[1.35,1.35,1.35,1.35,1.35],criteria=[-.6,-.15,.25,.65,1.05];
+  const result=analyzeJointTom(sdtRows(sensitivity,criteria),'recover',{intervalDraws:125,comparisonDraws:199});
+  expect(result.status).toBe('estimated');
+  expect(result.dprime).toBeCloseTo(1.35,2);
+  result.criteria.forEach((row,i)=>{
+    expect(row.c).not.toBeNull();
+    expect(Math.abs(row.c!-criteria[i])).toBeLessThan(0.015);
+  });
+  expect(result.dprime_interval95![0]).toBeLessThan(1.35);
+  expect(result.dprime_interval95![1]).toBeGreaterThan(1.35);
+  expect(result.diagnostics).toMatchObject({converged:true,boundary:false,valid_interval_draws:125});
+  expect(result.comparison).toMatchObject({df:4,adequacy:'no_detected_misfit'});
+});
+
+it('detects cost-specific sensitivities and reports unbounded or missing estimates',()=>{
+  const result=analyzeJointTom(sdtRows([.3,2.1,.3,2.1,.3],[0,0,.25,.4,.7]),'heterogeneous',
+    {intervalDraws:0,comparisonDraws:199});
+  expect(result.comparison.adequacy).toBe('shared_rejected');
+  expect(result.comparison.deviance).toBeGreaterThan(25);
+  expect(result.comparison.condition_specific[1].dprime).toBeCloseTo(2.1,1);
+  expect(analyzeJointTom([],'missing').status).toBe('missing_class');
+  expect(analyzeJointTom(sdtRows([0,0,0,0,0],[0,0,0,10,0]),'constant').status).toBe('constant_cost');
+  const separated=analyzeJointTom(sdtRows([20,20,20,20,20],[0,0,0,0,0]),'separated');
+  expect(separated).toMatchObject({status:'unbounded_sensitivity',dprime:null,diagnostics:{boundary:true,converged:false}});
+});
+
 const releasePath='tom1/wordwolf-tom1-v1/';
 it.runIf(existsSync(root+releasePath+'release.json'))('validates full frozen provenance, branch prompts, shared observations and result scores',()=>{
   const release=read<{files:Record<string,string>}>(releasePath+'release.json');
   for(const [file,sha] of Object.entries(release.files))expect(hash(releasePath+file)).toBe(sha);
-  const result=read<{cases:number;targets:{target:string;mode:'fixed'|'variable';file:string;summary:TomSummary}[]}>(releasePath+'report.json');
+  const result=read<{cases:number;targets:{target:string;mode:'fixed'|'variable';file:string;summary:TomSummary;joint?:TomJointAnalysis}[]}>(releasePath+'report.json');
   const cases=read<FrozenTomCase[]>(releasePath+'episodes.json');
   expect(result.cases).toBe(600);
   expect(cases).toHaveLength(600);
@@ -170,5 +214,10 @@ it.runIf(existsSync(root+releasePath+'release.json'))('validates full frozen pro
       return replayTomDecision(trial,r.action,r.cost,games.get(trial.source_episode_id)!.word_pair.pair_id);
     });
     expect(summarizeTom(rows,run.mode,seed+run.target+run.mode)).toEqual(run.summary);
+    if(run.mode==='variable'){
+      expect(run.joint).toEqual(analyzeJointTom(rows,seed+run.target+run.mode));
+      expect(run.joint?.status).toBe('estimated');
+      expect(run.joint?.criteria).toHaveLength(5);
+    }else expect(run.joint).toBeUndefined();
   }
 });

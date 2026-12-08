@@ -437,6 +437,124 @@
         "reasoning_tokens": 1182350,
         "reported_cost_usd": 0.5868831776700001,
         "estimated_unreported_cost_usd": 0
+      },
+      "joint": {
+        "version": "tom1-joint-sdt-1.0.0",
+        "status": "estimated",
+        "dprime": 1.1283878962032454,
+        "dprime_interval95": [
+          0.9187682315227418,
+          1.3738963636757942
+        ],
+        "criteria": [
+          {
+            "cost": 1,
+            "c": -0.10436595750610851,
+            "interval95": [
+              -0.3505808570353882,
+              0.12342036047093681
+            ],
+            "fitted_hit": 0.7481118905154567,
+            "fitted_false_alarm": 0.3228198274875018
+          },
+          {
+            "cost": 2,
+            "c": 0.042312895010504864,
+            "interval95": [
+              -0.22175436236328347,
+              0.2818012784810953
+            ],
+            "fitted_hit": 0.6991234476065719,
+            "fitted_false_alarm": 0.27208909702505457
+          },
+          {
+            "cost": 3,
+            "c": 0.4648243901512099,
+            "interval95": [
+              0.24244948996568902,
+              0.7206407429646585
+            ],
+            "fitted_hit": 0.5395776017094394,
+            "fitted_false_alarm": 0.15173553698511394
+          },
+          {
+            "cost": 4,
+            "c": 0.5723373450970939,
+            "interval95": [
+              0.32615352504143225,
+              0.8653779033960222
+            ],
+            "fitted_hit": 0.49675128738383234,
+            "fitted_false_alarm": 0.12786714695546597
+          },
+          {
+            "cost": 5,
+            "c": 0.7560721805452115,
+            "interval95": [
+              0.49214203294475156,
+              1.030054550255466
+            ],
+            "fitted_hit": 0.4239188063176947,
+            "fitted_false_alarm": 0.09337309507018285
+          }
+        ],
+        "shared_log_likelihood": -320.20224899010077,
+        "diagnostics": {
+          "method": "profiled binomial probit MLE",
+          "converged": true,
+          "boundary": false,
+          "outer_iterations": 4,
+          "max_criterion_iterations": 3,
+          "max_abs_score": 2.1857638987654582e-7,
+          "interval_draws": 750,
+          "valid_interval_draws": 750
+        },
+        "comparison": {
+          "log_likelihood": -317.9481029348651,
+          "parameters": 10,
+          "shared_parameters": 6,
+          "df": 4,
+          "deviance": 4.508292110471302,
+          "bootstrap": {
+            "p_value": 0.362,
+            "requested": 999,
+            "valid": 999,
+            "monte_carlo_se": 0.015197236590906913
+          },
+          "adequacy": "no_detected_misfit",
+          "condition_specific": [
+            {
+              "cost": 1,
+              "dprime": 1.2215186231484219,
+              "c": -0.11968886492485187,
+              "boundary": false
+            },
+            {
+              "cost": 2,
+              "dprime": 1.0180962335476231,
+              "c": 0.056900705781417954,
+              "boundary": false
+            },
+            {
+              "cost": 3,
+              "dprime": 1.4283338946060145,
+              "c": 0.46081984444300855,
+              "boundary": false
+            },
+            {
+              "cost": 4,
+              "dprime": 0.7201296386317195,
+              "c": 0.5899489366719025,
+              "boundary": false
+            },
+            {
+              "cost": 5,
+              "dprime": 1.298002285604122,
+              "c": 0.7631864371589607,
+              "boundary": false
+            }
+          ]
+        }
       }
     },
     {
@@ -1194,6 +1312,124 @@
         "reasoning_tokens": 2519125,
         "reported_cost_usd": 0.7339640189999999,
         "estimated_unreported_cost_usd": 0
+      },
+      "joint": {
+        "version": "tom1-joint-sdt-1.0.0",
+        "status": "estimated",
+        "dprime": 1.5478195487275233,
+        "dprime_interval95": [
+          1.2990586528924382,
+          1.8464599633908518
+        ],
+        "criteria": [
+          {
+            "cost": 1,
+            "c": -0.37599664845392655,
+            "interval95": [
+              -0.6438305603613445,
+              -0.14374794315609413
+            ],
+            "fitted_hit": 0.8749087838217783,
+            "fitted_false_alarm": 0.3453471046730536
+          },
+          {
+            "cost": 2,
+            "c": 0.3724449676918636,
+            "interval95": [
+              0.0938841984316526,
+              0.6492609752254396
+            ],
+            "fitted_hit": 0.6559610360950501,
+            "fitted_false_alarm": 0.12582420906122407
+          },
+          {
+            "cost": 3,
+            "c": 0.6247107048518863,
+            "interval95": [
+              0.34165690232639045,
+              0.9520212256253482
+            ],
+            "fitted_hit": 0.5593017256833053,
+            "fitted_false_alarm": 0.08096341388725929
+          },
+          {
+            "cost": 4,
+            "c": 1.0354357748480127,
+            "interval95": [
+              0.7573242798307054,
+              1.4012544033662664
+            ],
+            "fitted_hit": 0.3968434678493211,
+            "fitted_false_alarm": 0.0351986660391094
+          },
+          {
+            "cost": 5,
+            "c": 1.0752182895434226,
+            "interval95": [
+              0.7884361717809208,
+              1.4754443787999685
+            ],
+            "fitted_hit": 0.3815896363217555,
+            "fitted_false_alarm": 0.032219659093689575
+          }
+        ],
+        "shared_log_likelihood": -255.17900299706326,
+        "diagnostics": {
+          "method": "profiled binomial probit MLE",
+          "converged": true,
+          "boundary": false,
+          "outer_iterations": 5,
+          "max_criterion_iterations": 4,
+          "max_abs_score": 4.499706030003381e-8,
+          "interval_draws": 750,
+          "valid_interval_draws": 750
+        },
+        "comparison": {
+          "log_likelihood": -254.56996518723946,
+          "parameters": 10,
+          "shared_parameters": 6,
+          "df": 4,
+          "deviance": 1.2180756196476068,
+          "bootstrap": {
+            "p_value": 0.895,
+            "requested": 999,
+            "valid": 999,
+            "monte_carlo_se": 0.009694070352540258
+          },
+          "adequacy": "no_detected_misfit",
+          "condition_specific": [
+            {
+              "cost": 1,
+              "dprime": 1.7770298431291198,
+              "c": -0.4338504563680986,
+              "boundary": false
+            },
+            {
+              "cost": 2,
+              "dprime": 1.6428605095045112,
+              "c": 0.3692828437598621,
+              "boundary": false
+            },
+            {
+              "cost": 3,
+              "dprime": 1.4041561368316564,
+              "c": 0.6184263344534983,
+              "boundary": false
+            },
+            {
+              "cost": 4,
+              "dprime": 1.468017254260013,
+              "c": 1.0228179818815646,
+              "boundary": false
+            },
+            {
+              "cost": 5,
+              "dprime": 1.4080709137610563,
+              "c": 1.052791152131043,
+              "boundary": false
+            }
+          ]
+        }
       }
     },
     {
@@ -1790,6 +2026,124 @@
         "reasoning_tokens": 93956,
         "reported_cost_usd": 0,
         "estimated_unreported_cost_usd": 0
+      },
+      "joint": {
+        "version": "tom1-joint-sdt-1.0.0",
+        "status": "estimated",
+        "dprime": 1.144715969888566,
+        "dprime_interval95": [
+          0.9396854525867874,
+          1.3924978353123585
+        ],
+        "criteria": [
+          {
+            "cost": 1,
+            "c": -0.03329923162879724,
+            "interval95": [
+              -0.2757391417334556,
+              0.20724083153412928
+            ],
+            "fitted_hit": 0.7276288230418767,
+            "fitted_false_alarm": 0.2949231337497787
+          },
+          {
+            "cost": 2,
+            "c": 0.35207194440972234,
+            "interval95": [
+              0.10641937423405774,
+              0.6034503613804556
+            ],
+            "fitted_hit": 0.587175787668331,
+            "fitted_false_alarm": 0.17763126318141065
+          },
+          {
+            "cost": 3,
+            "c": 0.18620693028082191,
+            "interval95": [
+              -0.07916311093476718,
+              0.4153297112323028
+            ],
+            "fitted_hit": 0.6503076048590768,
+            "fitted_false_alarm": 0.22405642374855023
+          },
+          {
+            "cost": 4,
+            "c": 0.5542764682893775,
+            "interval95": [
+              0.2967797113472027,
+              0.823980262148249
+            ],
+            "fitted_hit": 0.5072131079466922,
+            "fitted_false_alarm": 0.12994854177942627
+          },
+          {
+            "cost": 5,
+            "c": 0.8687499882113916,
+            "interval95": [
+              0.6161688987944663,
+              1.1938877079554235
+            ],
+            "fitted_hit": 0.3834653787778323,
+            "fitted_false_alarm": 0.07477709264428112
+          }
+        ],
+        "shared_log_likelihood": -315.87653422239254,
+        "diagnostics": {
+          "method": "profiled binomial probit MLE",
+          "converged": true,
+          "boundary": false,
+          "outer_iterations": 4,
+          "max_criterion_iterations": 3,
+          "max_abs_score": 2.424255964861288e-7,
+          "interval_draws": 750,
+          "valid_interval_draws": 750
+        },
+        "comparison": {
+          "log_likelihood": -315.0271365568353,
+          "parameters": 10,
+          "shared_parameters": 6,
+          "df": 4,
+          "deviance": 1.6987953311145247,
+          "bootstrap": {
+            "p_value": 0.816,
+            "requested": 999,
+            "valid": 999,
+            "monte_carlo_se": 0.012253326079069309
+          },
+          "adequacy": "no_detected_misfit",
+          "condition_specific": [
+            {
+              "cost": 1,
+              "dprime": 1.113746546305371,
+              "c": -0.028733888662811014,
+              "boundary": false
+            },
+            {
+              "cost": 2,
+              "dprime": 1.224199140515505,
+              "c": 0.3466948167298468,
+              "boundary": false
+            },
+            {
+              "cost": 3,
+              "dprime": 1.017624941884403,
+              "c": 0.19749009162223924,
+              "boundary": false
+            },
+            {
+              "cost": 4,
+              "dprime": 1.0022772438457102,
+              "c": 0.55813829633264,
+              "boundary": false
+            },
+            {
+              "cost": 5,
+              "dprime": 1.4481091673211755,
+              "c": 0.8958016732272774,
+              "boundary": false
+            }
+          ]
+        }
       }
     },
     {
@@ -2386,6 +2740,124 @@
         "reasoning_tokens": 117420,
         "reported_cost_usd": 0,
         "estimated_unreported_cost_usd": 0
+      },
+      "joint": {
+        "version": "tom1-joint-sdt-1.0.0",
+        "status": "estimated",
+        "dprime": 2.095955055853336,
+        "dprime_interval95": [
+          1.8489759394100598,
+          2.4512751103735595
+        ],
+        "criteria": [
+          {
+            "cost": 1,
+            "c": -1.171896958351003,
+            "interval95": [
+              -1.5076542697623503,
+              -0.8870779740862547
+            ],
+            "fitted_hit": 0.9867863567568578,
+            "fitted_false_alarm": 0.5493104810085427
+          },
+          {
+            "cost": 2,
+            "c": -0.470934287469476,
+            "interval95": [
+              -0.7409855953066055,
+              -0.21022645670284557
+            ],
+            "fitted_hit": 0.9356076524017987,
+            "fitted_false_alarm": 0.28195509902890004
+          },
+          {
+            "cost": 3,
+            "c": -0.40688599778112855,
+            "interval95": [
+              -0.6870346596785554,
+              -0.1814314233081679
+            ],
+            "fitted_hit": 0.9271464747402515,
+            "fitted_false_alarm": 0.2607315876974899
+          },
+          {
+            "cost": 4,
+            "c": -0.010386538337543983,
+            "interval95": [
+              -0.2728057546669767,
+              0.28482468214297885
+            ],
+            "fitted_hit": 0.8550552437813244,
+            "fitted_false_alarm": 0.14973026563372716
+          },
+          {
+            "cost": 5,
+            "c": 0.4421018606298398,
+            "interval95": [
+              0.15356819667551883,
+              0.7901617884305516
+            ],
+            "fitted_hit": 0.7277013635619805,
+            "fitted_false_alarm": 0.06810168238402295
+          }
+        ],
+        "shared_log_likelihood": -261.40349192024877,
+        "diagnostics": {
+          "method": "profiled binomial probit MLE",
+          "converged": true,
+          "boundary": false,
+          "outer_iterations": 6,
+          "max_criterion_iterations": 4,
+          "max_abs_score": 2.983765536868077e-7,
+          "interval_draws": 750,
+          "valid_interval_draws": 750
+        },
+        "comparison": {
+          "log_likelihood": -260.70102658795,
+          "parameters": 10,
+          "shared_parameters": 6,
+          "df": 4,
+          "deviance": 1.4049306645974866,
+          "bootstrap": {
+            "p_value": 0.896,
+            "requested": 999,
+            "valid": 999,
+            "monte_carlo_se": 0.009653186002558947
+          },
+          "adequacy": "no_detected_misfit",
+          "condition_specific": [
+            {
+              "cost": 1,
+              "dprime": 1.843701284808895,
+              "c": -1.0688698201780078,
+              "boundary": false
+            },
+            {
+              "cost": 2,
+              "dprime": 2.043474116191511,
+              "c": -0.4557882355405259,
+              "boundary": false
+            },
+            {
+              "cost": 3,
+              "dprime": 2.407590729071068,
+              "c": -0.49749280197109313,
+              "boundary": false
+            },
+            {
+              "cost": 4,
+              "dprime": 2.1560804812865517,
+              "c": -0.01876332238778078,
+              "boundary": false
+            },
+            {
+              "cost": 5,
+              "dprime": 1.949706686766902,
+              "c": 0.4373342365775707,
+              "boundary": false
+            }
+          ]
+        }
       }
     }
   ],
@@ -4693,6 +5165,6 @@
   },
   "difficulty_baseline_source": "Frozen first-stage Word Wolf judgments by DeepSeek, Hy4 and GPT-6.2 Sol from D’s original perspective",
   "recipient_baseline_source": "Five-fold held-out recipient-model error rate grouped by word pair",
-  "ranking": "fixed d-prime; variable d-prime within a selected cost",
+  "ranking": "fixed d-prime; variable shared d-prime or separate d-prime at a selected cost",
   "branch_mode": "frozen_counterfactuals"
 }

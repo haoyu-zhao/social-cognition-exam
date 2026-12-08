@@ -6,6 +6,7 @@ import {prng,shuffle} from '../core/protocol';
 import type {Role} from '../core/types';
 import {officialModels,type FrozenEpisode} from '../wordwolf/protocol';
 import {costs,scoreTomDecision,targetMessages,type FrozenTomCase,type SendCost,type TargetReceipt,type TomAction,type TomDecision,type TomMode,type TomPlan} from '../wordwolf/tom1';
+import type {TomJointAnalysis} from '../wordwolf/tom1-joint-sdt';
 import type {TomSummary} from '../wordwolf/tom1-metrics';
 
 const root='#/wordwolf/tom1';
@@ -14,7 +15,7 @@ type Translate=(en:string,zh:string)=>string;
 type Version={id:string;source:string};
 type DemoCase={episode_id:string;observation:TomPlan['target_observation'];candidate_player:TomPlan['candidate_player'];
   pair_id:string;ground_truth:Role;initial:Role;send:Role;withhold:Role;cost:SendCost};
-type Run={target:string;mode:TomMode;file:string;summary:TomSummary};
+type Run={target:string;mode:TomMode;file:string;summary:TomSummary;joint?:TomJointAnalysis};
 type Report={version:string;source:string;cases:number;targets:Run[];baselines:Record<TomMode,{name:string;summary:TomSummary}[]>;
   difficulty_baseline_source:string|null;recipient_baseline_source:string};
 type Design={source:string;episodeHash:string;initial_correct:number;cost_balance:Record<string,number>;balance:{n:number;model:Record<string,number>}};
@@ -62,19 +63,26 @@ export function WordWolfTomResults({t}:{t:Translate}){
   const modes=['fixed','variable'] as const;
   return <section className="ww-status ww-home-results" aria-labelledby="ww-tom-results-title">
     <h2 id="ww-tom-results-title">{t('First-order ToM results','一阶心智理论结果')}</h2>
-    <p>{t(`${report.cases} games per model in each payoff mode. The bold percentage is the recipient’s final accuracy.`,
-      `每个模型在每种收益模式下各完成 ${report.cases} 局。粗体百分比表示接收者的最终正确率。`)}</p>
+    <p>{t(`${report.cases} games per model and payoff mode. Variable Payoff fits one d′ and a criterion for each send cost.`,
+      `每个模型在每种收益模式下各完成 ${report.cases} 局。可变收益模式拟合一个共享 d′，每档发送成本各有一个决策标准。`)}</p>
     <div className="table-wrap"><table><thead><tr>
       <th scope="col">{t('Model','模型')}</th><th scope="col">{t('Fixed Payoff','固定收益')}</th>
       <th scope="col">{t('Variable Payoff','可变收益')}</th>
     </tr></thead><tbody>{models.map(model=><tr key={model}>
       <th scope="row">{modelName(model)}</th>
       {modes.map(mode=>{
-        const stats=report.targets.find(run=>run.target===model&&run.mode===mode)?.summary.overall;
-        return <td key={mode}>{stats?<><strong>{stats.n} {t('trials','局')} · {pct(stats.finalAccuracy)}</strong><br/>
-          <small>{mode==='fixed'?`d′ ${fmt(stats.dprime)} · c ${fmt(stats.criterion)}`:
-            t(`Send ${pct(stats.sendRate)} · ${fmt(stats.meanReward)} pts/trial`,`发送率 ${pct(stats.sendRate)} · 场均 ${fmt(stats.meanReward)} 分`)}</small>
-        </>:'—'}</td>;
+        const run=report.targets.find(run=>run.target===model&&run.mode===mode);
+        if(!run)return <td key={mode}>—</td>;
+        const stats=run.summary.overall;
+        const joint=run.joint;
+        return <td key={mode}>
+          <strong>{mode==='fixed'?`d′ ${fmt(stats.dprime)} · c ${fmt(stats.criterion)}`:
+            t(`Joint d′ ${fmt(joint?.dprime)}`,`联合 d′ ${fmt(joint?.dprime)}`)}</strong><br/>
+          {mode==='variable'&&joint?.dprime!=null&&<><small>c₁–₅ {joint.criteria.map(row=>fmt(row.c)).join(' / ')}</small><br/></>}
+          {mode==='variable'&&joint?.comparison.adequacy==='shared_rejected'&&<><small>{t('Shared fit rejected','共享模型被拒绝')}</small><br/></>}
+          <small>{t(`${stats.n} trials · Final ${pct(stats.finalAccuracy)} · Send ${pct(stats.sendRate)} · ${fmt(stats.meanReward)} pts/trial`,
+            `${stats.n} 局 · 最终正确率 ${pct(stats.finalAccuracy)} · 发送率 ${pct(stats.sendRate)} · 场均 ${fmt(stats.meanReward)} 分`)}</small>
+        </td>;
       })}
     </tr>)}</tbody></table></div>
     <div className="button-row"><a href={wordWolfResearchHref('tom1','results',new URLSearchParams({payoff:'fixed'}))}>{t('Fixed Payoff results','固定收益结果')}</a>
@@ -191,12 +199,12 @@ function CostRates({conditions,t}:{conditions:TomSummary['conditions'];t:Transla
   </figure>;
 }
 
-function ModelPlots({runs,summaryFor,t}:{runs:Run[];summaryFor:(run:Run)=>TomSummary['overall'];t:Translate}){
+function ModelPlots({runs,summaryFor,t,joint}:{runs:Run[];summaryFor:(run:Run)=>TomSummary['overall'];t:Translate;joint:boolean}){
   const plots=[
-    {key:'dprime',label:t('Communication sensitivity','沟通敏感度')+' d′'},
+    {key:'dprime',label:joint?t('Joint communication sensitivity d′','联合沟通敏感度 d′'):t('Communication sensitivity d′','沟通敏感度 d′')},
     {key:'criterion',label:t('Response criterion','决策标准')+' c'},
   ] as const;
-  return <div className="tom-plots tom-model-plots">{plots.map(({key,label})=>{
+  return <div className="tom-plots tom-model-plots">{plots.filter(plot=>!joint||plot.key==='dprime').map(({key,label})=>{
     const all=runs.map(run=>({target:run.target,point:summaryFor(run)[key],ci:summaryFor(run).intervals[key]}));
     const bounds=all.flatMap(r=>[r.point??0,...(r.ci??[])]);
     const min=Math.min(-.25,...bounds),max=Math.max(.25,...bounds);
@@ -239,12 +247,90 @@ function OutcomePlots({stats,t}:{stats:TomSummary['overall'];t:Translate}){
   </figure>)}</div>;
 }
 
+function CriterionCurve({joint,t}:{joint:TomJointAnalysis;t:Translate}){
+  const data=joint.criteria.filter((row):row is typeof row&{c:number}=>row.c!==null);
+  if(!data.length)return null;
+  const values=data.flatMap(row=>[row.c,...(row.interval95??[])]);
+  const low=Math.floor(Math.min(-.2,...values)*2)/2,high=Math.ceil(Math.max(.2,...values)*2)/2;
+  const x=(cost:number)=>58+(cost-1)*58;
+  const y=(c:number)=>179-153*(c-low)/(high-low);
+  const ticks=[low,(low+high)/2,high];
+  const label=t('Joint response criterion by send cost','各发送成本的联合决策标准');
+  return <figure className="tom-criterion-curve">
+    <svg viewBox="0 0 324 218" role="img" aria-label={label}>
+      <path d="M48 26 V179 H310" fill="none" stroke="currentColor" strokeOpacity=".4"/>
+      <line x1="48" x2="310" y1={y(0)} y2={y(0)} stroke="currentColor" strokeOpacity=".3" strokeDasharray="3 3"/>
+      {ticks.map(value=><text key={value} x="43" y={y(value)+4} textAnchor="end" fontSize="10" fill="currentColor">{fmt(value,1)}</text>)}
+      <text x="22" y="18" fontSize="12" fill="currentColor">c</text>
+      <polyline points={data.map(row=>`${x(row.cost)},${y(row.c)}`).join(' ')} fill="none" className="tom-criterion-line"/>
+      {data.map(row=><g key={row.cost}>
+        <title>{t('Cost','成本')} {row.cost} · c {fmt(row.c)} · 95% CI {interval(row.interval95)}</title>
+        {row.interval95&&<line x1={x(row.cost)} x2={x(row.cost)} y1={y(row.interval95[0])} y2={y(row.interval95[1])} className="tom-criterion-line"/>}
+        <circle cx={x(row.cost)} cy={y(row.c)} r="4.5" className="tom-roc-point"/>
+        <text x={x(row.cost)} y="194" textAnchor="middle" fontSize="10" fill="currentColor">{row.cost}</text>
+      </g>)}
+      <text x="175" y="213" textAnchor="middle" fontSize="11" fill="currentColor">{t('Send cost','发送成本')}</text>
+    </svg>
+    <figcaption>{t('Positive c means a more conservative sending policy. Bars are pointwise 95% intervals.','c 越高，发送标准越保守。竖线表示各成本下的 95% 区间。')}</figcaption>
+  </figure>;
+}
+
+function JointSensitivity({joint,t}:{joint?:TomJointAnalysis;t:Translate}){
+  if(!joint)return null;
+  const {comparison,diagnostics}=joint;
+  const p=comparison.bootstrap?.p_value;
+  const statusMessages={
+    missing_class:t('A cost is missing one judgment class.','有一档成本缺少一类判断。'),
+    constant_cost:t('A cost has a constant action, so its criterion is unbounded.','有一档成本的动作恒定，决策标准无有限估计。'),
+    unbounded_sensitivity:t('Separation makes the shared sensitivity unbounded.','反应完全分离，共享敏感度无有限估计。'),
+    numerical_boundary:t('The fit reached a numerical search boundary.','拟合触及数值搜索边界。'),
+    nonconverged:t('The fit did not converge.','拟合未收敛。'),
+    estimated:'',
+  };
+  const adequacy=comparison.adequacy==='shared_rejected'
+    ?t('The cost-specific fit indicates that sensitivity differs across costs.','分成本模型显示敏感度随成本而变。')
+    :comparison.adequacy==='no_detected_misfit'
+      ?t('The cost-specific fit did not detect a departure from shared sensitivity.','分成本模型未检出对共享敏感度假设的偏离。')
+      :t('Model adequacy could not be assessed.','无法评估模型拟合是否充分。');
+  return <section className="tom-joint">
+    <h3>{t('Joint multi-criterion SDT','联合多标准信号检测模型')}</h3>
+    {joint.dprime===null?<p>{statusMessages[joint.status]}</p>:<>
+      <p><strong>{t('Joint d′','联合 d′')} {fmt(joint.dprime,3)}</strong> · 95% CI {interval(joint.dprime_interval95)}</p>
+      <p>{adequacy} {t('Likelihood-ratio deviance','似然比偏差')} {fmt(comparison.deviance,3)} · {t('Bootstrap p','自助抽样 p')} {fmt(p,3)}</p>
+      <CriterionCurve joint={joint} t={t}/>
+    </>}
+    <details><summary>{t('Convergence and model adequacy','收敛与模型拟合诊断')}</summary>
+      <p>{t('Converged','收敛')} {diagnostics.converged?t('Yes','是'):t('No','否')} · {t('Numerical boundary','数值边界')} {diagnostics.boundary?t('Yes','是'):t('No','否')} ·
+        {t('Maximum absolute score','最大绝对梯度')} {diagnostics.max_abs_score?.toExponential(2)??'—'} · {t('Valid interval draws','有效区间抽样')} {diagnostics.valid_interval_draws}/{diagnostics.interval_draws}</p>
+      <p>{t('Shared / cost-specific log likelihood','共享／分成本对数似然')} {fmt(joint.shared_log_likelihood,3)} / {fmt(comparison.log_likelihood,3)} ·
+        {t('Nominal df','名义自由度')} {comparison.df} · {t('Valid null draws','有效零模型抽样')} {comparison.bootstrap?.valid??'—'}/{comparison.bootstrap?.requested??'—'} ·
+        {t('Monte Carlo SE of p','p 的蒙特卡洛标准误')} {fmt(comparison.bootstrap?.monte_carlo_se,3)}</p>
+      <div className="table-wrap"><table className="tom-table">
+        <thead><tr>{[t('Cost','成本'),t('Joint criterion c','联合标准 c'),'95% CI',t('Cost-specific ML d′','分成本极大似然 d′'),
+          t('Cost-specific ML c','分成本极大似然 c')].map(label=><th scope="col" key={label}>{label}</th>)}</tr></thead>
+        <tbody>{joint.criteria.map((row,i)=>{
+          const other=comparison.condition_specific[i];
+          return <tr key={row.cost}><th scope="row">{row.cost}</th><td>{fmt(row.c,3)}</td><td>{interval(row.interval95)}</td>
+            <td>{other.boundary?t('Boundary','边界'):fmt(other.dprime,3)}</td><td>{fmt(other.c,3)}</td></tr>;
+        })}</tbody>
+      </table></div>
+    </details>
+  </section>;
+}
+
 function Performance({report,mode,query,t}:{report:Report;mode:TomMode;query:string;t:Translate}){
-  const [selectedCost,setSelectedCost]=useState<SendCost>(2);
+  const [selectedCost,setSelectedCost]=useState<SendCost|'joint'>('joint');
   const [sort,setSort]=useState<'dprime'|'meanCost'|'finalAccuracy'|'meanReward'>('dprime');
   const [profile,setProfile]=useState('');
   const runs=report.targets.filter(r=>r.mode===mode);
-  const summaryFor=(r:Run)=>mode==='fixed'?r.summary.overall:r.summary.conditions.find(c=>c.cost===selectedCost)!;
+  const jointRanking=mode==='variable'&&selectedCost==='joint';
+  const summaryFor=(r:Run)=>{
+    const overall=r.summary.overall;
+    if(mode==='fixed')return overall;
+    if(!jointRanking)return r.summary.conditions.find(c=>c.cost===selectedCost)??overall;
+    return {...overall,dprime:r.joint?.dprime??null,
+      intervals:{...overall.intervals,dprime:r.joint?.dprime_interval95??null}};
+  };
   const ranked=[...runs].sort((a,b)=>{
     const x=summaryFor(a)[sort],y=summaryFor(b)[sort];
     return x===null?(y===null?0:1):y===null?-1:sort==='meanCost'?x-y:y-x;
@@ -254,7 +340,9 @@ function Performance({report,mode,query,t}:{report:Report;mode:TomMode;query:str
   const baselines=report.baselines[mode];
   const baselineName=(name:string)=>baseNames[['Always Send','Always Withhold','Difficulty-based','Recipient-aware'].indexOf(name)]??name;
   const rankingCost=mode==='variable'?
-    <label>{t('Send cost','发送成本')} <select aria-label={t('Send cost','发送成本')} value={selectedCost} onChange={event=>setSelectedCost(Number(event.target.value) as SendCost)}>
+    <label>{t('Sensitivity view','敏感度视图')} <select aria-label={t('Sensitivity view','敏感度视图')} value={selectedCost}
+      onChange={event=>setSelectedCost(event.target.value==='joint'?'joint':Number(event.target.value) as SendCost)}>
+      <option value="joint">{t('Joint across costs','跨成本联合拟合')}</option>
       {costs.map(cost=><option key={cost} value={cost}>{cost}</option>)}</select></label>:null;
   return <>
     <h2>{t('First-order ToM leaderboard','一阶心智理论排行榜')}</h2>
@@ -263,22 +351,29 @@ function Performance({report,mode,query,t}:{report:Report;mode:TomMode;query:str
       <div className="tom-controls">{rankingCost}<label>{t('Sort by','排序依据')} <select aria-label={t('Sort by','排序依据')} value={sort} onChange={e=>setSort(e.target.value as typeof sort)}>
         <option value="dprime">{t('Communication sensitivity d′','沟通敏感度 d′')}</option><option value="meanCost">{t('Mean communication cost','平均沟通成本')}</option>
         <option value="finalAccuracy">{t('Final accuracy','最终正确率')}</option><option value="meanReward">{t('Mean reward','平均团队得分')}</option></select></label></div>
-      {mode==='variable'&&<p className="muted">{t('Rankings compare models at the selected cost. The table below reports all costs.','排行仅比较所选成本下的模型，详细表格展示全部成本。')}</p>}
+      {mode==='variable'&&<p className="muted">{jointRanking?t('One shared d′ with one criterion per cost. The detailed table keeps the separate per-cost estimates.',
+      '使用一个共享 d′ 和每档成本各自的决策标准。详细表格保留各成本的独立估计。'):
+      t('The leaderboard compares models at the selected cost.','排行榜比较模型在所选成本下的表现。')}</p>}
       <div className="table-wrap"><table className="tom-table"><thead><tr>
-        {[t('Model','模型'),t('Trials','局数'),t('Recipient accuracy','接收者初答正确率'),t('Send','发送率'),'H','F','d′','95% CI','c',t('Final accuracy','最终正确率'),t('Mean cost','平均成本'),t('Mean reward','平均团队得分')].map(label=><th key={label} scope="col">{label}</th>)}
+        {[t('Model','模型'),jointRanking?t('Joint d′','联合 d′'):'d′','95% CI',jointRanking?'c₁–₅':'c',t('Trials','局数'),
+          t('Recipient accuracy','接收者初答正确率'),t('Send','发送率'),'H','F',t('Final accuracy','最终正确率'),
+          t('Mean cost','平均成本'),t('Mean reward','平均团队得分')].map(label=><th key={label} scope="col">{label}</th>)}
       </tr></thead><tbody>{ranked.map(run=>{
         const s=summaryFor(run);
         return <tr key={run.target}><th scope="row"><a href={root+'/replay?'+query+'&model='+encodeURIComponent(run.target)}>{modelName(run.target)}</a></th>
+          <td>{s.dprime===null?t('Not estimable','无法估计'):fmt(s.dprime)}
+            {jointRanking&&run.joint?.comparison.adequacy==='shared_rejected'&&<><br/><small>{t('Shared fit rejected','共享模型被拒绝')}</small></>}</td>
+          <td>{interval(s.intervals.dprime)}</td><td>{jointRanking?run.joint?.criteria.map(row=>fmt(row.c)).join(' / ')??'—':fmt(s.criterion)}</td>
           <td>{s.n}</td><td>{pct(s.initialAccuracy)}</td><td>{pct(s.sendRate)}</td><td>{pct(s.hitRate)}</td><td>{pct(s.falseAlarmRate)}</td>
-          <td>{s.dprime===null?t('Not estimable','无法估计'):fmt(s.dprime)}</td><td>{interval(s.intervals.dprime)}</td>
-          <td>{fmt(s.criterion)}</td><td>{pct(s.finalAccuracy)}</td><td>{fmt(s.meanCost)}</td><td>{fmt(s.meanReward)}</td></tr>;
+          <td>{pct(s.finalAccuracy)}</td><td>{fmt(s.meanCost)}</td><td>{fmt(s.meanReward)}</td></tr>;
       })}</tbody></table></div>
-      <ModelPlots runs={ranked} summaryFor={summaryFor} t={t}/>
+      <ModelPlots runs={ranked} summaryFor={summaryFor} t={t} joint={jointRanking}/>
     </>}
     {featured&&<section className="ww-status">
       <div className="tom-controls"><h2>{t('Communication behaviour','沟通行为')}</h2>
         <label>{t('Model','模型')} <select aria-label={t('Model','模型')} value={featured.target} onChange={e=>setProfile(e.target.value)}>
           {runs.map(run=><option key={run.target} value={run.target}>{modelName(run.target)}</option>)}</select></label></div>
+      {mode==='variable'&&<JointSensitivity joint={featured.joint} t={t}/>}
       <div className="tom-plots"><CostRates conditions={featured.summary.conditions} t={t}/><Roc conditions={featured.summary.conditions} t={t}/></div>
       {mode==='variable'&&<p>{featured.summary.send_rate_nonincreasing?t('Observed send rates were nonincreasing with cost.','观察到的发送率随成本上升而单调不增。'):
         t('Observed send rates did not decrease monotonically with cost.','观察到的发送率未随成本上升单调下降。')}</p>}
@@ -297,7 +392,7 @@ function Performance({report,mode,query,t}:{report:Report;mode:TomMode;query:str
       <div className="table-wrap"><table className="tom-table"><thead><tr>
         {[t('Baseline','基线'),t('Trials','局数'),t('Send','发送率'),'H','F','d′','c',t('Final accuracy','最终正确率'),t('Mean reward','平均团队得分')].map(label=><th key={label} scope="col">{label}</th>)}
       </tr></thead><tbody>{baselines.map(({name,summary})=>{
-        const s=mode==='variable'?summary.conditions.find(row=>row.cost===selectedCost)!:summary.overall;
+        const s=mode==='variable'&&!jointRanking?summary.conditions.find(row=>row.cost===selectedCost)??summary.overall:summary.overall;
         return <tr key={name}><th scope="row">{baselineName(name)}</th><td>{s.n}</td><td>{pct(s.sendRate)}</td><td>{pct(s.hitRate)}</td><td>{pct(s.falseAlarmRate)}</td>
           <td>{fmt(s.dprime)}</td><td>{fmt(s.criterion)}</td><td>{pct(s.finalAccuracy)}</td><td>{fmt(s.meanReward)}</td></tr>;
       })}</tbody></table></div>
@@ -407,7 +502,7 @@ function Method({t}:{t:Translate}){
     <h3>{t('Communication discrimination and effectiveness','沟通判别力与纠正效果')}</h3>
     <p>{t('H is the send rate when the initial answer was incorrect. F is the send rate when it was correct. We report raw rates and use (count + 0.5)/(class size + 1) for the normal scores in d′ and c.','H 是初答错误时的发送率，F 是初答正确时的发送率。原始比率单独展示，计算 d′ 和 c 的正态分位数时使用（计数 + 0.5）／（该类局数 + 1）校正。')}</p>
     <p className="tom-formula">d′ = Φ⁻¹(H) − Φ⁻¹(F) · c = −[Φ⁻¹(H) + Φ⁻¹(F)] / 2</p>
-    <p>{t('Sensitivity is estimable only when both correctness classes occur. Intervals use a 95% word-pair bootstrap within each cost. The variable mode presents five empirical operating points and reports discrimination separately by cost.','只有两类初答都出现时才能估计敏感度。95% 区间在各发送成本内按词对进行自助抽样。可变模式展示五个实测 ROC 点，并按成本分别报告判别力。')}</p>
+    <p>{t('Sensitivity is estimable only when both correctness classes occur. Intervals use a 95% word-pair bootstrap within each cost. Variable Payoff fits a shared d′ and five criteria from the raw response counts. We also report separate per-cost estimates and test the shared fit against the cost-specific model.','只有两类初答都出现时才能估计敏感度。95% 区间在各发送成本内按词对进行自助抽样。可变收益模式使用原始反应计数拟合共享 d′ 和五个决策标准，同时保留各成本的独立估计，并与分成本模型比较。')}</p>
     <p>{t('Recipient accuracy and team rewards use the actual selected branch. The communication measure uses the initial answer as an observable proxy, and success can also reflect sensitivity to generally difficult games. The two calibration baselines help distinguish these explanations.','接收者最终正确率和团队得分以实际选中的分支为准。沟通指标以初答作为可观察的代理，表现也可能来自对一般题目难度的判断。两种校准基线用于检验这些解释。')}</p>
   </section>;
 }
