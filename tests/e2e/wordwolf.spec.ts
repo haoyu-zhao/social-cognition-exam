@@ -162,6 +162,7 @@ test('opens both communication protocols from home and replays the matched forma
   await expect(page.getByRole('heading',{name:'Property-based Description',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Association-based Clue',exact:true})).toBeVisible();
   await expect(page.getByText('600 matched formal games with two clue formats.',{exact:true})).toBeVisible();
+  await expect(page.getByRole('row',{name:/GPT-6\.2 Sol Codex · high/})).toContainText('/600');
   await page.getByRole('link',{name:'Play associative Word Wolf',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByText('1 / 10',{exact:true})).toBeVisible();
@@ -190,6 +191,14 @@ test('opens both communication protocols from home and replays the matched forma
   await expect(page.locator('.ww-prompt:visible')).toContainText('providing clues about their private words');
   await page.getByRole('link',{name:'Paired formal results',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Paired clue examples',exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'Replay the Codex trials',exact:true}).click();
+  await expect(page.getByLabel('Target model',{exact:true})).toHaveValue('2');
+  await expect(page.getByLabel('Communication protocol',{exact:true})).toHaveValue('associative');
+  await page.getByText('Exact prompt inspector',{exact:true}).click();
+  await expect(page.locator('.ww-prompt:visible')).toContainText('"reasoning_effort": "high"');
+  await page.getByRole('button',{name:'Continue to payoff',exact:true}).click();
+  await expect(page.getByText('Recorded action',{exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'Paired formal results',exact:true}).click();
   await page.getByRole('button',{name:'切换为中文'}).click();
   await expect(page.getByRole('heading',{name:'同局线索对照',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

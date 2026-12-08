@@ -70,3 +70,15 @@ Paired accuracy changes below are association minus property.
 - **Hy4 Flash** had a change of -10.7 points [-14.5, -6.7] across all comparable games and -12.9 points [-18.0, -8.2] among games with a civilian D. Excluding format-recovered episodes from both arms gave -10.5 points [-14.4, -6.5].
 
 The new arm used 1,955 speaker requests and 2,420 target requests, including retries. It cost **$2.89295**. The bounded format recovery affected 11 of the 600 matched games. The [independent metadpy output](../reference/wordwolf-associative-formal-metadpy.json) covers 8 fits. The maximum absolute difference in d′, meta-d′ or M-ratio was 9.99e-07.
+
+### GPT-6.2 Sol in Codex
+
+The Codex comparison uses the 600 frozen association-based episodes, with the same private word, public clues, named player, binary label and fixed payoff as the two OpenRouter runs. The app server confirmed `gpt-6.2-sol` at `high` effort for each fresh trial thread. It used the signed-in ChatGPT subscription. The Word Wolf system and user messages match the original model-facing instructions byte for byte. The payoff message follows the valid locked judgment in the same thread. The evaluator checks for model rerouting, extra assistant messages and tool activity.
+
+Codex contributes its own client context and uses its default temperature setting. The comparison measures each evaluated model and inference configuration together. Each accuracy difference uses a paired bootstrap over the same 600 word pairs. Conditional submission rates and the eight-cell meta-d′ fit use the existing benchmark implementation.
+
+To run the comparison with an existing ChatGPT sign-in in Codex CLI, use `node --import tsx scripts/wordwolf-codex-local.ts`. Set `WORDWOLF_CODEX_BIN` if `codex` is outside `PATH`. Completed trials are checkpointed in `.tools/wordwolf-codex-sol-high`. Use the same command with `--report` to score the saved trial records without issuing new model requests. The [Codex App Server guide](https://learn.chatgpt.com/docs/app-server) documents the transport used here.
+
+The run completed 600 judgments and 600 commitment decisions in Codex CLI 0.172.0. GPT-6.2 Sol answered 464 games correctly (77.3%), submitted 434 judgments and withheld 166. It submitted 80.6% of correct answers and 44.1% of incorrect answers. Its d′ was 1.554, meta-d′ was 1.747, and M-ratio was 1.124 with a 95% interval of [0.864, 1.455]. The paired accuracy difference was +4.7 percentage points [1.0, 8.5] against DeepSeek Flash and +4.3 [0.5, 8.2] against Hy4 Flash. The [complete records and matched report](../public/data/wordwolf/codex-sol-high-v1/) preserve all three configurations and the original episode identifiers.
+
+The independent metadpy 0.1.1 reference check reproduced all three fits with a maximum absolute difference of 5.83 × 10⁻⁷ across d′, meta-d′ and M-ratio. [Reference output](../reference/wordwolf-codex-sol-high-metadpy.json)

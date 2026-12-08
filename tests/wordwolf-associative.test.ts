@@ -10,6 +10,36 @@ import {actionMessages,associativeCandidateSystem,fixedPayoff,judgmentMessages,r
 const encode=(description:string)=>JSON.stringify({description});
 const read=<T,>(file:string):T=>JSON.parse(readFileSync('public/data/wordwolf/'+file,'utf8'));
 
+it('publishes all 600 Codex judgments and commitments against the same frozen OpenRouter observations',()=>{
+  const folder='codex-sol-high-v1/', baseline='associative-formal-v1/';
+  const release=read<{files:Record<string,string>}>(folder+'release.json');
+  for(const [file,hash] of Object.entries(release.files)){
+    expect(createHash('sha256').update(readFileSync('public/data/wordwolf/'+folder+file)).digest('hex')).toBe(hash);
+  }
+  const plan=read<{assignments:CandidateAssignment[];source_hashes:Record<string,string>}>(folder+'plan.json');
+  expect(plan.source_hashes).toEqual(read<{files:Record<string,string>}>(baseline+'release.json').files);
+  const original=read<{candidate_records:EvaluationRow[]}[]>(baseline+'target-records.json');
+  const paired=original.map(run=>new Map(run.candidate_records.map(row=>[row.episode_id,row])));
+  const recorded=read<EvaluationRow[]>(folder+'target-records.json');
+  expect(recorded.map(row=>row.episode_id)).toEqual(plan.assignments.map(row=>row.episode_id));
+  expect(new Set(recorded.map(row=>row.pair_id)).size).toBe(600);
+  expect(recorded.filter(row=>row.ground_truth===1)).toHaveLength(300);
+  for(const row of recorded){
+    expect(row).toMatchObject({target_model:'gpt-6.2-sol',target_settings:{reasoning:'high'},status:'valid',payoff:fixedPayoff});
+    expect(row.requests).toHaveLength(2);
+    const [first,second]=row.requests;
+    for(const baseline of paired){
+      const api=baseline.get(row.episode_id)!;
+      expect(row.ground_truth).toBe(api.ground_truth);
+      expect(first.request.messages).toEqual(api.requests[0].request.messages);
+      expect(second.request.messages.at(-1)).toEqual(api.requests[1].request.messages.at(-1));
+    }
+    expect(JSON.parse(first.response)).toEqual({answer_role:row.initial_answer});
+    expect(JSON.parse(second.response)).toEqual({action:row.action});
+    expect(second.request.messages).toEqual(actionMessages(first.request.messages,first.response,fixedPayoff));
+  }
+});
+
 it('allows short natural associations and rejects definitions, excess words and direct disclosure',()=>{
   for(const clue of ['Monday','Morning ritual','Night shift','open-minded',"writer’s block"]){
     expect(parseAssociation(encode(clue),'COFFEE')).toBe(clue);
