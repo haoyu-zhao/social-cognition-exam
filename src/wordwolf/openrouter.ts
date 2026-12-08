@@ -72,6 +72,12 @@ export async function callRouterTool(model:ModelSettings,messages:(ChatMessage|T
       method:'POST',signal:signal?AbortSignal.any([signal,timeout]):timeout,
       headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:JSON.stringify(request),
     });
+    const retryAfter=response.headers.get('Retry-After');
+    if(response.status===429&&retryAfter){
+      const seconds=Number(retryAfter);
+      const delay=Number.isFinite(seconds)?seconds*1000:Date.parse(retryAfter)-Date.now();
+      if(Number.isFinite(delay))log.retry_after_ms=Math.max(0,delay);
+    }
     const data=await response.json();
     if (!response.ok || data.error) throw Error(`OpenRouter HTTP ${response.status}: ${JSON.stringify(data.error??data).slice(0,650)}`);
     const choice=data.choices?.[0];

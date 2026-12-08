@@ -62,6 +62,7 @@ export type CallRecord = {
   usage: {prompt_tokens?:number; completion_tokens?:number; reasoning_tokens?:number; cost?:number};
   latency_ms: number;
   estimated_cost_usd: number | null;
+  retry_after_ms?: number;
   error?: string;
 };
 export type ReferenceTurn = {player: ReferencePosition; observation: ReturnType<typeof referenceObservation>; attempts: CallRecord[]};
