@@ -54,9 +54,10 @@ type ClientReport={n:number;positive:number;negative:number;
   format_change?:Omit<PairedChange,'n'>};
 type JudgmentBaselineMetric={n:number;correct:number;accuracy:number;dprime:number};
 type JudgmentBaselineReport={task:'identity_judgment_only';metrics:Record<'descriptive'|'associative',JudgmentBaselineMetric>};
-const judgmentBaselines=[{
-  folder:'text-similarity-v1/',name:{en:'Text similarity',zh:'文字相似度'},model:'MiniLM',
-}];
+const judgmentBaselines=[
+  {folder:'text-similarity-v1/',name:{en:'Text similarity',zh:'文字相似度'},model:'MiniLM'},
+  {folder:'llm-semantic-matching-v1/',name:{en:'LLM semantic matching',zh:'LLM 语义匹配'},model:'GPT-6.2 Sol · high'},
+];
 const percent=(x:number|null|undefined)=>x==null?'—':`${(x*100).toFixed(1)}%`;
 const percentagePoints=(x:number|null|undefined)=>x==null?'—':(x*100).toFixed(1);
 const number=(x:number|null|undefined)=>x==null?'—':x.toFixed(3);

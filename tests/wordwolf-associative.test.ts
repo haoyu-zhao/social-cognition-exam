@@ -36,6 +36,49 @@ it('scores the text-similarity baseline on the same complete 600 assignments in 
   }
 });
 
+it('scores isolated semantic ratings with the prespecified rule on both 600-game formats',()=>{
+  const folder='llm-semantic-matching-v1/';
+  const release=read<{files:Record<string,string>}>(folder+'release.json');
+  for(const [file,hash] of Object.entries(release.files)){
+    expect(createHash('sha256').update(readFileSync('public/data/wordwolf/'+folder+file)).digest('hex')).toBe(hash);
+  }
+  type Arm='descriptive'|'associative';
+  type Prediction={episode_id:string;candidate_player:string;ground_truth:number;initial_answer:number;ratings:number[]};
+  type Vote={key:string;term:string;clue:string;score:number;attempts:{response?:string}[]};
+  const report=read<{model:string;effort:string;unique_ratings:number;rule:object;source_versions:Record<Arm,string>;
+    metrics:Record<Arm,{n:number;correct:number;accuracy:number}>}>(folder+'report.json');
+  expect(report).toMatchObject({model:'gpt-6.2-sol',effort:'high',unique_ratings:3580,
+    rule:{maximum_candidate_score:2,minimum_score_for_each_other_clue:3}});
+  const fingerprint=(term:string,clue:string)=>createHash('sha256').update(JSON.stringify([term,clue])).digest('hex');
+  const votes=read<Vote[]>(folder+'ratings.json');
+  const keyed=new Map(votes.map(vote=>[fingerprint(vote.term,vote.clue),vote.score]));
+  expect(votes).toHaveLength(3580);
+  expect(keyed.size).toBe(3580);
+  for(const vote of votes){
+    expect(vote.key).toBe(fingerprint(vote.term,vote.clue));
+    expect(Number.isInteger(vote.score)&&vote.score>=0&&vote.score<=4).toBe(true);
+    expect(JSON.parse(vote.attempts.at(-1)!.response!)).toEqual({score:vote.score});
+  }
+  const predictions=read<Record<Arm,Prediction[]>>(folder+'predictions.json');
+  for(const arm of ['descriptive','associative'] as const){
+    const source=report.source_versions[arm]+'/';
+    const {assignments}=read<{assignments:CandidateAssignment[]}>(source+'manifest.json');
+    const episodes=new Map(read<FrozenEpisode[]>(source+'episodes.json').map(e=>[e.episode_id,e.target_observation]));
+    const rows=predictions[arm];
+    expect(rows).toHaveLength(600);
+    for(const [i,row] of rows.entries()){
+      const a=assignments[i];
+      expect(row).toMatchObject({episode_id:a.episode_id,candidate_player:a.candidate_player,ground_truth:a.ground_truth});
+      const stimulus=episodes.get(row.episode_id)!;
+      expect(row.ratings).toEqual(stimulus.descriptions.map(clue=>keyed.get(fingerprint(stimulus.private_word,clue.description))));
+      const candidate=referencePositions.indexOf(a.candidate_player);
+      expect(row.initial_answer).toBe(Number(row.ratings[candidate]<=2&&row.ratings.every((v,j)=>j===candidate||v>=3)));
+    }
+    const correct=rows.filter(row=>row.initial_answer===row.ground_truth).length;
+    expect(report.metrics[arm]).toMatchObject({n:600,correct,accuracy:correct/600});
+  }
+});
+
 it.each([
   ['Codex association','codex-sol-high-v1/','gpt-6.2-sol','associative-formal-v1/'],
   ['Codex property','codex-sol-high-property-v1/','gpt-6.2-sol','candidate-balanced-v1/'],
