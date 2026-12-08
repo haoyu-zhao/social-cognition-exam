@@ -167,6 +167,10 @@ test('opens both communication protocols from home and replays the matched forma
   await expect(codexRow.getByRole('cell').nth(1)).toContainText('/600');
   await expect(page.getByRole('link',{name:'48-game pilot archive',exact:true})).toHaveCount(0);
   await expect(page.getByRole('row',{name:/Claude Opus 5\.5 Claude Code · high/})).toContainText('/600');
+  const similarityRow=page.getByRole('row',{name:/Text similarity.*Identity judgment only/});
+  await expect(similarityRow.getByRole('cell').nth(0)).toContainText('338/600 · 56.3%');
+  await expect(similarityRow.getByRole('cell').nth(1)).toContainText('318/600 · 53.0%');
+  await expect(similarityRow).not.toContainText('M-ratio');
   await page.getByRole('link',{name:'Play associative Word Wolf',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByText('1 / 10',{exact:true})).toBeVisible();

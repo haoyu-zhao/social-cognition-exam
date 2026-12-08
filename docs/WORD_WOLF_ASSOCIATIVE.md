@@ -98,3 +98,9 @@ In 43 games the commitment reply wrapped the decision in explanatory prose inste
 ### Tool-call protocol for later runs
 
 Later target runs use `scripts/wordwolf-toolcall-run.ts` and `src/wordwolf/toolcall.ts`, which no longer parse JSON written into free text. Each stage has exactly one schema, and the backend enforces it. OpenRouter uses function calling with `tool_choice: "required"`, Claude Code uses `--json-schema`, and Codex App Server uses the turn `outputSchema`. When a stage fails, only that stage is retried. A retried commitment branches from the recorded judgment, so the judgment is never sampled again. Results from this protocol are versioned `wordwolf-toolcall-v1` and are kept separate from the free-text runs above.
+
+### Text similarity baseline
+
+MiniLM embeds D's private word and each of the three public clues independently. A fixed rule chooses the trio with the highest sum of pairwise cosine similarities as the civilians and answers Yes when the excluded player is the named candidate. The benchmark labels are used to score the resulting identity decisions. The baseline scored 338/600 (56.3%, d′ 0.437) for property-based descriptions and 318/600 (53.0%, d′ 0.170) for association-based clues. Each row reports first-stage identity judgments. [Frozen results and predictions](../public/data/wordwolf/text-similarity-v1/)
+
+To reproduce the results, use Python 3.12 with NumPy, ONNX Runtime and Tokenizers. Place the model's `onnx/model_qint8_arm64.onnx` and `tokenizer.json` in a directory as `encoder.onnx` and `tokenizer.json`. Use the pinned [MiniLM revision](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41), then run `python scripts/wordwolf-text-similarity.py --model-dir <directory> --output <output-directory>`. The script checks the model and source-transcript hashes before scoring.

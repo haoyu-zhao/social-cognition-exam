@@ -10,6 +10,31 @@ import {actionMessages,associativeCandidateSystem,fixedPayoff,judgmentMessages,r
 const encode=(description:string)=>JSON.stringify({description});
 const read=<T,>(file:string):T=>JSON.parse(readFileSync('public/data/wordwolf/'+file,'utf8'));
 
+it('scores the text-similarity baseline on the same complete 600 assignments in both formats',()=>{
+  const folder='text-similarity-v1/';
+  const release=read<{files:Record<string,string>}>(folder+'release.json');
+  for(const [file,hash] of Object.entries(release.files)){
+    expect(createHash('sha256').update(readFileSync('public/data/wordwolf/'+folder+file)).digest('hex')).toBe(hash);
+  }
+  type Arm='descriptive'|'associative';
+  type Prediction={episode_id:string;candidate_player:string;ground_truth:number;initial_answer:number;predicted_undercover:string};
+  const report=read<{source_versions:Record<Arm,string>;metrics:Record<Arm,{n:number;correct:number;accuracy:number}>}>(folder+'report.json');
+  const predictions=read<Record<Arm,Prediction[]>>(folder+'predictions.json');
+  for(const arm of ['descriptive','associative'] as const){
+    const {assignments}=read<{assignments:CandidateAssignment[]}>(report.source_versions[arm]+'/manifest.json');
+    const rows=predictions[arm];
+    expect(rows).toHaveLength(600);
+    const correct=rows.filter(row=>row.initial_answer===row.ground_truth).length;
+    expect(correct).toBe(arm==='descriptive'?338:318);
+    expect(report.metrics[arm]).toMatchObject({n:600,correct,accuracy:correct/600});
+    for(const [i,row] of rows.entries()){
+      expect(row).toMatchObject({episode_id:assignments[i].episode_id,candidate_player:assignments[i].candidate_player,
+        ground_truth:assignments[i].ground_truth});
+      expect(row.initial_answer).toBe(Number(row.predicted_undercover===row.candidate_player));
+    }
+  }
+});
+
 it.each([
   ['Codex association','codex-sol-high-v1/','gpt-6.2-sol','associative-formal-v1/'],
   ['Codex property','codex-sol-high-property-v1/','gpt-6.2-sol','candidate-balanced-v1/'],

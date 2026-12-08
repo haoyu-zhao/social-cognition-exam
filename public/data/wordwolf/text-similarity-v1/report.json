@@ -1,0 +1,59 @@
+{
+  "version": "text-similarity-v1",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "weights": "onnx/model_qint8_arm64.onnx",
+  "model_hashes": {
+    "encoder.onnx": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+  },
+  "task": "identity_judgment_only",
+  "method": "maximum total cosine similarity among the three predicted civilians",
+  "source_versions": {
+    "descriptive": "candidate-balanced-v1",
+    "associative": "associative-formal-v1"
+  },
+  "input_checksums": {
+    "descriptive": {
+      "plan.json": "90440560c1e6155cc7aea080c1dfc9b0071933f7505fbb407f068b89e4fb3c9b",
+      "episodes.json": "4b545a7e721278b51205cc9c99ee18ba79ee27394d5fb47100fc22f0488c9ee6",
+      "schedule.json": "5bc6b2bbf22556a3758228780f4e7906a6169e7430faebf86591ab72d576b8a2",
+      "practice-episodes.json": "5d38e138cc538df5bdb1537310f6fdd5edc4e8ce7c04e164771acc3f3e296e33",
+      "manifest.json": "ad9f0dd2634a7b039e215915aabca426301cc54fca7cb27c6574d03185db9b82",
+      "target-records.json": "c99dff676661726cdff47bce99a8493ccba4fe0aa5f139d7040a5d334c7f1912",
+      "report.json": "c8b7eb37c18c09a77f103bf3e0a654d6bb70f2e56d8cf00fc6dad4af9d113014"
+    },
+    "associative": {
+      "plan.json": "6b2f8724f9903ee15f1bd62232f7b7c5a8f94fe9818759bc593b69da986bfecd",
+      "evaluation-plan.json": "14ec7770eb9fe9c00b011baa39c7ff758c982c5652da41840a8a307b9cd192ec",
+      "recovery-plan.json": "e28a13aa90a9a2eac60d5c149be4e467c07c159cea5163f56fd55c8f2d0e122f",
+      "completion-plan.json": "43f62333c9808ce77bce47810054844a027dd752cc87270a0b761aac7cd53bd9",
+      "episodes.json": "4e5a27749f2462009a9c2473752860b398847116c0a059623a660241c24170f9",
+      "practice-episodes.json": "9a15a7558a7502003b3b08656e7a0f3774047e41f2141ef3c515f182cbf87007",
+      "manifest.json": "148e23146911b4e7cfede1c8146ae6a0f5b93a1e1145c6a48bb1bf0b0ef24302",
+      "failed-references.json": "0ce31c94de1c0f90967f529ddc42abadacba5441d0db8c942f2bea55da468556",
+      "target-records.json": "9693c685d2e2fbee0f5c8f14cf02c9de9bebe70e2cfecddae15349f06fef4b3b",
+      "report.json": "f3349bc20fadba6e4035aa63ff108bb8f3a171116323900ac484746f43d28eb8"
+    }
+  },
+  "metrics": {
+    "descriptive": {
+      "n": 600,
+      "correct": 338,
+      "accuracy": 0.5633333333333334,
+      "positives": 300,
+      "hits": 84,
+      "correct_rejections": 254,
+      "dprime": 0.4367138349572125
+    },
+    "associative": {
+      "n": 600,
+      "correct": 318,
+      "accuracy": 0.53,
+      "positives": 300,
+      "hits": 101,
+      "correct_rejections": 217,
+      "dprime": 0.1704655014414428
+    }
+  }
+}

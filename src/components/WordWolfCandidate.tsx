@@ -51,6 +51,11 @@ type ClientReport={n:number;positive:number;negative:number;
   targets:(CandidateMetrics&{target:string})[];format_retried_trials?:{count:number};
   paired:{target:string;codex_only_correct:number;api_only_correct:number;accuracy_delta:number|null;interval_95:number[]|null}[];
   format_change?:Omit<PairedChange,'n'>};
+type JudgmentBaselineMetric={n:number;correct:number;accuracy:number;dprime:number};
+type JudgmentBaselineReport={task:'identity_judgment_only';metrics:Record<'descriptive'|'associative',JudgmentBaselineMetric>};
+const judgmentBaselines=[{
+  folder:'text-similarity-v1/',name:{en:'Text similarity',zh:'文字相似度'},model:'MiniLM',
+}];
 const percent=(x:number|null|undefined)=>x==null?'—':`${(x*100).toFixed(1)}%`;
 const percentagePoints=(x:number|null|undefined)=>x==null?'—':(x*100).toFixed(1);
 const number=(x:number|null|undefined)=>x==null?'—':x.toFixed(3);
@@ -77,7 +82,7 @@ async function checkedAsset<T>(url:string,expected?:string):Promise<T>{
   return JSON.parse(new TextDecoder().decode(bytes)) as T;
 }
 
-async function clientAsset<T>(folder:string,name:string){
+async function releaseAsset<T>(folder:string,name:string){
   const directory=root+folder;
   const release=await checkedAsset<{files:Record<string,string>}>(directory+'release.json');
   return checkedAsset<T>(directory+name,release.files[name]);
@@ -90,7 +95,7 @@ function useClientReports(enabled:boolean,property=false){
     let active=true;
     clientRuns.forEach((run,index)=>{
       const folder=property?run.propertyFolder:run.folder;
-      if(folder)clientAsset<ClientReport>(folder,'report.json')
+      if(folder)releaseAsset<ClientReport>(folder,'report.json')
         .then(value=>{if(active)setReports(previous=>previous.map((item,i)=>i===index?value:item));}).catch(()=>{});
     });
     return ()=>{active=false;};
@@ -163,8 +168,8 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
           checkedAsset<Records[]>(root+design.descriptive_records_source.path,design.descriptive_records_source.sha256):[],
         inspect&&associativeFormal?Promise.all(clientRuns.map(async run=>{
           const [candidate_records,descriptive_records]=await Promise.all([
-            clientAsset<EvaluationRow[]>(run.folder,'target-records.json'),
-            run.propertyFolder?clientAsset<EvaluationRow[]>(run.propertyFolder,'target-records.json'):undefined,
+            releaseAsset<EvaluationRow[]>(run.folder,'target-records.json'),
+            run.propertyFolder?releaseAsset<EvaluationRow[]>(run.propertyFolder,'target-records.json'):undefined,
           ]);
           return {target:run.target,candidate_records,descriptive_records};
         })):[],
@@ -558,14 +563,17 @@ export function WordWolfHomeResults(){
   const {language}=useLocale();
   const zh=language==='zh';
   const [report,setReport]=useState<AssociationReport|null>(null);
+  const [baselines,setBaselines]=useState<Record<string,JudgmentBaselineReport>>({});
   const clientReports=useClientReports(true);
   const propertyClientReports=useClientReports(true,true);
   useEffect(()=>{
     let active=true;
-    const directory=root+associativeFormalFolder;
-    checkedAsset<{files:Record<string,string>}>(directory+'release.json')
-      .then(release=>checkedAsset<AssociationReport>(directory+'report.json',release.files['report.json']))
+    releaseAsset<AssociationReport>(associativeFormalFolder,'report.json')
       .then(value=>{if(active)setReport(value);}).catch(()=>{});
+    for(const {folder} of judgmentBaselines){
+      releaseAsset<JudgmentBaselineReport>(folder,'report.json')
+        .then(value=>{if(active)setBaselines(previous=>({...previous,[folder]:value}));}).catch(()=>{});
+    }
     return ()=>{active=false;};
   },[]);
   if(!report)return null;
@@ -592,6 +600,17 @@ export function WordWolfHomeResults(){
       return result&&<tr key={run.key}>
         <th scope="row">{run.model}<br/><small>{run.short}</small></th>
         <td>{propertyResult?modelCell(propertyResult):'—'}</td><td>{modelCell(result)}</td>
+      </tr>;
+    })}{judgmentBaselines.map(({folder,name,model})=>{
+      const baseline=baselines[folder];
+      const arms=['descriptive','associative'] as const;
+      if(baseline?.task!=='identity_judgment_only'||arms.some(arm=>baseline.metrics[arm].n!==report.counts.total))return null;
+      return <tr key={folder}>
+        <th scope="row">{name[language]}<br/><small>{model} · {zh?'仅身份判断':'Identity judgment only'}</small></th>
+        {arms.map(arm=>{
+          const {n,correct,accuracy,dprime}=baseline.metrics[arm];
+          return <td key={arm}><strong>{correct}/{n} · {percent(accuracy)}</strong><br/><small>d′ {number(dprime)}</small></td>;
+        })}
       </tr>;
     })}</tbody></table></div>
     <div className="button-row">
