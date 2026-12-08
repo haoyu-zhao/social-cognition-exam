@@ -102,7 +102,7 @@ test('shows paired strategic transcripts and all measured request settings',asyn
 test('plays candidate identity with hidden roles until the session ends and inspects actual model prompts',async({page})=>{
   await page.goto('/');
   await expect(page.getByRole('heading',{name:'Metacognition results',exact:true})).toBeVisible();
-  await expect(page.getByText('600 matched formal games with two clue formats.',{exact:true})).toBeVisible();
+  await expect(page.getByText('600 matched formal games.',{exact:true})).toBeVisible();
   await page.getByRole('link',{name:'Play wordwolf',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByRole('heading',{name:/Is Player [ABC] the undercover\?/})).toBeVisible();
@@ -157,14 +157,16 @@ test('keeps the original Play route keyless and shows a variable payoff after ju
   await expect(page.getByRole('button',{name:'Yes',exact:true})).toHaveCount(0);
 });
 
-test('opens both communication protocols from home and replays the matched formal study in two stages',async({page})=>{
+test('shows all three reference conditions and replays the matched formal study in two stages',async({page})=>{
   await page.goto('/');
   await expect(page.getByRole('heading',{name:'Property-based Description',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Association-based Clue',exact:true})).toBeVisible();
-  await expect(page.getByText('600 matched formal games with two clue formats.',{exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Association-based Clue with Strong Reference Agents',exact:true})).toBeVisible();
+  await expect(page.getByText('600 matched formal games.',{exact:true})).toBeVisible();
   const codexRow=page.getByRole('row',{name:/GPT-6\.2 Sol Codex · high/});
   await expect(codexRow.getByRole('cell').nth(0)).toContainText('/600');
   await expect(codexRow.getByRole('cell').nth(1)).toContainText('/600');
+  await expect(codexRow.getByRole('cell').nth(2)).toContainText('459/600 · 76.5%');
   await expect(page.getByRole('link',{name:'48-game pilot archive',exact:true})).toHaveCount(0);
   await expect(page.getByRole('row',{name:/Claude Opus 5\.5 Claude Code · high/})).toContainText('/600');
   const similarityRow=page.getByRole('row',{name:/Text similarity.*Identity judgment only/});
