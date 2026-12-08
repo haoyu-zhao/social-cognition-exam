@@ -155,11 +155,9 @@ it.runIf(existsSync(root+releasePath+'release.json'))('validates full frozen pro
       expect(parseJudgment(receipt.response)).toBe(branches[action].answer);
     }
   }
-  const expectedTargets=[
-    'deepseek/deepseek-v4.1-flash-1017','tencent/hy4-flash','codex:gpt-6.2-sol','anthropic/claude-opus-5.5',
-  ];
-  expect(result.targets.map(({target,mode})=>target+'|'+mode).sort()).toEqual(
-    expectedTargets.flatMap(target=>['fixed','variable'].map(mode=>target+'|'+mode)).sort());
+  const models=['deepseek/deepseek-v4.1-flash-1017','tencent/hy4-flash','codex:gpt-6.2-sol','anthropic/claude-opus-5.5'];
+  const expectedRuns=models.flatMap(target=>['fixed','variable'].map(mode=>target+'|'+mode)).sort();
+  expect(result.targets.map(run=>run.target+'|'+run.mode).sort()).toEqual(expectedRuns);
   for(const run of result.targets){
     const receipts=read<TargetReceipt[]>(releasePath+run.file);
     expect(receipts).toHaveLength(600);
