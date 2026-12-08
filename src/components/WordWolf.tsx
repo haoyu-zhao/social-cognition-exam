@@ -165,6 +165,7 @@ export function WordWolf({section}:{section:string}){
     `${pair.word_a} ${pair.word_b} ${pair.source_id}`.toLowerCase().includes(query.toLowerCase()));
   if(section==='home')return <article className="page wordwolf ww-home">
     <header className="ww-header">
+      <p className="ww-affiliation" translate="no">UCL × Huawei London</p>
       <h1>Social Cognition Exam</h1>
       <p className="ww-research-title">Thinking about Thinking</p>
       <p className="ww-research-subtitle">{t('Behavioural Evaluation of Metacognition and Theory of Mind in Large Language Models','大语言模型的元认知与心智理论行为评估')}</p>
