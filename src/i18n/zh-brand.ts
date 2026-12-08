@@ -34,6 +34,8 @@ export const zhBrand:Record<string,string>={
  '· visible to:':'· 可见者：',
  'none':'无',
  'The game':'游戏',
+ 'Home':'首页',
+ 'Play the game':'试玩游戏',
  'MINDFOLD home':'MINDFOLD 首页',
  'A Game of Hidden Beliefs':'隐藏信念的游戏',
  'Can machines':'机器能否',

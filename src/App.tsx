@@ -2,6 +2,7 @@ import {WordWolf} from './components/WordWolf';
 import {WordWolfStrategic} from './components/WordWolfStrategic';
 import {WordWolfCandidate} from './components/WordWolfCandidate';
 import './wordwolf.css';
+import {WordWolfPlayLobby,wordWolfPlayLobby} from './components/WordWolfPlay';
 import {WordWolfResources} from './components/WordWolfResources';
 import {wordWolfHref} from './components/WordWolfNavigation';
 import {WordWolfTom1} from './components/WordWolfTom1';
@@ -10,7 +11,7 @@ import {MethodPage} from './components/MethodPage';
 import {LocalizedView} from './i18n/Locale';
 import {useLocale} from './i18n/Locale';
 import {useEffect,useState} from 'react';
-import {Activity,BookOpen,Check,Copy,Database,FlaskConical,Moon,Settings2,Sun} from 'lucide-react';
+import {BookOpen,Check,Copy,Database,FlaskConical,House,Moon,Play,Settings2,Sun} from 'lucide-react';
 import type {Bank,Mode,Run} from './core/types';
 import {defaultSettings,type APISettings} from './core/api';
 import {loadRuns,persistRun,hydrateRuns,parseRun} from './core/storage';
@@ -45,14 +46,16 @@ export default function App(){
    (segments[0]==='results'&&!segments[1]||segments[0]==='llm'&&segments[1]==='meta')?'results':null
  );
  const dashboardLinks=[
-   ['#/','The game',Activity],
+   ['#/','Home',House],
+   [wordWolfPlayLobby,'Play the game',Play],
    [wordWolfHref(activeExperiment,'dataset'),'Dataset',Database],
    [wordWolfHref(activeExperiment,'results'),'Results',FlaskConical],
    [wordWolfHref(activeExperiment,'method'),'Method',BookOpen],
  ] as const;
  const candidatePractice=segments[0]==='play'&&segments[1]==='meta'&&
   !taskOptions.has('dataset')&&taskOptions.get('task')!=='self_identity';
- if(candidatePractice)page=<WordWolfCandidate key={route} embeddedPlay/>;
+ if(segments[0]==='play'&&!segments[1])page=<WordWolfPlayLobby/>;
+ else if(candidatePractice)page=<WordWolfCandidate key={route} embeddedPlay/>;
  else if(segments[0]==='wordwolf'&&segments[1]==='tom1')page=<WordWolfTom1 key={route} section={segments[2]??'intro'} query={taskOptions}/>;
  else if(segments[0]==='wordwolf'&&segments[1]==='candidate')page=<WordWolfCandidate key={route}/>;
  else if(primaryMetaSection)page=<WordWolfResources key={route} section={primaryMetaSection}/>;
@@ -72,9 +75,10 @@ export default function App(){
  else if(segments[0]==='results'&&segments[1]){const run=runs.find(r=>r.id===segments[1]);page=run?<Results run={run}/>:<div className="empty"><h1>Run not found on this device</h1><p>Result links identify local runs. Import the exported JSON to replay a run on another device.</p><a className="button" href="#/results?archive=1">Open results library</a></div>;}
  else if(segments[0]==='results')page=<RunLibrary runs={runs} refresh={refresh} onImport={finish}/>;
  else page=<Home bank={bank}/>;
- return <LocalizedView><><a className="skip-link" href="#main" onClick={e=>{e.preventDefault();document.getElementById('main')?.focus();document.getElementById('main')?.scrollIntoView();}}>Skip to content</a><header className="site-header"><a href="#/" className="brand" aria-label="Social Cognition Exam home"><span translate="no">Social Cognition Exam</span></a><nav aria-label="Main navigation">{dashboardLinks.map(([href,label,Icon])=>{
+ return <LocalizedView><><a className="skip-link" href="#main" onClick={e=>{e.preventDefault();document.getElementById('main')?.focus();document.getElementById('main')?.scrollIntoView();}}>Skip to content</a><header className="site-header"><a href="#/" className="brand" aria-label="Social Cognition Exam home"><span translate="no">Social Cognition Exam</span></a><nav className="main-nav" aria-label="Main navigation">{dashboardLinks.map(([href,label,Icon])=>{
   const path=href.slice(1);
-  const active=route===path||path!=='/'&&route.split('?')[0]===path;
-  return <a key={label} href={href} className={active?'nav-active':''}><Icon size={16}/><span>{label}</span></a>;
+  const playPage=path==='/play'&&(segments[0]==='play'||activeExperiment==='tom1'&&segments[2]==='play');
+  const active=playPage||route.split('?')[0]===path;
+  return <a key={label} href={href} aria-current={active?'page':undefined} className={active?'nav-active':''}><Icon size={16}/><span>{label}</span></a>;
  })}</nav><div className="header-tools"><button className="language-toggle" onClick={()=>setLanguage(language==='en'?'zh':'en')} aria-label={language==='en'?'切换为中文':'Switch to English'}><span translate="no">{language==='en'?'中文':'EN'}</span></button>{['archive','settings','legacy-meta','development'].includes(segments[0])&&<a className="icon-button" href="#/settings" aria-label="API settings"><Settings2 size={19}/></a>}<button className="icon-button" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={`Switch to ${theme==='dark'?'light':'dark'} appearance`}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button><button className="share-button" onClick={async()=>{try{await navigator.clipboard.writeText(PROJECT_URL);setCopied(true);setTimeout(()=>setCopied(false),2000);}catch{setError('Copy the address from your browser to share Social Cognition Exam.');}}}>{copied?<Check size={15}/>:<Copy size={15}/>}<span>{copied?'Copied':'Share'}</span></button></div></header><main id="main" tabIndex={-1}>{error&&bank&&<p role="alert" className="notice">{error}</p>}{page}</main><footer><a className="footer-brand" href="#/" translate="no">Social Cognition Exam</a><span>Observable actions. Reproducible experiments.</span><div><a href={wordWolfHref(activeExperiment,'method')}>{language==='zh'?'实验方法':'Methodology'}</a><a href={REPO} target="_blank" rel="noreferrer">Source code</a></div></footer></></LocalizedView>;
 }

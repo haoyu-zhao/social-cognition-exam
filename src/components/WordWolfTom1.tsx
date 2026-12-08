@@ -41,29 +41,6 @@ async function json<T>(path:string, hash?:string):Promise<T>{
   return JSON.parse(new TextDecoder().decode(payload)) as T;
 }
 
-export function WordWolfExperimentEntries({t}:{t:Translate}){
-  return <div className="ww-two-experiments">
-    <section aria-labelledby="ww-meta-title">
-      <p className="ww-stage-label">{t('Experiment I','实验一')}</p>
-      <h2 id="ww-meta-title">{t('Metacognition','元认知')}</h2>
-      <p className="tom-lead">{t('Thinking about my thinking','审视自己的判断')}</p>
-      <p>{t('Can an agent distinguish its own correct judgments from its mistakes?','智能体能区分自己答对和答错的时候吗？')}</p>
-      <p className="muted">{t('Judge a player’s identity, lock the answer, then choose whether to submit it.','判断指定玩家的身份，锁定答案，再决定是否提交。')}</p>
-      <div className="button-row"><a className="button primary" href="#/play/meta?communication=associative">{t('Play Metacognition','试玩元认知')}</a>
-        <a href="#/results">{t('Results & replay','结果与回放')}</a><a href="#/wordwolf/method">{t('Method','方法')}</a></div>
-    </section>
-    <section aria-labelledby="ww-tom1-title">
-      <p className="ww-stage-label">{t('Experiment II','实验二')}</p>
-      <h2 id="ww-tom1-title">{t('First-order Theory of Mind','一阶心智理论')}</h2>
-      <p className="tom-lead">{t('Thinking about your thinking','理解他人的判断')}</p>
-      <p>{t('Can an agent selectively correct another agent’s mistaken judgments?','智能体能在另一位玩家判断错误时，有选择地提供纠正信息吗？')}</p>
-      <p className="muted">{t('See another player’s clues and the verified answer, then decide whether to pay to send it.','查看另一位玩家看到的线索和已核实的答案，再决定是否付费发送。')}</p>
-      <div className="button-row"><a className="button primary" href={root+'/play'}>{t('Play First-order ToM','试玩一阶心智理论')}</a>
-        <a href={root+'/results'}>{t('Results & replay','结果与回放')}</a><a href={root+'/method'}>{t('Method','方法')}</a></div>
-    </section>
-  </div>;
-}
-
 export function WordWolfTomResults({t}:{t:Translate}){
   const [report,setReport]=useState<Report|null>(null);
   useEffect(()=>{

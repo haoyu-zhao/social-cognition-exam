@@ -7,7 +7,7 @@ test('shows frozen Word Wolf turns and keeps scores hidden until completion',asy
   await expect(page.getByText('Behavioural Evaluation of Metacognition and Theory of Mind in Large Language Models',{exact:true})).toBeVisible();
   await expect(page.getByText(/HTTP 403|OpenRouter key|frozen episodes|Pilot status/)).toHaveCount(0);
   await expect(page.locator('input[type="password"], select')).toHaveCount(0);
-  await page.getByRole('link',{name:'Play wordwolf',exact:true}).click();
+  await page.getByRole('link',{name:'Play with descriptions',exact:true}).click();
   await page.goto('/#/play/meta?dataset=v1');
   await expect(page.locator('input[type="password"], select')).toHaveCount(0);
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
@@ -103,7 +103,7 @@ test('plays candidate identity with hidden roles until the session ends and insp
   await page.goto('/');
   await expect(page.getByRole('heading',{name:'Metacognition results',exact:true})).toBeVisible();
   await expect(page.getByText('600 matched formal games.',{exact:true})).toBeVisible();
-  await page.getByRole('link',{name:'Play wordwolf',exact:true}).click();
+  await page.getByRole('link',{name:'Play with descriptions',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByRole('heading',{name:/Is Player [ABC] the undercover\?/})).toBeVisible();
   await expect(page.getByText('Candidate’s actual role',{exact:true})).toHaveCount(0);
@@ -161,7 +161,8 @@ test('shows all three reference conditions and replays the matched formal study 
   await page.goto('/');
   await expect(page.getByRole('heading',{name:'Property-based Description',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Association-based Clue',exact:true})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Association-based Clue with Strong Reference Agents',exact:true})).toBeVisible();
+  await expect(page.getByRole('columnheader',{name:'Association-based Clue with Strong Reference Agents',exact:true})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Strong-reference experiment',exact:true})).toHaveAttribute('href','#/wordwolf/candidate?sample=associative-strong');
   await expect(page.getByText('600 matched formal games.',{exact:true})).toBeVisible();
   const codexRow=page.getByRole('row',{name:/GPT-6\.2 Sol Codex · high/});
   await expect(codexRow.getByRole('cell').nth(0)).toContainText('/600');
@@ -177,7 +178,7 @@ test('shows all three reference conditions and replays the matched formal study 
   await expect(semanticRow.getByRole('cell').nth(0)).toContainText('390/600 · 65.0%');
   await expect(semanticRow.getByRole('cell').nth(1)).toContainText('383/600 · 63.8%');
   await expect(semanticRow).not.toContainText('M-ratio');
-  await page.getByRole('link',{name:'Play associative Word Wolf',exact:true}).click();
+  await page.getByRole('link',{name:'Play with associations',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByText('1 / 10',{exact:true})).toBeVisible();
   await expect(page.getByText('D’s actual role',{exact:true})).toHaveCount(0);

@@ -1,8 +1,9 @@
 import {useEffect,useMemo,useState} from 'react';
-import {ArrowRight,LockKeyhole} from 'lucide-react';
+import {LockKeyhole} from 'lucide-react';
 import {useLocale} from '../i18n/Locale';
 import {download} from '../core/storage';
-import {WordWolfExperimentEntries,WordWolfProtocolComparison,WordWolfTomResults} from './WordWolfTom1';
+import {WordWolfProtocolComparison,WordWolfTomResults} from './WordWolfTom1';
+import {WordWolfPlayEntries} from './WordWolfPlay';
 import {WordWolfNavigation} from './WordWolfNavigation';
 import {WordWolfHomeResults} from './WordWolfCandidate';
 import type {Role} from '../core/types';
@@ -168,35 +169,7 @@ export function WordWolf({section}:{section:string}){
       <p className="ww-research-title">Thinking about Thinking</p>
       <p className="ww-research-subtitle">{t('Behavioural Evaluation of Metacognition and Theory of Mind in Large Language Models','大语言模型的元认知与心智理论行为评估')}</p>
     </header>
-    <WordWolfExperimentEntries t={t}/>
-    <section className="ww-game-header">
-      <h2>{t('Metacognition in Word Wolf','Word Wolf 元认知实验')}</h2>
-      <p>{t('Read three clues, judge a named player’s identity, then choose whether to submit.','读三条线索，判断指定玩家是不是卧底，再决定是否提交。')}</p>
-      <div className="ww-communication-options">
-        <section>
-          <h3>{t('Property-based Description','事实性描述')}</h3>
-          <p>{t('Players describe properties of their words in short sentences.','玩家用简短句子描述各自的词。')}</p>
-          <div className="button-row ww-home-actions">
-            <a href="#/play/meta" className="button primary">{t('Play wordwolf','开始玩 wordwolf')}</a>
-            <a href="#/wordwolf/candidate?sample=balanced">{t('600-game results','查看 600 局结果')}</a>
-          </div>
-        </section>
-        <section>
-          <h3>{t('Association-based Clue','关联性线索')}</h3>
-          <p>{t('Each player gives an association in one or two words.','每位玩家用一到两个词给出联想线索。')}</p>
-          <div className="button-row ww-home-actions">
-            <a href="#/play/meta?communication=associative" className="button primary">{t('Play associative Word Wolf','试玩关联性线索')}</a>
-            <a href="#/wordwolf/candidate?sample=associative-formal">{t('600-game paired results','查看 600 局配对结果')}</a>
-          </div>
-        </section>
-        <section>
-          <h3>{t('Association-based Clue with Strong Reference Agents','强参考模型的关联性线索')}</h3>
-          <p>{t('The same 600 assignments, with DeepSeek V4 Pro, Claude Fable 5.2 and GPT-6.2 Astra giving the clues.','沿用同一批 600 局，由 DeepSeek V4 Pro、Claude Fable 5.2 和 GPT-6.2 Astra 提供线索。')}</p>
-          <a href="#/wordwolf/candidate?sample=associative-strong">{t('Strong-reference experiment','查看强参考模型实验')}</a>
-        </section>
-      </div>
-      <a className="ww-method-link" href="#/wordwolf/method">{t('How it works','实验方法')} <ArrowRight size={16}/></a>
-    </section>
+    <WordWolfPlayEntries/>
     <WordWolfHomeResults/>
     <WordWolfTomResults t={t}/>
     <WordWolfProtocolComparison t={t}/>

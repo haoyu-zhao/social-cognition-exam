@@ -674,7 +674,7 @@ export function WordWolfHomeResults({showLoading=false}:{showLoading?:boolean}){
   return <section className="ww-status ww-home-results" aria-labelledby="ww-meta-results-title">
     <h2 id="ww-meta-results-title">{zh?'元认知实验结果':'Metacognition results'}</h2>
     <p>{zh?`${report.counts.total} 局正式配对对局。`:`${report.counts.total} matched formal games.`}</p>
-    <div className="table-wrap"><table><thead><tr><th scope="col">{zh?'模型':'Model'}</th>
+    <div className="table-wrap"><table className="ww-reference-conditions"><thead><tr><th scope="col">{zh?'模型':'Model'}</th>
       <th scope="col">{zh?'事实性描述':'Property-based Description'}</th><th scope="col">{zh?'关联性线索':'Association-based Clue'}</th>
       <th scope="col">{zh?'强参考模型的关联性线索':'Association-based Clue with Strong Reference Agents'}</th>
     </tr></thead><tbody>{report.targets.map(({target,all})=><tr key={target}>
@@ -706,6 +706,7 @@ export function WordWolfHomeResults({showLoading=false}:{showLoading?:boolean}){
     })}</tbody></table></div>
     <div className="button-row">
       <a href={page+'?sample=associative-formal'}>{zh?'查看完整配对结果与回放':'Read the full matched results and replays'}</a>
+      <a href={page+'?sample=associative-strong'}>{zh?'查看强参考模型实验':'Strong-reference experiment'}</a>
     </div>
   </section>;
 }

@@ -2,8 +2,8 @@ import {expect,test} from '@playwright/test';
 
 test('shows both experiments and plays recorded ToM branches without exposing the initial answer early',async({page},info)=>{
   await page.goto('/');
-  await expect(page.getByRole('heading',{name:'Metacognition',exact:true})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'First-order Theory of Mind',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Metacognition in Word Wolf',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'First-order Theory of Mind in Word Wolf',exact:true})).toBeVisible();
   const home=page.locator('.ww-home');
   await expect(home.locator('.ww-home-results h2')).toHaveText(['Metacognition results','First-order ToM results']);
   const results=home.getByRole('region',{name:'First-order ToM results'});
@@ -16,6 +16,21 @@ test('shows both experiments and plays recorded ToM branches without exposing th
   await expect(comparison.getByRole('heading')).toHaveText('From monitoring our own judgments to understanding others’');
   await expect(comparison.getByRole('row',{name:/Does the target know the verified answer/}).locator('td')).toHaveText(['No','Yes']);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const navigation=page.getByRole('navigation',{name:'Main navigation'});
+  await expect(navigation.getByRole('link',{name:'Home',exact:true})).toHaveAttribute('aria-current','page');
+  const play=navigation.getByRole('link',{name:'Play the game',exact:true});
+  await expect(home.getByText('Thinking about my thinking',{exact:true})).toHaveCount(1);
+  await expect(home.getByText('Thinking about your thinking',{exact:true})).toHaveCount(1);
+  await expect(home.getByText(/^(Experiment I|Experiment II|Results & replay)$/)).toHaveCount(0);
+  await play.click();
+  await expect(page.getByRole('heading',{name:'Play Word Wolf',exact:true})).toBeVisible();
+  await expect(play).toHaveAttribute('aria-current','page');
+  await expect(page.locator('.ww-two-experiments > section > h2')).toHaveText([
+    'Metacognition in Word Wolf','First-order Theory of Mind in Word Wolf',
+  ]);
+  await page.getByRole('link',{name:'Play with associations',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Play as D',exact:true})).toBeVisible();
+  await play.click();
   await page.getByRole('link',{name:'Play First-order ToM',exact:true}).click();
   await expect(page.getByText(/Replay-based demonstration/)).toBeVisible();
   await expect(page.locator('.ww-clues li')).toHaveCount(3);
@@ -36,6 +51,7 @@ test('shows both experiments and plays recorded ToM branches without exposing th
   await expect(page.locator('.ww-payoff').getByText(/−[1-5]/)).toBeVisible();
   await page.getByRole('button',{name:'切换为中文'}).click();
   await expect(page.getByRole('heading',{name:'一阶心智理论',exact:true})).toBeVisible();
+  await expect(page.getByRole('navigation',{name:'主导航'}).getByRole('link',{name:'试玩游戏',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'不发送',exact:true})).toBeVisible();
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
   await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
