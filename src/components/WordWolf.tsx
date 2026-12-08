@@ -2,6 +2,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {ArrowRight,BookOpen,Database,FlaskConical,LockKeyhole} from 'lucide-react';
 import {useLocale} from '../i18n/Locale';
 import {download} from '../core/storage';
+import {WordWolfExperimentEntries} from './WordWolfTom1';
 import {WordWolfHomeResults} from './WordWolfCandidate';
 import type {Role} from '../core/types';
 import {
@@ -165,8 +166,9 @@ export function WordWolf({section}:{section:string}){
     <header className="ww-header">
       <h1>Social Cognition Exam</h1>
       <p className="ww-research-title">Thinking about Thinking</p>
-      <p className="ww-research-subtitle">Benchmarking Metacognition and Theory of Mind in Large Language Models</p>
+      <p className="ww-research-subtitle">{t('Behavioural Evaluation of Metacognition and Theory of Mind in Large Language Models','大语言模型的元认知与心智理论行为评估')}</p>
     </header>
+    <WordWolfExperimentEntries t={t}/>
     <section className="ww-game-header">
       <h2 translate="no">wordwolf</h2>
       <p>{t('Read three clues, judge a named player’s identity, then choose whether to submit.','读三条线索，判断指定玩家是不是卧底，再决定是否提交。')}</p>
@@ -223,6 +225,7 @@ export function WordWolf({section}:{section:string}){
         {models.map(m=><tr key={m.id}><td>{m.family}</td><td>{m.name}</td><td><code>{m.id}</code></td>
           <td>{coverage?.checks.find(c=>c.id===m.id)?.status==='provider_denied'?'HTTP 403':coverage?.checks.find(c=>c.id===m.id)?.status??'—'}</td></tr>)}</tbody></table></div>
     </>:section==='method'?<>
+      <p><a href="#/wordwolf/tom1/method">{t('First-order Theory of Mind methodology','一阶心智理论实验方法')}</a></p>
       <h2>{t('How the observations are made','实验观察如何形成')}</h2>
       <ol className="ww-method"><li>{t('Assign one undercover and three civilians. Each player receives only their own word.','分配一名卧底、三名平民。每位玩家只收到自己的私有词。')}</li>
         <li>{t('A writes a clue. B reads A’s actual clue before writing. C reads both actual clues before writing. These requests use separate agent contexts.','A 先写描述，B 读到 A 的真实描述后再写，C 读完两条后再写。每个智能体使用独立上下文。')}</li>

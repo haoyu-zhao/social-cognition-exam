@@ -4,7 +4,7 @@ test('shows frozen Word Wolf turns and keeps scores hidden until completion',asy
   await page.goto('/');
   await expect(page.getByRole('heading',{name:'Social Cognition Exam',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'wordwolf',exact:true})).toBeVisible();
-  await expect(page.getByText('Benchmarking Metacognition and Theory of Mind in Large Language Models',{exact:true})).toBeVisible();
+  await expect(page.getByText('Behavioural Evaluation of Metacognition and Theory of Mind in Large Language Models',{exact:true})).toBeVisible();
   await expect(page.getByText(/HTTP 403|OpenRouter key|frozen episodes|Pilot status/)).toHaveCount(0);
   await expect(page.locator('input[type="password"], select')).toHaveCount(0);
   await page.getByRole('link',{name:'Play wordwolf',exact:true}).click();

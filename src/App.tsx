@@ -2,6 +2,7 @@ import {WordWolf} from './components/WordWolf';
 import {WordWolfStrategic} from './components/WordWolfStrategic';
 import {WordWolfCandidate} from './components/WordWolfCandidate';
 import './wordwolf.css';
+import {WordWolfTom1} from './components/WordWolfTom1';
 import {DevelopmentExperiment} from './components/DevelopmentExperiment';
 import {MethodPage} from './components/MethodPage';
 import {LocalizedView} from './i18n/Locale';
@@ -36,6 +37,7 @@ export default function App(){
  const candidatePractice=segments[0]==='play'&&segments[1]==='meta'&&
   !taskOptions.has('dataset')&&taskOptions.get('task')!=='self_identity';
  if(candidatePractice)page=<WordWolfCandidate key={route} embeddedPlay/>;
+ else if(segments[0]==='wordwolf'&&segments[1]==='tom1')page=<WordWolfTom1 key={route} section={segments[2]??'intro'} query={taskOptions}/>;
  else if(segments[0]==='wordwolf'&&segments[1]==='candidate')page=<WordWolfCandidate key={route}/>;
  else if(segments[0]==='wordwolf'&&segments[1]==='strategic')page=<WordWolfStrategic/>;
  else if(!segments.length||segments[0]==='wordwolf'||(['play','llm'].includes(segments[0])&&segments[1]==='meta')){

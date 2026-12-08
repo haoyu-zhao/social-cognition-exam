@@ -32,3 +32,14 @@ it('records an error instead of a response when the declared tool is not called'
     expect(record.error).toBe('Expected one choose_action call, got some_other_tool');
   }finally{mock.mockRestore();}
 });
+
+it('requires one accepted tool call even when the provider lacks parallel-tool configuration',async()=>{
+  const mock=vi.spyOn(globalThis,'fetch').mockResolvedValue(reply(actionTool.name));
+  try{
+    const receipt=await callRouterTool(settings,messages,actionTool,'fixture-only',undefined,{omitParallelToolParameter:true});
+    const request=JSON.parse(String(mock.mock.calls[0][1]?.body));
+    expect(request).toMatchObject({tool_choice:'required',provider:{require_parameters:true}});
+    expect(request).not.toHaveProperty('parallel_tool_calls');
+    expect(receipt.error).toBeUndefined();
+  }finally{mock.mockRestore();}
+});
