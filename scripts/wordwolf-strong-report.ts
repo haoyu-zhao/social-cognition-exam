@@ -105,6 +105,9 @@ const exampleRows=plan.assignments.map(a=>{
 const order=exampleRows.sort((a,b)=>b.change-a.change||a.episode_id.localeCompare(b.episode_id));
 const examples=[...order.slice(0,3),...order.filter(row=>row.change===0).slice(0,2),...order.slice(-3).reverse()];
 const calls=frozen.episodes.flatMap(e=>e.reference_turns.flatMap(t=>t.attempts));
+const referenceFormatRecovery=frozen.episodes.flatMap(e=>e.reference_turns.flatMap(t=>
+  t.attempts.some(c=>(JSON.stringify(c.request.schema??c.request.tools)??'').includes('Do not use commas or sentence punctuation.'))
+    ?[{episode_id:e.episode_id,player:t.player,attempts:t.attempts.length}]:[]));
 const targetCalls=strong.flatMap(r=>r.candidate_records.flatMap(row=>[...row.requests,...(row.retry_attempts??[]).map(x=>x.call)]));
 function usage(records:CallRecord[]){
   const sum=(key:keyof CallRecord['usage'])=>{
@@ -117,6 +120,7 @@ function usage(records:CallRecord[]){
     reasoning_tokens:sum('reasoning_tokens'),total_latency_ms:records.reduce((n,r)=>n+r.latency_ms,0)};
 }
 const report={version,counts:{total:600,positive:300,negative:300},targets,paired_examples:examples,clues_by_position_and_role:language,
+  reference_format_recovery:referenceFormatRecovery,
   clue_similarity:existsSync(working+'/clue-similarity.json')?read(working+'/clue-similarity.json'):null,
   clue_measurement:'Lexical overlap, literal mentions and local semantic similarity provide descriptive proxies for clue adaptation, informativeness and identifiability.',
   protocol:'Frozen game prompt text and archived inference settings. New responses use schema enforcement. Sol receives the locked judgment in a fresh isolated context when evaluating stage 2.',

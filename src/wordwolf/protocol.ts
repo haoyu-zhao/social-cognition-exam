@@ -207,7 +207,7 @@ export function parseDescription(raw: string, privateWord: string): string {
 export async function generateEpisode(
   plan: PlannedEpisode,
   checkpoint: ReferenceTurn[],
-  speak: (position: ReferencePosition, model: string, messages: ChatMessage[]) => Promise<CallRecord>,
+  speak: (position: ReferencePosition, model: string, messages: ChatMessage[], attemptIndex:number) => Promise<CallRecord>,
   persist: (turns: ReferenceTurn[]) => void,
   maxAttempts = config.generation.max_structural_attempts,
   makeMessages:(observation:ReturnType<typeof referenceObservation>,attemptIndex:number)=>ChatMessage[]=referenceMessages,
@@ -234,7 +234,7 @@ export async function generateEpisode(
     while (!description && turn.attempts.length < maxAttempts) {
       const denied = turn.attempts.find(attempt => /OpenRouter HTTP (400|401|402|403|404|422)\b/.test(attempt.error??''));
       if (denied&&!retryPreviousDenials) throw Error(`${plan.episode_id} ${position} stopped: ${denied.error}`);
-      const attempt = await speak(position,plan.models[position],makeMessages(observation,turn.attempts.length));
+      const attempt = await speak(position,plan.models[position],makeMessages(observation,turn.attempts.length),turn.attempts.length);
       if (!attempt.error) {
         try { description = parse(attempt.response,observation.private_word); }
         catch (error) { attempt.error = error instanceof Error ? error.message : 'Invalid description'; }

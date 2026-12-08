@@ -14,6 +14,10 @@ import {claudeAccount,claudeClue,codexClient,codexResponse} from './lib/wordwolf
 const working='.tools/'+version;
 const [deepseek,fable,astra]=models;
 const sol=targetIds[2];
+const referenceAttempts=8;
+const recoveryClueTool:ToolSpec={...clueTool,parameters:{...clueTool.parameters,properties:{
+  description:{type:'string',description:'Give one or two lexical words. If there are two words, separate them with a space. Do not use commas or sentence punctuation.'},
+}}};
 const key=process.env.OPENROUTER_API_KEY??'';
 delete process.env.OPENROUTER_API_KEY;
 const cliPaths={claude:process.env.WORDWOLF_CLAUDE_BIN??'claude',codex:process.env.WORDWOLF_CODEX_BIN??'codex'};
@@ -81,6 +85,7 @@ const lock=working+'/running.pid';
 try{writeFileSync(lock,String(process.pid)+'\n',{flag:'wx'});}catch(error){client.close();throw error;}
 let estimatedSpend=0;
 let blocked:string|undefined;
+let failure:string|undefined;
 const providerStop=/HTTP (400|401|402|403|404|422|429)\b|subscription usage|authenticat|API key|usage limit|usage credits|rate.?limit|rerouted|unexpected .*model|tool access/i;
 const amount=(call:CallRecord)=>call.usage.cost??call.estimated_cost_usd??0;
 const timestamp=()=>new Date().toISOString();
@@ -154,7 +159,8 @@ try{
       const episodes=await batch(plan.assignments,async assignment=>{
         const path=pathFor(assignment.episode_id);
         const episode=await generateEpisode(assignment.plan,existsSync(path)?read<ReferenceTurn[]>(path):[],
-          (_position,id,messages)=>request(id,messages,clueTool),turns=>save(path,turns),8,
+          (_position,id,messages,index)=>request(id,messages,index<referenceAttempts?clueTool:recoveryClueTool),
+          turns=>save(path,turns),referenceAttempts+3,
           observation=>[{role:'system',content:plan.reference_prompt},referenceMessages(observation)[1]],parseAssociation,true);
         return {...episode,communication:'associative' as const,protocol_version:version};
       });
@@ -207,8 +213,11 @@ try{
       return row;
     })})));
   }
+}catch(error){
+  failure=error instanceof Error?error.message:String(error);
+  throw error;
 }finally{
-  save(working+'/last-run.json',{ended_at:timestamp(),estimated_spend_usd:estimatedSpend,blocked});
+  save(working+'/last-run.json',{ended_at:timestamp(),estimated_spend_usd:estimatedSpend,blocked,failure});
   client.close();
   unlinkSync(lock);
 }
