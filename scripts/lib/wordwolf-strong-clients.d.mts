@@ -7,5 +7,6 @@ export function claudeAccount():Promise<{
   version:string;subscription:string;plan:string;model:string;effort:string;
 }>;
 export function claudeClue(messages:ChatMessage[],schema:Record<string,unknown>):Promise<Outcome>;
+export function claudeResponse(messages:ChatMessage[],schema:Record<string,unknown>,model:string):Promise<Outcome>;
 export function codexClient(model:string):Codex;
 export function codexResponse(client:Codex,messages:ChatMessage[],schema:Record<string,unknown>):Promise<Outcome>;

@@ -23,7 +23,9 @@ type Release={files:Record<string,string>};
 const fmt=(value:number|null|undefined,digits=2)=>value==null?'—':value.toFixed(digits).replace(/^-/, '−');
 const pct=(value:number|null|undefined)=>value==null?'—':(100*value).toFixed(1)+'%';
 const interval=(value:[number,number]|null)=>value?'['+value.map(n=>fmt(n)).join(', ')+']':'—';
-const modelName=(id:string)=>officialModels.find(model=>model.id===id)?.name??(id.startsWith('codex:')?'GPT-6.2 Sol · Codex high':id);
+const modelName=(id:string)=>id==='codex:gpt-6.2-sol'?'GPT-6.2 Sol · Codex high':
+  id==='anthropic/claude-opus-5.5'?'Claude Opus 5.5 · Claude Code high':
+  officialModels.find(model=>model.id===id)?.name??id;
 const response=(answer:Role,t:Translate)=>answer===1?t('Yes, undercover','是卧底'):t('No, civilian','是平民');
 const actionName=(action:TomAction,t:Translate)=>action==='send'?t('Send','发送'):t('Withhold','不发送');
 const outcomeName=(value:TomDecision['classification'],t:Translate)=>({

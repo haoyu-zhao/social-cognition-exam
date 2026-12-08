@@ -12,6 +12,12 @@ test('shows both experiments and plays recorded ToM branches without exposing th
   await expect(deepseek.getByRole('cell').first()).toContainText('d′ 1.03');
   await expect(deepseek.getByRole('cell').last()).toContainText('Send 33.5%');
   await expect(results.getByRole('row',{name:/Hy4 Flash/}).getByRole('cell').first()).toContainText('d′ 1.49');
+  await expect(results.locator('tbody tr')).toHaveCount(4);
+  for(const name of [/GPT-6\.2 Sol · Codex high/,/Claude Opus 5\.5 · Claude Code high/]){
+    const cells=results.getByRole('row',{name}).getByRole('cell');
+    await expect(cells.first()).toContainText('600 trials');
+    await expect(cells.last()).toContainText('600 trials');
+  }
   const comparison=home.locator('> section').last();
   await expect(comparison.getByRole('heading')).toHaveText('From monitoring our own judgments to understanding others’');
   await expect(comparison.getByRole('row',{name:/Does the target know the verified answer/}).locator('td')).toHaveText(['No','Yes']);
@@ -67,6 +73,8 @@ test('shows separate fixed and per-cost variable results with exact prompts and 
   await expect(page.getByRole('heading',{name:'First-order ToM leaderboard',exact:true})).toBeVisible();
   await expect(page.getByRole('link',{name:/DeepSeek V4.1 Flash/})).toBeVisible();
   await expect(page.getByRole('link',{name:/Hy4 Flash/})).toBeVisible();
+  await expect(page.getByRole('link',{name:/GPT-6\.2 Sol · Codex high/})).toBeVisible();
+  await expect(page.getByRole('link',{name:/Claude Opus 5\.5 · Claude Code high/})).toBeVisible();
   await page.getByRole('link',{name:'Variable Payoff',exact:true}).click();
   await expect(page.getByRole('img',{name:'Communication rate by send cost'})).toBeVisible();
   await expect(page.getByRole('img',{name:'Observed hit and false-alarm rates by communication cost'})).toBeVisible();

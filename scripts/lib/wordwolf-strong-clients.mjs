@@ -12,7 +12,7 @@ const environment=()=>Object.fromEntries(Object.entries(process.env)
 const effort='high';
 const claudeModel='claude-fable-5-2';
 const claude=process.env.WORDWOLF_CLAUDE_BIN??'claude';
-const claudeArgs=['-p','--model',claudeModel,'--effort',effort,'--safe-mode','--restricted',
+const claudeArgs=['--safe-mode','--restricted',
   '--tools','','--strict-mcp-config','--no-chrome','--setting-sources','',
   '--disable-slash-commands','--no-session-persistence','--output-format','stream-json','--verbose'];
 
@@ -28,9 +28,14 @@ export async function claudeAccount(){
   return {version:version.trim(),subscription:account.subscriptionType,plan:account.planTier,model:claudeModel,effort};
 }
 
-export async function claudeClue(messages,schema){
-  const cwd=mkdtempSync(join(tmpdir(),'wordwolf-fable-'));
-  const args=[...claudeArgs,'--system-prompt',messages[0].content,'--json-schema',JSON.stringify(schema),'--',messages[1].content];
+export function claudeClue(messages,schema){
+  return claudeResponse(messages,schema,claudeModel);
+}
+
+export async function claudeResponse(messages,schema,requestedModel){
+  const cwd=mkdtempSync(join(tmpdir(),'wordwolf-claude-'));
+  const args=['-p','--model',requestedModel,'--effort',effort,...claudeArgs,
+    '--system-prompt',messages[0].content,'--json-schema',JSON.stringify(schema),'--',messages[1].content];
   const capture=await exec(claude,args,{cwd,env:{...environment(),CLAUDE_CODE_DISABLE_AUTO_MEMORY:'1'},
     timeout:240_000,maxBuffer:4*1024*1024}).catch(error=>error).finally(()=>{
       // The CLI can create its own bookkeeping underneath this directory.
@@ -51,7 +56,7 @@ export async function claudeClue(messages,schema){
   if(!result||result.is_error||!response)error=String(result?.result||capture.stderr||capture.message||'Missing no-tool structured response').slice(0,500);
   else if(advertised.some(name=>name!=='StructuredOutput')||outsideSchema||init?.mcp_servers?.length)
     error='Unexpected model tool access in Claude isolation check';
-  else if(seen.length!==1||seen[0]!==claudeModel)error='Unexpected Claude response model: '+seen.join(', ');
+  else if(seen.length!==1||seen[0]!==requestedModel)error='Unexpected Claude response model: '+seen.join(', ');
   return {response,response_model:seen.length===1?seen[0]:null,finish_reason:result?.stop_reason??null,error,
     generation_id:result?.session_id??null,usage:{
       prompt_tokens:usage.input_tokens==null?undefined:usage.input_tokens+(usage.cache_creation_input_tokens??0)+(usage.cache_read_input_tokens??0),

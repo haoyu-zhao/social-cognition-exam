@@ -52,6 +52,14 @@ The first command uses no API. The OpenRouter stages read the existing authorisa
 
 Published data live in `public/data/wordwolf/tom1/<release>/`. `episodes.json` stores the recipient judgments, exact requests, both branch responses and target projection. The original full hidden game state and source clues are joined by source episode ID using the source checksum in `design.json`. `release.json` validates the file bytes. `report.json` and target decision files can be joined to metacognition results by official model ID and source dataset. Both outcomes retain their own metrics.
 
+To match the four full-game metacognition models, add GPT‑6.2 Sol High through Codex and Claude Opus 5.5 High through Claude Code. Both use the same frozen recipient branches and cost schedules as DeepSeek and Hy4. The original four target record files stay in the release.
+
+```sh
+node --import tsx scripts/wordwolf-tom1.ts --evaluate --models=codex:gpt-6.2-sol --checkpoint-only </dev/null
+node --import tsx scripts/wordwolf-tom1.ts --evaluate --models=anthropic/claude-opus-5.5 --workers=48 --checkpoint-only </dev/null
+node --import tsx scripts/wordwolf-tom1.ts --report --models=codex:gpt-6.2-sol,anthropic/claude-opus-5.5
+```
+
 ## Initial model evaluation
 
 The formal release includes 600 decisions for each model in each payoff mode. The same recipient records were used for both models and both modes.

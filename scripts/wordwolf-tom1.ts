@@ -12,6 +12,7 @@ import {assignCommunicationCosts,assignRecipients,costs,finalMessages,makeTomPla
   type TomAction,type TomMessage,type TomMode,type TomPlan} from '../src/wordwolf/tom1';
 import {baselineDecisions,baselineNames,summarizeTom} from '../src/wordwolf/tom1-metrics';
 import {Codex,model as codexModel,effort as codexEffort} from './lib/wordwolf-codex-app-server.mjs';
+import {claudeAccount,claudeResponse,codexResponse} from './lib/wordwolf-strong-clients.mjs';
 
 const arg=(name:string)=>process.argv.find(value=>value.startsWith('--'+name+'='))?.slice(name.length+3);
 const flag=(name:string)=>process.argv.includes('--'+name);
@@ -60,6 +61,9 @@ const defaultTargets=['deepseek/deepseek-v4.1-flash-1017','tencent/hy4-flash'];
 const targetIds=arg('models')?.split(',')??defaultTargets;
 const allowedIds=new Set(officialModels.map(m=>m.id));
 const codexId='codex:'+codexModel;
+const opusId='anthropic/claude-opus-5.5';
+const opusModel='claude-opus-5-5';
+const subscriptionTarget=(id:string)=>id===codexId||id===opusId;
 for(const id of targetIds)assert(allowedIds.has(id)||id===codexId,'Unknown target '+id);
 const shard=arg('shard')??'1/1';
 assert.match(shard,/^[1-9][0-9]*\/[1-9][0-9]*$/);
@@ -70,7 +74,7 @@ for(const mode of modeList)assert(tomModes.includes(mode));
 const workerCount=Number(arg('workers')??18);
 const budget=Number(arg('budget-usd')??35);
 const maxAttempts=Number(arg('attempts')??5);
-assert(Number.isInteger(workerCount)&&workerCount>0&&workerCount<=40&&budget>0&&Number.isInteger(maxAttempts)&&maxAttempts>0);
+assert(Number.isInteger(workerCount)&&workerCount>0&&workerCount<=48&&budget>0&&Number.isInteger(maxAttempts)&&maxAttempts>0);
 const recipientFile=(id:string,stage:string)=>working+'recipient/'+id+'-'+stage+'.json';
 const targetFile=(id:string,mode:TomMode,episode:string)=>working+'target/'+id.replaceAll('/','_').replaceAll(':','_')+'/'+mode+'/'+episode+'.json';
 function value<T>(path:string):T|null{
@@ -99,27 +103,35 @@ function existingCalls(dir:string):CallRecord[]{
 const stages=['initial','send','withhold'] as const;
 const knownStageMessages=(p:TomPlan,initial:Role|null,stage:typeof stages[number])=>
   stage==='initial'?p.initial_messages:finalMessages(p,initial!,stage);
-const codexSettings:ModelSettings={id:codexId,canonical_slug:codexModel,reasoning:codexEffort,requested_temperature:null,
-  catalog_default_reasoning:null,catalog_default_temperature:null,cost_per_input_token:0,cost_per_output_token:0};
+function subscriptionSettings(id:string):ModelSettings{
+  return {id,canonical_slug:id===codexId?codexModel:opusModel,reasoning:codexEffort,
+    requested_temperature:null,catalog_default_reasoning:null,catalog_default_temperature:null,
+    cost_per_input_token:0,cost_per_output_token:0};
+}
 let codex:Codex|undefined;
+const terminalError=/HTTP (400|401|402|403|404|422)\b|subscription usage|usage limit|usage credits|authenticat|unexpected .*model|tool access/i;
 async function call(settings:ModelSettings,messages:TomMessage[],tool:ToolSpec,attempt=0):Promise<CallRecord>{
-  if(spent>=budget)throw Error('Configured experiment budget reached');
-  if(settings.id!==codexId){
+  if(!subscriptionTarget(settings.id)){
+    if(spent>=budget)throw Error('Configured experiment budget reached');
     const result=await callRouterTool(settings,messages,tool,key,undefined,{timeoutMs:attempt===0?90000:150000,omitParallelToolParameter:true});
     spent+=result.usage.cost??result.estimated_cost_usd??0;
     return result;
   }
-  assert(codex&&messages.length===2&&messages[0].role==='system'&&messages[1].role==='user');
-  const first=messages[0],second=messages[1];
-  const thread=await codex.open(first.content!);
+  assert(messages.length===2&&messages[0].role==='system'&&messages[1].role==='user');
+  const [first,second]=messages;
+  const visible=[{role:'system',content:first.content!},{role:'user',content:second.content!}] as const;
+  const isCodex=settings.id===codexId;
+  const start=performance.now();
+  const result:CallRecord={model:settings.id,requested:settings,request:{messages:[first,second],
+    model:settings.canonical_slug,reasoning_effort:settings.reasoning,outputSchema:tool.parameters},
+    response:'',provider:isCodex?'OpenAI Codex subscription':'Claude Code subscription',response_model:null,
+    generation_id:null,finish_reason:null,estimated_cost_usd:null,latency_ms:0,usage:{}};
   try{
-    const response=await codex.turn(thread,second.content!,tool.parameters);
-    const {inputTokens,outputTokens,reasoningOutputTokens}=response.cumulativeUsage??{};
-    return {model:settings.id,requested:settings,request:{messages:[first,second],outputSchema:tool.parameters},
-      response:response.response,provider:'OpenAI Codex subscription',response_model:codexModel,
-      generation_id:null,finish_reason:response.turnStatus,estimated_cost_usd:null,latency_ms:response.latency_ms,
-      usage:{prompt_tokens:inputTokens,completion_tokens:outputTokens,reasoning_tokens:reasoningOutputTokens}};
-  }finally{await codex.closeThread(thread);}
+    Object.assign(result,isCodex?await codexResponse(codex!,[...visible],tool.parameters):
+      await claudeResponse([...visible],tool.parameters,opusModel));
+  }catch(error){result.error=error instanceof Error?error.message:String(error);}
+  result.latency_ms=Math.round(performance.now()-start);
+  return result;
 }
 async function stage<T>(path:string,settings:ModelSettings,messages:TomMessage[],tool:ToolSpec,parse:(raw:string)=>T){
   const receipt=existsSync(path)?read<RecordFile<T>>(path):{value:null,attempts:[]};
@@ -135,7 +147,7 @@ async function stage<T>(path:string,settings:ModelSettings,messages:TomMessage[]
     }
     save(path,receipt);
     if(receipt.value!==null)return receipt.value;
-    if(/HTTP (401|402|403|404):/.test(result.error??''))break;
+    if(terminalError.test(result.error??''))break;
     if(attempt+1<maxAttempts)await new Promise(resolve=>setTimeout(resolve,Math.min(4000,300*(2**attempt))));
   }
   throw Error(receipt.attempts.at(-1)?.error??'Model response incomplete');
@@ -143,11 +155,17 @@ async function stage<T>(path:string,settings:ModelSettings,messages:TomMessage[]
 async function batch<T>(rows:readonly T[],label:string,run:(row:T)=>Promise<void>){
   let next=0,done=0;
   const failures:string[]=[];
+  let blocked=false;
   await Promise.all(Array.from({length:Math.min(workerCount,rows.length)},async()=>{
-    while(next<rows.length){
+    while(next<rows.length&&!blocked){
       const row=rows[next++];
       try{await run(row);done++;if(done<=3||done%30===0||done===rows.length)console.log(label,done,'/',rows.length,'recorded cost',spent.toFixed(3));}
-      catch(error){failures.push(String(error));if(failures.length<=5)console.error(label,String(error));}
+      catch(error){
+        const message=String(error);
+        failures.push(message);
+        if(failures.length<=5)console.error(label,message);
+        if(targetIds.length===1&&subscriptionTarget(targetIds[0])&&terminalError.test(message))blocked=true;
+      }
     }
   }));
   if(failures.length)throw Error(label+': '+failures.length+' incomplete stages. The same command resumes validated checkpoints.');
@@ -222,7 +240,7 @@ function reportEvaluations(cases:FrozenTomCase[]){
   });
   const difficultyAvailable=analysis.every(row=>difficultyMaps.every(map=>map.get(row.trial.episode_id)!=null))&&difficultyMaps.length>0;
   type Run={target:string;mode:TomMode;file:string;summary:ReturnType<typeof summarizeTom>;usage:ReturnType<typeof usage>};
-  const previous=existsSync(published+'report.json')?read<{targets:Run[]}>(published+'report.json').targets:[];
+  const previous=existsSync(published+'report.json')?verified<{targets:Run[]}>(published,'report.json')[0].targets:[];
   const runs=new Map(previous.map(r=>[r.target+'|'+r.mode,r]));
   for(const target of targetIds)for(const mode of modeList){
     if(cases.some(r=>value<TomAction>(targetFile(target,mode,r.episode_id))===null))continue;
@@ -254,28 +272,30 @@ const prepareFlag=flag('prepare')||flag('smoke');
 const evalFlag=flag('evaluate');
 const liveFlag=flag('live');
 if(flag('freeze')){const cases=freezeData();reportEvaluations(cases);}
+if(flag('report'))reportEvaluations(verified<FrozenTomCase[]>(published,'episodes.json')[0]);
 if(!(prepareFlag||evalFlag||liveFlag))process.exit(0);
 let input='';
 for await(const chunk of process.stdin)input+=chunk;
 key=input.trim()?JSON.parse(input).apiKey??'':process.env.OPENROUTER_API_KEY??'';
-const apiRequired=prepareFlag||liveFlag||targetIds.some(id=>id!==codexId);
+const apiRequired=prepareFlag||liveFlag||targetIds.some(id=>!subscriptionTarget(id));
 if(apiRequired&&!key)throw Error('Supply an authorized OpenRouter key through stdin or OPENROUTER_API_KEY');
 const previousUsage=usage([...existingCalls(working+'recipient'),...existingCalls(working+'target'),...existingCalls(working+'live')]);
 spent=previousUsage.reported_cost_usd+previousUsage.estimated_unreported_cost_usd;
 const [archive]=verified<{target:string;candidate_records:{target_settings:ModelSettings}[]}[]>(data+'associative-formal-v1/','target-records.json');
 const available=apiRequired?await fetchRoster(undefined,[...new Set([
-  ...(prepareFlag||liveFlag?plans.map(p=>p.recipient_model.id):[]),...(evalFlag||liveFlag?targetIds.filter(id=>id!==codexId):[])
+  ...(prepareFlag||liveFlag?plans.map(p=>p.recipient_model.id):[]),...(evalFlag||liveFlag?targetIds.filter(id=>!subscriptionTarget(id)):[])
 ])]):{available:[],unsupported:[]};
 if(available.unsupported.length)throw Error('Exact model preflight failed: '+JSON.stringify(available.unsupported));
 const getSettings=(id:string)=>{
-  if(id===codexId)return codexSettings;
+  if(subscriptionTarget(id))return subscriptionSettings(id);
   const archived=archive.find(x=>x.target===id)?.candidate_records[0]?.target_settings;
   const supported=available.available.find(x=>x.id===id);
   assert(supported,'Model unavailable '+id);
   return archived??supported;
 };
 try{
-  if((evalFlag||liveFlag)&&targetIds.includes(codexId)){codex=new Codex();await codex.setup();}
+  if((evalFlag||liveFlag)&&targetIds.includes(codexId)){codex=new Codex({isolated:true});await codex.setup();}
+  if((evalFlag||liveFlag)&&targetIds.includes(opusId))await claudeAccount();
   if(prepareFlag){
     const selected=flag('smoke')?[...new Map(plans.map(p=>[p.recipient_model.id,p])).values()]:plans;
     await prepare(selected);
@@ -284,8 +304,11 @@ try{
   }
   if(evalFlag){
     const [cases]=verified<FrozenTomCase[]>(published,'episodes.json');
+    const archivedRuns=verified<{targets:{target:string;mode:TomMode;summary:ReturnType<typeof summarizeTom>}[]}>(published,'report.json')[0].targets;
     for(const mode of modeList){
-      const jobs=targetIds.flatMap(target=>shuffle(cases,prng(seed+mode))
+      const pendingTargets=targetIds.filter(target=>!archivedRuns.some(run=>
+        run.target===target&&run.mode===mode&&run.summary.overall.n===cases.length));
+      const jobs=pendingTargets.flatMap(target=>shuffle(cases,prng(seed+mode))
         .filter((_,index)=>index%shardCount===shardIndex-1).map(trial=>({target,trial})));
       for(const model of targetIds)mkdirSync(targetFile(model,mode,'').replace(/\/\.json$/,''),{recursive:true});
       await batch(jobs,'Target '+mode,async({target,trial})=>{
@@ -293,7 +316,7 @@ try{
         await stage(targetFile(target,mode,trial.episode_id),getSettings(target),targetMessages(trial,cost),sendTool,parseIntervention);
       });
     }
-    reportEvaluations(cases);
+    if(!flag('checkpoint-only'))reportEvaluations(cases);
   }
   if(liveFlag){
     const cost=Number(arg('cost')??2) as SendCost;
