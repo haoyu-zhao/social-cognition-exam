@@ -215,7 +215,10 @@ it.runIf(existsSync(root+releasePath+'release.json'))('validates full frozen pro
     });
     expect(summarizeTom(rows,run.mode,seed+run.target+run.mode)).toEqual(run.summary);
     if(run.mode==='variable'){
-      expect(run.joint).toEqual(analyzeJointTom(rows,seed+run.target+run.mode));
+      // Native exp/log can differ in their last bits across operating systems.
+      const comparable=(report:TomJointAnalysis|undefined)=>JSON.stringify(report,(_key,value)=>
+        typeof value==='number'&&!Number.isInteger(value)?Number(value.toFixed(9)):value);
+      expect(comparable(run.joint)).toBe(comparable(analyzeJointTom(rows,seed+run.target+run.mode)));
       expect(run.joint?.status).toBe('estimated');
       expect(run.joint?.criteria).toHaveLength(5);
     }else expect(run.joint).toBeUndefined();
