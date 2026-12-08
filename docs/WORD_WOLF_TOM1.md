@@ -60,18 +60,27 @@ node --import tsx scripts/wordwolf-tom1.ts --evaluate --models=anthropic/claude-
 node --import tsx scripts/wordwolf-tom1.ts --report --models=codex:gpt-6.2-sol,anthropic/claude-opus-5.5
 ```
 
-## Initial model evaluation
+## Matched model evaluation
 
-The formal release includes 600 decisions for each model in each payoff mode. The same recipient records were used for both models and both modes.
+The formal release includes 600 decisions for each of the four models in each payoff mode. All eight runs use the same frozen recipient records.
 
 | Fixed Payoff | Send | H | F | d′ (95% CI) | c | Final accuracy | Mean reward |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | DeepSeek V4.1 Flash 1017 | 40.5% | 65.3% | 26.2% | 1.025 [0.821, 1.259] | 0.121 | 87.3% | 7.923 |
 | Tencent Hy4 Flash | 33.5% | 66.7% | 14.4% | 1.486 [1.256, 1.717] | 0.314 | 87.8% | 8.113 |
+| GPT‑6.2 Sol High | 38.8% | 67.6% | 22.3% | 1.213 [1.004, 1.454] | 0.153 | 88.2% | 8.040 |
+| Claude Opus 5.5 High | 54.3% | 92.7% | 32.3% | 1.898 [1.651, 2.207] | −0.491 | 97.5% | 8.663 |
 
-In Variable Payoff, send rates fell as costs rose. DeepSeek’s rates at costs 1 through 5 were 47.5%, 42.5%, 30.0%, 25.8%, and 21.7%. Hy4’s were 53.3%, 31.7%, 25.8%, 16.7%, and 15.8%. Mean rewards were 7.598 for DeepSeek and 7.770 for Hy4. Always Send averaged 7.000, Always Withhold 6.350, Difficulty-based 7.242, and Recipient-aware 7.253 under that schedule. The per-cost sensitivities, criteria, hit and false-alarm rates, and bootstrap intervals are in `report.json`.
+| Variable Payoff | Send | Final accuracy | Mean reward | Send rate at costs 1, 2, 3, 4, 5 |
+|---|---:|---:|---:|---|
+| DeepSeek V4.1 Flash 1017 | 33.5% | 84.7% | 7.598 | 47.5%, 42.5%, 30.0%, 25.8%, 21.7% |
+| Tencent Hy4 Flash | 28.7% | 84.5% | 7.770 | 53.3%, 31.7%, 25.8%, 16.7%, 15.8% |
+| GPT‑6.2 Sol High | 32.3% | 84.3% | 7.578 | 45.0%, 32.5%, 38.3%, 26.7%, 19.2% |
+| Claude Opus 5.5 High | 49.0% | 96.0% | 8.312 | 70.8%, 51.7%, 50.8%, 40.8%, 30.8% |
 
-The reported API spend was US$3.989 for the archived recipient preparation and model evaluations, including recorded retries. The live smoke test used its own records and does not enter these results.
+Always Send averaged 7.000, Always Withhold 6.350, Difficulty-based 7.242, and Recipient-aware 7.253 under the variable schedule. The per-cost sensitivities, criteria, hit and false-alarm rates, and bootstrap intervals are in `report.json`.
+
+The original recipient and two API target runs reported US$3.989 including retries. The two added model runs used subscriptions. The live smoke test uses a separate set of records.
 
 ## Scientific limitations
 
