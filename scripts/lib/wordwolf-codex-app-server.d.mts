@@ -23,7 +23,7 @@ export class Codex {
   }>;
   limits(): Promise<Limits>;
   open(system: string): Promise<string>;
-  turn(threadId: string, text: string): Promise<{
+  turn(threadId: string, text: string, schema?: Record<string, unknown>): Promise<{
     response: string;
     cumulativeUsage?: Record<string, number>;
     latency_ms: number;

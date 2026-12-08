@@ -120,7 +120,8 @@ export class Codex {
     return result.thread.id;
   }
 
-  async turn(threadId, text) {
+  // schema: when given, the turn's final message is constrained by Codex structured output (outputSchema).
+  async turn(threadId, text, schema) {
     let timeout;
     const completion = new Promise((resolve,reject) => {
       this.#threads.set(threadId,{resolve,reject,start:performance.now(),messages:[],other:[]});
@@ -131,7 +132,8 @@ export class Codex {
     });
     try {
       const start = this.rpc('turn/start',{
-        threadId,input:[{type:'text',text,text_elements:[]}],model,effort,summary:'none',environments:[]
+        threadId,input:[{type:'text',text,text_elements:[]}],model,effort,summary:'none',environments:[],
+        ...(schema ? {outputSchema:schema} : {})
       });
       const [,output] = await Promise.all([start,completion]);
       return output;
