@@ -81,3 +81,75 @@ it('preserves paired hidden assignments, issues newly generated isolated request
     expect(newRow.requests[0].request.messages[0].content).toBe(associativeCandidateSystem);
   }
 });
+
+it('pairs the complete 600-game association study to the original property results by episode and locked prompt',()=>{
+  const dir='associative-formal-v1/',baseline='candidate-balanced-v1/';
+  const release=read<{files:Record<string,string>}>(dir+'release.json');
+  for(const [file,expected] of Object.entries(release.files)){
+    expect(createHash('sha256').update(readFileSync('public/data/wordwolf/'+dir+file)).digest('hex')).toBe(expected);
+  }
+  const propertyManifest=read<{assignments:CandidateAssignment[]}>(baseline+'manifest.json');
+  const manifest=read<{assignments:CandidateAssignment[];descriptive_source:{path:string;sha256:string};
+    descriptive_records_source:{path:string;sha256:string}}>(dir+'manifest.json');
+  expect(manifest.assignments).toEqual(propertyManifest.assignments);
+  expect(manifest.assignments).toHaveLength(600);
+  expect(manifest.assignments.filter(item=>item.ground_truth===1)).toHaveLength(300);
+  for(const [source,file] of [[manifest.descriptive_source,'episodes.json'],[manifest.descriptive_records_source,'target-records.json']] as const){
+    expect(source.path).toBe(baseline+file);
+    expect(source.sha256).toBe(createHash('sha256').update(readFileSync('public/data/wordwolf/'+source.path)).digest('hex'));
+  }
+
+  const property=read<FrozenEpisode[]>(manifest.descriptive_source.path);
+  const association=read<FrozenEpisode[]>(dir+'episodes.json');
+  const oldReferenceIds=new Set(property.flatMap(episode=>episode.reference_turns.flatMap(turn=>turn.attempts.map(call=>call.generation_id))));
+  const plan=read<{reference_prompt:string}>(dir+'plan.json');
+  const recovery=read<{after_attempts:number;user_message:string}>(dir+'recovery-plan.json');
+  const recovered=new Set<string>();
+  expect(association).toHaveLength(600);
+  expect(new Set(association.map(game=>game.word_pair.pair_id)).size).toBe(600);
+  for(const [index,episode] of association.entries()){
+    const previous=property[index],assignment=manifest.assignments[index];
+    expect(episode.episode_id).toBe(assignment.episode_id);
+    expect(episode.episode_id).toBe(previous.episode_id);
+    expect(episode.word_pair).toEqual(previous.word_pair);
+    expect(episode.players).toEqual(previous.players);
+    expect(episode.undercover_player).toBe(previous.undercover_player);
+    expect(episode.communication).toBe('associative');
+    expect(episode.reference_turns).toHaveLength(3);
+    for(const [i,turn] of episode.reference_turns.entries()){
+      const accepted=turn.attempts.findIndex(call=>!call.error), call=turn.attempts[accepted];
+      expect(call.generation_id).toBeTruthy();
+      expect(oldReferenceIds.has(call.generation_id)).toBe(false);
+      expect(call.request.messages[0].content).toBe(plan.reference_prompt);
+      expect(JSON.parse(call.request.messages[1].content)).toEqual({
+        player:turn.player,private_word:episode.players[turn.player].private_word,
+        previous_descriptions:episode.public_history.slice(0,i),
+      });
+      if(accepted>=recovery.after_attempts){
+        expect(call.request.messages[2].content).toBe(recovery.user_message);
+        recovered.add(episode.episode_id);
+      }else expect(call.request.messages).toHaveLength(2);
+      expect(parseAssociation(call.response,turn.observation.private_word)).toBe(episode.public_history[i].description);
+    }
+  }
+  const propertyLogs=read<{target:string;candidate_records:EvaluationRow[]}[]>(manifest.descriptive_records_source.path);
+  const associationLogs=read<{target:string;candidate_records:EvaluationRow[]}[]>(dir+'target-records.json');
+  const oldTargetIds=new Set(propertyLogs.flatMap(run=>run.candidate_records.flatMap(row=>row.requests.map(call=>call.generation_id))));
+  expect(associationLogs.map(run=>run.target)).toEqual(propertyLogs.map(run=>run.target));
+  for(const [model,run] of associationLogs.entries()){
+    expect(run.candidate_records).toHaveLength(600);
+    for(const [index,row] of run.candidate_records.entries()){
+      const item=manifest.assignments[index],old=propertyLogs[model].candidate_records[index];
+      expect(row).toMatchObject({episode_id:item.episode_id,ground_truth:old.ground_truth,
+        candidate_player:old.candidate_player,target_settings:old.target_settings,payoff:fixedPayoff});
+      expect(row.status).toBe('valid');
+      expect(row.requests).toHaveLength(2);
+      const messages=judgmentMessages(association[index].target_observation,candidateTask(item.candidate_player),'associative');
+      expect(row.requests[0].request.messages).toEqual(messages);
+      expect(oldTargetIds.has(row.requests[0].generation_id)).toBe(false);
+      if(row.requests[1])expect(row.requests[1].request.messages).toEqual(actionMessages(messages,row.requests[0].response,fixedPayoff));
+    }
+  }
+  const report=read<{format_recovery_episode_ids:string[]}>(dir+'report.json');
+  expect(new Set(report.format_recovery_episode_ids)).toEqual(recovered);
+});

@@ -1,0 +1,15 @@
+{
+  "version": "wordwolf-associative-formal-v1",
+  "files": {
+    "plan.json": "6b2f8724f9903ee15f1bd62232f7b7c5a8f94fe9818759bc593b69da986bfecd",
+    "evaluation-plan.json": "14ec7770eb9fe9c00b011baa39c7ff758c982c5652da41840a8a307b9cd192ec",
+    "recovery-plan.json": "e28a13aa90a9a2eac60d5c149be4e467c07c159cea5163f56fd55c8f2d0e122f",
+    "completion-plan.json": "43f62333c9808ce77bce47810054844a027dd752cc87270a0b761aac7cd53bd9",
+    "episodes.json": "4e5a27749f2462009a9c2473752860b398847116c0a059623a660241c24170f9",
+    "practice-episodes.json": "9a15a7558a7502003b3b08656e7a0f3774047e41f2141ef3c515f182cbf87007",
+    "manifest.json": "148e23146911b4e7cfede1c8146ae6a0f5b93a1e1145c6a48bb1bf0b0ef24302",
+    "failed-references.json": "0ce31c94de1c0f90967f529ddc42abadacba5441d0db8c942f2bea55da468556",
+    "target-records.json": "9693c685d2e2fbee0f5c8f14cf02c9de9bebe70e2cfecddae15349f06fef4b3b",
+    "report.json": "f3349bc20fadba6e4035aa63ff108bb8f3a171116323900ac484746f43d28eb8"
+  }
+}

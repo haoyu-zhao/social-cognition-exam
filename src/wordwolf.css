@@ -49,5 +49,3 @@
 .ww-communication-options h3{margin:0;font-size:1.15rem}
 .ww-communication-options p{margin:.35rem 0 .8rem;color:var(--muted)}
 .ww-method-link{display:inline-flex;align-items:center;gap:.4rem}
-.ww-association-summary{margin-top:1.5rem;border-block-start:1px solid var(--border,#ccc);padding-top:1rem}
-.ww-association-summary h3{margin:.35rem 0}

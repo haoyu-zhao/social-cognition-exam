@@ -44,3 +44,29 @@ In the preselected sweater / jumper comparison, the association clues were “kn
 The experiment used 291 reference calls and 384 target calls. Three invalid associative outputs were recorded and retried successfully. Accepted associative clues included 93 one-word and 51 two-word responses. The new paired study cost **$0.41652**. Full arm and model token totals are available in the downloadable report. The `metadpy` cross-check covered eight fits with a maximum absolute difference of 0.000001683. The package's public optimiser succeeded for five fits. Three sparse tables used the installed package's likelihood with bounded multistart optimisation after its public interface failed during tail exploration. The [validation artifact](../reference/wordwolf-associative-metadpy.json) records the distinction.
 
 [Paired results and transcripts](https://haoyu-zhao.github.io/social-cognition-exam/#/wordwolf/candidate?sample=associative)
+
+## Formal paired extension
+
+The formal association study uses the same 600 CK-Arena and MASJV word pairs and exact episode assignments as the [600-game property-based study](https://haoyu-zhao.github.io/social-cognition-exam/#/wordwolf/candidate?sample=balanced). A, B, C and D each appear as the undercover in 150 episodes. There are 300 positive and 300 negative candidate labels. Among the 450 games with D as civilian, 300 named candidates are undercover and 150 are civilian. The two arms are paired by the frozen episode ID and the same candidate player, with the same private words, reference models, target settings and fixed payoff. Only the association arm required new A, B and C clues and new D decisions. The published property records supply the matching observations.
+
+Where ordinary retries exhausted the format limit, a bounded recovery appended a format clarification once per request, for at most three further attempts per affected turn. The clarification introduces no new clue information. The release identifies the recovered episodes and reports a paired sensitivity analysis omitting those same episodes from both arms. Original failed calls and every accepted clue remain in the raw transcripts. The formal association release requires 600 complete judgment and commitment records per target. Use `--formal --complete` to resume unfinished stages with a longer transport deadline. Model settings, observations and locked judgments are preserved.
+
+The paired study compares observed behaviour across two separately collected arms. The property and association calls were collected at different times. Provider routing and stochastic generation can vary despite matching the configured models and settings. The final two Hy4 commitments used streaming through the Tencent route with the same model revision, stage messages and locked judgments. Use the exact provider and resolved model records for replication and review.
+
+Use `node --import tsx scripts/wordwolf-associative-pilot.ts --formal --plan` to reconstruct the pre-call design and the format recovery policy without requesting API calls. The formal release is separate from the 48-game [paired pilot archive](https://haoyu-zhao.github.io/social-cognition-exam/#/wordwolf/candidate?sample=associative).
+
+### Formal study results
+
+| Target | Arm | Correct / initial judgments | Valid commitments | d′ | Withheld correct / incorrect | H₂ / F₂ | AUROC₂ | M-ratio (95% interval) |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |
+| DeepSeek V4.1 Flash 1017 | Property | 509/600 | 600 | 2.100 | 23 / 33 | 95.5% / 63.7% | 0.659 | 1.233 [0.909, 1.541] |
+| DeepSeek V4.1 Flash 1017 | Association | 436/600 | 600 | 1.202 | 52 / 70 | 88.1% / 57.3% | 0.654 | 1.695 [1.314, 2.389] |
+| Hy4 Flash | Property | 502/600 | 598 | 2.090 | 14 / 35 | 97.2% / 63.5% | 0.668 | 1.543 [1.214, 2.050] |
+| Hy4 Flash | Association | 438/600 | 600 | 1.327 | 36 / 47 | 91.8% / 71.0% | 0.604 | 1.408 [1.029, 1.799] |
+
+Paired accuracy changes below are association minus property.
+
+- **DeepSeek V4.1 Flash 1017** had a change of -12.2 points [-16.5, -8.0] across all comparable games and -12.2 points [-17.1, -7.6] among games with a civilian D. Excluding format-recovered episodes from both arms gave -12.1 points [-16.3, -7.8].
+- **Hy4 Flash** had a change of -10.7 points [-14.5, -6.7] across all comparable games and -12.9 points [-18.0, -8.2] among games with a civilian D. Excluding format-recovered episodes from both arms gave -10.5 points [-14.4, -6.5].
+
+The new arm used 1,955 speaker requests and 2,420 target requests, including retries. It cost **$2.89295**. The bounded format recovery affected 11 of the 600 matched games. The [independent metadpy output](../reference/wordwolf-associative-formal-metadpy.json) covers 8 fits. The maximum absolute difference in d′, meta-d′ or M-ratio was 9.99e-07.

@@ -1,0 +1,5 @@
+{
+  "after_attempts": 8,
+  "max_additional_attempts": 3,
+  "user_message": "The previous output did not satisfy the format. The description field must contain exactly one or two words. A single word is enough. Do not use a sentence, a definition, punctuation, or extra text. Return only {\"description\":\"...\"}."
+}

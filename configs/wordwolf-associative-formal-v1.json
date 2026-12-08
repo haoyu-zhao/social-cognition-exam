@@ -1,0 +1,19 @@
+{
+  "version": "wordwolf-associative-formal-v1",
+  "seed": "wordwolf-associative-formal-matched-600-v1",
+  "episodes": 600,
+  "communication": {
+    "protocol": "associative",
+    "min_clue_words": 1,
+    "max_clue_words": 2,
+    "sequential": true,
+    "observe_previous_clues": true,
+    "reasoning": "matched archived defaults"
+  },
+  "target_ids": ["deepseek/deepseek-v4.1-flash-1017", "tencent/hy4-flash"],
+  "max_reference_attempts": 8,
+  "max_target_retries": 2,
+  "bootstrap_draws": 100,
+  "bootstrap_min_trials": 100,
+  "cost_stop_usd": 20
+}

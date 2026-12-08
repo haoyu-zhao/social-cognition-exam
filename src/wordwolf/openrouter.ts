@@ -51,19 +51,59 @@ export function requestBody(model: ModelSettings, messages: ChatMessage[]) {
   };
 }
 
-export async function callRouter(model: ModelSettings, messages: ChatMessage[], key: string, signal?: AbortSignal): Promise<CallRecord> {
-  const request=requestBody(model,messages);
+type RouterStreamChunk={
+  id?:string;model?:string;provider?:string;usage?:Record<string,number|Record<string,number>>;
+  error?:unknown;choices?:{delta?:{content?:string};finish_reason?:string}[];
+};
+
+async function readRouterStream(response:Response){
+  if(!response.body)throw Error('Empty OpenRouter stream');
+  const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+  const data:RouterStreamChunk={};
+  let content='',finish_reason:string|undefined,buffer='',finished=false;
+  while(!finished){
+    const part=await reader.read();
+    if(part.done)break;
+    buffer+=part.value;
+    const lines=buffer.split('\n');
+    buffer=lines.pop()??'';
+    for(const line of lines){
+      if(!line.startsWith('data:'))continue;
+      const payload=line.slice(5).trim();
+      if(payload==='[DONE]'){finished=true;break;}
+      const chunk=JSON.parse(payload) as RouterStreamChunk;
+      data.id=chunk.id??data.id;
+      data.model=chunk.model??data.model;
+      data.provider=chunk.provider??data.provider;
+      data.usage=chunk.usage??data.usage;
+      if(chunk.error)throw Error('OpenRouter stream: '+JSON.stringify(chunk.error).slice(0,650));
+      const choice=chunk.choices?.[0];
+      content+=choice?.delta?.content??'';
+      finish_reason=choice?.finish_reason??finish_reason;
+    }
+  }
+  if(!finished||!finish_reason)throw Error('Incomplete OpenRouter stream');
+  await reader.cancel();
+  return {...data,choices:[{message:{content},finish_reason}]};
+}
+
+type RouterTransport={timeoutMs?:number;stream?:boolean;providerOnly?:string};
+
+export async function callRouter(model:ModelSettings,messages:ChatMessage[],key:string,signal?:AbortSignal,
+  {timeoutMs=150000,stream=false,providerOnly}:RouterTransport={}):Promise<CallRecord>{
+  const request={...requestBody(model,messages),...(stream?{stream:true}:{}),
+    ...(providerOnly?{provider:{require_parameters:true,only:[providerOnly]}}:{})};
   const start=performance.now();
   const log: CallRecord = {model:model.id, requested:model,request,response:'',provider:null,response_model:null,
     generation_id:null,finish_reason:null,usage:{},latency_ms:0,estimated_cost_usd:null};
   const redact=(value:string)=>key?value.replaceAll(key,'[redacted]'):value;
   try {
-    const timeout = AbortSignal.timeout(150000);
+    const timeout = AbortSignal.timeout(timeoutMs);
     const response=await fetch(router+'/chat/completions',{
       method:'POST',signal:signal?AbortSignal.any([signal,timeout]):timeout,
       headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:JSON.stringify(request),
     });
-    const data=await response.json();
+    const data=stream&&response.ok?await readRouterStream(response):await response.json();
     if (!response.ok || data.error) throw Error(`OpenRouter HTTP ${response.status}: ${JSON.stringify(data.error??data).slice(0,650)}`);
     const choice=data.choices?.[0];
     log.generation_id=data.id??null;

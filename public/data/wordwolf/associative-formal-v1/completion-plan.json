@@ -1,0 +1,8 @@
+{
+  "target_stage_timeout_ms": 450000,
+  "max_additional_requests_per_game": 6,
+  "preserve_completed_actions": true,
+  "publish_only_complete_formal_study": true,
+  "streaming_enabled_for_remaining_stages": true,
+  "remaining_stage_provider": "tencent"
+}

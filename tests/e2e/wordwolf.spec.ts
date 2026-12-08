@@ -102,7 +102,7 @@ test('shows paired strategic transcripts and all measured request settings',asyn
 test('plays candidate identity with hidden roles until the session ends and inspects actual model prompts',async({page})=>{
   await page.goto('/');
   await expect(page.getByRole('heading',{name:'Real model results',exact:true})).toBeVisible();
-  await expect(page.getByText('Each model was evaluated on 600 named-player games.',{exact:true})).toBeVisible();
+  await expect(page.getByText('600 matched formal games with two clue formats.',{exact:true})).toBeVisible();
   await page.getByRole('link',{name:'Play wordwolf',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByRole('heading',{name:/Is Player [ABC] the undercover\?/})).toBeVisible();
@@ -157,11 +157,11 @@ test('keeps the original Play route keyless and shows a variable payoff after ju
   await expect(page.getByRole('button',{name:'Yes',exact:true})).toHaveCount(0);
 });
 
-test('opens both communication protocols from home and replays the matched pilot in two stages',async({page})=>{
+test('opens both communication protocols from home and replays the matched formal study in two stages',async({page})=>{
   await page.goto('/');
   await expect(page.getByRole('heading',{name:'Property-based Description',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Association-based Clue',exact:true})).toBeVisible();
-  await expect(page.getByText('48 matched games with two clue formats.',{exact:true})).toBeVisible();
+  await expect(page.getByText('600 matched formal games with two clue formats.',{exact:true})).toBeVisible();
   await page.getByRole('link',{name:'Play associative Word Wolf',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByText('1 / 10',{exact:true})).toBeVisible();
@@ -172,7 +172,7 @@ test('opens both communication protocols from home and replays the matched pilot
   await page.getByRole('button',{name:'No',exact:true}).click();
   await expect(page.getByText('Correct submission',{exact:true})).toBeVisible();
   await page.getByRole('link',{name:'Prompt inspector and replay',exact:true}).click();
-  await expect(page.getByLabel('Episode',{exact:true}).locator('option')).toHaveCount(48);
+  await expect(page.getByLabel('Episode',{exact:true}).locator('option')).toHaveCount(600);
   const first=(await page.locator('.ww-clues').innerText()).trim();
   await page.getByText('Exact prompt inspector',{exact:true}).click();
   await expect(page.locator('.ww-prompt:visible')).toContainText('providing short associative clues');
@@ -188,9 +188,11 @@ test('opens both communication protocols from home and replays the matched pilot
   expect((await page.locator('.ww-clues').innerText()).trim()).not.toBe(first);
   await page.getByText('Exact prompt inspector',{exact:true}).click();
   await expect(page.locator('.ww-prompt:visible')).toContainText('providing clues about their private words');
-  await page.getByRole('link',{name:'Paired pilot results',exact:true}).click();
+  await page.getByRole('link',{name:'Paired formal results',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Paired clue examples',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'切换为中文'}).click();
   await expect(page.getByRole('heading',{name:'同局线索对照',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.getByRole('link',{name:'48 局预实验存档',exact:true}).click();
+  await expect(page.getByText(/48 局配对开发对局/)).toBeVisible();
 });

@@ -1,0 +1,244 @@
+{
+  "oracle": "metadpy.mle.metad",
+  "version": "0.1.1",
+  "numpy": "1.26.4",
+  "scipy": "1.12.0",
+  "signature": "(data=None, nRatings=4, stimuli='Stimuli', accuracy='Accuracy', confidence='Confidence', within=None, between=None, subject=None, padAmount=None, nR_S1=None, nR_S2=None, s=1, padding=True, collapse=None, fncdf=<numba._DUFunc 'norm_cdf'>, fninv=<bound method rv_continuous.ppf of <scipy.stats._continuous_distns.norm_gen object at 0x74d393b3f8c0>>, verbose=0)",
+  "padding": 0.25,
+  "nRatings": 2,
+  "s": 1,
+  "fixtures": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:all:descriptive",
+      "nR_S1": [
+        256,
+        14,
+        16,
+        14
+      ],
+      "nR_S2": [
+        44,
+        17,
+        9,
+        230
+      ],
+      "n": 600.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 2.100308878768887,
+        "meta_d": 2.5894710007011406,
+        "m_ratio": 1.2329000876380525,
+        "log_likelihood": -157.38954926181154,
+        "thresholds": {
+          "left": 0.02182885009367519,
+          "criterion": 0.27599872382575436,
+          "right": 0.4827402782964042
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:all:associative",
+      "nR_S1": [
+        208,
+        15,
+        46,
+        31
+      ],
+      "nR_S2": [
+        63,
+        24,
+        37,
+        176
+      ],
+      "n": 600.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 1.2024969155254062,
+        "meta_d": 2.038153697606527,
+        "m_ratio": 1.694934657454816,
+        "log_likelihood": -258.58901746444405,
+        "thresholds": {
+          "left": -0.1363139265963752,
+          "criterion": 0.08457853203563216,
+          "right": 0.564772690118769
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:target_civilian:descriptive",
+      "nR_S1": [
+        128,
+        10,
+        4,
+        8
+      ],
+      "nR_S2": [
+        44,
+        17,
+        9,
+        230
+      ],
+      "n": 450.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 2.2128958527243814,
+        "meta_d": 1.9332842413659796,
+        "m_ratio": 0.8736444776584668,
+        "log_likelihood": -121.54136150398779,
+        "thresholds": {
+          "left": -0.010936357218991721,
+          "criterion": 0.24475575866354105,
+          "right": 0.3580347803985682
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:target_civilian:associative",
+      "nR_S1": [
+        103,
+        6,
+        25,
+        16
+      ],
+      "nR_S2": [
+        63,
+        24,
+        37,
+        176
+      ],
+      "n": 450.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 1.1496040795554179,
+        "meta_d": 2.1452709423794403,
+        "m_ratio": 1.8660954501910545,
+        "log_likelihood": -202.22984747343543,
+        "thresholds": {
+          "left": -0.15727669786905615,
+          "criterion": 0.043768045851959675,
+          "right": 0.5500804288937126
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "tencent/hy4-flash:all:descriptive",
+      "nR_S1": [
+        272,
+        5,
+        15,
+        8
+      ],
+      "nR_S2": [
+        53,
+        20,
+        9,
+        216
+      ],
+      "n": 598.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 2.1058573716922897,
+        "meta_d": 3.248874586542604,
+        "m_ratio": 1.5427799765621226,
+        "log_likelihood": -127.3975154415885,
+        "thresholds": {
+          "left": 0.34263644083385114,
+          "criterion": 0.5634603412796777,
+          "right": 0.785345621140439
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "tencent/hy4-flash:all:associative",
+      "nR_S1": [
+        247,
+        11,
+        23,
+        19
+      ],
+      "nR_S2": [
+        96,
+        24,
+        25,
+        155
+      ],
+      "n": 600.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 1.327448634736729,
+        "meta_d": 1.8695779555794678,
+        "m_ratio": 1.4083994714795565,
+        "log_likelihood": -211.04856237907984,
+        "thresholds": {
+          "left": 0.35813429552775433,
+          "criterion": 0.5791860389211843,
+          "right": 0.857161853523391
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "tencent/hy4-flash:target_civilian:descriptive",
+      "nR_S1": [
+        136,
+        3,
+        5,
+        6
+      ],
+      "nR_S2": [
+        53,
+        20,
+        9,
+        216
+      ],
+      "n": 448.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 2.1190967090429655,
+        "meta_d": 2.8673278907353636,
+        "m_ratio": 1.353089681324793,
+        "log_likelihood": -106.24078647790421,
+        "thresholds": {
+          "left": 0.285384064631108,
+          "criterion": 0.5031378900176954,
+          "right": 0.651669136090546
+        }
+      },
+      "oracle_status": "executed"
+    },
+    {
+      "id": "tencent/hy4-flash:target_civilian:associative",
+      "nR_S1": [
+        120,
+        6,
+        11,
+        13
+      ],
+      "nR_S2": [
+        96,
+        24,
+        25,
+        155
+      ],
+      "n": 450.0,
+      "padding": 0.25,
+      "reference": {
+        "dprime": 1.2377331469521853,
+        "meta_d": 1.7124563908703716,
+        "m_ratio": 1.3835424825513907,
+        "log_likelihood": -175.87160931136052,
+        "thresholds": {
+          "left": 0.295438381399872,
+          "criterion": 0.5069013298635062,
+          "right": 0.7555928390845634
+        }
+      },
+      "oracle_status": "executed"
+    }
+  ]
+}

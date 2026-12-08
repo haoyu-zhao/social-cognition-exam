@@ -184,7 +184,7 @@ export function WordWolf({section}:{section:string}){
           <p>{t('Each player gives an association in one or two words.','每位玩家用一到两个词给出联想线索。')}</p>
           <div className="button-row ww-home-actions">
             <a href="#/play/meta?communication=associative" className="button primary">{t('Play associative Word Wolf','试玩关联性线索')}</a>
-            <a href="#/wordwolf/candidate?sample=associative">{t('Paired pilot results','查看配对预实验')}</a>
+            <a href="#/wordwolf/candidate?sample=associative-formal">{t('600-game paired results','查看 600 局配对结果')}</a>
           </div>
         </section>
       </div>
@@ -232,7 +232,7 @@ export function WordWolf({section}:{section:string}){
       <p><a href={`#/play/meta?payoff=variable${version==='v1'?'&dataset=v1':''}`}>{t('Try the variable-payoff variant','体验可变奖惩版本')}</a></p>
       <div className="button-row"><a href="#/wordwolf/strategic">{t('Strategic clue pilot and prompt inspector','战略线索预实验及提示词检查')}</a></div>
       <p><a href="#/wordwolf/candidate?view=inspect&sample=balanced">{t('Inspect property-based prompts','检查事实性描述提示词')}</a></p>
-      <p><a href="#/wordwolf/candidate?view=inspect&sample=associative">{t('Inspect matched associative and property-based prompts','对照检查关联性线索与事实性描述提示词')}</a></p>
+      <p><a href="#/wordwolf/candidate?view=inspect&sample=associative-formal">{t('Inspect matched associative and property-based prompts','对照检查关联性线索与事实性描述提示词')}</a></p>
       <h2>{t('Exact prompt inspector','实际提示词检查')}</h2>
       {current&&<><div className="ww-filters"><label>{t('Episode','场次')}<select aria-label={t('Episode','场次')} value={selected} onChange={e=>setSelected(Number(e.target.value))}>{episodes.map((e,i)=><option value={i} key={e.episode_id}>{e.episode_id}</option>)}</select></label>
         <label>{t('Request','请求')}<select aria-label={t('Request','请求')} value={position} onChange={e=>setPosition(e.target.value as typeof position)}>{['A','B','C','D','D2'].map(p=><option key={p} value={p}>{p==='D2'?t('D · commitment','D · 提交阶段'):p}</option>)}</select></label></div>
