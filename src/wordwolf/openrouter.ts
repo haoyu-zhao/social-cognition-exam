@@ -52,15 +52,16 @@ export function requestBody(model: ModelSettings, messages: ChatMessage[]) {
   };
 }
 
-type RouterTransport={timeoutMs?:number;providerOnly?:string;omitParallelToolCalls?:boolean};
+type RouterTransport={timeoutMs?:number;providerOnly?:string;omitParallelToolParameter?:boolean};
 
 // Every OpenRouter request answers through one tool (tool_choice=required); the schema-validated
-// arguments are stored as the response instead of free text.
+// arguments are stored as the response instead of free text. The optional provider flag can be omitted
+// where an endpoint supports required tool calls but does not advertise parallel tool configuration.
 export async function callRouterTool(model:ModelSettings,messages:(ChatMessage|ToolMessage)[],tool:ToolSpec,key:string,signal?:AbortSignal,
-  {timeoutMs=150000,providerOnly,omitParallelToolCalls=false}:RouterTransport={}):Promise<CallRecord>{
+  {timeoutMs=150000,providerOnly,omitParallelToolParameter=false}:RouterTransport={}):Promise<CallRecord>{
   const request={...requestBody(model,messages as unknown as ChatMessage[]),
     tools:[{type:'function',function:{name:tool.name,description:tool.description,parameters:tool.parameters,strict:true}}],
-    tool_choice:'required',...(omitParallelToolCalls?{}:{parallel_tool_calls:false}),
+    tool_choice:'required',...(omitParallelToolParameter?{}:{parallel_tool_calls:false}),
     ...(providerOnly?{provider:{require_parameters:true,only:[providerOnly]}}:{})};
   const start=performance.now();
   const log: CallRecord = {model:model.id, requested:model,request:request as CallRecord['request'],response:'',provider:null,response_model:null,

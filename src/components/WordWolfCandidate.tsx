@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useState} from 'react';
 import {LockKeyhole} from 'lucide-react';
+import {WordWolfNavigation} from './WordWolfNavigation';
 import {useLocale} from '../i18n/Locale';
 import {shuffle} from '../core/protocol';
 import {candidateConditions,candidateTask,type CandidateAssignment,type CandidateMetrics} from '../wordwolf/candidate';
@@ -95,7 +96,7 @@ async function checkedAsset<T>(url:string,expected?:string):Promise<T>{
   return JSON.parse(new TextDecoder().decode(bytes)) as T;
 }
 
-async function releaseAsset<T>(folder:string,name:string){
+export async function releaseAsset<T>(folder:string,name:string){
   const directory=root+folder;
   const release=await checkedAsset<{files:Record<string,string>}>(directory+'release.json');
   return checkedAsset<T>(directory+name,release.files[name]);
@@ -342,15 +343,16 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
       <p>{strongSample?t('Association-based Clue with Strong Reference Agents','强参考模型的关联性线索'):
         associative?t('Association-based Clue','关联性线索'):t('Property-based Description','事实性描述')}</p>
     </header>
-    <nav className="ww-tabs" aria-label={t('Candidate task views','候选任务页面')}>
-      {!strongSample&&<a href={practiceHref} aria-current={play?'page':undefined}>{t('Try candidate identification','试玩指定玩家判断')}</a>}
-      <a href={resultsHref} aria-current={!play&&!inspect?'page':undefined}>{strongSample||associativeFormal?t('Paired formal results','配对正式结果'):associative?t('Paired pilot results','配对预实验结果'):formal||play?t('Formal results','正式结果'):t('Paired results','配对结果')}</a>
-      <a href={inspectHref} aria-current={inspect?'page':undefined}>{t('Prompt inspector and replay','提示词检查与回放')}</a>
-    </nav>
-    {(associativeFormal||strongSample)&&!play&&<nav className="ww-tabs" aria-label={t('Experiment conditions','实验条件')}>
-      <a href={page+'?sample=balanced'}>{t('Property-based Description','事实性描述')}</a>
-      <a href={page+'?sample=associative-formal'}>{t('Association-based Clue','关联性线索')}</a>
-      <a href={strongHref}>{t('Association-based Clue with Strong Reference Agents','强参考模型的关联性线索')}</a>
+    <WordWolfNavigation experiment="meta" section={play?'play':inspect?'replay':'results'} links={{
+      ...(!strongSample?{play:{href:practiceHref}}:{}),
+      replay:{href:inspectHref},
+      ...(!play&&(formal||associativeFormal||strongSample)?{results:{href:resultsHref,label:associativeFormal||strongSample?
+        t('Paired formal results','配对正式结果'):t('Formal results','正式结果')}}:{}),
+    }}/>
+    {(balanced||associativeFormal||strongSample)&&!play&&<nav className="ww-tabs" aria-label={t('Experiment conditions','实验条件')}>
+      <a href={page+'?sample=balanced'} aria-current={balanced?'true':undefined}>{t('Property-based Description','事实性描述')}</a>
+      <a href={page+'?sample=associative-formal'} aria-current={associativeFormal?'true':undefined}>{t('Association-based Clue','关联性线索')}</a>
+      <a href={strongHref} aria-current={strongSample?'true':undefined}>{t('Association-based Clue with Strong Reference Agents','强参考模型的关联性线索')}</a>
     </nav>}
     {error&&<p role="alert" className="error">{error}</p>}
     {strongPending&&<p role="status">{t('Results are pending.','结果尚待生成。')} <a href={folder+'plan.json'}>{t('View the 600-game schedule','查看 600 局排程')}</a></p>}
@@ -632,27 +634,26 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
       <div className="button-row"><a href={folder+'report.json'}>{t('Full report','完整报告')}</a>
         <a href={folder+'manifest.json'}>{t('Frozen candidate assignments','冻结候选名单')}</a>
         <a href={folder+'target-records.json'}>{t('Raw model records','逐局模型原始记录')}</a>
-        {formal?<><a href={folder+'episodes.json'}>{t('Frozen game transcripts','冻结对局和发言')}</a>
-          {balanced&&<a href={page+'?sample=formal'}>{t('Previous 600-game archive','上一版 600 局存档')}</a>}
-          <a href={page}>{t('36-episode pilot archive','36 局预实验存档')}</a></>:
+        {formal?<a href={folder+'episodes.json'}>{t('Frozen game transcripts','冻结对局和发言')}</a>:
           <a href={page+'?sample=balanced'}>{t('Formal results','正式结果')}</a>}</div>
     </>}
   </article>;
 }
 
 
-export function WordWolfHomeResults(){
+export function WordWolfHomeResults({showLoading=false}:{showLoading?:boolean}){
   const {language}=useLocale();
   const zh=language==='zh';
   const [report,setReport]=useState<AssociationReport|null>(null);
   const [strong,setStrong]=useState<StrongReport|null>(null);
+  const [error,setError]=useState(false);
   const [baselines,setBaselines]=useState<Record<string,JudgmentBaselineReport>>({});
   const clientReports=useClientReports(true);
   const propertyClientReports=useClientReports(true,true);
   useEffect(()=>{
     let active=true;
     releaseAsset<AssociationReport>(associativeFormalFolder,'report.json')
-      .then(value=>{if(active)setReport(value);}).catch(()=>{});
+      .then(value=>{if(active)setReport(value);}).catch(()=>{if(active)setError(true);});
     releaseAsset<StrongReport>(strongFolder,'report.json')
       .then(value=>{if(active)setStrong(value);}).catch(()=>{});
     for(const {folder} of judgmentBaselines){
@@ -661,7 +662,8 @@ export function WordWolfHomeResults(){
     }
     return ()=>{active=false;};
   },[]);
-  if(!report)return null;
+  if(!report)return showLoading?<p role={error?'alert':'status'}>{error?(zh?'无法加载元认知结果。':'Unable to load metacognition results.'):
+    (zh?'正在加载元认知结果…':'Loading metacognition results…')}</p>:null;
   function modelCell(metric:CandidateMetrics){
     const first=metric.summary.first_order;
     return <>
@@ -669,12 +671,12 @@ export function WordWolfHomeResults(){
       <small>d′ {number(first.dprime)} · M {reliableFormalFit(metric)?number(metric.exploratory_fit?.m_ratio):'—'}</small>
     </>;
   }
-  return <section className="ww-status ww-home-results">
-    <h2>{zh?'真实模型实验结果':'Real model results'}</h2>
+  return <section className="ww-status ww-home-results" aria-labelledby="ww-meta-results-title">
+    <h2 id="ww-meta-results-title">{zh?'元认知实验结果':'Metacognition results'}</h2>
     <p>{zh?`${report.counts.total} 局正式配对对局。`:`${report.counts.total} matched formal games.`}</p>
-    <div className="table-wrap"><table><thead><tr><th>{zh?'模型':'Model'}</th>
-      <th>{zh?'事实性描述':'Property-based Description'}</th><th>{zh?'关联性线索':'Association-based Clue'}</th>
-      <th>{zh?'强参考模型的关联性线索':'Association-based Clue with Strong Reference Agents'}</th>
+    <div className="table-wrap"><table><thead><tr><th scope="col">{zh?'模型':'Model'}</th>
+      <th scope="col">{zh?'事实性描述':'Property-based Description'}</th><th scope="col">{zh?'关联性线索':'Association-based Clue'}</th>
+      <th scope="col">{zh?'强参考模型的关联性线索':'Association-based Clue with Strong Reference Agents'}</th>
     </tr></thead><tbody>{report.targets.map(({target,all})=><tr key={target}>
       <th scope="row">{officialModels.find(model=>model.id===target)?.name??target}</th>
       {(['descriptive','associative'] as const).map(arm=><td key={arm}>{modelCell(all[arm])}</td>)}

@@ -73,7 +73,7 @@ The [behavior-log investigation](docs/PROMPT_AND_CLUE_DIAGNOSIS.md) documents ac
 
 ## Social Cognition Exam · Thinking about Thinking
 
-Thinking about Thinking benchmarks metacognition and theory of mind in large language models. The [Social Cognition Exam homepage](https://haoyu-zhao.github.io/social-cognition-exam/) presents the four-player wordwolf metacognition experiment. The previous project address and its published result links remain accessible.
+Thinking about Thinking benchmarks metacognition and theory of mind in large language models. The [Social Cognition Exam homepage](https://haoyu-zhao.github.io/social-cognition-exam/) presents two behavioural experiments in four-player Word Wolf. The previous project address and its published result links remain accessible.
 [Method, source versions and pilot results](docs/WORD_WOLF.md) document the
 licensed original word-pair import, balanced schedules, elicited sequential
 transcripts, access restrictions and reproducible metrics. Historical MINDFOLD
@@ -87,3 +87,7 @@ The [original candidate-identification study](docs/WORD_WOLF_STRATEGIC.md#formal
 The [balanced Word Wolf release](docs/WORD_WOLF_STRATEGIC.md#balanced-600-game-release) uses 600 new live-generated reference conversations, with 150 undercover assignments per player and 300 positive and 300 negative candidate labels. The homepage Play button draws 10 of its games for keyless practice.
 
 The [association-based clue pilot](docs/WORD_WOLF_ASSOCIATIVE.md) compares two freshly generated communication protocols on 48 matched development games. Both Word Wolf practice entrances and the [formal comparison on the same 600 games](https://haoyu-zhao.github.io/social-cognition-exam/#/wordwolf/candidate?sample=associative-formal) are available on the homepage.
+
+### First-order Theory of Mind
+
+The [First-order ToM protocol](docs/WORD_WOLF_TOM1.md) measures whether a model selectively pays to correct another player’s mistaken judgment. The fixed and variable communication costs use the same archived recipient judgments and independent final responses. The [keyless demo](https://haoyu-zhao.github.io/social-cognition-exam/#/wordwolf/tom1/play), [leaderboard](https://haoyu-zhao.github.io/social-cognition-exam/#/wordwolf/tom1/results), and [trial replay](https://haoyu-zhao.github.io/social-cognition-exam/#/wordwolf/tom1/replay) use the checksummed release.

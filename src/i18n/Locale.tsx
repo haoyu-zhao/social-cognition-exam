@@ -11,7 +11,7 @@ const LocaleContext=createContext<{language:Language;setLanguage:(language:Langu
 const ModeContext=createContext<Mode|undefined>(undefined);
 export function LocaleProvider({children}:{children:ReactNode}){
  const [language,setLanguage]=useState<Language>(()=>{try{const saved=localStorage.getItem('mindfold-language');if(saved==='en'||saved==='zh')return saved;}catch{/* Storage is optional. */}return navigator.language.toLowerCase().startsWith('zh')?'zh':'en';});
- useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':'en';try{localStorage.setItem('mindfold-language',language);}catch{/* Browsing remains available. */}document.title=language==='zh'?'MINDFOLD · 隐藏信念的游戏':'MINDFOLD · A Game of Hidden Beliefs';},[language]);
+ useEffect(()=>{document.documentElement.lang=language==='zh'?'zh-CN':'en';try{localStorage.setItem('mindfold-language',language);}catch{/* Browsing remains available. */}document.title=language==='zh'?'Social Cognition Exam · 社会认知评测':'Social Cognition Exam · Thinking about Thinking';},[language]);
  return <LocaleContext.Provider value={{language,setLanguage}}>{children}</LocaleContext.Provider>;
 }
 export const useLocale=()=>useContext(LocaleContext);

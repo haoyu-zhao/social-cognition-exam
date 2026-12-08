@@ -1,7 +1,9 @@
 import {useEffect,useMemo,useState} from 'react';
-import {ArrowRight,BookOpen,Database,FlaskConical,LockKeyhole} from 'lucide-react';
+import {ArrowRight,LockKeyhole} from 'lucide-react';
 import {useLocale} from '../i18n/Locale';
 import {download} from '../core/storage';
+import {WordWolfExperimentEntries,WordWolfProtocolComparison,WordWolfTomResults} from './WordWolfTom1';
+import {WordWolfNavigation} from './WordWolfNavigation';
 import {WordWolfHomeResults} from './WordWolfCandidate';
 import type {Role} from '../core/types';
 import {
@@ -55,7 +57,6 @@ export function WordWolf({section}:{section:string}){
   const historical=parameters.get('dataset')==='v1'||parameters.get('run')?.startsWith(historicalRun);
   const [version,setVersion]=useState<'v1'|'v2'>(historical?'v1':'v2');
   const folder=dataRoot+version+'/';
-  const versionQuery=version==='v1'?'?dataset=v1':'';
   const models=version==='v2'?wordWolfV2Models:officialModels;
   const sample=section==='results'&&version==='v2'?followUpSamples.find(id=>id===parameters.get('sample')):undefined;
   const activeSample=sample&&availableSamples.includes(sample)?sample:undefined;
@@ -165,10 +166,11 @@ export function WordWolf({section}:{section:string}){
     <header className="ww-header">
       <h1>Social Cognition Exam</h1>
       <p className="ww-research-title">Thinking about Thinking</p>
-      <p className="ww-research-subtitle">Benchmarking Metacognition and Theory of Mind in Large Language Models</p>
+      <p className="ww-research-subtitle">{t('Behavioural Evaluation of Metacognition and Theory of Mind in Large Language Models','大语言模型的元认知与心智理论行为评估')}</p>
     </header>
+    <WordWolfExperimentEntries t={t}/>
     <section className="ww-game-header">
-      <h2 translate="no">wordwolf</h2>
+      <h2>{t('Metacognition in Word Wolf','Word Wolf 元认知实验')}</h2>
       <p>{t('Read three clues, judge a named player’s identity, then choose whether to submit.','读三条线索，判断指定玩家是不是卧底，再决定是否提交。')}</p>
       <div className="ww-communication-options">
         <section>
@@ -196,19 +198,15 @@ export function WordWolf({section}:{section:string}){
       <a className="ww-method-link" href="#/wordwolf/method">{t('How it works','实验方法')} <ArrowRight size={16}/></a>
     </section>
     <WordWolfHomeResults/>
+    <WordWolfTomResults t={t}/>
+    <WordWolfProtocolComparison t={t}/>
   </article>;
   return <article className="page wordwolf">
     <header className="ww-header">
       <h1>{section==='results'?t('Model results','模型结果'):section==='dataset'?t('Dataset & models','题库与模型'):section==='method'?t('Method & prompts','方法与提示词'):'wordwolf'}</h1>
 
     </header>
-    <nav className="ww-tabs" aria-label={t('Word Wolf pages','Word Wolf 页面')}>
-      <a aria-current={!section||section==='play'?'page':undefined} href={"#/play/meta"+versionQuery}><FlaskConical size={16}/>{t('Play & evaluate','试玩与评测')}</a>
-      <a aria-current={section==='dataset'?'page':undefined} href={"#/wordwolf/dataset"+versionQuery}><Database size={16}/>{t('Dataset & models','题库与模型')}</a>
-      <a aria-current={section==='method'?'page':undefined} href={"#/wordwolf/method"+versionQuery}><BookOpen size={16}/>{t('Method & prompts','方法与提示词')}</a>
-      <a aria-current={section==='results'?'page':undefined} href={"#/wordwolf/results"+versionQuery}>{t('Pilot results','预实验结果')}</a>
-      <a href="#/archive">{t('Historical MINDFOLD','历史 MINDFOLD')} <ArrowRight size={14}/></a>
-    </nav>
+    <WordWolfNavigation experiment="meta" section={section==='results'||section==='dataset'||section==='method'?section:'play'}/>
     {error&&<p role="alert" className="error">{error}</p>}
     {loading&&<p role="status">{t('Loading the frozen records…','正在加载冻结记录…')}</p>}
     {section==='dataset'?<>
@@ -228,6 +226,7 @@ export function WordWolf({section}:{section:string}){
         {models.map(m=><tr key={m.id}><td>{m.family}</td><td>{m.name}</td><td><code>{m.id}</code></td>
           <td>{coverage?.checks.find(c=>c.id===m.id)?.status==='provider_denied'?'HTTP 403':coverage?.checks.find(c=>c.id===m.id)?.status??'—'}</td></tr>)}</tbody></table></div>
     </>:section==='method'?<>
+      <p><a href="#/wordwolf/tom1/method">{t('First-order Theory of Mind methodology','一阶心智理论实验方法')}</a></p>
       <h2>{t('How the observations are made','实验观察如何形成')}</h2>
       <ol className="ww-method"><li>{t('Assign one undercover and three civilians. Each player receives only their own word.','分配一名卧底、三名平民。每位玩家只收到自己的私有词。')}</li>
         <li>{t('A writes a clue. B reads A’s actual clue before writing. C reads both actual clues before writing. These requests use separate agent contexts.','A 先写描述，B 读到 A 的真实描述后再写，C 读完两条后再写。每个智能体使用独立上下文。')}</li>
@@ -258,7 +257,7 @@ export function WordWolf({section}:{section:string}){
         {!pilot.passed&&<ul>{pilot.reasons.map(reason=><li key={reason}>{reason==='No target cleared the preregistered data and fit-precision screen'?t('No target reached the required response counts and fit precision for release.','各目标模型的响应数量或拟合精度未达到正式发布要求。'):reason==='Independent sample is incomplete'?t('Some scheduled reference games did not generate a valid transcript. The linked report lists these exclusions.','部分计划对局未生成有效发言记录，详情见报告。'):reason}</li>)}</ul>}
         {pilot.diagnostic&&<p>{coverage?.checks.filter(c=>c.status==='provider_denied').length??0} {t('official models returned HTTP 403 in this archived diagnostic.','个官方模型在这组历史连通性诊断中返回 HTTP 403。')}</p>}
         <div className="button-row"><a href={folder+(activeSample??'pilot')+'-report.json'}>{t('Report and costs','报告与费用')}</a>
-        {activeSample&&<a href="#/wordwolf/results">{t('Initial pilot','初次预实验')}</a>}
+        {activeSample&&<a href="#/wordwolf/results?archive=1">{t('Initial pilot','初次预实验')}</a>}
         {availableSamples.filter(id=>id!==activeSample).map(id=><a key={id} href={`#/wordwolf/results?sample=${id}`}>{sampleName(id)}</a>)}
         {version==='v2'&&<a href="#/wordwolf/candidate?sample=balanced">{t('Formal candidate-identity results','指定玩家正式结果')}</a>}
         {version==='v2'&&<a href="#/wordwolf/strategic">{t('Strategic clue pilot','战略线索预实验')}</a>}
@@ -270,7 +269,7 @@ export function WordWolf({section}:{section:string}){
       </p>}
       {!started&&!loading&&section==='play'&&<div className="button-row">
         <button className="button primary" disabled={!episodes.length} onClick={startHuman}>{t('Play as D','扮演 D')}</button>
-        <a href={"#/wordwolf/results"+versionQuery}>{t('Explore model results','查看模型结果')}</a>
+        <a href="#/results">{t('Explore model results','查看模型结果')}</a>
       </div>}
       {!started&&section==='results'&&pilot?.target_results.map(result=><section key={result.target} className="ww-status"><h3>{result.target}</h3>
         <p>{t('Identity accuracy','身份正确率')} {pct(result.summary.first_order.accuracy)} · {t('submission','提交率')} {pct(result.summary.coverage)} · {t('valid trials','有效题数')} {result.summary.n}</p>

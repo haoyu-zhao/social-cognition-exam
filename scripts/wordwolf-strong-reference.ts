@@ -128,7 +128,7 @@ async function request(id:string,messages:ChatMessage[],tool:ToolSpec):Promise<C
     provider:id===fable?'Claude subscription':'ChatGPT subscription',response_model:null,generation_id:null,finish_reason:null,
     usage:{},latency_ms:0,estimated_cost_usd:null};
   const result=subscription?record:await callRouterTool(model,messages,tool,key,undefined,
-    {timeoutMs:240_000,omitParallelToolCalls:id!==targetIds[0]});
+    {timeoutMs:240_000,omitParallelToolParameter:id!==targetIds[0]});
   if(subscription){
     try{
       Object.assign(record,id===fable?await claudeClue(messages,tool.parameters):await codexResponse(client,messages,tool.parameters));

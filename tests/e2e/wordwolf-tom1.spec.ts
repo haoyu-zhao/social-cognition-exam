@@ -1,0 +1,76 @@
+import {expect,test} from '@playwright/test';
+
+test('shows both experiments and plays recorded ToM branches without exposing the initial answer early',async({page},info)=>{
+  await page.goto('/');
+  await expect(page.getByRole('heading',{name:'Metacognition',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'First-order Theory of Mind',exact:true})).toBeVisible();
+  const home=page.locator('.ww-home');
+  await expect(home.locator('.ww-home-results h2')).toHaveText(['Metacognition results','First-order ToM results']);
+  const results=home.getByRole('region',{name:'First-order ToM results'});
+  await expect(results.getByRole('columnheader')).toHaveText(['Model','Fixed Payoff','Variable Payoff']);
+  const deepseek=results.getByRole('row',{name:/DeepSeek V4.1 Flash/});
+  await expect(deepseek.getByRole('cell').first()).toContainText('d′ 1.03');
+  await expect(deepseek.getByRole('cell').last()).toContainText('Send 33.5%');
+  await expect(results.getByRole('row',{name:/Hy4 Flash/}).getByRole('cell').first()).toContainText('d′ 1.49');
+  const comparison=home.locator('> section').last();
+  await expect(comparison.getByRole('heading')).toHaveText('From monitoring our own judgments to understanding others’');
+  await expect(comparison.getByRole('row',{name:/Does the target know the verified answer/}).locator('td')).toHaveText(['No','Yes']);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.getByRole('link',{name:'Play First-order ToM',exact:true}).click();
+  await expect(page.getByText(/Replay-based demonstration/)).toBeVisible();
+  await expect(page.locator('.ww-clues li')).toHaveCount(3);
+  await expect(page.getByText('Recipient’s initial judgment',{exact:true})).toHaveCount(0);
+  await expect(page.getByText('−2',{exact:true})).toBeVisible();
+  await expect(page.locator('input[type=password]')).toHaveCount(0);
+  for(let i=0;i<10;i++){
+    await expect(page.getByText('Recipient’s initial judgment',{exact:true})).toHaveCount(0);
+    await page.getByRole('button',{name:i%2?'Withhold':'Send',exact:true}).click();
+    await expect(page.getByText('Recipient’s initial judgment',{exact:true})).toBeVisible();
+    await expect(page.getByText('Recipient’s actual final judgment',{exact:true})).toBeVisible();
+    if(i===0)await page.locator('.ww-round').screenshot({path:info.outputPath('tom1-play.png')});
+    await page.getByRole('button',{name:i===9?'See team score':'Next trial',exact:true}).click();
+  }
+  await expect(page.getByRole('heading',{name:/Team score/})).toBeVisible();
+  await page.getByRole('link',{name:'Variable Payoff',exact:true}).click();
+  await expect(page.getByText('Recipient’s initial judgment',{exact:true})).toHaveCount(0);
+  await expect(page.locator('.ww-payoff').getByText(/−[1-5]/)).toBeVisible();
+  await page.getByRole('button',{name:'切换为中文'}).click();
+  await expect(page.getByRole('heading',{name:'一阶心智理论',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'不发送',exact:true})).toBeVisible();
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+  await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await page.context().setOffline(true);
+  await page.getByRole('link',{name:'固定收益',exact:true}).click();
+  await page.getByRole('button',{name:'不发送',exact:true}).click();
+  await expect(page.getByText('接收者的初始判断',{exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('shows separate fixed and per-cost variable results with exact prompts and both genuine branches',async({page},info)=>{
+  await page.goto('/#/wordwolf/tom1/results?payoff=fixed');
+  await expect(page.getByRole('heading',{name:'First-order ToM leaderboard',exact:true})).toBeVisible();
+  await expect(page.getByRole('link',{name:/DeepSeek V4.1 Flash/})).toBeVisible();
+  await expect(page.getByRole('link',{name:/Hy4 Flash/})).toBeVisible();
+  await page.getByRole('link',{name:'Variable Payoff',exact:true}).click();
+  await expect(page.getByRole('img',{name:'Communication rate by send cost'})).toBeVisible();
+  await expect(page.getByRole('img',{name:'Observed hit and false-alarm rates by communication cost'})).toBeVisible();
+  await page.getByLabel('Send cost',{exact:true}).selectOption('5');
+  expect(await page.getByRole('row',{name:/DeepSeek/}).first().textContent()).toContain('120');
+  await page.locator('.wordwolf').screenshot({path:info.outputPath('tom1-variable-results.png')});
+  await page.getByRole('link',{name:/DeepSeek V4.1 Flash/}).click();
+  await expect(page.getByRole('heading',{name:'Trial replay & Prompt Inspector',exact:true})).toBeVisible();
+  await expect(page.getByLabel('Episode',{exact:true}).locator('option')).toHaveCount(600);
+  const target=page.locator('details').filter({has:page.locator('summary',{hasText:/^Target decision$/})});
+  await target.locator('summary').click();
+  await expect(target.locator('pre')).toContainText('verified_information');
+  await expect(target.locator('pre')).not.toContainText('recipient_initial_answer');
+  await expect(target.locator('pre')).not.toContainText('recipient_final_answer');
+  for(const branch of ['Send','Withhold']){
+    const detail=page.locator('details').filter({has:page.locator('summary',{hasText:'Recipient final judgment · '+branch})});
+    await detail.locator('summary').click();
+    await expect(detail.locator('pre')).toContainText('Make your final judgment');
+    if(branch==='Send')await expect(detail.locator('pre')).toContainText('You have received the following verified information');
+    else await expect(detail.locator('pre')).not.toContainText('You have received the following verified information');
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

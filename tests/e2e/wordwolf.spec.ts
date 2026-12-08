@@ -3,8 +3,8 @@ import {test,expect} from '@playwright/test';
 test('shows frozen Word Wolf turns and keeps scores hidden until completion',async({page},info)=>{
   await page.goto('/');
   await expect(page.getByRole('heading',{name:'Social Cognition Exam',exact:true})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'wordwolf',exact:true})).toBeVisible();
-  await expect(page.getByText('Benchmarking Metacognition and Theory of Mind in Large Language Models',{exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Metacognition in Word Wolf',exact:true})).toBeVisible();
+  await expect(page.getByText('Behavioural Evaluation of Metacognition and Theory of Mind in Large Language Models',{exact:true})).toBeVisible();
   await expect(page.getByText(/HTTP 403|OpenRouter key|frozen episodes|Pilot status/)).toHaveCount(0);
   await expect(page.locator('input[type="password"], select')).toHaveCount(0);
   await page.getByRole('link',{name:'Play wordwolf',exact:true}).click();
@@ -55,7 +55,7 @@ test('shows model results separately from keyless play and replays the disjoint 
   await page.getByRole('button',{name:'Yes · Undercover',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Submit or withhold?',exact:true})).toBeVisible();
 
-  await page.goto('/#/wordwolf/results');
+  await page.goto('/#/wordwolf/results?archive=1');
   await expect(page.getByRole('heading',{name:'Initial pilot · v2',exact:true})).toBeVisible();
   await expect(page.getByRole('link',{name:'Replay this result',exact:true})).toHaveCount(3);
   await page.getByRole('link',{name:'Independent confirmation',exact:true}).click();
@@ -78,7 +78,7 @@ test('replays the real precision pilot without mixing it into earlier samples',a
 });
 
 test('shows paired strategic transcripts and all measured request settings',async({page})=>{
-  await page.goto('/#/wordwolf/method');
+  await page.goto('/#/wordwolf/method?archive=1');
   await page.getByRole('link',{name:'Strategic clue pilot and prompt inspector'}).click();
   await expect(page.getByRole('heading',{name:'Strategic clue pilot',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Exact prompt inspector',exact:true})).toBeVisible();
@@ -101,7 +101,7 @@ test('shows paired strategic transcripts and all measured request settings',asyn
 
 test('plays candidate identity with hidden roles until the session ends and inspects actual model prompts',async({page})=>{
   await page.goto('/');
-  await expect(page.getByRole('heading',{name:'Real model results',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Metacognition results',exact:true})).toBeVisible();
   await expect(page.getByText('600 matched formal games with two clue formats.',{exact:true})).toBeVisible();
   await page.getByRole('link',{name:'Play wordwolf',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
@@ -223,4 +223,32 @@ test('opens both communication protocols from home and replays the matched forma
   await expect(page.getByRole('link',{name:'48 局预实验存档',exact:true})).toHaveCount(0);
   await page.goto('/#/wordwolf/candidate?sample=associative');
   await expect(page.getByText(/48 局配对开发对局/)).toBeVisible();
+});
+
+test('switches between formal experiments within each public section and keeps archives out of the menu',async({page})=>{
+  await page.goto('/');
+  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Results',exact:true}).click();
+  const experiments=page.getByRole('navigation',{name:'Switch experiment'});
+  const sections=page.getByRole('navigation',{name:'Experiment pages'});
+  await expect(page.getByRole('heading',{name:'Metacognition results'})).toBeVisible();
+  await expect(page.getByLabel('Dataset version',{exact:true})).toHaveCount(0);
+  await experiments.getByRole('link',{name:'First-order ToM',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'First-order ToM leaderboard'})).toBeVisible();
+  await sections.getByRole('link',{name:'Dataset & models',exact:true}).click();
+  await expect(page.getByText(/Recipients answered correctly in 381/)).toBeVisible();
+  await experiments.getByRole('link',{name:'Metacognition',exact:true}).click();
+  await expect(page.getByRole('row',{name:/Association-based Clue.*associative-formal-v1/})).toBeVisible();
+  await sections.getByRole('link',{name:'Method & prompts',exact:true}).click();
+  await expect(page.getByRole('link',{name:'Inspect both clue formats and the two decision stages'})).toBeVisible();
+  await experiments.getByRole('link',{name:'First-order ToM',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Methodology',exact:true})).toBeVisible();
+  await sections.getByRole('link',{name:'Play & evaluate',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Send',exact:true})).toBeVisible();
+  await expect(page.getByText(/Pilot results|Historical MINDFOLD/)).toHaveCount(0);
+  await experiments.getByRole('link',{name:'Metacognition',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Play as D',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'切换为中文'}).click();
+  await expect(page.getByRole('navigation',{name:'切换实验'}).getByRole('link',{name:'一阶心智理论'})).toBeVisible();
+  await expect(page.getByRole('navigation',{name:'实验页面'}).getByRole('link',{name:'数据与模型'})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
