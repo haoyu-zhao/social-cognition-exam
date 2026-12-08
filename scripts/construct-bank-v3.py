@@ -17,6 +17,9 @@ def key(words):return '|'.join(sorted(map(norm,words)))
 def identity(words):return hashlib.sha256(key(words).encode()).hexdigest()[:12]
 def call(tag,model,system,payload):
     req={'model':model,'temperature':0,'messages':[{'role':'system','content':system},{'role':'user','content':json.dumps(payload,ensure_ascii=False)}], 'reasoning':{'effort':'medium'} if model==WRITER else {'enabled':False},'response_format':{'type':'json_object'}}
+    # The answer arrives as the arguments of one required tool call, never as JSON parsed from text.
+    req['tools']=[{'type':'function','function':{'name':'submit_result','description':'Return the requested JSON object as the arguments.','parameters':{'type':'object'}}}]
+    req['tool_choice']='required'
     # Deliberately omit max_tokens / max_completion_tokens per project owner.
     digest=hashlib.sha256(json.dumps(req,sort_keys=True).encode()).hexdigest()
     path=OUT/'calls'/f'{tag}-{digest[:16]}.json'
@@ -25,11 +28,13 @@ def call(tag,model,system,payload):
         try:
             request=urllib.request.Request(CREDENTIAL['baseURL'].rstrip('/')+'/chat/completions',json.dumps(req).encode(),{'Content-Type':'application/json','Authorization':'Bearer '+CREDENTIAL['apiKey']})
             with urllib.request.urlopen(request,timeout=300) as response:data=json.load(response)
-            choice=data['choices'][0]; raw=choice.get('message',{}).get('content') or ''
-            clean=re.sub(r'^```(?:json)?\s*|\s*```$','',raw.strip())
+            choice=data['choices'][0]; calls=choice.get('message',{}).get('tool_calls') or []
+            raw=calls[0]['function']['arguments'] if len(calls)==1 and calls[0].get('function',{}).get('name')=='submit_result' else ''
             if CREDENTIAL['apiKey'] in raw:raise ValueError('Secret in response')
             dump(OUT/'responses'/f'{tag}-{digest[:16]}-{attempt}.json',{'request_sha256':digest,'model':data.get('model'),'provider':data.get('provider'),'finish_reason':choice.get('finish_reason'),'usage':data.get('usage'),'content':raw})
-            parsed=json.loads(clean)
+            if not raw:raise ValueError('Provider returned no submit_result tool call')
+            parsed=json.loads(raw)
+            if not isinstance(parsed,dict):raise ValueError('Tool arguments must be a JSON object')
             if choice.get('finish_reason')=='length':raise ValueError('Provider truncated output')
             record={'pipeline_version':VERSION,'request_sha256':digest,'request':req,'response_model':data.get('model'),'provider':data.get('provider'),'finish_reason':choice.get('finish_reason'),'usage':data.get('usage'),'response':raw,'parsed':parsed,'timestamp':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
             text=json.dumps(record)

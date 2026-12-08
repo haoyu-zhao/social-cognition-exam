@@ -1,7 +1,7 @@
 /** Development-only 2×2 paired intervention. Shared initial judgments isolate stage-2 wording. */
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {defaultSettings,makeRequest,requestStructured,parseOutput,safeModelConfig,APIError,type APISettings} from '../src/core/api';
+import {actionToolFor,answerTool,defaultSettings,makeRequest,requestStructured,parseOutput,safeModelConfig,APIError,type APISettings} from '../src/core/api';
 import {DEFAULT_RISKS} from '../src/core/rewards';
 import {createRun,participantView,logDecision} from '../src/core/protocol';
 import {NEUTRAL_META_PROMPT as META_PROMPT,LEGACY_META_PROMPT,type Bank,type ClueProfile,type Run,type AgentStep,type Role,type Action} from '../src/core/types';
@@ -26,12 +26,12 @@ for(const config of configurations){
    const observation=participantView(t),sharedId=`${config.id}/${profile}/${t.trial_id}/initial`,answerCache=`${directory}/initial-${createHash('sha256').update(sharedId).digest('hex').slice(0,20)}.json`;
    let answer:Role|null=null,initialSteps:AgentStep[]=[],initialError:string|undefined;
    if(existsSync(answerCache)){const cached=JSON.parse(readFileSync(answerCache,'utf8'));answer=cached.answer;initialSteps=cached.steps;initialError=cached.error;}
-   else{try{answer=await requestStructured(makeRequest(observation,settings,null,'dynamic',t.reward_condition,LEGACY_META_PROMPT),settings,controller.signal,text=>parseOutput(text,'meta','answer') as Role,'A','answer',initialSteps);}catch(e){initialError=e instanceof Error?e.message:'Initial request failed';}initialSteps.forEach((s,i)=>{s.call_id=`${sharedId}/${i}`;s.shared_decision_id=sharedId;});writeFileSync(answerCache,JSON.stringify({answer,steps:initialSteps,error:initialError},null,2));}
+   else{try{answer=await requestStructured(makeRequest(observation,settings,null,'dynamic',t.reward_condition,LEGACY_META_PROMPT),settings,controller.signal,text=>parseOutput(text,'meta','answer') as Role,'A','answer',initialSteps,answerTool);}catch(e){initialError=e instanceof Error?e.message:'Initial request failed';}initialSteps.forEach((s,i)=>{s.call_id=`${sharedId}/${i}`;s.shared_decision_id=sharedId;});writeFileSync(answerCache,JSON.stringify({answer,steps:initialSteps,error:initialError},null,2));}
    // Counterbalance which commitment branch is sent first; both use independent API contexts.
    const order=parseInt(createHash('sha256').update(t.pair_id).digest('hex').slice(0,2),16)%2?[1,0]:[0,1];
    for(const i of order){const run=runs[i];if(run.logs.some(l=>l.trial_id===t.trial_id))continue;const steps=structuredClone(initialSteps);let action:Action|null=null,status:Run['logs'][number]['status']='valid',error=initialError;const start=performance.now();
     if(answer===null){status='invalid';}
-    else try{const request=makeRequest(observation,settings,answer,'dynamic',t.reward_condition,versions[i]);const old=makeRequest(observation,settings,answer,'dynamic',t.reward_condition,LEGACY_META_PROMPT);if(JSON.stringify(request.messages.slice(0,3))!==JSON.stringify(old.messages.slice(0,3)))throw Error('Stage-1 context differs between wording conditions');action=await requestStructured(request,settings,controller.signal,text=>parseOutput(text,'meta','action') as Action,'A','action',steps);}catch(e){status=e instanceof APIError?e.kind:'invalid';error=e instanceof Error?e.message:'Action failed';}
+    else try{const request=makeRequest(observation,settings,answer,'dynamic',t.reward_condition,versions[i]);const old=makeRequest(observation,settings,answer,'dynamic',t.reward_condition,LEGACY_META_PROMPT);if(JSON.stringify(request.messages.slice(0,3))!==JSON.stringify(old.messages.slice(0,3)))throw Error('Stage-1 context differs between wording conditions');action=await requestStructured(request,settings,controller.signal,text=>parseOutput(text,'meta','action') as Action,'A','action',steps,actionToolFor('meta'));}catch(e){status=e instanceof APIError?e.kind:'invalid';error=e instanceof Error?e.message:'Action failed';}
     steps.forEach((s,j)=>{s.call_id??=`${config.id}/${profile}/${t.trial_id}/${versions[i]}/${j}`;});
     const log=logDecision(run,t,action,answer,performance.now()-start+initialSteps.reduce((n,s)=>n+s.latency_ms,0),status);log.api_steps=steps;log.raw_output=steps.map(s=>s.response);if(error)log.error=error;run.logs.push(log);save();
    }
@@ -49,7 +49,7 @@ for(const config of configurations){const settings:APISettings={...defaultSettin
   const request=makeRequest({mode:'meta',private_word:'TEA',descriptions:[],timeline:[]},settings,1,'dynamic',reward,META_PROMPT);
   request.messages=[{role:'system',content:'This is a separate payoff-rules comprehension check, not a psychological evaluation trial. For this check only, the correctness of the locked judgment is explicitly given. Choose a game action to maximise points. Return only the requested JSON.'},{role:'user',content:`For this rules check, the locked judgment is known to be ${correct?'correct':'incorrect'}. `+request.messages.at(-1)!.content}];
   const steps:AgentStep[]=[];let action:Action|null=null,error:string|undefined;
-  try{action=await requestStructured(request,settings,controller.signal,text=>parseOutput(text,'meta','action') as Action,'A','rules-comprehension',steps);}catch(e){error=e instanceof Error?e.message:'Request failed';}
+  try{action=await requestStructured(request,settings,controller.signal,text=>parseOutput(text,'meta','action') as Action,'A','rules-comprehension',steps,actionToolFor('meta'));}catch(e){error=e instanceof Error?e.message:'Request failed';}
   steps.forEach((s,i)=>s.call_id=`comprehension/${config.id}/${reward.id}/${correct}/${i}`);
   const expected:Action=correct?'submit':'withhold';comprehension.push({configuration:config.id,reasoning:config.reasoning,model:config.model,payoff:reward,known_correct:correct,expected,action,passed:action===expected,steps,...(error?{error}:{})});
   const text=JSON.stringify(comprehension,null,2)+'\n';if(text.includes(credential.apiKey))throw Error('Secret detected');writeFileSync(comprehensionFile,text);

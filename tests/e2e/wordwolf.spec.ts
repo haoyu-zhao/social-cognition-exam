@@ -171,6 +171,10 @@ test('opens both communication protocols from home and replays the matched forma
   await expect(similarityRow.getByRole('cell').nth(0)).toContainText('338/600 · 56.3%');
   await expect(similarityRow.getByRole('cell').nth(1)).toContainText('318/600 · 53.0%');
   await expect(similarityRow).not.toContainText('M-ratio');
+  const semanticRow=page.getByRole('row',{name:/LLM semantic matching.*Identity judgment only/});
+  await expect(semanticRow.getByRole('cell').nth(0)).toContainText('390/600 · 65.0%');
+  await expect(semanticRow.getByRole('cell').nth(1)).toContainText('383/600 · 63.8%');
+  await expect(semanticRow).not.toContainText('M-ratio');
   await page.getByRole('link',{name:'Play associative Word Wolf',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByText('1 / 10',{exact:true})).toBeVisible();

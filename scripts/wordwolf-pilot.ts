@@ -1,7 +1,7 @@
 import {existsSync,mkdirSync,readFileSync,renameSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {prng} from '../src/core/protocol';
-import {callRouter,callRouterTool,fetchRoster} from '../src/wordwolf/openrouter';
+import {callRouterTool,fetchRoster} from '../src/wordwolf/openrouter';
 import {evaluateEpisode,summarizeEvaluation,type EvaluationRow} from '../src/wordwolf/evaluation';
 import {wordWolfConfig,wordWolfV2Config,wordWolfV2Models,fixedPayoff,type FrozenEpisode,type CallRecord,type Split} from '../src/wordwolf/protocol';
 
@@ -106,8 +106,12 @@ for (const target of targetList) {
 const semanticPath=`${root}/${label}-semantic-audit.json`;
 const audits=read<{episode_id:string;ratings:unknown;call:CallRecord}[]>(semanticPath,[]);
 spending+=bill(audits.map(row=>row.call));
+// New audits answer through this tool; the fence handling below only rescues archived free-text audits.
+const reviewTool={name:'submit_ratings',description:'Rate the three clues in order A, B, C.',parameters:{type:'object',additionalProperties:false,required:['ratings'],
+  properties:{ratings:{type:'array',minItems:3,maxItems:3,items:{type:'object',additionalProperties:false,required:['player','truthful','meaningful','discloses'],
+    properties:{player:{type:'string',enum:['A','B','C']},truthful:{type:'boolean'},meaningful:{type:'boolean'},discloses:{type:'boolean'}}}}}}};
 function reviewRatings(raw:string){
-  // Several reviewer outputs used Markdown fences. The audit parser accepts
+  // Several archived reviewer outputs used Markdown fences. The audit parser accepts
   // that envelope offline. Reference descriptions and D actions stay strict.
   const fenced=raw.trim().match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
   try {
@@ -129,7 +133,7 @@ for(let start=0;start<selected.length&&spending<limit;start+=5){
     const reviewer=roster.available.find(model=>available.has(model.id)&&!speakers.has(model.id));
     if(!reviewer)return;
     const rows=episode.public_history.map(clue=>({...clue,assigned_word:episode.players[clue.player].private_word}));
-    const call=await callRouter(reviewer,[{role:'system',content:system},{role:'user',content:JSON.stringify(rows)}],apiKey);
+    const call=await callRouterTool(reviewer,[{role:'system',content:system},{role:'user',content:JSON.stringify(rows)}],reviewTool,apiKey);
     spending+=bill([call]);
     const ratings=call.error?null:reviewRatings(call.response);
     audits.push({episode_id:episode.episode_id,ratings,call});

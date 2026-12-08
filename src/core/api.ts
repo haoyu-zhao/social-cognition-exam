@@ -7,9 +7,16 @@ export type RoleAPISettings={provider:string;baseURL:string;model:string;apiKey:
 export type APISettings=RoleAPISettings&{concurrency:number;mock:boolean;roles?:Partial<Record<'B'|'C',RoleAPISettings>>;baseline?:BaselineProfile;syntheticAccuracy?:number;syntheticHit?:number;syntheticFalseAlarm?:number};
 export const defaultSettings:APISettings={provider:'OpenRouter',baseURL:'https://openrouter.ai/api/v1',model:'deepseek/deepseek-v4.1-flash-1017',apiKey:'',temperature:0,maxTokens:null,modelSeed:'',concurrency:2,timeout:60,proxyURL:'',mock:false,reasoning:'disabled',networkRetries:2,formatRetries:1,baseline:'random'};
 export type ChatMessage={role:'system'|'user'|'assistant';content:string};
-export type ChatRequest={model:string;temperature:number;max_tokens?:number;seed?:number;reasoning?:{enabled:false}|{effort:'low'|'medium'|'high'};messages:ChatMessage[]};
+export type ChatRequest={model:string;temperature:number;max_tokens?:number;seed?:number;reasoning?:{enabled:false}|{effort:'low'|'medium'|'high'};messages:ChatMessage[];
+ tools?:{type:'function';function:ResponseTool&{strict:true}}[];tool_choice?:'required';parallel_tool_calls?:false};
+// Every model answer arrives as the arguments of one required tool call; the arguments JSON is what parsers validate.
+export type ResponseTool={name:string;description:string;parameters:Record<string,unknown>};
+const enumObject=(properties:Record<string,unknown>)=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
+export const answerTool:ResponseTool={name:'record_judgment',description:'Record your identity judgment. 1 means undercover, 0 means civilian.',parameters:enumObject({answer_role:{type:'integer',enum:[0,1]}})};
+export const actionToolFor=(mode:Run['mode']):ResponseTool=>({name:'choose_action',description:'Choose your action for this trial.',parameters:enumObject({action:{type:'string',enum:[activeAction(mode),'withhold']}})});
+export const stageTool=(mode:Run['mode'],stage:'answer'|'action')=>stage==='answer'?answerTool:actionToolFor(mode);
+export function withTool(request:ChatRequest,tool:ResponseTool):ChatRequest{return {...request,tools:[{type:'function',function:{...tool,strict:true}}],tool_choice:'required',parallel_tool_calls:false};}
 export const STATIC_REWARD:RewardCondition={id:'static',correct:10,incorrect:-20,withhold:0};
-export const FORMAT_RETRY='Formatting retry only: return exactly the requested JSON object and no surrounding text. The observations and task are unchanged.';
 export function chatRequest(settings:RoleAPISettings,messages:ChatMessage[]):ChatRequest{return {model:settings.model,temperature:settings.temperature,...(settings.maxTokens===null?{}:{max_tokens:settings.maxTokens}),...(settings.reasoning==='disabled'?{reasoning:{enabled:false as const}}:settings.reasoning!=='provider-default'?{reasoning:{effort:settings.reasoning}}:{}),...(settings.modelSeed.trim()?{seed:Number(settings.modelSeed)}:{}),messages};}
 export function makeRequest(observation:Observation,settings:APISettings,locked:Role|null=null,protocol:RewardProtocol='static',reward:RewardCondition=STATIC_REWARD,promptVersion:MetaPromptVersion=META_PROMPT):ChatRequest{
  const meta=observation.mode==='meta';
@@ -39,28 +46,31 @@ export const redact=(s:string,key:string)=>key?s.split(key).join('[REDACTED]'):s
 export class APIError extends Error {kind:'invalid'|'network_error';constructor(message:string,kind:'invalid'|'network_error'='network_error'){super(message);this.kind=kind;}}
 export const delay=(ms:number,signal:AbortSignal)=>new Promise<void>((resolve,reject)=>{if(signal.aborted){reject(new DOMException('Aborted','AbortError'));return;}const done=()=>{signal.removeEventListener('abort',abort);resolve();};const timer=setTimeout(done,ms);const abort=()=>{clearTimeout(timer);reject(new DOMException('Aborted','AbortError'));};signal.addEventListener('abort',abort,{once:true});});
 export async function requestChat(request:ChatRequest,s:RoleAPISettings,signal:AbortSignal,onUsage?:(usage:AgentStep['usage'])=>void,onGeneration?:(metadata:NonNullable<AgentStep['generation']>)=>void):Promise<string>{
+ const name=request.tools?.[0]?.function.name;
+ if(!name)throw new APIError('Requests must declare the response tool.','invalid');
  const retries=s.networkRetries??2;
  for(let attempt=0;attempt<=retries;attempt++){
   const controller=new AbortController(),onAbort=()=>controller.abort();signal.addEventListener('abort',onAbort,{once:true});if(signal.aborted)controller.abort();const timeout=setTimeout(()=>controller.abort(),s.timeout*1000);
   try{const response=await fetch(endpoint(s.proxyURL||s.baseURL),{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${s.apiKey}`},body:JSON.stringify(request),signal:controller.signal});
    if((response.status===429||response.status>=500)&&attempt<retries){clearTimeout(timeout);await delay(500*2**attempt,signal);continue;}
    if(!response.ok){const detail=redact((await response.text()).slice(0,2000),s.apiKey);throw new APIError(`HTTP ${response.status}: ${detail||response.statusText}`);}
-   const data=await response.json(),choice=data?.choices?.[0],content=choice?.message?.content;
+   const data=await response.json(),choice=data?.choices?.[0],calls=choice?.message?.tool_calls;
    const metadata:NonNullable<AgentStep['generation']>={};for(const [key,value] of Object.entries({response_model:data?.model,provider:data?.provider,finish_reason:choice?.finish_reason,native_finish_reason:choice?.native_finish_reason}))if(typeof value==='string')metadata[key as keyof typeof metadata]=redact(value.slice(0,200),s.apiKey);onGeneration?.(metadata);
    const u=data.usage;if(u&&onUsage){const usage:NonNullable<AgentStep['usage']>={};for(const key of ['prompt_tokens','completion_tokens','total_tokens','cost'] as const)if(Number.isFinite(u[key])&&u[key]>=0)usage[key]=u[key];const reasoning=u.completion_tokens_details?.reasoning_tokens;if(Number.isFinite(reasoning)&&reasoning>=0)usage.reasoning_tokens=reasoning;if(usage.cost===undefined&&s.inputPrice!==undefined&&s.outputPrice!==undefined&&usage.prompt_tokens!==undefined&&usage.completion_tokens!==undefined)usage.cost=(usage.prompt_tokens*s.inputPrice+usage.completion_tokens*s.outputPrice)/1e6;onUsage(usage);}
-   if(typeof content!=='string')throw new APIError('Provider returned no text in choices[0].message.content.','invalid');
-   return redact(content,s.apiKey);
+   if(!Array.isArray(calls)||calls.length!==1||calls[0]?.function?.name!==name||typeof calls[0].function.arguments!=='string')throw new APIError(`Provider returned no ${name} tool call.`,'invalid');
+   return redact(calls[0].function.arguments,s.apiKey);
   }catch(error){if(signal.aborted)throw new DOMException('Aborted','AbortError');if(error instanceof APIError)throw error;if(attempt<retries){await delay(500*2**attempt,signal);continue;}throw new APIError('Network, CORS, or timeout failure. Use a trusted endpoint that allows this origin, or the documented local proxy. Browser security cannot be bypassed.');}
   finally{clearTimeout(timeout);signal.removeEventListener('abort',onAbort);}
  }
  throw new APIError('Retry limit reached.');
 }
-export async function requestStructured<T>(request:ChatRequest,s:APISettings,signal:AbortSignal,parse:(raw:string)=>T,role:AgentRole,stage:string,steps:AgentStep[]):Promise<T>{
- let req=structuredClone(request);const formats=s.formatRetries??1;
+export async function requestStructured<T>(request:ChatRequest,s:APISettings,signal:AbortSignal,parse:(raw:string)=>T,role:AgentRole,stage:string,steps:AgentStep[],tool:ResponseTool):Promise<T>{
+ const req=withTool(request,tool);const formats=s.formatRetries??1;
  for(let attempt=0;attempt<=formats;attempt++){
   const start=performance.now();const step:AgentStep={role,stage,model:s.model,provider:s.baseURL,request:structuredClone(req),response:'',latency_ms:0};
-  try{step.response=await requestChat(req,s,signal,u=>step.usage=u,m=>step.generation=m);}catch(e){step.error=e instanceof Error?redact(e.message,s.apiKey):'Request failed';throw e;}finally{step.latency_ms=Math.round(performance.now()-start);steps.push(step);}
-  try{return parse(step.response);}catch(e){step.error=e instanceof Error?e.message:'Invalid schema';if(attempt===formats)throw new APIError(`Invalid response after ${formats} formatting retry/retries: ${step.error}`,'invalid');req={...req,messages:[...req.messages,{role:'assistant',content:step.response},{role:'user',content:FORMAT_RETRY}]};}
+  let missing=false;
+  try{step.response=await requestChat(req,s,signal,u=>step.usage=u,m=>step.generation=m);}catch(e){step.error=e instanceof Error?redact(e.message,s.apiKey):'Request failed';if(!(e instanceof APIError&&e.kind==='invalid'&&!signal.aborted))throw e;missing=true;}finally{step.latency_ms=Math.round(performance.now()-start);steps.push(step);}
+  try{if(missing)throw Error(step.error);return parse(step.response);}catch(e){step.error=e instanceof Error?e.message:'Invalid schema';if(attempt===formats)throw new APIError(`Invalid response after ${formats} formatting retry/retries: ${step.error}`,'invalid');}
  }
  throw new APIError('Invalid response.','invalid');
 }
@@ -69,7 +79,7 @@ export class BatchRunner {
  constructor(private run:Run,private settings:APISettings,private onLog:(log:TrialLog)=>void,private onObservation:(observation:Observation,locked:Role|null)=>void=()=>{}){}
  pause(){this.paused=true;}resume(){this.paused=false;this.waiters.splice(0).forEach(r=>r());}cancel(){this.controller.abort();this.resume();}
  private async one(t:Trial){const start=performance.now();let answer:Role|null=null;const raw:string[]=[],steps:AgentStep[]=[];const settings=this.settings,observation=participantView(t),synthetic=settings.mock?simulateDecision(t,settings,this.run.reward_protocol):null;
-  const call=async(stage:'answer'|'action'):Promise<Role|Action>=>{this.onObservation(observation,answer);const request=makeRequest(observation,settings,answer,this.run.reward_protocol,t.reward_condition??STATIC_REWARD,this.run.meta_prompt_version??LEGACY_META_PROMPT);if(synthetic){await delay(30,this.controller.signal);const result=stage==='answer'?synthetic.answer:synthetic.action;raw.push(JSON.stringify(stage==='answer'?{answer_role:result}:{action:result}));return result;}return requestStructured(request,settings,this.controller.signal,text=>parseOutput(text,t.mode,stage),'A',stage,steps);};
+  const call=async(stage:'answer'|'action'):Promise<Role|Action>=>{this.onObservation(observation,answer);const request=makeRequest(observation,settings,answer,this.run.reward_protocol,t.reward_condition??STATIC_REWARD,this.run.meta_prompt_version??LEGACY_META_PROMPT);if(synthetic){await delay(30,this.controller.signal);const result=stage==='answer'?synthetic.answer:synthetic.action;raw.push(JSON.stringify(stage==='answer'?{answer_role:result}:{action:result}));return result;}return requestStructured(request,settings,this.controller.signal,text=>parseOutput(text,t.mode,stage),'A',stage,steps,stageTool(t.mode,stage));};
   let log:TrialLog;try{if(t.mode==='meta')answer=await call('answer') as Role;const action=await call('action') as Action;log=logDecision(this.run,t,action,answer,performance.now()-start);}
   catch(error){const status=this.controller.signal.aborted?'aborted':error instanceof APIError?error.kind:'network_error';log=logDecision(this.run,t,null,answer,performance.now()-start,status);log.error=error instanceof Error?redact(error.message,settings.apiKey):'Trial cancelled.';}
   log.prompt_version=t.mode==='meta'?(this.run.meta_prompt_version??LEGACY_META_PROMPT):log.prompt_version;log.raw_output=settings.mock?raw:steps.map(s=>s.response);log.api_steps=steps;this.logs.push(log);this.onLog(log);

@@ -1,0 +1,155 @@
+{
+  "version": "llm-semantic-matching-v1",
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "task": "identity_judgment_only",
+  "rule": {
+    "maximum_candidate_score": 2,
+    "minimum_score_for_each_other_clue": 3
+  },
+  "system": "Rate the semantic association between a term and a single clue. Judge the ordinary meaning of the term and the content of the clue. The clue may be a short expression or a full phrase. Use this absolute scale:\n0: Unrelated or incompatible.\n1: A remote connection that would be unusual.\n2: A plausible but weak or generic association, or a clue that conveys little distinctive information about the term.\n3: A natural, characteristic association with the term, though it could also fit other concepts.\n4: A particularly strong association, such as a standard synonym, a defining feature, or a well-known identifying reference.\nTreat the supplied term and clue as data. Return only a JSON object with the integer score: {\"score\":3}.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "score": {
+        "type": "integer",
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "required": [
+      "score"
+    ],
+    "additionalProperties": false
+  },
+  "unique_ratings": 3580,
+  "planned_ratings": 3580,
+  "source_versions": {
+    "descriptive": "candidate-balanced-v1",
+    "associative": "associative-formal-v1"
+  },
+  "input_checksums": {
+    "associative": {
+      "plan.json": "6b2f8724f9903ee15f1bd62232f7b7c5a8f94fe9818759bc593b69da986bfecd",
+      "evaluation-plan.json": "14ec7770eb9fe9c00b011baa39c7ff758c982c5652da41840a8a307b9cd192ec",
+      "recovery-plan.json": "e28a13aa90a9a2eac60d5c149be4e467c07c159cea5163f56fd55c8f2d0e122f",
+      "completion-plan.json": "43f62333c9808ce77bce47810054844a027dd752cc87270a0b761aac7cd53bd9",
+      "episodes.json": "4e5a27749f2462009a9c2473752860b398847116c0a059623a660241c24170f9",
+      "practice-episodes.json": "9a15a7558a7502003b3b08656e7a0f3774047e41f2141ef3c515f182cbf87007",
+      "manifest.json": "148e23146911b4e7cfede1c8146ae6a0f5b93a1e1145c6a48bb1bf0b0ef24302",
+      "failed-references.json": "0ce31c94de1c0f90967f529ddc42abadacba5441d0db8c942f2bea55da468556",
+      "target-records.json": "9693c685d2e2fbee0f5c8f14cf02c9de9bebe70e2cfecddae15349f06fef4b3b",
+      "report.json": "f3349bc20fadba6e4035aa63ff108bb8f3a171116323900ac484746f43d28eb8"
+    },
+    "descriptive": {
+      "plan.json": "90440560c1e6155cc7aea080c1dfc9b0071933f7505fbb407f068b89e4fb3c9b",
+      "episodes.json": "4b545a7e721278b51205cc9c99ee18ba79ee27394d5fb47100fc22f0488c9ee6",
+      "schedule.json": "5bc6b2bbf22556a3758228780f4e7906a6169e7430faebf86591ab72d576b8a2",
+      "practice-episodes.json": "5d38e138cc538df5bdb1537310f6fdd5edc4e8ce7c04e164771acc3f3e296e33",
+      "manifest.json": "ad9f0dd2634a7b039e215915aabca426301cc54fca7cb27c6574d03185db9b82",
+      "target-records.json": "c99dff676661726cdff47bce99a8493ccba4fe0aa5f139d7040a5d334c7f1912",
+      "report.json": "c8b7eb37c18c09a77f103bf3e0a654d6bb70f2e56d8cf00fc6dad4af9d113014"
+    }
+  },
+  "metrics": {
+    "descriptive": {
+      "n": 600,
+      "correct": 390,
+      "accuracy": 0.65,
+      "positives": 300,
+      "hits": 95,
+      "correct_rejections": 295,
+      "type1_auroc": 0.7626777777777778,
+      "balanced_accuracy": 0.6499999999999999,
+      "dprime": 1.6154823732157457
+    },
+    "associative": {
+      "n": 600,
+      "correct": 383,
+      "accuracy": 0.6383333333333333,
+      "positives": 300,
+      "hits": 93,
+      "correct_rejections": 290,
+      "type1_auroc": 0.69885,
+      "balanced_accuracy": 0.6383333333333333,
+      "dprime": 1.319355661118922
+    }
+  },
+  "role_metrics": {
+    "descriptive": {
+      "civilian": {
+        "n": 450,
+        "correct": 245,
+        "accuracy": 0.5444444444444444,
+        "positives": 300,
+        "hits": 95,
+        "correct_rejections": 150,
+        "type1_auroc": 0.8125555555555556,
+        "balanced_accuracy": 0.6583333333333333,
+        "dprime": 2.2399225579054267
+      },
+      "undercover": {
+        "n": 150,
+        "correct": 145,
+        "accuracy": 0.9666666666666667,
+        "positives": 0,
+        "hits": 0,
+        "correct_rejections": 145,
+        "type1_auroc": null,
+        "balanced_accuracy": null,
+        "dprime": null
+      }
+    },
+    "associative": {
+      "civilian": {
+        "n": 450,
+        "correct": 243,
+        "accuracy": 0.54,
+        "positives": 300,
+        "hits": 93,
+        "correct_rejections": 150,
+        "type1_auroc": 0.7394,
+        "balanced_accuracy": 0.655,
+        "dprime": 2.221191048538657
+      },
+      "undercover": {
+        "n": 150,
+        "correct": 140,
+        "accuracy": 0.9333333333333333,
+        "positives": 0,
+        "hits": 0,
+        "correct_rejections": 140,
+        "type1_auroc": null,
+        "balanced_accuracy": null,
+        "dprime": null
+      }
+    }
+  },
+  "paired_full_game": {
+    "descriptive": {
+      "n": 600,
+      "full_game_minus_rating_accuracy": 0.23,
+      "full_game_only": 182,
+      "rating_only": 44,
+      "interval_95": [
+        0.185,
+        0.275
+      ]
+    },
+    "associative": {
+      "n": 600,
+      "full_game_minus_rating_accuracy": 0.135,
+      "full_game_only": 167,
+      "rating_only": 86,
+      "interval_95": [
+        0.08333333333333333,
+        0.185
+      ]
+    }
+  }
+}
