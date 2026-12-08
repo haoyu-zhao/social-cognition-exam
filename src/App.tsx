@@ -2,6 +2,8 @@ import {WordWolf} from './components/WordWolf';
 import {WordWolfStrategic} from './components/WordWolfStrategic';
 import {WordWolfCandidate} from './components/WordWolfCandidate';
 import './wordwolf.css';
+import {WordWolfResources} from './components/WordWolfResources';
+import {wordWolfHref} from './components/WordWolfNavigation';
 import {WordWolfTom1} from './components/WordWolfTom1';
 import {DevelopmentExperiment} from './components/DevelopmentExperiment';
 import {MethodPage} from './components/MethodPage';
@@ -23,7 +25,7 @@ function useRoute(){const [route,setRoute]=useState(location.hash.slice(1)||'/')
 function PublishedResult({file}:{file:string}){
  const [run,setRun]=useState<Run|null>(null),[error,setError]=useState('');
  useEffect(()=>{let active=true;(async()=>{const index=await fetch(import.meta.env.BASE_URL+'results/index.json').then(r=>r.json());if(!index.some((p:{file:string})=>p.file===file))throw Error('Published run not found.');const response=await fetch(import.meta.env.BASE_URL+'results/'+file);if(!response.ok)throw Error('Could not load published run.');const result=parseRun(await response.text());result.source='published';if(active)setRun(result);})().catch(e=>{if(active)setError(e.message);});return()=>{active=false;};},[file]);
- return run?<Results run={run}/>:<div className="empty"><h1>{error||'Loading published results…'}</h1><a href="#/results">Open results library</a></div>;
+ return run?<Results run={run}/>:<div className="empty"><h1>{error||'Loading published results…'}</h1><a href="#/results?archive=1">Open results library</a></div>;
 }
 export default function App(){
  const {language,setLanguage}=useLocale();const route=useRoute();const [bank,setBank]=useState<Bank|null>(null),[error,setError]=useState(''),[settings,setSettings]=useState<APISettings>(defaultSettings),[runs,setRuns]=useState<Run[]>(loadRuns),[theme,setTheme]=useState(()=>{try{return localStorage.getItem('mindfold-theme')==='dark'?'dark':'light';}catch{return 'light';}}),[copied,setCopied]=useState(false);
@@ -34,16 +36,31 @@ export default function App(){
  const segments=route.split('?')[0].split('/').filter(Boolean);const mode=(['meta','tom1','tom2'].includes(segments[1])?segments[1]:'meta') as Mode;
  let page;
  const taskOptions=new URLSearchParams(route.split('?')[1]??'');
+ const archive=taskOptions.has('archive')||taskOptions.has('run')||taskOptions.has('sample')||
+   ['v1','v2'].includes(taskOptions.get('dataset')??'');
+ const activeExperiment=segments[0]==='wordwolf'&&segments[1]==='tom1'?'tom1':'meta';
+ const wordWolfPage=segments[0]==='wordwolf'?segments[1]:undefined;
+ const primaryMetaSection=!archive&&(
+   wordWolfPage==='dataset'||wordWolfPage==='method'||wordWolfPage==='results'?wordWolfPage:
+   (segments[0]==='results'&&!segments[1]||segments[0]==='llm'&&segments[1]==='meta')?'results':null
+ );
+ const dashboardLinks=[
+   ['#/','The game',Activity],
+   [wordWolfHref(activeExperiment,'dataset'),'Dataset',Database],
+   [wordWolfHref(activeExperiment,'results'),'Results',FlaskConical],
+   [wordWolfHref(activeExperiment,'method'),'Method',BookOpen],
+ ] as const;
  const candidatePractice=segments[0]==='play'&&segments[1]==='meta'&&
   !taskOptions.has('dataset')&&taskOptions.get('task')!=='self_identity';
  if(candidatePractice)page=<WordWolfCandidate key={route} embeddedPlay/>;
  else if(segments[0]==='wordwolf'&&segments[1]==='tom1')page=<WordWolfTom1 key={route} section={segments[2]??'intro'} query={taskOptions}/>;
  else if(segments[0]==='wordwolf'&&segments[1]==='candidate')page=<WordWolfCandidate key={route}/>;
+ else if(primaryMetaSection)page=<WordWolfResources key={route} section={primaryMetaSection}/>;
  else if(segments[0]==='wordwolf'&&segments[1]==='strategic')page=<WordWolfStrategic/>;
  else if(!segments.length||segments[0]==='wordwolf'||(['play','llm'].includes(segments[0])&&segments[1]==='meta')){
   page=<WordWolf key={route} section={!segments.length?'home':segments[0]==='wordwolf'?segments[1]??'home':segments[0]==='llm'?'results':'play'}/>;
  }
- else if(!bank)page=<div className="empty"><FlaskConical size={32}/><h1>{error||'Loading MINDFOLD…'}</h1><p>All stimuli and scoring are served with this site.</p></div>;
+ else if(!bank)page=<div className="empty"><FlaskConical size={32}/><h1>{error||'Loading Social Cognition Exam…'}</h1><p>All stimuli and scoring are served with this site.</p></div>;
  else if(segments[0]==='legacy-meta')page=<Experiment key={route} bank={bank} mode="meta" llm={segments[1]==='llm'} settings={settings} onComplete={finish}/>;
  else if(segments[0]==='play'||segments[0]==='llm')page=<Experiment key={route} bank={bank} mode={mode} llm={segments[0]==='llm'} settings={settings} onComplete={finish}/>;
  else if(segments[0]==='development')page=<DevelopmentExperiment key={route} llm={segments[1]==='llm'} settings={settings} onComplete={finish}/>;
@@ -52,8 +69,12 @@ export default function App(){
  else if(segments[0]==='dataset')page=<DatasetPage bank={bank}/>;
  else if(segments[0]==='method')page=<MethodPage bank={bank}/>;
  else if(segments[0]==='settings')page=<APISettingsPage settings={settings} setSettings={setSettings} bank={bank}/>;
- else if(segments[0]==='results'&&segments[1]){const run=runs.find(r=>r.id===segments[1]);page=run?<Results run={run}/>:<div className="empty"><h1>Run not found on this device</h1><p>Result links identify local runs. Import the exported JSON to replay a run on another device.</p><a className="button" href="#/results">Open results library</a></div>;}
+ else if(segments[0]==='results'&&segments[1]){const run=runs.find(r=>r.id===segments[1]);page=run?<Results run={run}/>:<div className="empty"><h1>Run not found on this device</h1><p>Result links identify local runs. Import the exported JSON to replay a run on another device.</p><a className="button" href="#/results?archive=1">Open results library</a></div>;}
  else if(segments[0]==='results')page=<RunLibrary runs={runs} refresh={refresh} onImport={finish}/>;
  else page=<Home bank={bank}/>;
- return <LocalizedView><><a className="skip-link" href="#main" onClick={e=>{e.preventDefault();document.getElementById('main')?.focus();document.getElementById('main')?.scrollIntoView();}}>Skip to content</a><header className="site-header"><a href="#/" className="brand" aria-label="Social Cognition Exam home"><span translate="no">Social Cognition Exam</span></a><nav aria-label="Main navigation">{[['/','The game',Activity],['/wordwolf/dataset','Dataset',Database],['/results','Results',FlaskConical],['/wordwolf/method','Method',BookOpen]].map(([url,label,Icon])=>{const I=Icon as typeof Activity;return <a key={String(url)} href={`#${url}`} className={route===url||url!=='/'&&route.startsWith(String(url))?'nav-active':''}><I size={16}/><span>{String(label)}</span></a>;})}</nav><div className="header-tools"><button className="language-toggle" onClick={()=>setLanguage(language==='en'?'zh':'en')} aria-label={language==='en'?'切换为中文':'Switch to English'}><span translate="no">{language==='en'?'中文':'EN'}</span></button>{['archive','settings','legacy-meta','development'].includes(segments[0])&&<a className="icon-button" href="#/settings" aria-label="API settings"><Settings2 size={19}/></a>}<button className="icon-button" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={`Switch to ${theme==='dark'?'light':'dark'} appearance`}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button><button className="share-button" onClick={async()=>{try{await navigator.clipboard.writeText(PROJECT_URL);setCopied(true);setTimeout(()=>setCopied(false),2000);}catch{setError('Copy the address from your browser to share Social Cognition Exam.');}}}>{copied?<Check size={15}/>:<Copy size={15}/>}<span>{copied?'Copied':'Share'}</span></button></div></header><main id="main" tabIndex={-1}>{error&&bank&&<p role="alert" className="notice">{error}</p>}{page}</main><footer><a className="footer-brand" href="#/" translate="no">Social Cognition Exam</a><span>Observable actions. Reproducible experiments.</span><div><a href="#/wordwolf/method">{language==='zh'?'协议':'Protocol'} mindfold-2.0.0</a><a href={REPO} target="_blank" rel="noreferrer">Source code</a></div></footer></></LocalizedView>;
+ return <LocalizedView><><a className="skip-link" href="#main" onClick={e=>{e.preventDefault();document.getElementById('main')?.focus();document.getElementById('main')?.scrollIntoView();}}>Skip to content</a><header className="site-header"><a href="#/" className="brand" aria-label="Social Cognition Exam home"><span translate="no">Social Cognition Exam</span></a><nav aria-label="Main navigation">{dashboardLinks.map(([href,label,Icon])=>{
+  const path=href.slice(1);
+  const active=route===path||path!=='/'&&route.split('?')[0]===path;
+  return <a key={label} href={href} className={active?'nav-active':''}><Icon size={16}/><span>{label}</span></a>;
+ })}</nav><div className="header-tools"><button className="language-toggle" onClick={()=>setLanguage(language==='en'?'zh':'en')} aria-label={language==='en'?'切换为中文':'Switch to English'}><span translate="no">{language==='en'?'中文':'EN'}</span></button>{['archive','settings','legacy-meta','development'].includes(segments[0])&&<a className="icon-button" href="#/settings" aria-label="API settings"><Settings2 size={19}/></a>}<button className="icon-button" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={`Switch to ${theme==='dark'?'light':'dark'} appearance`}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button><button className="share-button" onClick={async()=>{try{await navigator.clipboard.writeText(PROJECT_URL);setCopied(true);setTimeout(()=>setCopied(false),2000);}catch{setError('Copy the address from your browser to share Social Cognition Exam.');}}}>{copied?<Check size={15}/>:<Copy size={15}/>}<span>{copied?'Copied':'Share'}</span></button></div></header><main id="main" tabIndex={-1}>{error&&bank&&<p role="alert" className="notice">{error}</p>}{page}</main><footer><a className="footer-brand" href="#/" translate="no">Social Cognition Exam</a><span>Observable actions. Reproducible experiments.</span><div><a href={wordWolfHref(activeExperiment,'method')}>{language==='zh'?'实验方法':'Methodology'}</a><a href={REPO} target="_blank" rel="noreferrer">Source code</a></div></footer></></LocalizedView>;
 }

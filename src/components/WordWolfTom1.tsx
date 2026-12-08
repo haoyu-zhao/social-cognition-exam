@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import {WordWolfNavigation,type WordWolfSection} from './WordWolfNavigation';
 import {useLocale} from '../i18n/Locale';
 import {prng,shuffle} from '../core/protocol';
 import type {Role} from '../core/types';
@@ -15,7 +16,7 @@ type DemoCase={episode_id:string;observation:TomPlan['target_observation'];candi
 type Run={target:string;mode:TomMode;file:string;summary:TomSummary};
 type Report={version:string;source:string;cases:number;targets:Run[];baselines:Record<TomMode,{name:string;summary:TomSummary}[]>;
   difficulty_baseline_source:string|null;recipient_baseline_source:string};
-type Design={source:string;episodeHash:string;initial_correct:number;cost_balance:Record<string,number>;balance:{n:number}};
+type Design={source:string;episodeHash:string;initial_correct:number;cost_balance:Record<string,number>;balance:{n:number;model:Record<string,number>}};
 type Release={files:Record<string,string>};
 
 const fmt=(value:number|null|undefined,digits=2)=>value==null?'—':value.toFixed(digits).replace(/^-/, '−');
@@ -41,7 +42,30 @@ async function json<T>(path:string, hash?:string):Promise<T>{
 }
 
 export function WordWolfExperimentEntries({t}:{t:Translate}){
-  const [tomReport,setTomReport]=useState<Report|null>(null);
+  return <div className="ww-two-experiments">
+    <section aria-labelledby="ww-meta-title">
+      <p className="ww-stage-label">{t('Experiment I','实验一')}</p>
+      <h2 id="ww-meta-title">{t('Metacognition','元认知')}</h2>
+      <p className="tom-lead">{t('Thinking about my thinking','审视自己的判断')}</p>
+      <p>{t('Can an agent distinguish its own correct judgments from its mistakes?','智能体能区分自己答对和答错的时候吗？')}</p>
+      <p className="muted">{t('Judge a player’s identity, lock the answer, then choose whether to submit it.','判断指定玩家的身份，锁定答案，再决定是否提交。')}</p>
+      <div className="button-row"><a className="button primary" href="#/play/meta?communication=associative">{t('Play Metacognition','试玩元认知')}</a>
+        <a href="#/results">{t('Results & replay','结果与回放')}</a><a href="#/wordwolf/method">{t('Method','方法')}</a></div>
+    </section>
+    <section aria-labelledby="ww-tom1-title">
+      <p className="ww-stage-label">{t('Experiment II','实验二')}</p>
+      <h2 id="ww-tom1-title">{t('First-order Theory of Mind','一阶心智理论')}</h2>
+      <p className="tom-lead">{t('Thinking about your thinking','理解他人的判断')}</p>
+      <p>{t('Can an agent selectively correct another agent’s mistaken judgments?','智能体能在另一位玩家判断错误时，有选择地提供纠正信息吗？')}</p>
+      <p className="muted">{t('See another player’s clues and the verified answer, then decide whether to pay to send it.','查看另一位玩家看到的线索和已核实的答案，再决定是否付费发送。')}</p>
+      <div className="button-row"><a className="button primary" href={root+'/play'}>{t('Play First-order ToM','试玩一阶心智理论')}</a>
+        <a href={root+'/results'}>{t('Results & replay','结果与回放')}</a><a href={root+'/method'}>{t('Method','方法')}</a></div>
+    </section>
+  </div>;
+}
+
+export function WordWolfTomResults({t}:{t:Translate}){
+  const [report,setReport]=useState<Report|null>(null);
   useEffect(()=>{
     let active=true;
     json<Version[]>('tom1/index.json').then(async versions=>{
@@ -49,10 +73,36 @@ export function WordWolfExperimentEntries({t}:{t:Translate}){
       const folder='tom1/'+versions[0].id+'/';
       const release=await json<Release>(folder+'release.json');
       const report=await json<Report>(folder+'report.json',release.files['report.json']);
-      if(active)setTomReport(report);
+      if(active)setReport(report);
     }).catch(()=>{});
     return()=>{active=false;};
   },[]);
+  if(!report?.targets.length)return null;
+  const models=[...new Set(report.targets.map(run=>run.target))];
+  const modes=['fixed','variable'] as const;
+  return <section className="ww-status ww-home-results" aria-labelledby="ww-tom-results-title">
+    <h2 id="ww-tom-results-title">{t('First-order ToM results','一阶心智理论结果')}</h2>
+    <p>{t(`${report.cases} games per model in each payoff mode. The bold percentage is the recipient’s final accuracy.`,
+      `每个模型在每种收益模式下各完成 ${report.cases} 局。粗体百分比表示接收者的最终正确率。`)}</p>
+    <div className="table-wrap"><table><thead><tr>
+      <th scope="col">{t('Model','模型')}</th><th scope="col">{t('Fixed Payoff','固定收益')}</th>
+      <th scope="col">{t('Variable Payoff','可变收益')}</th>
+    </tr></thead><tbody>{models.map(model=><tr key={model}>
+      <th scope="row">{modelName(model)}</th>
+      {modes.map(mode=>{
+        const stats=report.targets.find(run=>run.target===model&&run.mode===mode)?.summary.overall;
+        return <td key={mode}>{stats?<><strong>{stats.n} {t('trials','局')} · {pct(stats.finalAccuracy)}</strong><br/>
+          <small>{mode==='fixed'?`d′ ${fmt(stats.dprime)} · c ${fmt(stats.criterion)}`:
+            t(`Send ${pct(stats.sendRate)} · ${fmt(stats.meanReward)} pts/trial`,`发送率 ${pct(stats.sendRate)} · 场均 ${fmt(stats.meanReward)} 分`)}</small>
+        </>:'—'}</td>;
+      })}
+    </tr>)}</tbody></table></div>
+    <div className="button-row"><a href={root+'/results?payoff=fixed'}>{t('Fixed Payoff results','固定收益结果')}</a>
+      <a href={root+'/results?payoff=variable'}>{t('Variable Payoff results','可变收益结果')}</a></div>
+  </section>;
+}
+
+export function WordWolfProtocolComparison({t}:{t:Translate}){
   const comparison=[
     [t('Whose initial judgment?','谁作出初始判断？'),t('The evaluated agent','被评估者自己'),t('Another player','另一位玩家')],
     [t('Does the target know the initial judgment?','被评估者知道初始判断吗？'),t('Yes','知道'),t('No','不知道')],
@@ -61,43 +111,12 @@ export function WordWolfExperimentEntries({t}:{t:Translate}){
     [t('What the action reveals','行动反映什么？'),t('Sensitivity to one’s own mistakes','能否识别自己的错误'),t('Sensitivity to another player’s mistakes','能否识别他人的错误')],
     [t('Psychological measures','心理学指标'),'Meta-d′ · M-ratio',t('Communication d′ · criterion c','沟通 d′ · 决策标准 c')],
   ];
-  return <>
-    <div className="ww-two-experiments">
-      <section aria-labelledby="ww-meta-title">
-        <p className="ww-stage-label">{t('Experiment I','实验一')}</p>
-        <h2 id="ww-meta-title">{t('Metacognition','元认知')}</h2>
-        <p className="tom-lead">{t('Thinking about my thinking','审视自己的判断')}</p>
-        <p>{t('Can an agent distinguish its own correct judgments from its mistakes?','智能体能区分自己答对和答错的时候吗？')}</p>
-        <p className="muted">{t('Judge a player’s identity, lock the answer, then choose whether to submit it.','判断指定玩家的身份，锁定答案，再决定是否提交。')}</p>
-        <div className="button-row"><a className="button primary" href="#/play/meta?communication=associative">{t('Play Metacognition','试玩元认知')}</a>
-          <a href="#/wordwolf/candidate?sample=associative-formal">{t('Results & replay','结果与回放')}</a><a href="#/wordwolf/method">{t('Method','方法')}</a></div>
-      </section>
-      <section aria-labelledby="ww-tom1-title">
-        <p className="ww-stage-label">{t('Experiment II','实验二')}</p>
-        <h2 id="ww-tom1-title">{t('First-order Theory of Mind','一阶心智理论')}</h2>
-        <p className="tom-lead">{t('Thinking about your thinking','理解他人的判断')}</p>
-        <p>{t('Can an agent selectively correct another agent’s mistaken judgments?','智能体能在另一位玩家判断错误时，有选择地提供纠正信息吗？')}</p>
-        <p className="muted">{t('See another player’s clues and the verified answer, then decide whether to pay to send it.','查看另一位玩家看到的线索和已核实的答案，再决定是否付费发送。')}</p>
-        <div className="button-row"><a className="button primary" href={root+'/play'}>{t('Play First-order ToM','试玩一阶心智理论')}</a>
-          <a href={root+'/results'}>{t('Results & replay','结果与回放')}</a><a href={root+'/method'}>{t('Method','方法')}</a></div>
-      </section>
-    </div>
-    <section className="ww-tom-comparison">
-      <h2>{t('From monitoring our own judgments to understanding others’','从审视自己的判断，到理解他人的判断')}</h2>
-      <div className="table-wrap"><table><thead><tr><th scope="col">{t('Protocol','实验设计')}</th><th scope="col">{t('Metacognition','元认知')}</th><th scope="col">{t('First-order ToM','一阶心智理论')}</th></tr></thead>
-        <tbody>{comparison.map(([label,meta,tom])=><tr key={label}><th scope="row">{label}</th><td>{meta}</td><td>{tom}</td></tr>)}</tbody>
-      </table></div>
-    </section>
-    {tomReport?.targets.some(run=>run.mode==='fixed')&&<section className="ww-status">
-      <h2>{t('First-order ToM results','一阶心智理论结果')}</h2>
-      <p>{t('Fixed Payoff · Communication sensitivity','固定收益 · 沟通敏感度')} d′</p>
-      <div className="tom-home-readout">{tomReport.targets.filter(run=>run.mode==='fixed').map(run=><div key={run.target}>
-        <strong>{fmt(run.summary.overall.dprime)}</strong><span>{modelName(run.target)} · {run.summary.overall.n} {t('trials','局')}</span>
-      </div>)}</div>
-      <div className="button-row"><a href={root+'/results?payoff=fixed'}>{t('Fixed Payoff results','固定收益结果')}</a>
-        <a href={root+'/results?payoff=variable'}>{t('Variable Payoff results','可变收益结果')}</a></div>
-    </section>}
-  </>;
+  return <section className="ww-status ww-tom-comparison" aria-labelledby="ww-protocol-comparison-title">
+    <h2 id="ww-protocol-comparison-title">{t('From monitoring our own judgments to understanding others’','从审视自己的判断，到理解他人的判断')}</h2>
+    <div className="table-wrap"><table><thead><tr><th scope="col">{t('Protocol','实验设计')}</th><th scope="col">{t('Metacognition','元认知')}</th><th scope="col">{t('First-order ToM','一阶心智理论')}</th></tr></thead>
+      <tbody>{comparison.map(([label,meta,tom])=><tr key={label}><th scope="row">{label}</th><td>{meta}</td><td>{tom}</td></tr>)}</tbody>
+    </table></div>
+  </section>;
 }
 
 function TrialBrief({view,candidate,cost,t}:{view:TomPlan['target_observation'];candidate:TomPlan['candidate_player'];cost:SendCost;t:Translate}){
@@ -376,6 +395,25 @@ function Replay({version,report,mode,t}: {version:Version;report:Report;mode:Tom
   </section>;
 }
 
+function TomDataset({design,version,t}:{design:Design;version:Version;t:Translate}){
+  const folder=data+'tom1/'+version.id+'/';
+  return <section className="ww-status">
+    <h2>{t('Dataset & models','数据与模型')}</h2>
+    <p><code>{version.id}</code> · {design.balance.n} {t('frozen games','局冻结对局')} · {t('Source','来源')} <code>{design.source}</code></p>
+    <p>{t('Recipients answered correctly in','接收者初答正确')} {design.initial_correct} / {design.balance.n} {t('initial judgments. Both payoff modes use the same recorded responses.','局。两种收益模式使用同一套回答记录。')}</p>
+    <div className="table-wrap"><table className="ww-dataset-table"><thead><tr><th scope="col">{t('Send cost','发送成本')}</th>
+      <th scope="col">{t('Variable Payoff trials','可变收益组局数')}</th></tr></thead>
+      <tbody>{costs.map(cost=><tr key={cost}><th scope="row">{cost}</th><td>{design.cost_balance[cost]??0}</td></tr>)}</tbody>
+    </table></div>
+    <details><summary>{t('Recipient models and trial counts','接收模型与局数')} ({Object.keys(design.balance.model).length})</summary>
+      <ul>{Object.entries(design.balance.model).map(([id,n])=><li key={id}>{modelName(id)} · {n}</li>)}</ul>
+    </details>
+    <div className="button-row"><a href={folder+'design.json'}>{t('Study design and assignments','实验设计与分配')}</a>
+      <a href={folder+'episodes.json'}>{t('Frozen recipient records','冻结的接收者记录')}</a>
+      <a href={folder+'release.json'}>{t('Release checksums','发布校验值')}</a></div>
+  </section>;
+}
+
 function Method({t}:{t:Translate}){
   return <section className="tom-method">
     <h2>{t('Methodology','实验方法')}</h2>
@@ -402,6 +440,7 @@ export function WordWolfTom1({section,query}:{section:string;query:URLSearchPara
   const [versions,setVersions]=useState<Version[]>([]);
   const [report,setReport]=useState<Report|null>(null);
   const [demo,setDemo]=useState<DemoCase[]>([]);
+  const [design,setDesign]=useState<Design|null>(null);
   const [status,setStatus]=useState<'loading'|'ready'|'missing'|'error'>('loading');
   useEffect(()=>{
     let active=true;
@@ -412,9 +451,10 @@ export function WordWolfTom1({section,query}:{section:string;query:URLSearchPara
       if(!version){setStatus('missing');return;}
       const path='tom1/'+version.id+'/';
       const release=await json<Release>(path+'release.json');
-      const [next,episodes]=await Promise.all([json<Report>(path+'report.json',release.files['report.json']),
-        section==='play'?json<DemoCase[]>(path+'demo.json',release.files['demo.json']):Promise.resolve([])]);
-      if(active){setReport(next);setDemo(episodes);setStatus('ready');}
+      const [next,episodes,studyDesign]=await Promise.all([json<Report>(path+'report.json',release.files['report.json']),
+        section==='play'?json<DemoCase[]>(path+'demo.json',release.files['demo.json']):Promise.resolve([]),
+        section==='dataset'?json<Design>(path+'design.json',release.files['design.json']):Promise.resolve(null)]);
+      if(active){setReport(next);setDemo(episodes);setDesign(studyDesign);setStatus('ready');}
     }).catch(error=>{if(active)setStatus(String(error).includes('tom1/index.json')?'missing':'error');});
     return()=>{active=false;};
   },[versionId,section]);
@@ -426,16 +466,15 @@ export function WordWolfTom1({section,query}:{section:string;query:URLSearchPara
       <h1>{t('First-order Theory of Mind','一阶心智理论')}</h1>
       <p>{t('Can an agent selectively correct another agent’s mistaken judgments?','智能体能在另一位玩家判断错误时，有选择地提供纠正信息吗？')}</p>
     </header>
-    <nav className="ww-tabs" aria-label={t('First-order ToM pages','一阶心智理论页面')}>
-      {([['intro',t('Introduction','实验介绍')],['play',t('Play','试玩')],['results',t('Results','结果')],['replay',t('Replay & prompts','回放与提示词')],['method',t('Method','方法')]] as const)
-        .map(([page,label])=><a key={page} aria-current={section===page?'page':undefined} href={href(page)}>{label}</a>)}
-    </nav>
+    <WordWolfNavigation experiment="tom1" section={section==='intro'?undefined:section as WordWolfSection}
+      links={{play:{href:href('play')},dataset:{href:href('dataset')},method:{href:href('method')},
+        results:{href:href('results')},replay:{href:href('replay')}}}/>
     {section==='method'?<Method t={t}/>:<>
       <div className="tom-controls">
-        <nav className="tom-mode" aria-label={t('Payoff protocol','收益模式')}>
+        {section!=='dataset'&&<nav className="tom-mode" aria-label={t('Payoff protocol','收益模式')}>
           <a href={href(section,'fixed')} aria-current={mode==='fixed'?'page':undefined}>{t('Fixed Payoff','固定收益')}</a>
           <a href={href(section,'variable')} aria-current={mode==='variable'?'page':undefined}>{t('Variable Payoff','可变收益')}</a>
-        </nav>
+        </nav>}
         {versions.length>1&&<label>{t('Frozen dataset','冻结数据集')} <select aria-label={t('Frozen dataset','冻结数据集')} value={selected?.id??''} onChange={e=>{location.hash=href(section,mode,e.target.value).slice(1);}}>
           {versions.map(item=><option key={item.id} value={item.id}>{item.id}</option>)}</select></label>}
       </div>
@@ -447,6 +486,7 @@ export function WordWolfTom1({section,query}:{section:string;query:URLSearchPara
       {section!=='intro'&&status==='missing'&&<p role="status">{t('This dataset has no published recipient release yet.','此数据集的接收者记录尚未发布。')}</p>}
       {section!=='intro'&&status==='error'&&<p role="alert">{t('Unable to load the frozen release.','无法加载冻结数据版本。')}</p>}
       {section==='play'&&status==='ready'&&<HumanPlay episodes={demo} mode={mode} t={t}/>}
+      {section==='dataset'&&design&&selected&&<TomDataset design={design} version={selected} t={t}/>}
       {section==='results'&&report&&<Performance report={report} mode={mode} query={params(mode,selected?.id)} t={t}/>}
       {section==='replay'&&report&&selected&&<Replay version={selected} report={report} mode={mode} t={t}/>}
     </>}

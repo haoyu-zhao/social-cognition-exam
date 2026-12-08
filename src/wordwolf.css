@@ -38,7 +38,10 @@
 .ww-strategic-transcripts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1.2rem}
 .ww-strategic-transcripts section{min-width:0;overflow-wrap:anywhere}
 .ww-home-results h2{margin:.35rem 0 .4rem}
+.ww-home-results table{table-layout:fixed}
+.ww-home-results th,.ww-home-results td{width:33.333%;vertical-align:top;overflow-wrap:anywhere;padding-inline:clamp(.5rem,1.5vw,1rem)}
 .ww-home-results td{font-variant-numeric:tabular-nums}
+.ww-home-results td small,.ww-home-results th small{font-weight:400;color:var(--muted)}
 .ww-stage-label{font-weight:650;color:var(--muted)}
 .ww-payoff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:1rem 0}
 .ww-payoff>div{border-block-start:1px solid var(--border,#ccc);padding:.65rem .2rem}
@@ -85,10 +88,6 @@
   .ww-two-experiments,.tom-plots{grid-template-columns:1fr}
   .ww-two-experiments{gap:.8rem}
 }
-.tom-home-readout{display:flex;flex-wrap:wrap;gap:1.25rem 2.5rem;margin:1rem 0}
-.tom-home-readout>div{display:grid;gap:.2rem}
-.tom-home-readout strong{font-size:2rem;font-variant-numeric:tabular-nums}
-.tom-home-readout span{font-size:.87rem;color:var(--muted)}
 .tom-model-plots figcaption{font-size:.95rem;font-weight:600;margin-top:.5rem}
 .tom-outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin:1.6rem 0}
 .tom-outcomes figure{margin:0}
@@ -98,3 +97,13 @@
 .tom-result-track{height:.45rem;border-radius:.25rem;background:var(--border,#ddd);overflow:hidden}
 .tom-result-track>span{display:block;height:100%;background:#18806f}
 .tom-result-track>span.tom-negative{background:#bc694c}
+
+.ww-navigation{margin:0 0 1.6rem}
+.ww-navigation .ww-tabs{margin-bottom:0;border-block-start:0}
+.ww-experiment-switch{display:flex;flex-wrap:wrap;gap:.35rem .65rem;align-items:center;padding:.45rem 0;border-block-end:1px solid var(--border,#ccc)}
+.ww-experiment-switch a{padding:.4rem .6rem;color:var(--muted);text-decoration:none;border-radius:6px}
+.ww-experiment-switch a[aria-current]{background:var(--surface-raised,#eee);color:var(--text);font-weight:650}
+.ww-experiment-switch a:hover{text-decoration:underline;text-underline-offset:.2em}
+.ww-resources .ww-header h1{font-size:clamp(2.25rem,6vw,4.7rem);line-height:1.05}
+.ww-dataset-table{margin-block:1rem}
+.ww-dataset-table td{overflow-wrap:anywhere}

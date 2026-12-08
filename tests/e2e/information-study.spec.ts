@@ -51,7 +51,7 @@ test('published development comparisons resolve through the public index and kee
  await page.goto('/#/published/information-v1-deepseek-disabled-graded-commitment-3.0.0.json');
  await expect(page.getByText('40 recorded / 40 planned',{exact:true})).toBeVisible();
  await expect(page.getByTestId('core-metric-0')).toHaveText('—');
- await page.goto('/#/results');await page.getByRole('tab',{name:'Variable Payoff',exact:true}).click();
+ await page.goto('/#/results?archive=1');await page.getByRole('tab',{name:'Variable Payoff',exact:true}).click();
  await page.getByLabel('Dataset version',{exact:true}).selectOption('3.1.0-dev');
  await expect(page.getByRole('button',{name:'Open real run',exact:true})).toHaveCount(18);
 });
