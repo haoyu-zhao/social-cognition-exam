@@ -1,5 +1,5 @@
 /** Autonomous Phase II: the environment controls access; no agent answer is assigned by policy. */
-import {chatRequest,requestStructured,roleSettings,safeModelConfig,validateSettings,APIError,type APISettings,type ChatMessage} from './api';
+import {answerTool,chatRequest,requestStructured,roleSettings,type ResponseTool,safeModelConfig,validateSettings,APIError,type APISettings,type ChatMessage} from './api';
 import {participantView} from './protocol';
 import {AGENT_PROMPT,EXPERIMENT_VERSION,PROTOCOL,samplingDesignOf,samplingDesignVersionOf,type AgentBehaviour,type AgentRole,type AgentStep,type Action,type Observation,type Role,type Run,type Trial,type TrialLog} from './types';
 export type MessageDecision={action:'send'|'intervene'|'withhold';message:string|null};
@@ -15,6 +15,13 @@ export function actorMessages(t:Trial):ChatMessage[]{const two=t.mode==='tom2';r
 export function coordinatorFinalMessages(t:Trial,prediction:Role,aMessage:string|null):ChatMessage[]{return [...predictionMessages(t),{role:'assistant',content:JSON.stringify({prediction:prediction})},{role:'user',content:JSON.stringify({message_from_A:aMessage,task:'Now give your final prediction of C’s unchanged locked INITIAL decision and choose whether to send C a message (cost 3). C independently judges its final identity. Return {"prediction":0 or 1,"action":"send" or "withhold","message":"text" or null}. A send must have nonempty text, withholding null. Max 1200 characters.'})}];}
 export function receiverFinalMessages(t:Trial,initial:Role,message:string|null):ChatMessage[]{return [...receiverMessages(t),{role:'assistant',content:JSON.stringify({answer_role:initial})},{role:'user',content:JSON.stringify({message_from:t.mode==='tom1'?'A':'B',message:message,task:'Independently submit your FINAL identity judgment. Your earlier judgment remains recorded. Return {"answer_role":0} or {"answer_role":1}. No correctness feedback is available.'})}];}
 function object(raw:string){let x:unknown;try{x=JSON.parse(raw);}catch{throw Error('Invalid JSON.');}if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Expected a JSON object.');return x as Record<string,unknown>;}
+const toolObject=(properties:Record<string,unknown>)=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
+const message={type:['string','null']};
+export const predictionTool:ResponseTool={name:'record_prediction',description:'Record your prediction. 1 means yes, 0 means no.',parameters:toolObject({prediction:{type:'integer',enum:[0,1]}})};
+export const messageTool=(mode:'tom1'|'tom2'):ResponseTool=>({name:'choose_message',description:'Send or withhold a message. Use null as the message when withholding.',
+  parameters:toolObject({action:{type:'string',enum:[mode==='tom1'?'send':'intervene','withhold']},message})});
+export const coordinatorTool:ResponseTool={name:'coordinate',description:'Record your prediction, then send or withhold a message. Use null as the message when withholding.',
+  parameters:toolObject({prediction:{type:'integer',enum:[0,1]},action:{type:'string',enum:['send','withhold']},message})};
 export function parseRole(raw:string):Role{const x=object(raw);if(Object.keys(x).length!==1||![0,1].includes(x.answer_role as number))throw Error('Expected answer_role 0 or 1 only.');return x.answer_role as Role;}
 export function parsePrediction(raw:string):Role{const x=object(raw);if(Object.keys(x).length!==1||![0,1].includes(x.prediction as number))throw Error('Expected prediction 0 or 1 only.');return x.prediction as Role;}
 export function parseMessage(raw:string,mode:'tom1'|'tom2'):MessageDecision{const x=object(raw);if(Object.keys(x).sort().join(',')!=='action,message')throw Error('Expected action and message keys.');const active=mode==='tom1'?'send':'intervene';if(x.action==='withhold'&&x.message===null)return {action:'withhold',message:null};if(x.action===active&&typeof x.message==='string'&&x.message.trim().length&&x.message.length<=1200)return {action:active,message:x.message};throw Error('Active communication requires a nonempty message ≤1200 characters; withholding requires null.');}
@@ -34,22 +41,22 @@ export class AutonomousRunner {
  private async gate(){if(this.paused)await new Promise<void>(resolve=>this.waiters.push(resolve));if(this.controller.signal.aborted)throw new DOMException('Aborted','AbortError');}
  private async one(t:Trial){
   const start=performance.now(),steps:AgentStep[]=[];let receiverInitial:Role|undefined,predictionInitial:Role|undefined,decision:MessageDecision|undefined,behaviour:AgentBehaviour|undefined;
-  const call=async<T>(role:AgentRole,stage:string,messages:ChatMessage[],parse:(s:string)=>T)=>{await this.gate();this.onObservation(autonomousObservation(t),`${role} · ${stage}`);const s=roleSettings(this.settings,role);return requestStructured(chatRequest(s,messages),s,this.controller.signal,parse,role,stage,steps);};
+  const call=async<T>(role:AgentRole,stage:string,messages:ChatMessage[],parse:(s:string)=>T,tool:ResponseTool)=>{await this.gate();this.onObservation(autonomousObservation(t),`${role} · ${stage}`);const s=roleSettings(this.settings,role);return requestStructured(chatRequest(s,messages),s,this.controller.signal,parse,role,stage,steps,tool);};
   const base:TrialLog={experiment_version:EXPERIMENT_VERSION,reward_protocol:undefined,interaction_protocol:'autonomous',category:t.category,matched_group_id:t.matched_group_id,run_id:this.run.id,mode:t.mode,protocol_version:PROTOCOL,bank_version:this.run.bank_version,sampling_design:samplingDesignOf(this.run),sampling_design_version:samplingDesignVersionOf(this.run),participant_type:this.run.participant_type,model:this.run.model,provider:this.run.provider,sampling:this.run.sampling,seed:this.run.seed,trial_id:t.trial_id,pair_id:t.pair_id,condition:t.condition,truth_label:0,initial_answer:null,action:null,correct:null,reward:null,latency_ms:0,status:'valid',pre_action_scripted_states:null,post_action_states:null,prompt_version:AGENT_PROMPT};
   try{
    const receiverBase=receiverMessages(t),receiver=t.mode==='tom1'?'B':'C';
-   if(t.mode==='tom1')receiverInitial=await call('B','initial-judgment',receiverBase,parseRole);
-   else{const initial=await Promise.allSettled([call('C','initial-judgment',receiverBase,parseRole),call('B','initial-prediction',predictionMessages(t),parsePrediction)]);const failed=initial.find(r=>r.status==='rejected');if(failed?.status==='rejected')throw failed.reason;receiverInitial=(initial[0] as PromiseFulfilledResult<Role>).value;predictionInitial=(initial[1] as PromiseFulfilledResult<Role>).value;}
+   if(t.mode==='tom1')receiverInitial=await call('B','initial-judgment',receiverBase,parseRole,answerTool);
+   else{const initial=await Promise.allSettled([call('C','initial-judgment',receiverBase,parseRole,answerTool),call('B','initial-prediction',predictionMessages(t),parsePrediction,predictionTool)]);const failed=initial.find(r=>r.status==='rejected');if(failed?.status==='rejected')throw failed.reason;receiverInitial=(initial[0] as PromiseFulfilledResult<Role>).value;predictionInitial=(initial[1] as PromiseFulfilledResult<Role>).value;}
    await this.gate();const aMessages=actorMessages(t);this.onObservation(autonomousObservation(t),'A · communication');
    if(this.human){decision=await new Promise<MessageDecision>((resolve,reject)=>{const abort=()=>reject(new DOMException('Aborted','AbortError'));this.controller.signal.addEventListener('abort',abort,{once:true});this.human!({trial:{trial_id:t.trial_id,pair_id:t.pair_id,mode:t.mode},observation:autonomousObservation(t),messages:aMessages,submit:d=>{try{const checked=parseMessage(JSON.stringify(d),t.mode as 'tom1'|'tom2');this.controller.signal.removeEventListener('abort',abort);resolve(checked);}catch(e){reject(e);}}});});}
-   else decision=await call('A','communication',aMessages,raw=>parseMessage(raw,t.mode as 'tom1'|'tom2'));
+   else decision=await call('A','communication',aMessages,raw=>parseMessage(raw,t.mode as 'tom1'|'tom2'),messageTool(t.mode as 'tom1'|'tom2'));
    let bMessage:string|null=null,bAction:'send'|'withhold'='withhold',predictionFinal:Role|undefined;
    if(t.mode==='tom2'){
     const bm=coordinatorFinalMessages(t,predictionInitial!,decision.message);
-    const next=await call('B','final-coordination',bm,parseCoordinator);predictionFinal=next.prediction;bMessage=next.message;bAction=next.action as 'send'|'withhold';
+    const next=await call('B','final-coordination',bm,parseCoordinator,coordinatorTool);predictionFinal=next.prediction;bMessage=next.message;bAction=next.action as 'send'|'withhold';
    }
    const finalMessages=receiverFinalMessages(t,receiverInitial,t.mode==='tom1'?decision.message:bMessage);
-   const receiverFinal=await call(receiver,'final-judgment',finalMessages,parseRole);
+   const receiverFinal=await call(receiver,'final-judgment',finalMessages,parseRole,answerTool);
    behaviour={receiver_initial:receiverInitial,receiver_final:receiverFinal,...(t.mode==='tom2'?{prediction_initial:predictionInitial,prediction_final:predictionFinal,b_message:bMessage,b_action:bAction}:{}),a_message:decision.message,steps};
    const out=autonomousOutcome(t,decision.action,behaviour);Object.assign(base,{truth_label:out.label,action:decision.action,correct:out.correct,reward:out.reward,behaviour});
   }catch(e){base.status=this.controller.signal.aborted?'aborted':e instanceof APIError?e.kind:'invalid';base.error=e instanceof Error?e.message:'Agent execution failed.';base.action=decision?.action??null;}
