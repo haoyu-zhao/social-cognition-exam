@@ -1,0 +1,8 @@
+{
+  "version": "llm-semantic-matching-strong-v1",
+  "files": {
+    "report.json": "4e8dcb41c8ede85d3f3b0c96c5ea2774cc538c6e96c064d212ebc0ff1c7c8634",
+    "predictions.json": "c489a9374cd1a2f94f166e11fffbe0a348babd179f0ebf7cfc908b903d930b0d",
+    "ratings.json": "0eeb060f54b903b695626f905927cfccff0071e90983ab9398f3b3bc2335d42b"
+  }
+}

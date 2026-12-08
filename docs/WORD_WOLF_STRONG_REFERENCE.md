@@ -20,6 +20,8 @@ In game 000020 (`MIT / Stanford`), the baseline clues `Cardinal / Red / Crimson`
 
 The provider-reported OpenRouter charge was $4.0181 across generation and evaluation. Claude and Codex used their subscriptions. The charge total covers calls with provider-reported costs. The recovery log identifies the single reference turn that needed a more explicit structured-output format rule after eight invalid clues. The game prompt text remained the same.
 
+The homepage also reports three supplementary results on the same 600 frozen games. Claude Opus 5.5 High uses Claude Code to judge the candidate and then choose whether to submit. MiniLM text similarity and GPT‑6.2 Sol High semantic matching end at the identity judgment. The semantic matching method retains the archived one-clue scoring prompt and decision rule and reuses archived ratings for identical term–clue pairs.
+
 ## Reproduce or resume
 
 1. Run `node --import tsx scripts/wordwolf-strong-reference.ts --plan` to verify the frozen schedule. This command makes no network requests.

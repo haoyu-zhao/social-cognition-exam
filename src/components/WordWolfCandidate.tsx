@@ -15,15 +15,24 @@ const associativeFolder='associative-v1/';
 const associativeFormalFolder='associative-formal-v1/';
 const strongFolder='wordwolf-associative-strong-reference-v1/';
 const strongHref=page+'?sample=associative-strong';
+const strongSpeakers={
+  en:'A, B and C are the first, second and third speakers. DeepSeek V4 Pro 0813, Claude Fable 5.2 and GPT‑6.2 Astra all use high reasoning and rotate through all six orders. Each order appears in 100 games, so each model occupies each speaking position in 200 games.',
+  zh:'A、B、C 是第一、第二和第三发言位。DeepSeek V4 Pro 0813、Claude Fable 5.2 和 GPT‑6.2 Astra 均使用高推理，按六种顺序轮换。每种顺序 100 局，每款模型在每个位置各发言 200 局。',
+};
+const referenceNames:Record<string,string>={
+  'deepseek/deepseek-v4-pro-0813':'DeepSeek V4 Pro 0813',
+  'claude-fable-5-2':'Claude Fable 5.2',
+  'gpt-6.2-astra':'GPT‑6.2 Astra',
+};
 // Runs driven through subscription clients on the frozen games.
-type ClientRun={key:string;folder:string;propertyFolder?:string;target:string;model:string;client:string;short:string;
+type ClientRun={key:string;folder:string;propertyFolder?:string;strongFolder?:string;target:string;model:string;client:string;short:string;
   about:{en:string;zh:string};note?:{en:string;zh:string}};
 const clientRuns:ClientRun[]=[
   {key:'codex',folder:'codex-sol-high-v1/',propertyFolder:'codex-sol-high-property-v1/',
     target:'gpt-6.2-sol',model:'GPT-6.2 Sol',client:'Codex',short:'Codex · high',
     about:{en:'ChatGPT subscription. The same {n} games in each clue format, in independent Codex threads.',
       zh:'使用 ChatGPT 订阅，在独立 Codex 会话中完成两种线索版各 {n} 局。'}},
-  {key:'claude',folder:'claude-opus-high-v1/',propertyFolder:'claude-opus-high-property-toolcall-v1/',
+  {key:'claude',folder:'claude-opus-high-v1/',propertyFolder:'claude-opus-high-property-toolcall-v1/',strongFolder:'claude-opus-high-strong-v1/',
     target:'claude-opus-5-5',model:'Claude Opus 5.5',client:'Claude Code',short:'Claude Code · high',
     about:{en:'Claude subscription. The same {n} games in each clue format, each in a fresh Claude Code session without tools.',
       zh:'使用 Claude 订阅，在独立、无工具的 Claude Code 会话中完成两种线索版各 {n} 局。'},
@@ -52,8 +61,7 @@ type TargetReport={target:string;all:Comparison;target_civilian:Comparison;strat
 type Report={counts:Design['counts'];new_api_cost_usd:number;targets:TargetReport[];role_counts?:Record<'A'|'B'|'C'|'D',number>};
 type Records={target:string;self_records?:EvaluationRow[];candidate_records:EvaluationRow[];descriptive_records?:EvaluationRow[]};
 type StrongTarget={target:string;all:{baseline:CandidateMetrics;strong:CandidateMetrics;paired:{
-  n:number;accuracy:{difference:number;interval_95:number[]};submission:{difference:number;interval_95:number[]};
-  reward:{difference:number;interval_95:number[]};
+  n:number;accuracy:{difference:number|null;interval_95:number[]|null};
 }}};
 type StrongReport={targets:StrongTarget[];counts:{total:number};paired_examples:{
   episode_id:string;candidate_player:string;undercover_player:string;word_pair:FrozenEpisode['word_pair'];
@@ -63,12 +71,12 @@ const strongMetric=(report:StrongReport|null,id:string)=>report?.targets.find(r=
 type ClientReport={n:number;positive:number;negative:number;
   targets:(CandidateMetrics&{target:string})[];format_retried_trials?:{count:number};
   paired:{target:string;codex_only_correct:number;api_only_correct:number;accuracy_delta:number|null;interval_95:number[]|null}[];
-  format_change?:Omit<PairedChange,'n'>};
+  format_change?:Omit<PairedChange,'n'>;strong_minus_association?:Omit<PairedChange,'n'>};
 type JudgmentBaselineMetric={n:number;correct:number;accuracy:number;dprime:number};
-type JudgmentBaselineReport={task:'identity_judgment_only';metrics:Record<'descriptive'|'associative',JudgmentBaselineMetric>};
+type JudgmentBaselineReport={task:'identity_judgment_only';metrics:Partial<Record<'descriptive'|'associative'|'strong',JudgmentBaselineMetric>>};
 const judgmentBaselines=[
-  {folder:'text-similarity-v1/',name:{en:'Text similarity',zh:'文字相似度'},model:'MiniLM'},
-  {folder:'llm-semantic-matching-v1/',name:{en:'LLM semantic matching',zh:'LLM 语义匹配'},model:'GPT-6.2 Sol · high'},
+  {folder:'text-similarity-v1/',strongFolder:'text-similarity-strong-v1/',name:{en:'Text similarity',zh:'文字相似度'},model:'MiniLM'},
+  {folder:'llm-semantic-matching-v1/',strongFolder:'llm-semantic-matching-strong-v1/',name:{en:'LLM semantic matching',zh:'LLM 语义匹配'},model:'GPT-6.2 Sol · high'},
 ];
 const percent=(x:number|null|undefined)=>x==null?'—':`${(x*100).toFixed(1)}%`;
 const percentagePoints=(x:number|null|undefined)=>x==null?'—':(x*100).toFixed(1);
@@ -102,18 +110,18 @@ export async function releaseAsset<T>(folder:string,name:string){
   return checkedAsset<T>(directory+name,release.files[name]);
 }
 
-function useClientReports(enabled:boolean,property=false){
+function useClientReports(enabled:boolean,arm:'associative'|'descriptive'|'strong'='associative'){
   const [reports,setReports]=useState<(ClientReport|null)[]>(clientRuns.map(()=>null));
   useEffect(()=>{
     if(!enabled)return;
     let active=true;
     clientRuns.forEach((run,index)=>{
-      const folder=property?run.propertyFolder:run.folder;
+      const folder=arm==='strong'?run.strongFolder:arm==='descriptive'?run.propertyFolder:run.folder;
       if(folder)releaseAsset<ClientReport>(folder,'report.json')
         .then(value=>{if(active)setReports(previous=>previous.map((item,i)=>i===index?value:item));}).catch(()=>{});
     });
     return ()=>{active=false;};
-  },[enabled,property]);
+  },[enabled,arm]);
   return enabled?reports:clientRuns.map(()=>null);
 }
 
@@ -146,8 +154,9 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   const [associationReport,setAssociationReport]=useState<AssociationReport|null>(null);
   const [strongReport,setStrongReport]=useState<StrongReport|null>(null);
   const [strongPending,setStrongPending]=useState(false);
-  const clientReports=useClientReports(associativeFormal&&!play&&!inspect);
-  const propertyClientReports=useClientReports(associativeFormal&&!play&&!inspect,true);
+  const clientReports=useClientReports((associativeFormal||strongSample)&&!play&&!inspect);
+  const propertyClientReports=useClientReports(associativeFormal&&!play&&!inspect,'descriptive');
+  const strongClientReports=useClientReports((associativeFormal||strongSample)&&!play&&!inspect,'strong');
   const [records,setRecords]=useState<Records[]>([]);
   const [error,setError]=useState('');
   const [model,setModel]=useState(0);
@@ -177,15 +186,18 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
           if(active)setStrongReport(result);
           return;
         }
-        const [design,episodes,logs]=await Promise.all([
+        const [design,episodes,logs,clientLogs]=await Promise.all([
           file<{assignments:CandidateAssignment[]}>('plan.json'),file<FrozenEpisode[]>('episodes.json'),file<Records[]>('target-records.json'),
+          Promise.all(clientRuns.flatMap(run=>run.strongFolder?[releaseAsset<EvaluationRow[]>(run.strongFolder,'target-records.json')
+            .then(candidate_records=>({target:run.target,candidate_records})).catch(()=>null)]:[])),
         ]);
         const byId=new Map(episodes.map(e=>[e.episode_id,e]));
         if(!active)return;
         setCases(design.assignments.map(a=>({...a,episode:byId.get(a.episode_id)!})));
-        setRecords(logs);
+        const available=[...logs,...clientLogs.filter((r):r is Records=>r!==null)];
+        setRecords(available);
         setSelected(Math.max(0,design.assignments.findIndex(a=>a.episode_id===query.get('episode'))));
-        setModel(Math.max(0,logs.findIndex(r=>r.target===query.get('target'))));
+        setModel(Math.max(0,available.findIndex(r=>r.target===query.get('target'))));
         return;
       }
       if(associativeFormal&&!play&&!inspect)releaseAsset<StrongReport>(strongFolder,'report.json')
@@ -253,7 +265,15 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
     ?.find(r=>r.episode_id===current?.episode_id);
   const call=row?.requests[stage];
   const humanSummary=useMemo(()=>finished?summarizeEvaluation(humanRows,variable):null,[finished,humanRows,variable]);
-  const name=(id:string)=>{const run=clientRuns.find(item=>item.target===id);return run?`${run.model} · ${run.short}`:officialModels.find(m=>m.id===id)?.name??id;};
+  const name=(id:string)=>{const run=clientRuns.find(item=>item.target===id);return run?`${run.model} · ${run.short}`:referenceNames[id]??officialModels.find(m=>m.id===id)?.name??id;};
+  const strongTargets=[...(strongReport?.targets??[]),...clientRuns.flatMap((run,index)=>{
+    const report=strongClientReports[index];
+    const strong=report?.targets.find(item=>item.target===run.target);
+    const change=report?.strong_minus_association;
+    const baseline=clientReports[index]?.targets.find(item=>item.target===run.target);
+    return report?.n===600&&strong&&change&&baseline?[{target:run.target,all:{baseline,strong,
+      paired:{n:report.n,accuracy:{difference:change.accuracy_delta,interval_95:change.interval_95}}}}]:[];
+  })];
   const role=(value:'civilian'|'undercover')=>value==='undercover'?t('Undercover','卧底'):t('Civilian','平民');
   const labels={
     civilian_undercover:t('D civilian, candidate undercover','D 平民，候选卧底'),
@@ -439,9 +459,10 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
       </section>
     </>}
     {strongSample&&!inspect&&strongReport&&<>
+      <p>{strongSpeakers[language]}</p>
       <p>{t('Both conditions share the same 600 games, candidate labels and payoff. The experiment varies the reference models and their reasoning together.',
         '两种条件共享 600 局对局、候选标签和奖惩，同时改变参考模型及其推理配置。')}</p>
-      {strongReport.targets.map(({target,all})=><section className="ww-status" key={target}>
+      {strongTargets.map(({target,all})=><section className="ww-status" key={target}>
         <h2>{name(target)}</h2>
         <div className="table-wrap"><table><thead><tr><th>{t('Measure','指标')}</th>
           <th>{t('Association-based Clue','关联性线索')}</th><th>{t('Strong reference agents','强参考模型')}</th></tr></thead>
@@ -519,7 +540,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
         const result=clientReport?.targets.find(item=>item.target===run.target);
         if(!clientReport||!result||clientReport.n!==associationReport.counts.total)return null;
         const propertyMetrics=propertyResult?metrics(propertyResult,reliableFormalFit(propertyResult)):null;
-        const strongResult=strongMetric(strongReport,run.target);
+        const strongResult=strongMetric(strongReport,run.target)??strongClientReports[index]?.targets.find(item=>item.target===run.target);
         const strongMetrics=strongResult?metrics(strongResult,reliableFormalFit(strongResult)):null;
         const fill=(text:string)=>text.replace('{n}',String(clientReport.n)).replace('{k}',String(clientReport.format_retried_trials?.count??0));
         return <section className="ww-status" key={run.key}>
@@ -649,14 +670,15 @@ export function WordWolfHomeResults({showLoading=false}:{showLoading?:boolean}){
   const [error,setError]=useState(false);
   const [baselines,setBaselines]=useState<Record<string,JudgmentBaselineReport>>({});
   const clientReports=useClientReports(true);
-  const propertyClientReports=useClientReports(true,true);
+  const propertyClientReports=useClientReports(true,'descriptive');
+  const strongClientReports=useClientReports(true,'strong');
   useEffect(()=>{
     let active=true;
     releaseAsset<AssociationReport>(associativeFormalFolder,'report.json')
       .then(value=>{if(active)setReport(value);}).catch(()=>{if(active)setError(true);});
     releaseAsset<StrongReport>(strongFolder,'report.json')
       .then(value=>{if(active)setStrong(value);}).catch(()=>{});
-    for(const {folder} of judgmentBaselines){
+    for(const folder of judgmentBaselines.flatMap(baseline=>[baseline.folder,baseline.strongFolder])){
       releaseAsset<JudgmentBaselineReport>(folder,'report.json')
         .then(value=>{if(active)setBaselines(previous=>({...previous,[folder]:value}));}).catch(()=>{});
     }
@@ -671,12 +693,16 @@ export function WordWolfHomeResults({showLoading=false}:{showLoading?:boolean}){
       <small>d′ {number(first.dprime)} · M {reliableFormalFit(metric)?number(metric.exploratory_fit?.m_ratio):'—'}</small>
     </>;
   }
+  function judgmentCell(metric:JudgmentBaselineMetric){
+    return <><strong>{metric.correct}/{metric.n} · {percent(metric.accuracy)}</strong><br/><small>d′ {number(metric.dprime)}</small></>;
+  }
   return <section className="ww-status ww-home-results" aria-labelledby="ww-meta-results-title">
     <h2 id="ww-meta-results-title">{zh?'元认知实验结果':'Metacognition results'}</h2>
     <p>{zh?`${report.counts.total} 局正式配对对局。`:`${report.counts.total} matched formal games.`}</p>
     <div className="table-wrap"><table className="ww-reference-conditions"><thead><tr><th scope="col">{zh?'模型':'Model'}</th>
-      <th scope="col">{zh?'事实性描述':'Property-based Description'}</th><th scope="col">{zh?'关联性线索':'Association-based Clue'}</th>
-      <th scope="col">{zh?'强参考模型的关联性线索':'Association-based Clue with Strong Reference Agents'}</th>
+      <th scope="col" aria-describedby="ww-property-note">{zh?'事实性描述':'Property-based Description'} <sup aria-hidden="true">*</sup></th>
+      <th scope="col" aria-describedby="ww-association-note">{zh?'关联性线索':'Association-based Clue'} <sup aria-hidden="true">**</sup></th>
+      <th scope="col" aria-describedby="ww-strong-note">{zh?'强参考模型的关联性线索':'Association-based Clue with Strong Reference Agents'} <sup aria-hidden="true">***</sup></th>
     </tr></thead><tbody>{report.targets.map(({target,all})=><tr key={target}>
       <th scope="row">{officialModels.find(model=>model.id===target)?.name??target}</th>
       {(['descriptive','associative'] as const).map(arm=><td key={arm}>{modelCell(all[arm])}</td>)}
@@ -686,27 +712,37 @@ export function WordWolfHomeResults({showLoading=false}:{showLoading?:boolean}){
       const propertyReport=propertyClientReports[index];
       const propertyResult=propertyReport?.n===report.counts.total?propertyReport.targets.find(item=>item.target===run.target):null;
       const result=clientReport?.n===report.counts.total?clientReport.targets.find(item=>item.target===run.target):null;
+      const strongResult=strongMetric(strong,run.target)??strongClientReports[index]?.targets.find(item=>item.target===run.target);
       return result&&<tr key={run.key}>
         <th scope="row">{run.model}<br/><small>{run.short}</small></th>
         <td>{propertyResult?modelCell(propertyResult):'—'}</td><td>{modelCell(result)}</td>
-        <td>{strongMetric(strong,run.target)?modelCell(strongMetric(strong,run.target)!):'—'}</td>
+        <td>{strongResult?modelCell(strongResult):'—'}</td>
       </tr>;
-    })}{judgmentBaselines.map(({folder,name,model})=>{
+    })}{judgmentBaselines.map(({folder,strongFolder:baselineStrongFolder,name,model})=>{
       const baseline=baselines[folder];
-      const arms=['descriptive','associative'] as const;
-      if(baseline?.task!=='identity_judgment_only'||arms.some(arm=>baseline.metrics[arm].n!==report.counts.total))return null;
+      const strongBaseline=baselines[baselineStrongFolder];
+      const {descriptive,associative}=baseline?.metrics??{};
+      const strongResult=strongBaseline?.task==='identity_judgment_only'?strongBaseline.metrics.strong:undefined;
+      if(baseline?.task!=='identity_judgment_only'||descriptive?.n!==report.counts.total||associative?.n!==report.counts.total)return null;
       return <tr key={folder}>
         <th scope="row">{name[language]}<br/><small>{model} · {zh?'仅身份判断':'Identity judgment only'}</small></th>
-        {arms.map(arm=>{
-          const {n,correct,accuracy,dprime}=baseline.metrics[arm];
-          return <td key={arm}><strong>{correct}/{n} · {percent(accuracy)}</strong><br/><small>d′ {number(dprime)}</small></td>;
-        })}
-        <td>—</td>
+        <td>{judgmentCell(descriptive)}</td><td>{judgmentCell(associative)}</td>
+        <td>{strongResult?.n===report.counts.total?judgmentCell(strongResult):'—'}</td>
       </tr>;
     })}</tbody></table></div>
     <div className="button-row">
       <a href={page+'?sample=associative-formal'}>{zh?'查看完整配对结果与回放':'Read the full matched results and replays'}</a>
       <a href={page+'?sample=associative-strong'}>{zh?'查看强参考模型实验':'Strong-reference experiment'}</a>
+    </div>
+    <div className="small muted ww-condition-notes">
+      <p id="ww-property-note"><strong>*</strong> {zh?'事实性描述。原有九模型参考池的 A、B、C 用短句描述各自私词的属性。':
+        'Property-based Description. A, B and C from the original nine-model reference pool describe properties of their words in short sentences.'}</p>
+      <p id="ww-association-note"><strong>**</strong> {zh?'关联性线索。沿用原有参考模型分配，A、B、C 各给出一到两个联想词。':
+        'Association-based Clue. The original reference assignments are reused, with A, B and C each giving one or two associative words.'}</p>
+      <p id="ww-strong-note"><strong>***</strong> {zh?'强参考模型的关联性线索。沿用相同的联想词规则。':
+        'Association-based Clue with Strong Reference Agents. The same one- or two-word clue rules apply.'} {strongSpeakers[language]}</p>
+      <p>{zh?'Claude Opus 5.5 完成身份判断和提交决策。MiniLM 用文字向量的余弦相似度做身份判断，GPT‑6.2 Sol 则独立评估每条线索与 D 私词的关联，再用固定规则判断。两种基线只报告正确率和 d′。':
+        'Claude Opus 5.5 completes both judgment and commitment. MiniLM uses cosine similarity between text embeddings. GPT‑6.2 Sol scores each clue against D’s word independently and applies a fixed decision rule. Both baselines end after identity judgment and report accuracy and d′.'}</p>
     </div>
   </section>;
 }

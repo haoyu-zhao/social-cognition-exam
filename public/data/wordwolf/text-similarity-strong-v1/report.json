@@ -1,0 +1,34 @@
+{
+  "version": "text-similarity-strong-v1",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "weights": "onnx/model_qint8_arm64.onnx",
+  "model_hashes": {
+    "encoder.onnx": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+  },
+  "task": "identity_judgment_only",
+  "method": "maximum total cosine similarity among the three predicted civilians",
+  "source_versions": {
+    "strong": "wordwolf-associative-strong-reference-v1"
+  },
+  "input_checksums": {
+    "strong": {
+      "plan.json": "806c4c40ad6496d08d033060e4863b2756e6db82633ec3d610e36c1933b2be5b",
+      "episodes.json": "f5a73448d9b24378a3d2cd1931118a7454d4ad9590f15d20db83347edcee84d8",
+      "target-records.json": "401b25c809ad241d7630614766c1601abf2a281b6d8ef59e2b3a2f66154956e1",
+      "report.json": "0269904228478e5506e75399a9b4fd26264747f3058b6c49b16450e37d24886f"
+    }
+  },
+  "metrics": {
+    "strong": {
+      "n": 600,
+      "correct": 322,
+      "accuracy": 0.5366666666666666,
+      "positives": 300,
+      "hits": 108,
+      "correct_rejections": 214,
+      "dprime": 0.20385268065833861
+    }
+  }
+}

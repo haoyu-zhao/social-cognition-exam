@@ -1,0 +1,8 @@
+{
+  "version": "claude-opus-high-strong-v1",
+  "files": {
+    "plan.json": "84242a47f8cd46cf5d967c86601a65167893d9af1b1b17cebbda1eb93eaa3fae",
+    "report.json": "d185304c748ac29e3405a7caa96be184f05905e83cc5142bc4ae962f708c9c5c",
+    "target-records.json": "d7b57329bce205215d6640073ab1c1f8cba531f2104cb14f8f97a1b879d83f4c"
+  }
+}

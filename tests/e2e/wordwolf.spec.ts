@@ -162,6 +162,8 @@ test('shows all three reference conditions and replays the matched formal study 
   await expect(page.getByRole('heading',{name:'Property-based Description',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Association-based Clue',exact:true})).toBeVisible();
   await expect(page.getByRole('columnheader',{name:'Association-based Clue with Strong Reference Agents',exact:true})).toBeVisible();
+  await expect(page.locator('.ww-condition-notes')).toContainText('A, B and C are the first, second and third speakers.');
+  await expect(page.locator('.ww-condition-notes')).toContainText('each model occupies each speaking position in 200 games');
   await expect(page.getByRole('link',{name:'Strong-reference experiment',exact:true})).toHaveAttribute('href','#/wordwolf/candidate?sample=associative-strong');
   await expect(page.getByText('600 matched formal games.',{exact:true})).toBeVisible();
   const codexRow=page.getByRole('row',{name:/GPT-6\.2 Sol Codex · high/});
@@ -170,13 +172,16 @@ test('shows all three reference conditions and replays the matched formal study 
   await expect(codexRow.getByRole('cell').nth(2)).toContainText('459/600 · 76.5%');
   await expect(page.getByRole('link',{name:'48-game pilot archive',exact:true})).toHaveCount(0);
   await expect(page.getByRole('row',{name:/Claude Opus 5\.5 Claude Code · high/})).toContainText('/600');
+  await expect(page.getByRole('row',{name:/Claude Opus 5\.5 Claude Code · high/}).getByRole('cell').nth(2)).toContainText('/600');
   const similarityRow=page.getByRole('row',{name:/Text similarity.*Identity judgment only/});
   await expect(similarityRow.getByRole('cell').nth(0)).toContainText('338/600 · 56.3%');
   await expect(similarityRow.getByRole('cell').nth(1)).toContainText('318/600 · 53.0%');
+  await expect(similarityRow.getByRole('cell').nth(2)).toContainText('322/600 · 53.7%');
   await expect(similarityRow).not.toContainText('M-ratio');
   const semanticRow=page.getByRole('row',{name:/LLM semantic matching.*Identity judgment only/});
   await expect(semanticRow.getByRole('cell').nth(0)).toContainText('390/600 · 65.0%');
   await expect(semanticRow.getByRole('cell').nth(1)).toContainText('383/600 · 63.8%');
+  await expect(semanticRow.getByRole('cell').nth(2)).toContainText('/600');
   await expect(semanticRow).not.toContainText('M-ratio');
   await page.getByRole('link',{name:'Play with associations',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();

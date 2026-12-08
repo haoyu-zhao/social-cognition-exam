@@ -1,0 +1,7804 @@
+{
+  "strong": [
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000219",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000512",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000372",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000244",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000121",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000329",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000594",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000251",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000054",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000264",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000285",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000539",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000483",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000550",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000475",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000024",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000573",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000299",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000441",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000033",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000419",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000206",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        1,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000015",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000382",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000151",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000079",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000415",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000320",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        4,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000066",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000123",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000307",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000288",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000062",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000574",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000354",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        4,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000583",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000222",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        1,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000004",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        0,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000137",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000374",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000566",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000326",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000337",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000038",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000171",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000184",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000246",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        1,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000558",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        1,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000030",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        1,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000517",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000408",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        4,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000071",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000451",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000333",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000309",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000464",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000500",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000191",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000217",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000412",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000538",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        1,
+        0
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000292",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000389",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000599",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000019",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000051",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000192",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000530",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000237",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000387",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000567",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000322",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        0,
+        0
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000172",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000248",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000298",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000591",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000341",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000154",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000279",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000306",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        1,
+        0
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000101",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000177",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000555",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000021",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000310",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        0,
+        0,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000068",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000159",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000520",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000185",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000429",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000543",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        1
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000295",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000470",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000012",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000234",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000379",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000455",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000142",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        0,
+        0,
+        0
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000348",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000421",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000406",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000510",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000233",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000344",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000097",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000381",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000259",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        1
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000525",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000497",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000126",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000190",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        0,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000563",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000435",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000242",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        1,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000240",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        0,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000595",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000425",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000424",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        4,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000081",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000496",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000318",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        0,
+        1,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000568",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000353",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000010",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000439",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000228",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000129",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        1,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000145",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000405",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000300",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000258",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000109",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000107",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000466",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        4,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000463",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000390",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000345",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000452",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000089",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000096",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000188",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000265",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000273",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000427",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000338",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000209",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000249",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000083",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000371",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000302",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        1,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000396",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000090",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000430",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000210",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000447",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000274",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        1,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000511",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000535",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000360",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000501",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000442",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000319",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000537",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000262",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        1,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000316",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000198",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000569",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000220",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000017",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000549",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000112",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000571",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000315",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000088",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000506",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000168",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000074",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000200",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000296",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000271",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000502",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000410",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000138",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000395",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000007",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000515",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000120",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000026",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        1,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000551",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000383",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000153",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        1,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000312",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000369",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000046",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000050",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000016",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000471",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000407",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000476",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000494",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000544",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000334",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000140",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000114",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000352",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000056",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000433",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000226",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000256",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000165",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000297",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000522",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000269",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000253",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000373",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000166",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        0,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000186",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000467",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000397",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000117",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000325",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000492",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000239",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000267",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000548",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        0,
+        2,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000590",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000403",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000582",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        0,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000115",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000231",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000547",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000055",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000225",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000468",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000391",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000255",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000025",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000028",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000005",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000600",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000561",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000047",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000202",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000357",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000454",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        0,
+        1,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000524",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000481",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000592",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000113",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000409",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000598",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000504",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        0,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000078",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000214",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000507",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000080",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000416",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000402",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000235",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000359",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000323",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000440",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000478",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000022",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000286",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        0,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000014",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000400",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000581",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000183",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000485",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000013",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000127",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000029",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000100",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000037",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000223",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000479",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000065",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000443",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000473",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000261",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000523",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000075",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000011",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000589",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000449",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000266",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000077",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000508",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000458",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000386",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        1,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000586",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000091",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000009",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000448",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000388",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000149",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000335",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000247",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000268",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000460",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000380",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000509",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        0,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000216",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000163",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000045",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000092",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000085",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000290",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000399",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000067",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000283",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000250",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000104",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000057",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000073",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000461",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000278",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000199",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000482",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000505",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000363",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000349",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000044",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000027",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000215",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000343",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000158",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000321",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        0,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000048",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000404",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000144",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000139",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000534",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000134",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000346",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000254",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        1,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000303",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000457",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000124",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000122",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000437",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        2,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000032",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000596",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000462",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000317",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000128",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000575",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000588",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000536",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000282",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000003",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000001",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000277",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000252",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        0,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000393",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000384",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000167",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000182",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000164",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        4,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000221",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000061",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000562",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000147",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000552",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000087",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000453",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000498",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000516",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000368",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000339",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000532",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000110",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000331",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000230",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000362",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000103",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000069",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        2,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000131",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000560",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000456",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000169",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000577",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000431",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000305",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000576",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000102",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000270",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000491",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000281",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000580",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000557",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000513",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000434",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000034",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000356",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000417",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        2,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000213",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000156",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000119",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000444",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000064",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000474",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        1,
+        0
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000174",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000008",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000006",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000465",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        2,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000364",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000376",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        4,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000340",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000394",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000196",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000438",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000529",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000446",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000095",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000086",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000540",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        4,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000136",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000570",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000175",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000597",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000304",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        0,
+        4,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000414",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000422",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000411",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000313",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000111",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000161",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000556",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000204",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000398",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000328",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000361",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000194",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000173",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000023",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000257",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        0,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000350",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000227",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000180",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000521",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000195",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000418",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000189",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000358",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000072",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000572",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000207",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000495",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000229",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000330",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        1,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000488",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000039",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000275",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000070",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        4,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000093",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000094",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000118",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000459",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000428",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000484",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000293",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000170",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000197",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000514",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000554",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        1,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000141",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000040",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000049",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000263",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000579",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000201",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000528",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000365",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000546",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000480",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000245",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000106",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000527",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000224",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000020",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        0,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000526",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        4,
+        1
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000148",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000063",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000018",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000432",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        0
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000378",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000150",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000133",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000531",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000578",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000272",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000160",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000125",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000212",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000203",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000243",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000178",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000098",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000260",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000152",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000105",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        1,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000238",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000375",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000545",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000162",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        1,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000179",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000311",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000135",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000287",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000436",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000486",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000314",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        4,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000503",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000401",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000193",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000367",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000236",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000232",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        1,
+        4,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000445",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000082",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000332",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000533",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        0,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000593",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000308",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000347",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000043",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000542",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000355",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000116",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000289",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000053",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000108",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000058",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000426",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000450",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000205",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000301",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000518",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000469",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000143",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000585",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000002",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        1
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000377",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000157",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000284",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        0,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000584",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000031",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        2
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000291",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000041",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000420",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000327",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000541",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000132",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000208",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000181",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000342",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000385",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000564",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000218",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        0,
+        1,
+        0
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000413",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000211",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000099",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        2,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000472",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        0,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000487",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000035",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000559",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000489",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000493",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000370",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000084",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000351",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000146",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        2,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000155",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000276",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        0,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -2.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000392",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000042",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000565",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000076",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000519",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000499",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000336",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000130",
+      "candidate_player": "A",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        1,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000176",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000280",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        4
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000366",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000241",
+      "candidate_player": "B",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000423",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000490",
+      "candidate_player": "B",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        2,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000477",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -1.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000324",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        0,
+        3,
+        3
+      ],
+      "initial_answer": 1,
+      "decision_margin": 0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000059",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000060",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000587",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000294",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "undercover",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000553",
+      "candidate_player": "C",
+      "ground_truth": 0,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        4,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000036",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        2,
+        3,
+        2
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000187",
+      "candidate_player": "C",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        4,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    },
+    {
+      "episode_id": "wordwolf_candidate_balanced_v1_test_000052",
+      "candidate_player": "A",
+      "ground_truth": 1,
+      "target_role": "civilian",
+      "ratings": [
+        3,
+        3,
+        3
+      ],
+      "initial_answer": 0,
+      "decision_margin": -0.5
+    }
+  ]
+}

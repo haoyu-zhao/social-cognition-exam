@@ -21,6 +21,7 @@ MODEL_HASHES = {
 VERSIONS = {"descriptive": "candidate-balanced-v1", "associative": "associative-formal-v1"}
 DATA = Path(__file__).resolve().parent.parent / "public/data/wordwolf"
 VERSION = "text-similarity-v1"
+STRONG_SOURCE = "wordwolf-associative-strong-reference-v1"
 
 
 def digest(path):
@@ -93,10 +94,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--strong", action="store_true", help="score only the strong-reference games")
     args = parser.parse_args()
-    folders = {arm: DATA / version for arm, version in VERSIONS.items()}
-    assignments = checked(folders["descriptive"], "manifest.json")["assignments"]
-    assert assignments == checked(folders["associative"], "manifest.json")["assignments"]
+    version = "text-similarity-strong-v1" if args.strong else VERSION
+    sources = {"strong": STRONG_SOURCE} if args.strong else VERSIONS
+    folders = {arm: DATA / source for arm, source in sources.items()}
+    assignments = checked(DATA / VERSIONS["associative"], "manifest.json")["assignments"]
+    if args.strong:
+        plan = checked(folders["strong"], "plan.json")["assignments"]
+        assert [{k: row[k] for k in assignments[0]} for row in plan] == assignments
+    else:
+        assert assignments == checked(folders["descriptive"], "manifest.json")["assignments"]
     assert len(assignments) == 600 and sum(row["ground_truth"] for row in assignments) == 300
     games = {arm: {ep["episode_id"]: ep for ep in checked(folder, "episodes.json")}
              for arm, folder in folders.items()}
@@ -116,10 +124,10 @@ def main():
                          "initial_answer": int(candidate == guess)})
         predictions[arm] = rows
     report = {
-        "version": VERSION, "model": ENCODER, "model_revision": REVISION,
+        "version": version, "model": ENCODER, "model_revision": REVISION,
         "weights": "onnx/model_qint8_arm64.onnx", "model_hashes": MODEL_HASHES,
         "task": "identity_judgment_only", "method": "maximum total cosine similarity among the three predicted civilians",
-        "source_versions": VERSIONS,
+        "source_versions": sources,
         "input_checksums": {arm: json.loads((folder / "release.json").read_text())["files"]
                             for arm, folder in folders.items()},
         "metrics": {arm: score(rows) for arm, rows in predictions.items()},
@@ -128,7 +136,7 @@ def main():
     for name, data in [("report.json", report), ("predictions.json", predictions)]:
         (args.output / name).write_text(json.dumps(data, indent=2) + "\n")
     files = {name: digest(args.output / name) for name in ("report.json", "predictions.json")}
-    (args.output / "release.json").write_text(json.dumps({"version": VERSION, "files": files}, indent=2) + "\n")
+    (args.output / "release.json").write_text(json.dumps({"version": version, "files": files}, indent=2) + "\n")
     print(json.dumps(report["metrics"]))
 
 

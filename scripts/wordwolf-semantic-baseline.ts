@@ -6,12 +6,16 @@ import {prng} from '../src/core/protocol';
 import {Codex,model,effort} from './lib/wordwolf-codex-app-server.mjs';
 import type {CandidateAssignment} from '../src/wordwolf/candidate';
 import type {FrozenEpisode} from '../src/wordwolf/protocol';
+import {archive,baselineFolder,version as strongVersion} from './lib/wordwolf-strong-plan';
 
-const version='llm-semantic-matching-v1';
+const strong=process.argv.includes('--strong');
+const baselineVersion='llm-semantic-matching-v1';
+const version=strong?'llm-semantic-matching-strong-v1':baselineVersion;
 const root='public/data/wordwolf/';
 const working='.tools/wordwolf-'+version;
-const sources={descriptive:'candidate-balanced-v1',associative:'associative-formal-v1'} as const;
-type Arm=keyof typeof sources;
+type Arm='descriptive'|'associative'|'strong';
+const sources:Partial<Record<Arm,string>>=strong?{strong:strongVersion}:
+  {descriptive:'candidate-balanced-v1',associative:baselineFolder};
 const arms=Object.keys(sources) as Arm[];
 const digest=(x:Buffer|string)=>createHash('sha256').update(x).digest('hex');
 const read=<T,>(path:string):T=>JSON.parse(readFileSync(path,'utf8'));
@@ -41,9 +45,15 @@ function frozen<T>(arm:Arm,file:string){
 
 type ScoreTrial={key:string;term:string;clue:string};
 const comparisons=new Map<string,ScoreTrial>();
-const plan=frozen<{assignments:CandidateAssignment[]}>('associative','manifest.json').assignments;
+const baselinePlan=archive<{assignments:CandidateAssignment[]}>(baselineFolder,'manifest.json').value.assignments;
+const plan=strong?frozen<{assignments:CandidateAssignment[]}>('strong','plan.json').assignments.map(
+  ({episode_id,candidate_player,ground_truth,condition})=>({episode_id,candidate_player,ground_truth,condition})):baselinePlan;
 assert.equal(plan.length,600);
-assert.deepEqual(plan,frozen<{assignments:CandidateAssignment[]}>('descriptive','manifest.json').assignments);
+if(strong)assert.deepEqual(plan,baselinePlan);
+else{
+  assert.deepEqual(plan,frozen<{assignments:CandidateAssignment[]}>('associative','manifest.json').assignments);
+  assert.deepEqual(plan,frozen<{assignments:CandidateAssignment[]}>('descriptive','manifest.json').assignments);
+}
 assert.equal(plan.filter(row=>row.ground_truth===1).length,300);
 const schedule=arms.map(arm=>{
   const episodes=new Map(frozen<FrozenEpisode[]>(arm,'episodes.json').map(episode=>[episode.episode_id,episode]));
@@ -80,11 +90,29 @@ function parseScore(raw:string){
   return parsed.score;
 }
 
+const reused=new Map<string,Rating>();
+if(strong){
+  const archived=archive<{model:string;effort:string;system:string;schema:unknown;rule:unknown}>(baselineVersion,'report.json').value;
+  assert.equal(archived.model,model);
+  assert.equal(archived.effort,effort);
+  assert.equal(archived.system,system);
+  assert.deepEqual(archived.schema,schema);
+  assert.deepEqual(archived.rule,rule);
+  for(const {key,term,clue,...rating} of archive<(ScoreTrial&Rating)[]>(baselineVersion,'ratings.json').value){
+    if(!comparisons.has(key))continue;
+    assert.equal(key,digest(JSON.stringify([term,clue])));
+    assert.equal(parseScore(rating.attempts.at(-1)!.response!),rating.score);
+    reused.set(key,rating);
+  }
+}
+function readRating(key:string){
+  return reused.get(key)??(existsSync(receipt(key))?read<Rating>(receipt(key)):undefined);
+}
+
 function report(publish:boolean){
   const results=new Map(requests.flatMap(({key})=>{
-    if(!existsSync(receipt(key)))return [];
-    const record=read<Rating>(receipt(key));
-    if(record.score===null)return [];
+    const record=readRating(key);
+    if(!record||record.score===null)return [];
     assert.equal(parseScore(record.attempts.at(-1)!.response!),record.score);
     return [[key,record] as const];
   }));
@@ -121,12 +149,11 @@ function report(publish:boolean){
   const roleMetrics=Object.fromEntries(arms.map(arm=>[arm,Object.fromEntries(
     (['civilian','undercover'] as const).map(role=>[role,score(predictions[arm].filter(row=>row.target_role===role))]))]));
   const paired=Object.fromEntries(arms.map(arm=>{
-    const folder=arm==='descriptive'?'codex-sol-high-property-v1':'codex-sol-high-v1';
-    const dir=root+folder+'/';
-    const file=readFileSync(dir+'target-records.json');
-    assert.equal(digest(file),read<{files:Record<string,string>}>(dir+'release.json').files['target-records.json']);
-    const fullGame=new Map((JSON.parse(file.toString()) as {episode_id:string;initial_answer:number;ground_truth:number}[])
-      .map(row=>[row.episode_id,row]));
+    type Judgment={episode_id:string;initial_answer:number;ground_truth:number};
+    const rows=arm==='strong'?archive<{target:string;candidate_records:Judgment[]}[]>(strongVersion,'target-records.json')
+      .value.find(row=>row.target===model)!.candidate_records:
+      archive<Judgment[]>(arm==='descriptive'?'codex-sol-high-property-v1':'codex-sol-high-v1','target-records.json').value;
+    const fullGame=new Map(rows.map(row=>[row.episode_id,row]));
     const delta=predictions[arm].map(row=>{
       const full=fullGame.get(row.episode_id)!;
       assert.equal(full.ground_truth,row.ground_truth);
@@ -141,7 +168,8 @@ function report(publish:boolean){
       interval_95:resampled.length?[resampled[50],resampled[1950]]:null}];
   }));
   const metadata={version,model,effort,task:'identity_judgment_only',rule,system,schema,
-    unique_ratings:results.size,planned_ratings:requests.length,source_versions:sources,input_checksums:hashes,metrics,
+    unique_ratings:results.size,planned_ratings:requests.length,...(strong?{reused_ratings:reused.size}:{}),
+    source_versions:sources,input_checksums:hashes,metrics,
     role_metrics:roleMetrics,paired_full_game:paired};
   save(working+'/report.json',metadata);
   console.log(JSON.stringify({rated:results.size,planned:requests.length,metrics}));
@@ -152,7 +180,7 @@ function report(publish:boolean){
   mkdirSync(folder,{recursive:true});
   save(folder+'report.json',metadata);
   save(folder+'predictions.json',predictions);
-  save(folder+'ratings.json',requests.map(req=>({...req,...results.get(req.key)})));
+  save(folder+'ratings.json',requests.map(req=>({...req,...results.get(req.key),...(strong?{reused:reused.has(req.key)}:{})})));
   save(folder+'release.json',{version,files:Object.fromEntries(
     ['report.json','predictions.json','ratings.json'].map(file=>[file,digest(readFileSync(folder+file))]))});
 }
@@ -162,11 +190,11 @@ if(process.argv.includes('--report')||process.argv.includes('--freeze')){
 }else{
   const concurrency=Number(process.env.WORDWOLF_SEMANTIC_WORKERS??12);
   assert(Number.isInteger(concurrency)&&concurrency>=1&&concurrency<=24);
-  const codex=new Codex();
+  const codex=new Codex({isolated:strong});
   try{
     const setup=await codex.setup();
     assert.notEqual(setup.limits.ordinaryUsageAllowed,false,'Included Codex usage is exhausted');
-    const queue=requests.filter(({key})=>!existsSync(receipt(key))||read<Rating>(receipt(key)).score===null);
+    const queue=requests.filter(({key})=>readRating(key)?.score==null);
     let done=requests.length-queue.length;
     let next=0;
     let stopped:unknown;

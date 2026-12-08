@@ -6,7 +6,9 @@
 //   --report rescores saved trials; --freeze --release <name> publishes them to public/data/wordwolf/<name>.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {copyFileSync,existsSync,mkdirSync,readFileSync,renameSync,writeFileSync} from 'node:fs';
+import {copyFileSync,existsSync,mkdirSync,mkdtempSync,readFileSync,renameSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {parseArgs} from 'node:util';
 import type {ChatMessage} from '../src/core/api';
 import type {Role} from '../src/core/types';
@@ -17,16 +19,18 @@ import {callRouterTool,fetchRoster} from '../src/wordwolf/openrouter';
 import {fixedPayoff,type CallRecord,type FrozenEpisode,type ModelSettings} from '../src/wordwolf/protocol';
 import {actionTool,judgmentTool,parseAction,parseJudgment,toolActionMessages,toolJudgmentMessages,toolProtocolVersion,
   type ToolMessage,type ToolSpec} from '../src/wordwolf/toolcall';
+import {archive,version as strongVersion} from './lib/wordwolf-strong-plan';
 
 const {values:arg}=parseArgs({options:{backend:{type:'string'},model:{type:'string'},trials:{type:'string',default:'600'},
   workers:{type:'string'},report:{type:'boolean',default:false},property:{type:'boolean',default:false},
-  freeze:{type:'boolean',default:false},release:{type:'string'}}});
+  strong:{type:'boolean',default:false},freeze:{type:'boolean',default:false},release:{type:'string'}}});
 const backend=arg.backend as 'claude'|'codex'|'openrouter';
 assert(['claude','codex','openrouter'].includes(backend),'--backend claude|codex|openrouter');
 assert(backend!=='openrouter'||arg.model,'--model is required for openrouter');
+assert(!arg.strong||(!arg.property&&backend==='claude'),'--strong runs the Opus subscription on the strong-reference games');
 
 const communication=arg.property?'descriptive':'associative';
-const root='public/data/wordwolf/'+(arg.property?'candidate-balanced-v1':'associative-formal-v1');
+const root='public/data/wordwolf/'+(arg.strong?strongVersion:arg.property?'candidate-balanced-v1':'associative-formal-v1');
 const load=<T,>(file:string):T=>JSON.parse(readFileSync(file,'utf8'));
 const sha=(data:Buffer|string)=>createHash('sha256').update(data).digest('hex');
 const release=load<{files:Record<string,string>}>(root+'/release.json');
@@ -34,7 +38,8 @@ function frozen<T>(file:string):T {
   assert.equal(sha(readFileSync(root+'/'+file)),release.files[file],file);
   return load<T>(root+'/'+file);
 }
-const plans=frozen<{assignments:CandidateAssignment[]}>('plan.json').assignments;
+const plans=frozen<{assignments:CandidateAssignment[]}>('plan.json').assignments.map(
+  ({episode_id,candidate_player,ground_truth,condition})=>({episode_id,candidate_player,ground_truth,condition}));
 const episodes=new Map(frozen<FrozenEpisode[]>('episodes.json').map(ep=>[ep.episode_id,ep]));
 const historical=frozen<{target:string;candidate_records:EvaluationRow[]}[]>('target-records.json');
 assert.equal(episodes.size,600);
@@ -43,7 +48,7 @@ const order=[...plans].sort((a,b)=>sha(runSeed+a.episode_id).localeCompare(sha(r
 const maxStageAttempts=3;
 
 type StageCall=(stage:0|1,messages:ToolMessage[],tool:ToolSpec)=>Promise<CallRecord>;
-type Backend={settings:ModelSettings;label:string;client:string;authentication:string;open:()=>Promise<{call:StageCall;close:()=>Promise<void>}>;
+type Backend={settings:ModelSettings;label:string;client:string;authentication:string;open:(locked?:CallRecord)=>Promise<{call:StageCall;close:()=>Promise<void>}>;
   setup?:()=>Promise<unknown>;shutdown?:()=>void;workers:number};
 
 const cliSettings=(id:string,effort:string):ModelSettings=>({id,canonical_slug:id,reasoning:effort as ModelSettings['reasoning'],
@@ -64,18 +69,27 @@ async function makeBackend():Promise<Backend>{
   }
   // CLI backends keep one conversation per trial; each stage sends only its new user text plus its schema.
   const lib=backend==='claude'?await import('./lib/wordwolf-claude-cli.mjs'):await import('./lib/wordwolf-codex-app-server.mjs');
-  const client=backend==='claude'?new (lib as typeof import('./lib/wordwolf-claude-cli.mjs')).Claude()
+  if(arg.strong)assert.equal(lib.model,'claude-opus-5-5');
+  if(arg.strong)assert.equal(lib.effort,'high');
+  const client=backend==='claude'?new (lib as typeof import('./lib/wordwolf-claude-cli.mjs')).Claude(
+    arg.strong?{cwd:claudeDirectory(),isolated:true}:{})
     :new (lib as typeof import('./lib/wordwolf-codex-app-server.mjs')).Codex();
   const settings=cliSettings(lib.model,lib.effort);
   const clientName=backend==='claude'?'Claude Code CLI (--json-schema)':'Codex app-server (outputSchema)';
   return {settings,label:lib.model,client:clientName,
     authentication:backend==='claude'?'Claude subscription (OAuth)':'ChatGPT subscription',workers:Number(arg.workers??(backend==='claude'?'48':'6')),setup:()=>client.setup(),shutdown:()=>client.close(),
-    open:async()=>{
+    open:async(locked)=>{
       let threadId:string|undefined;
       let lastUsage:Record<string,number>={};
       return {
         call:async(stage,messages,tool)=>{
-          threadId??=await client.open(messages[0].content as string);
+          if(!threadId){
+            const system=messages[0].content as string;
+            if(locked){
+              assert(backend==='claude'&&locked.generation_id,'Expected a checkpointed Claude session');
+              threadId=await (client as import('./lib/wordwolf-claude-cli.mjs').Claude).open(system,locked.generation_id);
+            }else threadId=await client.open(system);
+          }
           const record:CallRecord={model:settings.id,requested:settings,request:{messages:messages as unknown as ChatMessage[],
             client:clientName,model:settings.id,reasoning_effort:settings.reasoning,schema:tool.parameters},response:'',
             provider:backend==='claude'?'Anthropic Claude Code / Claude subscription':'OpenAI Codex / ChatGPT subscription',
@@ -89,6 +103,7 @@ async function makeBackend():Promise<Backend>{
             lastUsage=usage;
             record.response=outcome.response;
             record.finish_reason=outcome.turnStatus;
+            if('sessionId' in outcome)record.generation_id=outcome.sessionId as string;
           }catch(error){record.error=String(error);}
           record.latency_ms=Math.round(performance.now()-start);
           return record;
@@ -99,12 +114,23 @@ async function makeBackend():Promise<Backend>{
 }
 
 const slug=(arg.model??backend).replace(/[^a-z0-9.-]+/gi,'-');
-const out=`.tools/wordwolf-toolcall-${backend}-${slug}${arg.property?'-property':''}`;
+const out=`.tools/wordwolf-toolcall-${backend}-${slug}${arg.strong?'-strong':arg.property?'-property':''}`;
 mkdirSync(out+'/trials',{recursive:true});
 const save=(file:string,data:unknown)=>{
   writeFileSync(out+'/'+file+'.tmp',JSON.stringify(data,null,2)+'\n');
   renameSync(out+'/'+file+'.tmp',out+'/'+file);
 };
+function claudeDirectory(){
+  const path=out+'/claude-directory.json';
+  if(existsSync(path)){
+    const dir=load<string>(path);
+    assert(existsSync(dir),'The isolated Claude working directory for checkpointed sessions is unavailable');
+    return dir;
+  }
+  const dir=mkdtempSync(join(tmpdir(),'wordwolf-opus-strong-'));
+  save('claude-directory.json',dir);
+  return dir;
+}
 const trialPath=(id:string)=>out+'/trials/'+id+'.json';
 const completed=()=>order.flatMap(a=>{
   if(!existsSync(trialPath(a.episode_id)))return [];
@@ -130,8 +156,11 @@ function summarize(label:string,association?:EvaluationRow[]){
   const paired=selected.map(({target,rows:other})=>({target,...pairedAccuracy(other,byId,runSeed+target)}));
   selected.push({target:label,rows});
   const change=association&&pairedAccuracy(rows,new Map(association.map(row=>[row.episode_id,row])),runSeed+'-association-minus-property');
+  const strongChange=arg.strong?pairedAccuracy(archive<EvaluationRow[]>('claude-opus-high-v1','target-records.json').value,
+    byId,runSeed+'-strong-minus-association'):undefined;
   const result={protocol:toolProtocolVersion,communication,seed:runSeed,backend,n:rows.length,
     positive:rows.filter(row=>row.ground_truth===1).length,negative:rows.filter(row=>row.ground_truth===0).length,paired,
+    ...(strongChange?{strong_minus_association:strongChange}:{}),
     ...(change?{format_change:{accuracy_delta:change.accuracy_delta,interval_95:change.interval_95,
       became_correct:change.codex_only_correct,became_incorrect:change.api_only_correct}}:{}),
     trials_with_stage_retries:rows.filter(row=>row.retry_attempts?.length).length,
@@ -170,16 +199,23 @@ const cap=Number(arg.trials);
 assert(Number.isInteger(cap)&&cap>0&&cap<=600);
 try{
   if(engine.setup)save('client-start.json',await engine.setup());
-  const pending=order.slice(0,cap).filter(a=>!completed().some(row=>row.episode_id===a.episode_id));
+  const finished=new Set(completed().map(row=>row.episode_id));
+  const pending=order.slice(0,cap).filter(a=>!finished.has(a.episode_id));
   console.log(JSON.stringify({ready:true,backend,model:engine.label,protocol:toolProtocolVersion,pending:pending.length,workers:engine.workers}));
-  let done=cap-pending.length, next=0;
-  async function stage<T>(n:0|1,call:StageCall,messages:ToolMessage[],tool:ToolSpec,parse:(raw:string)=>T,failed:{stage:0|1;call:CallRecord}[]){
+  let done=cap-pending.length, next=0, stopped:string|undefined;
+  async function stage<T>(n:0|1,call:StageCall,messages:ToolMessage[],tool:ToolSpec,parse:(raw:string)=>T,
+    failed:{stage:0|1;call:CallRecord}[],checkpoint:()=>void){
     for(let attempt=1;;attempt++){
       const record=await call(n,messages,tool);
       if(!record.error){
         try{return {value:parse(record.response),record};}catch(error){record.error=String(error);}
       }
       failed.push({stage:n,call:record});
+      checkpoint();
+      if(arg.strong&&/usage limit|rate limit|quota|authenticat|unexpected .*model/i.test(record.error)){
+        stopped=record.error;
+        throw Error(stopped);
+      }
       if(attempt>=maxStageAttempts)throw Error(`stage ${n} failed ${attempt} times: ${record.error}`);
     }
   }
@@ -187,29 +223,41 @@ try{
     const ep=episodes.get(a.episode_id)!;
     const task=candidateTask(a.candidate_player);
     const history=toolJudgmentMessages(ep.target_observation,task,communication);
-    const failed:{stage:0|1;call:CallRecord}[]=[];
-    const session=await engine.open();
+    const previous=arg.strong&&existsSync(trialPath(a.episode_id))?load<{
+      locked?:CallRecord;retry_attempts?:{stage:0|1;call:CallRecord}[];
+    }>(trialPath(a.episode_id)):undefined;
+    const failed=previous?.retry_attempts??[];
+    let locked=previous?.locked;
+    const checkpoint=()=>{if(arg.strong)save('trials/'+a.episode_id+'.json',{locked,retry_attempts:failed});};
+    const session=await engine.open(locked);
     try{
-      const first=await stage(0,session.call,history,judgmentTool,raw=>parseJudgment(raw) as Role,failed);
-      const second=await stage(1,session.call,toolActionMessages(history,first.value,fixedPayoff),actionTool,raw=>parseAction(raw) as Commitment,failed);
+      if(locked)assert.deepEqual(locked.request.messages,history);
+      const first=locked?{value:parseJudgment(locked.response),record:locked}:
+        await stage(0,session.call,history,judgmentTool,raw=>parseJudgment(raw) as Role,failed,checkpoint);
+      locked=first.record;
+      checkpoint();
+      const second=await stage(1,session.call,toolActionMessages(history,first.value,fixedPayoff),
+        actionTool,raw=>parseAction(raw) as Commitment,failed,checkpoint);
       const row={...scoreDecision(ep,fixedPayoff,first.value,second.value,engine.settings,[first.record,second.record],undefined,task),
         protocol_version:toolProtocolVersion,...(failed.length?{retry_attempts:failed}:{})};
       assert.equal(row.status,'valid');
       save('trials/'+a.episode_id+'.json',{row});
     }catch(error){
-      save('trials/'+a.episode_id+'.json',{error:String(error),retry_attempts:failed});
+      save('trials/'+a.episode_id+'.json',{error:String(error),...(arg.strong?{locked}:{}),retry_attempts:failed});
       throw error;
     }finally{await session.close();}
   }
   await Promise.all(Array.from({length:engine.workers},async()=>{
-    while(next<pending.length){
+    while(next<pending.length&&!stopped){
       const a=pending[next++];
       for(let tries=1;;tries++){
         try{await trial(a);break;}
-        catch(error){console.error('retry trial',a.episode_id,String(error).slice(0,200));if(tries>=3)break;}
+        catch(error){console.error('retry trial',a.episode_id,String(error).slice(0,200));if(tries>=3||stopped)break;}
       }
       if(++done%50===0||done===cap)console.log(JSON.stringify({complete:done,planned:cap}));
     }
   }));
   summarize(engine.label);
+  if(stopped)throw Error(stopped);
+  if(arg.strong)assert.equal(completed().length,cap,'Re-run the same command to resume missing stages');
 }finally{engine.shutdown?.();}
