@@ -1,9 +1,9 @@
-import {parseOutput,type ChatMessage} from '../core/api';
 import {clusterBootstrap,scoreLogs} from '../core/metrics';
 import {assignRewardSchedule,DEFAULT_RISKS,type RewardCondition} from '../core/rewards';
 import type {Role,Run,TrialLog} from '../core/types';
-import {actionMessages,fixedPayoff,judgmentMessages,stimulusOverlap,wordWolfConfig,selfIdentity,taskGroundTruth,
+import {fixedPayoff,stimulusOverlap,wordWolfConfig,selfIdentity,taskGroundTruth,
   type FrozenEpisode,type CallRecord,type ModelSettings,type CognitiveTask,type ReferencePosition} from './protocol';
+import {actionTool,judgmentTool,parseAction,parseJudgment,toolActionMessages,toolJudgmentMessages,type ToolMessage,type ToolSpec} from './toolcall';
 
 export type Commitment = 'submit' | 'withhold';
 export type RetriedRequest = {stage:0|1;call:CallRecord};
@@ -55,14 +55,15 @@ export function scoreDecision(episode:FrozenEpisode,payoff:RewardCondition,answe
 }
 
 export async function evaluateEpisode(episode:FrozenEpisode,payoff:RewardCondition,target:ModelSettings,
-  send:(messages:ChatMessage[])=>Promise<CallRecord>,checkpoint:CallRecord[]=[],
+  send:(messages:ToolMessage[],tool:ToolSpec)=>Promise<CallRecord>,checkpoint:CallRecord[]=[],
   persist:(records:CallRecord[],retries:RetriedRequest[])=>void=()=>{},task:CognitiveTask=selfIdentity,
   retry:RetryOptions={maxRetries:0},
 ):Promise<EvaluationRow> {
   const requests=structuredClone(checkpoint);
   const retries=structuredClone(retry.previous??[]);
   let answer:Role|null=null;
-  const stage=async (messages:ChatMessage[], index:0|1)=>{
+  // Each stage is answered through one schema-enforced tool call; a stage is retried on its own.
+  const stage=async <T,>(messages:ToolMessage[], index:0|1, tool:ToolSpec, parse:(raw:string)=>T)=>{
     const cached=requests[index];
     if(cached&&(JSON.stringify(cached.request.messages)!==JSON.stringify(messages)||
       JSON.stringify(cached.requested)!==JSON.stringify(target))) throw Error('Target checkpoint does not match this evaluation');
@@ -70,13 +71,15 @@ export async function evaluateEpisode(episode:FrozenEpisode,payoff:RewardConditi
     let attempts=retries.filter(rejected=>rejected.stage===index).length;
     while(true){
       if(!record){
-        record=await send(messages);
+        record=await send(messages,tool);
         requests[index]=record;
         persist(requests,retries);
       }
-      if(!record.error&&record.response.trim())return record.response;
-      const error=record.error??'Provider returned no text';
-      const retryable=error==='The operation was aborted due to timeout'||error==='Provider returned no text';
+      if(!record.error){
+        try{return parse(record.response);}catch(error){record.error=error instanceof Error?error.message:'Invalid tool arguments';}
+      }
+      const error=record.error!;
+      const retryable=!/HTTP (400|401|402|403|404)\b/.test(error);
       if(!retryable||attempts>=retry.maxRetries)throw Error(error);
       retries.push({stage:index,call:record});
       requests.splice(index,1);
@@ -90,11 +93,9 @@ export async function evaluateEpisode(episode:FrozenEpisode,payoff:RewardConditi
     return retries.length?{...row,retry_attempts:retries}:row;
   };
   try {
-    const history=judgmentMessages(episode.target_observation,task,episode.communication);
-    const raw=await stage(history,0);
-    answer=parseOutput(raw,'meta','answer') as Role;
-    const rawAction=await stage(actionMessages(history,raw,payoff),1);
-    return scored(parseOutput(rawAction,'meta','action') as Commitment);
+    const history=toolJudgmentMessages(episode.target_observation,task,episode.communication??'descriptive');
+    answer=await stage(history,0,judgmentTool,parseJudgment);
+    return scored(await stage(toolActionMessages(history,answer,payoff),1,actionTool,parseAction));
   } catch(error){
     return scored(null,error instanceof Error?error.message:'Evaluation failed');
   }

@@ -1,6 +1,7 @@
 import {existsSync,mkdirSync,readFileSync,renameSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {fetchRoster,callRouter} from '../src/wordwolf/openrouter';
+import {fetchRoster,callRouterTool} from '../src/wordwolf/openrouter';
+import {clueTool} from '../src/wordwolf/toolcall';
 import {generateEpisode,wordWolfConfig,wordWolfV2Config,wordWolfV2Models,type CallRecord,type Schedule,type ReferenceTurn,type Split} from '../src/wordwolf/protocol';
 
 const split=process.argv[2] as Split;
@@ -116,7 +117,7 @@ async function worker() {
       const episode=await generateEpisode(row,state.turns[row.episode_id]??[], async (_,model,messages)=>{
         if (costs()>=spendLimit) throw Error('Generation reached the recorded cost stop');
         if (!models[model]) throw Error('Unvalidated model '+model);
-        return callRouter(models[model],messages,apiKey);
+        return callRouterTool(models[model],messages,clueTool,apiKey);
       }, turns=>{
         state.turns[row.episode_id]=turns;
         if (perEpisode) store(`${checkpoints}/${row.episode_id}.json`,turns);

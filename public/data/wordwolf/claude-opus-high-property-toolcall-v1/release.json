@@ -1,0 +1,8 @@
+{
+  "version": "claude-opus-high-property-toolcall-v1",
+  "files": {
+    "plan.json": "96cca79c2e708c7d386d623089fc79f273a0527739a09b03ece188d0e6b4c37e",
+    "report.json": "202a60a8fc83364d491927f901e1e5937077f28d4d273a3a806662b801716421",
+    "target-records.json": "4127afe0e767a6b245348be8f9567c86b064dc944d3bc4331a5c5436b18b7815"
+  }
+}

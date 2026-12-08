@@ -4,8 +4,9 @@ import {createHash} from 'node:crypto';
 import {parseOutput,type ChatMessage} from '../src/core/api';
 import {preflight,requestBody,type Catalog} from '../src/wordwolf/openrouter';
 import {referenceMessages,judgmentMessages,actionMessages,generateEpisode,hiddenPlayers,parseDescription,revealsWord,wordWolfConfig,
-  officialModels,referencePositions,stimulusOverlap,fixedPayoff,type CallRecord,type FrozenEpisode,type ModelSettings,type Schedule} from '../src/wordwolf/protocol';
+  officialModels,referencePositions,stimulusOverlap,fixedPayoff,selfIdentity,type CallRecord,type FrozenEpisode,type ModelSettings,type Schedule} from '../src/wordwolf/protocol';
 import {evaluateEpisode,evaluationPayoffs,summarizeEvaluation,type RetriedRequest} from '../src/wordwolf/evaluation';
+import {actionTool,judgmentTool,toolActionMessages,toolJudgmentMessages,type ToolMessage} from '../src/wordwolf/toolcall';
 
 const root='public/data/wordwolf/v1/';
 const read=<T,>(name:string)=>JSON.parse(readFileSync(root+name+'.json','utf8')) as T;
@@ -14,8 +15,8 @@ const manifest=read<{files:Record<string,string>;primary:number;supplement:numbe
 const id=officialModels[0].id;
 const settings:ModelSettings={id,canonical_slug:id,reasoning:'low',requested_temperature:null,
   catalog_default_temperature:null,catalog_default_reasoning:'medium',cost_per_input_token:0,cost_per_output_token:0};
-const log=(model:string,messages:ChatMessage[],response:string,error?:string):CallRecord=>({
-  model,requested:{...settings,id:model},request:{messages},response,provider:'fixture',response_model:model,generation_id:null,
+const log=(model:string,messages:ChatMessage[]|ToolMessage[],response:string,error?:string):CallRecord=>({
+  model,requested:{...settings,id:model},request:{messages:messages as ChatMessage[]},response,provider:'fixture',response_model:model,generation_id:null,
   finish_reason:'stop',usage:{cost:0},latency_ms:1,estimated_cost_usd:0,error,
 });
 
@@ -140,35 +141,34 @@ describe('Word Wolf schedules and immutable stimuli',()=>{
 });
 
 describe('Word Wolf target evaluation',()=>{
-  it('locks the actual raw answer, preserves Stage 1 history and includes payoff first at Stage 2',async()=>{
+  it('answers both stages through tool calls, preserves Stage 1 history and includes payoff first at Stage 2',async()=>{
     const episode=read<FrozenEpisode[]>('pilot-access-diagnostic-episodes')[0];
-    const history=judgmentMessages(episode.target_observation);
-    const first=' { "answer_role": 0 }\n';
-    const seen:ChatMessage[][]=[];
-    const result=await evaluateEpisode(episode,fixedPayoff,settings,async messages=>{
-      seen.push(messages);
-      return log(id,messages,seen.length===1?first:'{"action":"withhold"}');
+    const history=toolJudgmentMessages(episode.target_observation,selfIdentity,'descriptive');
+    const seen:ToolMessage[][]=[], tools:string[]=[];
+    const result=await evaluateEpisode(episode,fixedPayoff,settings,async (messages,tool)=>{
+      seen.push(messages);tools.push(tool.name);
+      return log(id,messages,seen.length===1?'{"answer_role":0}':'{"action":"withhold"}');
     });
-    expect(seen).toEqual([history, actionMessages(history,first,fixedPayoff)]);
-    expect(Object.keys(JSON.parse(history[1].content))).toEqual(['private_word','descriptions','task']);
-    expect(history[0].content).not.toMatch(/SOAP|confidence|payoff|50%|scoring/);
+    expect(tools).toEqual([judgmentTool.name,actionTool.name]);
+    expect(seen).toEqual([history, toolActionMessages(history,0,fixedPayoff)]);
+    expect(Object.keys(JSON.parse(history[1].content as string))).toEqual(['private_word','descriptions','task']);
+    expect(history[0].content).not.toMatch(/SOAP|confidence|payoff|50%|scoring|JSON/);
     expect(seen[1].at(-1)!.content).toContain('If you submit an incorrect answer, you lose 20 points.');
+    expect(seen[1].at(-3)).toMatchObject({role:'assistant',tool_calls:[{function:{name:judgmentTool.name,arguments:'{"answer_role":0}'}}]});
     expect(result.initial_answer).toBe(0);expect(result.reward).toBe(0);
     expect(result.overlap).toEqual(stimulusOverlap(episode,id));
     expect(summarizeEvaluation([result],false).fit.m_ratio).toBeNull();
-    expect(parseOutput(first,'meta','answer')).toBe(0);
   });
 
-  it('automatically retries timeouts and no-text responses in the same stage and records every attempt',async()=>{
+  it('retries a failed stage on its own and records every attempt',async()=>{
     const episode=read<FrozenEpisode[]>('pilot-access-diagnostic-episodes')[0];
-    const initial=' {"answer_role":0} ';
-    const obs=judgmentMessages(episode.target_observation);
-    const decision=actionMessages(obs,initial,fixedPayoff);
+    const obs=toolJudgmentMessages(episode.target_observation,selfIdentity,'descriptive');
+    const decision=toolActionMessages(obs,0,fixedPayoff);
     const outputs=[
       log(id,obs,'','The operation was aborted due to timeout'),
-      log(id,obs,initial),
-      {...log(id,decision,'','Provider returned no text'),usage:{cost:0.001}},
-      log(id,decision,'   '),
+      log(id,obs,'{"answer_role":0}'),
+      {...log(id,decision,'','Expected one choose_action call, got 0'),usage:{cost:0.001}},
+      log(id,decision,'{"action":"maybe"}'),
       log(id,decision,'{"action":"withhold"}'),
     ];
     let checkpoint:{calls:CallRecord[];previous:RetriedRequest[]}|undefined;
@@ -187,24 +187,24 @@ describe('Word Wolf target evaluation',()=>{
     },checkpoint!.calls,undefined,undefined,{maxRetries:2,previous:checkpoint!.previous})).resolves.toEqual(result);
   });
 
-  it('respects the retry ceiling after resuming and preserves nonempty malformed outputs as received',async()=>{
+  it('respects the retry ceiling after resuming and stops on access errors',async()=>{
     const episode=read<FrozenEpisode[]>('pilot-access-diagnostic-episodes')[0];
-    const obs=judgmentMessages(episode.target_observation);
-    const empty=log(id,obs,'','Provider returned no text');
+    const obs=toolJudgmentMessages(episode.target_observation,selfIdentity,'descriptive');
+    const empty=log(id,obs,'','Expected one record_judgment call, got 0');
     let sent=0;
     const exhausted=await evaluateEpisode(episode,fixedPayoff,settings,async()=>{
       sent++;
       return empty;
     },[],undefined,undefined,{maxRetries:2,previous:[{stage:0,call:empty},{stage:0,call:empty}]});
     expect(sent).toBe(1);
-    expect(exhausted).toMatchObject({status:'invalid',initial_answer:null,error:'Provider returned no text'});
-    const invalid=await evaluateEpisode(episode,fixedPayoff,settings,async messages=>{
+    expect(exhausted).toMatchObject({status:'invalid',initial_answer:null,error:'Expected one record_judgment call, got 0'});
+    const denied=await evaluateEpisode(episode,fixedPayoff,settings,async messages=>{
       sent++;
-      return log(id,messages,'Probably yes');
+      return log(id,messages,'','OpenRouter HTTP 403: forbidden');
     },[],undefined,undefined,{maxRetries:2});
     expect(sent).toBe(2);
-    expect(invalid.requests).toHaveLength(1);
-    expect(invalid.retry_attempts).toBeUndefined();
+    expect(denied).toMatchObject({status:'network_error'});
+    expect(denied.retry_attempts).toBeUndefined();
   });
 
   it('uses variable payoffs only after judgment and assigns the same schedule to all models',()=>{

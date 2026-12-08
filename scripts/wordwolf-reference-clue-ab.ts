@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto';
 import {existsSync,mkdirSync,readFileSync,renameSync,writeFileSync} from 'node:fs';
 import {prng} from '../src/core/protocol';
-import {callRouter,fetchRoster} from '../src/wordwolf/openrouter';
+import {callRouterTool,fetchRoster} from '../src/wordwolf/openrouter';
+import {clueTool,type ToolSpec} from '../src/wordwolf/toolcall';
 import {
   fixedPayoff,generateEpisode,referenceMessages,referencePositions,wordWolfConfig,wordWolfV2Models,
   type CallRecord,type FrozenEpisode,type ModelSettings,type ReferenceTurn,type Schedule,
@@ -81,10 +82,10 @@ const referenceDir=working+'/reference';
 mkdirSync(referenceDir,{recursive:true});
 const amount=(call:CallRecord)=>call.usage.cost??call.estimated_cost_usd??0;
 let spent=0;
-async function ask(model:ModelSettings,messages:Parameters<typeof callRouter>[1]) {
+async function ask(model:ModelSettings,messages:Parameters<typeof callRouterTool>[1],tool:ToolSpec=clueTool) {
   if (!catalogIds.has(model.id)) throw Error('Model missing from preflight: '+model.id);
   if (spent>=budget) throw Error('Pilot cost stop');
-  const response=await callRouter(model,messages,apiKey);
+  const response=await callRouterTool(model,messages,tool,apiKey);
   spent+=amount(response);
   return response;
 }
@@ -150,7 +151,7 @@ for (const id of targets) {
   await processBatch(retained,async episode=>{
     const checkpoint=state.get(episode.episode_id)!;
     const decision=await evaluateEpisode(episode,fixedPayoff,original.target,
-      messages=>ask(original.target,messages),checkpoint.calls,calls=>save(checkpoint.path,calls));
+      (messages,tool)=>ask(original.target,messages,tool),checkpoint.calls,calls=>save(checkpoint.path,calls));
     decisions.set(episode.episode_id,decision);
   });
   const paired=retained.map(e=>({old:originalRows.get(e.episode_id)!,next:decisions.get(e.episode_id)!}));

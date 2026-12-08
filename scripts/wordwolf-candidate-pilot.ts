@@ -4,7 +4,7 @@ import config from '../configs/wordwolf-candidate-v1.json';
 import {prng} from '../src/core/protocol';
 import {assignCandidate,candidateConditions,candidateTask,describeCandidateDecisions,type CandidateAssignment} from '../src/wordwolf/candidate';
 import {evaluateEpisode,type EvaluationRow} from '../src/wordwolf/evaluation';
-import {callRouter,fetchRoster} from '../src/wordwolf/openrouter';
+import {callRouterTool,fetchRoster} from '../src/wordwolf/openrouter';
 import {fixedPayoff,referencePositions,type CallRecord,type FrozenEpisode,type ModelSettings,type ReferencePosition} from '../src/wordwolf/protocol';
 
 const source='public/data/wordwolf/strategic-v1';
@@ -122,9 +122,9 @@ for(const target of state){
       const index=cursor++;
       const {item,file,calls}=target.checkpoints[index];
       const episode=byEpisode.get(item.episode_id)!;
-      observed[index]=await evaluateEpisode(episode,fixedPayoff,target.settings as ModelSettings,async messages=>{
+      observed[index]=await evaluateEpisode(episode,fixedPayoff,target.settings as ModelSettings,async (messages,tool)=>{
         if(spend>=config.cost_stop_usd)throw Error('Pilot cost stop reached');
-        const call=await callRouter(target.settings,messages,apiKey);
+        const call=await callRouterTool(target.settings,messages,tool,apiKey);
         spend+=cost([call]);
         return call;
       },calls,log=>save(file,log),candidateTask(item.candidate_player));

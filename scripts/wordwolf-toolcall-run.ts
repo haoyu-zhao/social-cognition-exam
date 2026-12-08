@@ -2,13 +2,15 @@
 //   npx tsx scripts/wordwolf-toolcall-run.ts --backend claude [--trials 600] [--workers 48]
 //   npx tsx scripts/wordwolf-toolcall-run.ts --backend codex  [--workers 6]
 //   echo '{"apiKey":"..."}' | npx tsx scripts/wordwolf-toolcall-run.ts --backend openrouter --model deepseek/deepseek-v4.1-flash-1017
-//   add --report to rebuild report.json from saved trials.
+//   --property runs the property-based arm (candidate-balanced-v1) instead of the association arm.
+//   --report rescores saved trials; --freeze --release <name> publishes them to public/data/wordwolf/<name>.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {existsSync,mkdirSync,readFileSync,renameSync,writeFileSync} from 'node:fs';
+import {copyFileSync,existsSync,mkdirSync,readFileSync,renameSync,writeFileSync} from 'node:fs';
 import {parseArgs} from 'node:util';
 import type {ChatMessage} from '../src/core/api';
 import type {Role} from '../src/core/types';
+import {prng} from '../src/core/protocol';
 import {candidateTask,describeCandidateDecisions,type CandidateAssignment} from '../src/wordwolf/candidate';
 import {scoreDecision,type Commitment,type EvaluationRow} from '../src/wordwolf/evaluation';
 import {callRouterTool,fetchRoster} from '../src/wordwolf/openrouter';
@@ -17,12 +19,14 @@ import {actionTool,judgmentTool,parseAction,parseJudgment,toolActionMessages,too
   type ToolMessage,type ToolSpec} from '../src/wordwolf/toolcall';
 
 const {values:arg}=parseArgs({options:{backend:{type:'string'},model:{type:'string'},trials:{type:'string',default:'600'},
-  workers:{type:'string'},report:{type:'boolean',default:false}}});
+  workers:{type:'string'},report:{type:'boolean',default:false},property:{type:'boolean',default:false},
+  freeze:{type:'boolean',default:false},release:{type:'string'}}});
 const backend=arg.backend as 'claude'|'codex'|'openrouter';
 assert(['claude','codex','openrouter'].includes(backend),'--backend claude|codex|openrouter');
 assert(backend!=='openrouter'||arg.model,'--model is required for openrouter');
 
-const root='public/data/wordwolf/associative-formal-v1';
+const communication=arg.property?'descriptive':'associative';
+const root='public/data/wordwolf/'+(arg.property?'candidate-balanced-v1':'associative-formal-v1');
 const load=<T,>(file:string):T=>JSON.parse(readFileSync(file,'utf8'));
 const sha=(data:Buffer|string)=>createHash('sha256').update(data).digest('hex');
 const release=load<{files:Record<string,string>}>(root+'/release.json');
@@ -34,12 +38,12 @@ const plans=frozen<{assignments:CandidateAssignment[]}>('plan.json').assignments
 const episodes=new Map(frozen<FrozenEpisode[]>('episodes.json').map(ep=>[ep.episode_id,ep]));
 const historical=frozen<{target:string;candidate_records:EvaluationRow[]}[]>('target-records.json');
 assert.equal(episodes.size,600);
-const runSeed='wordwolf-codex-sol-high-associative-600-v1'; // same trial order as the earlier Codex/Claude runs
+const runSeed='wordwolf-codex-sol-high-'+(arg.property?'property':'associative')+'-600-v1'; // same trial order as the earlier subscription runs
 const order=[...plans].sort((a,b)=>sha(runSeed+a.episode_id).localeCompare(sha(runSeed+b.episode_id)));
 const maxStageAttempts=3;
 
 type StageCall=(stage:0|1,messages:ToolMessage[],tool:ToolSpec)=>Promise<CallRecord>;
-type Backend={settings:ModelSettings;label:string;open:()=>Promise<{call:StageCall;close:()=>Promise<void>}>;
+type Backend={settings:ModelSettings;label:string;client:string;authentication:string;open:()=>Promise<{call:StageCall;close:()=>Promise<void>}>;
   setup?:()=>Promise<unknown>;shutdown?:()=>void;workers:number};
 
 const cliSettings=(id:string,effort:string):ModelSettings=>({id,canonical_slug:id,reasoning:effort as ModelSettings['reasoning'],
@@ -54,7 +58,8 @@ async function makeBackend():Promise<Backend>{
     let input='';for await(const chunk of process.stdin)input+=chunk;
     const key=(JSON.parse(input) as {apiKey:string}).apiKey;
     assert(key,'Supply an OpenRouter credential through stdin');
-    return {settings,label:id,workers:Number(arg.workers??'8'),open:async()=>({
+    return {settings,label:id,client:'OpenRouter chat completions (function calling)',authentication:'OpenRouter API key',
+      workers:Number(arg.workers??'8'),open:async()=>({
       call:(_stage,messages,tool)=>callRouterTool(settings,messages,tool,key),close:async()=>{}})};
   }
   // CLI backends keep one conversation per trial; each stage sends only its new user text plus its schema.
@@ -63,7 +68,8 @@ async function makeBackend():Promise<Backend>{
     :new (lib as typeof import('./lib/wordwolf-codex-app-server.mjs')).Codex();
   const settings=cliSettings(lib.model,lib.effort);
   const clientName=backend==='claude'?'Claude Code CLI (--json-schema)':'Codex app-server (outputSchema)';
-  return {settings,label:lib.model,workers:Number(arg.workers??(backend==='claude'?'48':'6')),setup:()=>client.setup(),shutdown:()=>client.close(),
+  return {settings,label:lib.model,client:clientName,
+    authentication:backend==='claude'?'Claude subscription (OAuth)':'ChatGPT subscription',workers:Number(arg.workers??(backend==='claude'?'48':'6')),setup:()=>client.setup(),shutdown:()=>client.close(),
     open:async()=>{
       let threadId:string|undefined;
       let lastUsage:Record<string,number>={};
@@ -93,7 +99,7 @@ async function makeBackend():Promise<Backend>{
 }
 
 const slug=(arg.model??backend).replace(/[^a-z0-9.-]+/gi,'-');
-const out=`.tools/wordwolf-toolcall-${backend}-${slug}`;
+const out=`.tools/wordwolf-toolcall-${backend}-${slug}${arg.property?'-property':''}`;
 mkdirSync(out+'/trials',{recursive:true});
 const save=(file:string,data:unknown)=>{
   writeFileSync(out+'/'+file+'.tmp',JSON.stringify(data,null,2)+'\n');
@@ -106,21 +112,60 @@ const completed=()=>order.flatMap(a=>{
   return saved.row?.status==='valid'?[saved.row]:[];
 });
 
-function summarize(label:string){
-  const rows=completed();
-  const retried=rows.filter(row=>row.retry_attempts?.length).length;
-  const result={protocol:toolProtocolVersion,seed:runSeed,backend,n:rows.length,
-    positive:rows.filter(row=>row.ground_truth===1).length,trials_with_stage_retries:retried,
-    target:{target:label,...describeCandidateDecisions(rows,{repetitions:300,minimumTrials:24})}};
+// Accuracy change on the same games (this run minus `other`), with a paired bootstrap interval.
+function pairedAccuracy(other:EvaluationRow[],byId:Map<string,EvaluationRow>,seed:string){
+  const changes=other.filter(row=>byId.has(row.episode_id)).map(row=>Number(byId.get(row.episode_id)!.correct)-Number(row.correct));
+  const average=(xs:number[])=>xs.reduce((a,b)=>a+b,0)/xs.length;
+  const random=prng(seed);
+  const interval=changes.length?Array.from({length:2000},()=>
+    average(changes.map(()=>changes[Math.floor(random()*changes.length)]))).sort((a,b)=>a-b):[];
+  return {codex_only_correct:changes.filter(delta=>delta===1).length,api_only_correct:changes.filter(delta=>delta===-1).length,
+    accuracy_delta:changes.length?average(changes):null,interval_95:interval.length?[interval[50],interval[1950]]:null};
+}
+// Report layout matches the published subscription-client releases so the site can read it unchanged.
+function summarize(label:string,association?:EvaluationRow[]){
+  const rows=completed(), ids=new Set(rows.map(row=>row.episode_id));
+  const byId=new Map(rows.map(row=>[row.episode_id,row]));
+  const selected=historical.map(run=>({target:run.target,rows:run.candidate_records.filter(row=>ids.has(row.episode_id))}));
+  const paired=selected.map(({target,rows:other})=>({target,...pairedAccuracy(other,byId,runSeed+target)}));
+  selected.push({target:label,rows});
+  const change=association&&pairedAccuracy(rows,new Map(association.map(row=>[row.episode_id,row])),runSeed+'-association-minus-property');
+  const result={protocol:toolProtocolVersion,communication,seed:runSeed,backend,n:rows.length,
+    positive:rows.filter(row=>row.ground_truth===1).length,negative:rows.filter(row=>row.ground_truth===0).length,paired,
+    ...(change?{format_change:{accuracy_delta:change.accuracy_delta,interval_95:change.interval_95,
+      became_correct:change.codex_only_correct,became_incorrect:change.api_only_correct}}:{}),
+    trials_with_stage_retries:rows.filter(row=>row.retry_attempts?.length).length,
+    model_settings:{...engine.settings,client:engine.client,authentication:engine.authentication,external_tools:false,fresh_thread_per_trial:true},
+    targets:selected.map(({target,rows:r})=>({target,...describeCandidateDecisions(r,{repetitions:300,minimumTrials:24})}))};
   save('report.json',result);
   if(rows.length===order.length)save('target-records.json',rows);
-  const t=result.target, s=t.summary;
-  console.log(JSON.stringify({completed:rows.length,retried,accuracy:s.first_order.accuracy,dprime:s.first_order.dprime,
-    withholds:s.C+s.D,H2:s.H2,F2:s.F2,fit:t.exploratory_fit,fit_limit:t.fit_limit}));
+  const t=result.targets.at(-1)!, s=t.summary;
+  console.log(JSON.stringify({completed:rows.length,retried:result.trials_with_stage_retries,accuracy:s.first_order.accuracy,
+    dprime:s.first_order.dprime,withholds:s.C+s.D,H2:s.H2,F2:s.F2,fit:t.exploratory_fit,fit_limit:t.fit_limit}));
+  return rows;
 }
 
 const engine=await makeBackend();
-if(arg.report){summarize(engine.label);process.exit(0);}
+if(arg.report||arg.freeze){
+  // The property report pairs with this model's association release when one is published.
+  const associationRelease=arg.property&&arg.release?'public/data/wordwolf/'+arg.release.replace(/-property/,'')+'/target-records.json':'';
+  const rows=summarize(engine.label,associationRelease&&existsSync(associationRelease)?load<EvaluationRow[]>(associationRelease):undefined);
+  if(arg.freeze){
+    assert(arg.release,'--freeze requires --release <name>');
+    assert.equal(rows.length,order.length,'A published result requires all trials');
+    save('plan.json',{seed:runSeed,total:order.length,model:engine.label,protocol:toolProtocolVersion,communication,source:root,
+      source_hashes:release.files,fixed_payoff:fixedPayoff,assignments:order});
+    const folder='public/data/wordwolf/'+arg.release;
+    mkdirSync(folder,{recursive:true});
+    const files:Record<string,string>={};
+    for(const name of ['plan.json','report.json','target-records.json']){
+      copyFileSync(out+'/'+name,folder+'/'+name);
+      files[name]=sha(readFileSync(folder+'/'+name));
+    }
+    writeFileSync(folder+'/release.json',JSON.stringify({version:arg.release,files},null,2)+'\n');
+  }
+  process.exit(0);
+}
 const cap=Number(arg.trials);
 assert(Number.isInteger(cap)&&cap>0&&cap<=600);
 try{
@@ -141,7 +186,7 @@ try{
   async function trial(a:CandidateAssignment){
     const ep=episodes.get(a.episode_id)!;
     const task=candidateTask(a.candidate_player);
-    const history=toolJudgmentMessages(ep.target_observation,task,'associative');
+    const history=toolJudgmentMessages(ep.target_observation,task,communication);
     const failed:{stage:0|1;call:CallRecord}[]=[];
     const session=await engine.open();
     try{

@@ -132,7 +132,7 @@ export async function callRouter(model:ModelSettings,messages:ChatMessage[],key:
 
 // Function-calling variant used by the tool-call protocol: one tool, tool_choice=required, and the
 // schema-validated arguments are stored as the response instead of free text.
-export async function callRouterTool(model:ModelSettings,messages:ToolMessage[],tool:ToolSpec,key:string,signal?:AbortSignal,
+export async function callRouterTool(model:ModelSettings,messages:(ChatMessage|ToolMessage)[],tool:ToolSpec,key:string,signal?:AbortSignal,
   {timeoutMs=150000,providerOnly}:Omit<RouterTransport,'stream'>={}):Promise<CallRecord>{
   const request={...requestBody(model,messages as unknown as ChatMessage[]),
     tools:[{type:'function',function:{name:tool.name,description:tool.description,parameters:tool.parameters,strict:true}}],

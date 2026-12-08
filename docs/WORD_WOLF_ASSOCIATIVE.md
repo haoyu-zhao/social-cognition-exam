@@ -77,7 +77,7 @@ The Codex comparison uses the 600 frozen games in each clue format, with the sam
 
 Codex contributes its own client context and uses its default temperature setting. The comparison measures each evaluated model and inference configuration together. Each accuracy difference uses a paired bootstrap over the same 600 word pairs. Conditional submission rates and the eight-cell meta-d′ fit use the existing benchmark implementation.
 
-To run the comparison with an existing ChatGPT sign-in in Codex CLI, use `node --import tsx scripts/wordwolf-codex-local.ts` for association-based clues and add `--property` for property-based descriptions. Set `WORDWOLF_CODEX_BIN` if `codex` is outside `PATH`. Each format has a separate checkpoint directory. Use `--report` to score the saved trial records locally. The [Codex App Server guide](https://learn.chatgpt.com/docs/app-server) documents the transport used here.
+These Codex results were produced with the free-text runner that preceded the tool-call protocol (`scripts/wordwolf-codex-local.ts` at commit `4a1ef12`). New Codex runs use `node --import tsx scripts/wordwolf-toolcall-run.ts --backend codex`, adding `--property` for the property-based arm. Set `WORDWOLF_CODEX_BIN` if `codex` is outside `PATH`.
 
 The association-based run completed 600 judgments and 600 commitment decisions in Codex CLI 0.172.0. GPT-6.2 Sol answered 464 games correctly (77.3%), submitted 434 judgments and withheld 166. It submitted 80.6% of correct answers and 44.1% of incorrect answers. Its d′ was 1.554, meta-d′ was 1.747, and M-ratio was 1.124 with a 95% interval of [0.864, 1.455]. The paired accuracy difference was +4.7 percentage points [1.0, 8.5] against DeepSeek Flash and +4.3 [0.5, 8.2] against Hy4 Flash. The [complete records and matched report](../public/data/wordwolf/codex-sol-high-v1/) preserve all three configurations and the original episode identifiers.
 
@@ -89,15 +89,23 @@ The property-based run completed 600 judgments and 600 commitment decisions. GPT
 
 The Claude Code comparison uses the same 600 frozen association-based episodes, trial order, model-facing messages and fixed payoff as the Codex run. Each trial ran in a fresh `claude -p` session with `claude-opus-5-5` at `high` effort, signed in with a Claude subscription. The Word Wolf system prompt replaced the Claude Code default prompt, and built-in tools, MCP servers, settings files and auto memory were disabled. The commitment stage resumed the same session. Claude Code adds a short environment context (working directory, date), and the comparison measures the model and client configuration together.
 
-To rerun it, use `node --import tsx scripts/wordwolf-claude-local.ts`. Completed trials are checkpointed in `.tools/wordwolf-claude-opus-high`. Use `--report` to rescore the saved trials.
+The association-based run used the free-text runner that preceded the tool-call protocol (`scripts/wordwolf-claude-local.ts` at commit `4a1ef12`).
 
 The run completed 600 judgments and 600 commitment decisions in Claude Code 2.1.339. Claude Opus 5.5 answered 464 games correctly (77.3%), submitted 415 judgments and withheld 185. It submitted 71.3% of correct answers and 61.8% of incorrect answers. Its d′ was 1.598, meta-d′ was 1.558, and M-ratio was 0.975 with a 95% interval of [0.662, 1.338]. The paired accuracy difference was +4.7 percentage points [+1.2, +8.3] against DeepSeek V4.1 Flash and +4.3 points [+1.2, +7.5] against Hy4 Flash.
 
 In 43 games the commitment reply wrapped the decision in explanatory prose instead of returning only the JSON object. The free-text parser rejected these replies, and the whole trial was rerun, including the identity judgment. The failed attempts were not kept. The rerun can remove the model's least certain games from the sample, so read this M-ratio with that caveat. The affected episode IDs are listed in `report.json` under `format_retried_trials`.
 
-### Tool-call protocol for later runs
+### Claude Opus 5.5 property-based run (tool-call protocol)
 
-Later target runs use `scripts/wordwolf-toolcall-run.ts` and `src/wordwolf/toolcall.ts`, which no longer parse JSON written into free text. Each stage has exactly one schema, and the backend enforces it. OpenRouter uses function calling with `tool_choice: "required"`, Claude Code uses `--json-schema`, and Codex App Server uses the turn `outputSchema`. When a stage fails, only that stage is retried. A retried commitment branches from the recorded judgment, so the judgment is never sampled again. Results from this protocol are versioned `wordwolf-toolcall-v1` and are kept separate from the free-text runs above.
+The property-based Claude run is the first published result under `wordwolf-toolcall-v1`. It uses the 600 frozen property-based episodes in `candidate-balanced-v1`, with the same named players, labels and fixed payoff as the OpenRouter runs. Only the answer format differs: each stage is answered through a schema-enforced structured output, and the prompt asks for "the required structured format" instead of a JSON object in text. No stage failed formatting, so no trial was retried.
+
+Claude Opus 5.5 answered 531 games correctly (88.5%), submitted 450 judgments and withheld 150. It submitted 78.2% of correct answers and 50.7% of incorrect answers. Its d′ was 2.445 and M-ratio was 1.013 with a 95% interval of [0.742, 1.297]. The paired accuracy difference was +3.7 percentage points [+1.0, +6.5] against DeepSeek V4.1 Flash and +4.8 points [+2.3, +7.5] against Hy4 Flash. Because this arm and the free-text association arm used different answer protocols, no association-minus-property change is reported for Claude.
+
+To rerun it, use `node --import tsx scripts/wordwolf-toolcall-run.ts --backend claude --property`, then `--freeze --release claude-opus-high-property-toolcall-v1` to publish.
+
+### Tool-call protocol
+
+All model-calling infrastructure now uses tool calls instead of parsing JSON written into free text. `evaluateEpisode` answers each stage through one tool (`record_judgment`, then `choose_action`), and reference speakers give clues through `give_clue`. OpenRouter requests use function calling with `tool_choice: "required"` (`callRouterTool`). For subscription clients, `scripts/wordwolf-toolcall-run.ts` uses Claude Code `--json-schema` and the Codex App Server turn `outputSchema`. When a stage fails, only that stage is retried, and a retried commitment never samples the judgment again. Published results produced before this change keep their free-text records and are not rerun.
 
 ### Text similarity baseline
 

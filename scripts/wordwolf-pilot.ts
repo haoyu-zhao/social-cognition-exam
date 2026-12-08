@@ -1,7 +1,7 @@
 import {existsSync,mkdirSync,readFileSync,renameSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {prng} from '../src/core/protocol';
-import {callRouter,fetchRoster} from '../src/wordwolf/openrouter';
+import {callRouter,callRouterTool,fetchRoster} from '../src/wordwolf/openrouter';
 import {evaluateEpisode,summarizeEvaluation,type EvaluationRow} from '../src/wordwolf/evaluation';
 import {wordWolfConfig,wordWolfV2Config,wordWolfV2Models,fixedPayoff,type FrozenEpisode,type CallRecord,type Split} from '../src/wordwolf/protocol';
 
@@ -74,9 +74,9 @@ for (const target of targetList) {
   await Promise.all(Array.from({length:precision?32:confirmation?20:v2?10:5},async()=>{
     while(cursor<episodes.length && spending<limit){
       const episode=episodes[cursor++];
-      const row=await evaluateEpisode(episode,fixedPayoff,settings,async messages=>{
+      const row=await evaluateEpisode(episode,fixedPayoff,settings,async (messages,tool)=>{
         if(spending>=limit)throw Error('Pilot cost stop');
-        const call=await callRouter(settings,messages,apiKey);
+        const call=await callRouterTool(settings,messages,tool,apiKey);
         spending+=bill([call]);
         return call;
       },state.calls[episode.episode_id],calls=>{

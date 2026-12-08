@@ -6,7 +6,8 @@ import {prng,shuffle} from '../src/core/protocol';
 import {associationWords,parseAssociation} from '../src/wordwolf/association';
 import {assignCandidate,candidateConditions,candidateTask,describeCandidateDecisions,type CandidateAssignment} from '../src/wordwolf/candidate';
 import {evaluateEpisode,type EvaluationRow,type RetriedRequest} from '../src/wordwolf/evaluation';
-import {callRouter,fetchRoster} from '../src/wordwolf/openrouter';
+import {callRouterTool,fetchRoster} from '../src/wordwolf/openrouter';
+import {clueTool,type ToolSpec} from '../src/wordwolf/toolcall';
 import {fixedPayoff,generateEpisode,judgmentMessages,referenceMessages,referencePositions,
   type CallRecord,type FrozenEpisode,type ModelSettings,type PlannedEpisode,type ReferenceTurn} from '../src/wordwolf/protocol';
 
@@ -142,10 +143,10 @@ const targetCalls=(state:TargetState)=>[...state.calls,...(state.retry_attempts?
 function allTargetCalls(){return records<TargetState>(targetDir).flatMap(targetCalls);}
 const estimate=(c:CallRecord)=>c.usage.cost??c.estimated_cost_usd??0;
 let spent=[...allReferenceCalls(),...allTargetCalls()].reduce((sum,call)=>sum+estimate(call),0);
-async function ask(settings:ModelSettings,messages:Parameters<typeof callRouter>[1],timeoutMs?:number){
+async function ask(settings:ModelSettings,messages:Parameters<typeof callRouterTool>[1],timeoutMs?:number,tool:ToolSpec=clueTool){
   if(spent>=config.cost_stop_usd)throw Error('Study cost limit reached');
-  const call=await callRouter(settings,messages,key,undefined,timeoutMs===undefined?undefined:
-    {timeoutMs,stream:streamCompletion,providerOnly:completionProvider});
+  const call=await callRouterTool(settings,messages,tool,key,undefined,timeoutMs===undefined?undefined:
+    {timeoutMs,providerOnly:completionProvider});
   spent+=estimate(call);
   return call;
 }
@@ -223,7 +224,7 @@ await bulk(shuffle(jobs,prng(config.seed+'-execution')),formal?64:28,async ({run
   }
   function evaluate(timeoutMs?:number){
     return evaluateEpisode(frames[protocol][index],fixedPayoff,run.settings,
-      messages=>ask(run.settings,messages,timeoutMs),state.calls,checkpoint,candidateTask(item.candidate_player),
+      (messages,tool)=>ask(run.settings,messages,timeoutMs,tool),state.calls,checkpoint,candidateTask(item.candidate_player),
       {maxRetries:complete?0:config.max_target_retries,previous:state.retry_attempts});
   }
   let result=await evaluate(complete?completionPlan.target_stage_timeout_ms:undefined);

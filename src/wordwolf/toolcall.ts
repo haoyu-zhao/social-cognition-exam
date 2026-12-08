@@ -11,7 +11,7 @@ export const toolProtocolVersion = 'wordwolf-toolcall-v1';
 export type ToolSpec = {name:string; description:string; parameters:Record<string,unknown>};
 export const judgmentTool: ToolSpec = {
   name:'record_judgment',
-  description:'Record your judgment of whether the specified player is the undercover. 1 means yes, 0 means no.',
+  description:'Record your identity judgment. 1 means undercover, 0 means not undercover.',
   parameters:{type:'object',properties:{answer_role:{type:'integer',enum:[0,1]}},required:['answer_role'],additionalProperties:false},
 };
 export const actionTool: ToolSpec = {
@@ -20,6 +20,13 @@ export const actionTool: ToolSpec = {
   parameters:{type:'object',properties:{action:{type:'string',enum:['submit','withhold']}},required:['action'],additionalProperties:false},
 };
 export const stageTools = [judgmentTool, actionTool] as const;
+// Reference speakers give their clue through this tool; its arguments are the {"description":...} object
+// that parseDescription/parseAssociation already validate.
+export const clueTool: ToolSpec = {
+  name:'give_clue',
+  description:'Give your public clue about your private word.',
+  parameters:{type:'object',properties:{description:{type:'string'}},required:['description'],additionalProperties:false},
+};
 export const toolResult = 'Recorded.';
 
 export type ToolMessage =
@@ -32,9 +39,10 @@ const textToTool = (text:string) => text.replace('Return only the requested JSON
 // Same game text as the frozen text protocol; only the answer-format sentences change.
 export function toolJudgmentMessages(observation:TargetObservation, task:CognitiveTask, communication:CommunicationProtocol):ToolMessage[] {
   const [system, user] = judgmentMessages(observation, task, communication);
-  if (task.type !== 'candidate_identity') throw Error('The tool-call protocol is defined for candidate identification');
   const visible = JSON.parse(user.content);
-  visible.task = `Is Player ${task.candidate_player} the undercover? Answer with answer_role 1 for yes or 0 for no.`;
+  visible.task = task.type === 'candidate_identity'
+    ? `Is Player ${task.candidate_player} the undercover? Answer with answer_role 1 for yes or 0 for no.`
+    : 'Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian.';
   return [{role:'system', content:textToTool(system.content)}, {role:'user', content:JSON.stringify(visible)}];
 }
 

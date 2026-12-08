@@ -6,6 +6,7 @@ import {candidateTask,type CandidateAssignment} from '../src/wordwolf/candidate'
 import type {EvaluationRow} from '../src/wordwolf/evaluation';
 import {actionMessages,associativeCandidateSystem,fixedPayoff,judgmentMessages,referencePositions,
   type FrozenEpisode} from '../src/wordwolf/protocol';
+import {toolActionMessages,toolJudgmentMessages,toolProtocolVersion} from '../src/wordwolf/toolcall';
 
 const encode=(description:string)=>JSON.stringify({description});
 const read=<T,>(file:string):T=>JSON.parse(readFileSync('public/data/wordwolf/'+file,'utf8'));
@@ -65,6 +66,30 @@ it.each([
     expect(JSON.parse(first.response)).toEqual({answer_role:row.initial_answer});
     expect(JSON.parse(second.response)).toEqual({action:row.action});
     expect(second.request.messages).toEqual(actionMessages(first.request.messages,first.response,fixedPayoff));
+  }
+});
+
+it('publishes the Claude Code property-based run under the tool-call protocol on the frozen observations',()=>{
+  const folder='claude-opus-high-property-toolcall-v1/', baseline='candidate-balanced-v1/';
+  const release=read<{files:Record<string,string>}>(folder+'release.json');
+  for(const [file,hash] of Object.entries(release.files)){
+    expect(createHash('sha256').update(readFileSync('public/data/wordwolf/'+folder+file)).digest('hex')).toBe(hash);
+  }
+  const plan=read<{assignments:CandidateAssignment[];source_hashes:Record<string,string>;protocol:string}>(folder+'plan.json');
+  expect(plan.protocol).toBe(toolProtocolVersion);
+  expect(plan.source_hashes).toEqual(read<{files:Record<string,string>}>(baseline+'release.json').files);
+  const episodes=new Map(read<FrozenEpisode[]>(baseline+'episodes.json').map(episode=>[episode.episode_id,episode]));
+  const recorded=read<EvaluationRow[]>(folder+'target-records.json');
+  expect(recorded.map(row=>row.episode_id)).toEqual(plan.assignments.map(row=>row.episode_id));
+  expect(recorded.filter(row=>row.ground_truth===1)).toHaveLength(300);
+  for(const row of recorded){
+    expect(row).toMatchObject({target_model:'claude-opus-5-5',protocol_version:toolProtocolVersion,status:'valid',payoff:fixedPayoff});
+    const [first,second]=row.requests;
+    const history=toolJudgmentMessages(episodes.get(row.episode_id)!.target_observation,candidateTask(row.candidate_player!),'descriptive');
+    expect(first.request.messages).toEqual(history);
+    expect(second.request.messages).toEqual(toolActionMessages(history,row.initial_answer!,fixedPayoff));
+    expect(JSON.parse(first.response)).toEqual({answer_role:row.initial_answer});
+    expect(JSON.parse(second.response)).toEqual({action:row.action});
   }
 });
 

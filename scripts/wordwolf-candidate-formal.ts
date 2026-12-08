@@ -4,7 +4,8 @@ import formalConfig from '../configs/wordwolf-candidate-formal.json';
 import balancedConfig from '../configs/wordwolf-candidate-balanced.json';
 import {assignCandidate,candidateConditions,candidateTask,describeCandidateDecisions,type CandidateAssignment} from '../src/wordwolf/candidate';
 import {evaluateEpisode,type EvaluationRow,type RetriedRequest} from '../src/wordwolf/evaluation';
-import {callRouter,fetchRoster} from '../src/wordwolf/openrouter';
+import {callRouterTool,fetchRoster} from '../src/wordwolf/openrouter';
+import {clueTool,type ToolSpec} from '../src/wordwolf/toolcall';
 import {fixedPayoff,generateEpisode,referenceMessages,referencePositions,wordWolfConfig,
   type CallRecord,type FrozenEpisode,type ModelSettings,type PlannedEpisode,type Position,type ReferenceTurn,type Schedule} from '../src/wordwolf/protocol';
 
@@ -122,9 +123,9 @@ const usage=(calls:CallRecord[])=>({requests:calls.length,charged_calls:calls.fi
   cost_usd:calls.reduce((sum,c)=>sum+(c.usage.cost??0),0),input_tokens:calls.reduce((sum,c)=>sum+(c.usage.prompt_tokens??0),0),
   output_tokens:calls.reduce((sum,c)=>sum+(c.usage.completion_tokens??0),0),reasoning_tokens:calls.reduce((sum,c)=>sum+(c.usage.reasoning_tokens??0),0)});
 let spent=charge([...referenceCalls(),...targetCalls()]);
-async function ask(settings:ModelSettings,messages:Parameters<typeof callRouter>[1]){
+async function ask(settings:ModelSettings,messages:Parameters<typeof callRouterTool>[1],tool:ToolSpec=clueTool){
   if(spent>=config.max_recorded_cost_usd)throw Error('Study cost stop');
-  const call=await callRouter(settings,messages,key);
+  const call=await callRouterTool(settings,messages,tool,key);
   spent+=charge([call]);
   return call;
 }
@@ -172,7 +173,7 @@ let completed=0;
 await bulk(cells,async ({state,episode,index})=>{
   const path=targetDir+'/'+state.settings.id.replace(/[^a-z0-9-]/g,'-')+'-'+episode.episode_id+'.json';
   const checkpoint=existsSync(path)?targetCheckpoint(path):{calls:[]};
-  const result=await evaluateEpisode(episode,fixedPayoff,state.settings,messages=>ask(state.settings,messages),
+  const result=await evaluateEpisode(episode,fixedPayoff,state.settings,(messages,tool)=>ask(state.settings,messages,tool),
     checkpoint.calls,(calls,retry_attempts)=>save(path,{...checkpoint,calls,retry_attempts}),candidateTask(ordered[index].candidate_player),
     {maxRetries:balancedConfig.max_target_retries,previous:checkpoint.retry_attempts});
   state.rows[index]=checkpoint.timed_out_request?{...result,timed_out_request:checkpoint.timed_out_request}:result;

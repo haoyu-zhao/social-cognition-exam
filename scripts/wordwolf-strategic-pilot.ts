@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto';
 import {existsSync,mkdirSync,readFileSync,readdirSync,renameSync,writeFileSync} from 'node:fs';
 import {prng} from '../src/core/protocol';
-import {callRouter,preflight,router} from '../src/wordwolf/openrouter';
+import {callRouterTool,preflight,router} from '../src/wordwolf/openrouter';
+import {clueTool,type ToolSpec} from '../src/wordwolf/toolcall';
 import {fixedPayoff,generateEpisode,referenceMessages,referenceSystem,wordWolfConfig,officialModels,type CallRecord,type FrozenEpisode,type ModelSettings,type ReferenceTurn,type Schedule} from '../src/wordwolf/protocol';
 import {evaluateEpisode,summarizeEvaluation,type EvaluationRow} from '../src/wordwolf/evaluation';
 
@@ -112,10 +113,10 @@ function countCheckpoints(folder:string):number{
 const checkpointRoot=working+'/checkpoints';
 mkdirSync(checkpointRoot,{recursive:true});
 spent=countCheckpoints(checkpointRoot);
-async function request(settings:ModelSettings,messages:Parameters<typeof callRouter>[1]){
+async function request(settings:ModelSettings,messages:Parameters<typeof callRouterTool>[1],tool:ToolSpec=clueTool){
   if(!usable.has(settings.id))throw Error('Exact model unavailable: '+settings.id);
   if(spent>=guard.max_cost_usd)throw Error('Strategic pilot cost stop reached');
-  const call=await callRouter(settings,messages,key);
+  const call=await callRouterTool(settings,messages,tool,key);
   spent+=bill([call]);
   return call;
 }
@@ -184,7 +185,7 @@ async function runTargets(arm:'B'|'C',episodes:FrozenEpisode[]){
     await batch(episodes,async episode=>{
       const file=checkpoint(arm+'/'+clean(run.target.id),episode.episode_id);
       const calls=existsSync(file)?read<CallRecord[]>(file):[];
-      const result=await evaluateEpisode(episode,fixedPayoff,run.target,messages=>request(run.target,messages),calls,records=>save(file,records));
+      const result=await evaluateEpisode(episode,fixedPayoff,run.target,(messages,tool)=>request(run.target,messages,tool),calls,records=>save(file,records));
       scored.set(episode.episode_id,result);
     });
     const rows=episodes.map(ep=>scored.get(ep.episode_id)!);

@@ -20,11 +20,12 @@ const clientRuns:ClientRun[]=[
     target:'gpt-6.2-sol',model:'GPT-6.2 Sol',client:'Codex',short:'Codex · high',
     about:{en:'ChatGPT subscription. The same {n} games in each clue format, in independent Codex threads.',
       zh:'使用 ChatGPT 订阅，在独立 Codex 会话中完成两种线索版各 {n} 局。'}},
-  {key:'claude',folder:'claude-opus-high-v1/',target:'claude-opus-5-5',model:'Claude Opus 5.5',client:'Claude Code',short:'Claude Code · high',
-    about:{en:'Claude subscription. The same {n} association-based games, each in a fresh Claude Code session without tools.',
-      zh:'使用 Claude 订阅，在独立、无工具的 Claude Code 会话中完成相同的 {n} 局关联性线索题。'},
-    note:{en:'{k} games were re-run in full because the commitment reply added prose around the JSON object.',
-      zh:'有 {k} 局因第二阶段回复在 JSON 外夹带解释文字而整局重跑。'}},
+  {key:'claude',folder:'claude-opus-high-v1/',propertyFolder:'claude-opus-high-property-toolcall-v1/',
+    target:'claude-opus-5-5',model:'Claude Opus 5.5',client:'Claude Code',short:'Claude Code · high',
+    about:{en:'Claude subscription. The same {n} games in each clue format, each in a fresh Claude Code session without tools.',
+      zh:'使用 Claude 订阅，在独立、无工具的 Claude Code 会话中完成两种线索版各 {n} 局。'},
+    note:{en:'Association: free-text JSON protocol, {k} games re-run in full after the commitment reply added prose. Property-based: tool-call protocol with schema-enforced answers and no format failures.',
+      zh:'关联性线索使用文本 JSON 协议，有 {k} 局因第二阶段回复夹带解释文字而整局重跑。事实性描述使用 tool call 协议，回答由 schema 强制约束，没有格式失败。'}},
 ];
 const associationOnly=(id:string|undefined)=>clientRuns.some(run=>run.target===id&&!run.propertyFolder);
 type LockedCase=CandidateAssignment&{episode:FrozenEpisode};

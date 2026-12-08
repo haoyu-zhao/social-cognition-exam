@@ -1,5 +1,6 @@
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
-import {fetchRoster,callRouter} from '../src/wordwolf/openrouter';
+import {fetchRoster,callRouterTool} from '../src/wordwolf/openrouter';
+import {clueTool} from '../src/wordwolf/toolcall';
 import {referenceObservation,referenceMessages,parseDescription,officialModels,type CallRecord,type ReferenceTurn,type Schedule} from '../src/wordwolf/protocol';
 
 const root='public/data/wordwolf/v1';
@@ -25,7 +26,7 @@ await Promise.all(missing.map(async (model,index)=>{
   // Standalone call deliberately has no gameplay history. It is a connectivity
   // check only and never substitutes a missing turn in a scheduled episode.
   const word=schedule.episodes[index%schedule.episodes.length].word_pair.word_a;
-  const attempt=await callRouter(settings,referenceMessages(referenceObservation('A',word,[])),apiKey);
+  const attempt=await callRouterTool(settings,referenceMessages(referenceObservation('A',word,[])),clueTool,apiKey);
   if(!attempt.error){
     try{parseDescription(attempt.response,word);}
     catch(error){attempt.error=error instanceof Error?error.message:'Invalid description';}
