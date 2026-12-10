@@ -1,6 +1,7 @@
 """Homogeneous two- through five-player self-play using the unchanged, checksum-pinned upstream Watson engine."""
 import asyncio
 import collections
+from cohort import active_roster
 import fcntl
 import gzip
 import hashlib
@@ -17,6 +18,8 @@ DATA = ROOT / "public/data/final-paper-v1"
 plan_bytes = (DATA / "protocol.json").read_bytes()
 plan = json.loads(plan_bytes)
 protocol = plan["hanabi"]
+active = active_roster(plan)
+active_ids = {r["id"] for r in active}
 digest = lambda b: hashlib.sha256(b).hexdigest()
 archive = WORK / "hanabi-0.1.0.tar.gz"
 assert digest(archive.read_bytes()) == protocol["sha256"]
@@ -47,7 +50,7 @@ db.commit()
 lock=open(WORK/"hanabi-selfplay.lock","w")
 fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 network_capacity = asyncio.Semaphore(36)
-model_limits={r["id"]:asyncio.Semaphore(3 if "subscription" in r["provider"] else 7) for r in plan["roster"]}
+model_limits={r["id"]:asyncio.Semaphore(4 if "subscription" in r["provider"] else 12) for r in active}
 blocked={}
 seq=0
 pending={}
@@ -60,6 +63,7 @@ async def read_results(proc):
             if not f.done(): f.set_exception(RuntimeError("Model transport closed"))
 async def call(model,obs):
     global seq
+    assert model in active_ids
     async with model_limits[model], network_capacity:
         if model in blocked: raise RuntimeError(blocked[model])
         seq+=1
@@ -147,10 +151,10 @@ async def main():
     proc=await asyncio.create_subprocess_exec("node","--import","tsx","experiments/paper/client.ts",stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,limit=1024*1024*4)
     reader=asyncio.create_task(read_results(proc))
     try:
-        smoke=await asyncio.gather(*(game("smoke",r["id"],r["seed"],r["players"]) for r in protocol["smoke"]),return_exceptions=True)
+        smoke=await asyncio.gather(*(game("smoke",r["id"],r["seed"],r["players"]) for r in protocol["smoke"] if r["id"] in active_ids),return_exceptions=True)
         for r in smoke:
             if isinstance(r,BaseException):print("SMOKE BLOCKER",repr(r),flush=True);__import__("traceback").print_exception(r)
-        assert all(isinstance(r,dict) for r in smoke),"Completed self-play smoke required"
+        assert smoke and all(isinstance(r,dict) for r in smoke),"Completed self-play smoke required"
         assert all(any(t["valid"] for t in r["turns"]) for r in smoke)
         assert all(len(set(t["model"] for t in r["turns"]))==1 for r in smoke)
         # A single process owns the database. Each worker takes a distinct frozen
@@ -165,8 +169,8 @@ async def main():
                     except Exception as error:
                         print("INCOMPLETE",row["id"],x["players"],x["seed"],str(error)[:450],flush=True)
                         if row["id"] in blocked:return
-            await asyncio.gather(*(worker() for _ in range(2 if "subscription" in row["provider"] else 5)))
-        await asyncio.gather(*(target(row) for row in plan["roster"]))
+            await asyncio.gather(*(worker() for _ in range(4 if "subscription" in row["provider"] else 12)))
+        await asyncio.gather(*(target(row) for row in active))
     finally:
         proc.stdin.close();await proc.stdin.wait_closed();await reader;await proc.wait()
 if __name__=="__main__":asyncio.run(main())

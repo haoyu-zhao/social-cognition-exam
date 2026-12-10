@@ -1,0 +1,10 @@
+{
+  "id": "formal-three-models",
+  "models": [
+    "deepseek/deepseek-v4.1-flash-1017",
+    "tencent/hy4-flash",
+    "openai/gpt-6.2-sol"
+  ],
+  "experiments": ["metacognition", "first-order-tom", "hanabi"],
+  "hanabi_games_per_model": 40
+}

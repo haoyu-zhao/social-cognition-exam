@@ -10,9 +10,9 @@ test('four-player practice, language switch, protocol, formal release and develo
   await page.locator('.hb-actions button').first().click();
   await expect(page.getByText('Turn history (4)',{exact:true})).toBeVisible();
   await page.getByRole('link',{name:'Evaluation Protocol',exact:true}).click();
-  await expect(page.getByText(/720 planned formal games/)).toBeVisible();
+  await expect(page.getByText(/120 formal games/)).toBeVisible();
   await page.getByRole('link',{name:'Results & Correlation Analysis',exact:true}).click();
-  await expect(page.locator('.hb-page table').first().locator('tbody tr')).toHaveCount(18);
+  await expect(page.locator('.hb-page table').first().locator('tbody tr')).toHaveCount(3);
   await page.getByRole('button',{name:'切换为中文'}).click();
   await expect(page.getByRole('heading',{name:'正式评测结果'})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

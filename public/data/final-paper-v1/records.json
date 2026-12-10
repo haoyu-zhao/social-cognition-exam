@@ -9,6 +9,11 @@
       "file": "records/wordwolf-self-identity-v1-games.json.gz",
       "sha256": "3c294cd90051654f30ab5adcdad2e335d50c6c4038d879435696374bd3a238e0",
       "source_sha256": "3695512795732d479aafaf4395f1ca82b5411dbeb7b919b4875782f2ac8f6d7c"
+    },
+    {
+      "file": "records/wordwolf-undercover-word-v1-games.json.gz",
+      "sha256": "51847641a8db6d1b945c1ba9b6e90e254e9cabb51d8d5df177948297f30beede",
+      "source_sha256": "31655fba175ef42bcef7c02919654b4e93a714e98e76440f22463ffd5ec31f1d"
     }
   ],
   "models": {
@@ -64,18 +69,18 @@
   "hanabi": {
     "deepseek/deepseek-v4.1-flash-1017": {
       "file": "records/deepseek_deepseek-v4.1-flash-1017-watson.ndjson.gz",
-      "sha256": "79c7e6706a8d71b1c4736cf3befeafb6ce728c2fa38fee2863e1991fb81e07bf",
-      "calls": 22
+      "sha256": "8f20fedaaa890a875569eb5773eb0ead157216d51bb3d54db9318eba6687c960",
+      "calls": 32
     }
   },
   "hanabi_usage": {
     "smoke": {
-      "requests": 22,
-      "responses_with_cost": 21,
-      "cost": 0.04154690154,
-      "prompt_tokens": 24600,
-      "completion_tokens": 110895,
-      "reasoning_tokens": 100977
+      "requests": 32,
+      "responses_with_cost": 31,
+      "cost": 0.06160369782000001,
+      "prompt_tokens": 36126,
+      "completion_tokens": 165916,
+      "reasoning_tokens": 153832
     }
   }
 }

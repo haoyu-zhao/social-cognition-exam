@@ -1,111 +1,6 @@
 [
   {
-    "Model": "GPT-6.2 Astra",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "GPT-6.2 Sol",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "GPT-6 Luna",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "Claude Fable 5.2",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "Claude Opus 5.5",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "Claude Sonnet 5.5",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "Gemini 4 Argon",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "Gemini 4 Carbon",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "Gemini 4 Hydrogen",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "DeepSeek V4 Pro 0813",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
     "Model": "DeepSeek V4.1 Flash 1017",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "GLM 5.4",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "Qwen4 Max",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "Kimi K3.1 Pro",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "MiMo-V2.6-Pro",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
-  },
-  {
-    "Model": "Hy4",
     "Fixed ToM d′": null,
     "Fixed c": null,
     "Variable ToM d′": null,
@@ -119,7 +14,7 @@
     "Variable criterion range": null
   },
   {
-    "Model": "Grok 4.7",
+    "Model": "GPT-6.2 Sol",
     "Fixed ToM d′": null,
     "Fixed c": null,
     "Variable ToM d′": null,

@@ -2,6 +2,8 @@
 
 The frozen release manifest is in `public/data/final-paper-v1/protocol.json`. It specifies the exact model configurations, provider, inference settings, Watson source archive digest, player counts and common seeds. The development games and older Word Wolf releases retain their original URLs. The frozen Word Wolf design, stimuli and complete trial receipts are indexed by `records.json`. The historical experiments contribute compatible public clues only. Earlier candidate judgments do not enter any table.
 
+The current execution cohort in `active-cohort.json` selects DeepSeek V4.1 Flash 1017, Hy4 Flash and GPT-6.2 Sol High for both Word Wolf protocols and 120 formal Hanabi games. Existing results for the other configurations remain archived.
+
 ## Reproduction
 
 Run commands from the repository root. Install the locked Node dependencies with `npm ci`. Supply the authorised OpenRouter account via `WORDWOLF_OPENROUTER_KEY`; for the corresponding subscription models the exact Codex and Claude Code executables can be selected via `WORDWOLF_CODEX_BIN` and `WORDWOLF_CLAUDE_BIN`. Use subscribed CLI sessions with matching model and reasoning support. No API fallback is configured.

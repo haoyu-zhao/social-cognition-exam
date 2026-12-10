@@ -123,6 +123,7 @@ function collectedRunCalls(){
   return [...calls,...[...tree(work+'teammate'),...tree(work+'target')].flatMap(file=>read<Saved<unknown>>(file).attempts)];
 }
 let spend=collectedRunCalls().reduce((total,call)=>total+billed(call),0);
+const contentDenied=(error:string)=>/data_inspection_failed|content_policy_violation|inappropriate content/i.test(error);
 const terminal=/OpenRouter HTTP (400|401|402|403|404|422)\b|subscription usage|usage limit|rate limit|quota|authenticat|unexpected .*model|tool access|No supported isolated continuation/i;
 let codex:Codex|undefined, astra:Codex|undefined, claude:Claude|undefined;
 const subSettings=(id:string,model:string):ModelSettings=>({
@@ -191,6 +192,8 @@ async function stage<T>(path:string,settings:ModelSettings,messages:TomMessage[]
     assert.deepEqual(call?.requested,settings,'Cached inference settings differ');
     return {value:saved.value,attempts:saved.attempts};
   }
+  const denial=saved.attempts.find(call=>contentDenied(call.error??''));
+  if(denial)throw Error(denial.error);
   for(let i=0;i<3;i++){
     const result=await send(settings,messages,tool,prior);
     if(!result.error){
@@ -217,7 +220,7 @@ async function batch<T>(items:readonly T[],label:string,task:(row:T)=>Promise<vo
         const message=String(error);
         failures.push(message);
         if(failures.length<=4)console.error(label,message);
-        if(/budget reached|usage limit|quota|subscription usage|authenticat|HTTP (401|402|403|404)|not advertised|unexpected .*model/i.test(message)&&command==='evaluate')blocked=true;
+        if(/budget reached|usage limit|quota|subscription usage|authenticat|HTTP (401|402|403|404)|not advertised|unexpected .*model/i.test(message)&&command==='evaluate'&&!contentDenied(message))blocked=true;
       }
     }
   }));
@@ -412,9 +415,11 @@ async function report(){
   if(paper&&ids.length===1){
     const folder=work+'paper-metrics/'+ids[0].replaceAll('/','_').replaceAll(':','_')+'/';
     save(folder+args.experiment+'.json',combined);
-    if(complete){const {gzipSync}=await import('node:zlib');for(const [label,rows] of [['meta',metacognition],['tom',first_order_tom]] as const){
-      if(rows.length)writeFileSync(folder+label+'-records.json.gz',gzipSync(JSON.stringify(rows)));
-    }}
+    const {gzipSync}=await import('node:zlib');
+    for(const [label,rows] of [['meta',metacognition],['tom',first_order_tom]] as const){
+      const finished=rows.filter(run=>run.records.length===600);
+      if(finished.length)writeFileSync(folder+label+'-records.json.gz',gzipSync(JSON.stringify(finished)));
+    }
   }else save(work+phase+'/report.json',combined);
   console.log(JSON.stringify({phase,status:combined.status,completion:missing,usage:combined.usage}));
   if(!args.publish)return;

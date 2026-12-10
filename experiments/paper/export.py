@@ -11,6 +11,7 @@ import sqlite3
 import zipfile
 
 import numpy as np
+from cohort import active_roster
 from figures import render
 from paper_stats import analyze
 
@@ -166,6 +167,8 @@ for cfg in plan['roster']:
     if cfg['catalog_status']=='unavailable':s['blockers']['access']='Exact identifier absent from frozen provider catalog'
     row['status']='complete' if row['meta']==[600]*2 and row['tom']==[600]*2 and row['average'] is not None else 'partial / blocked' if s['blockers'] else 'partial' if sum(row['meta']+row['tom']+row['hanabi']) else 'pending'
     rows.append(row)
+by_id = {r['id']: r for r in rows}
+rows = [by_id[r['id']] for r in active_roster(plan)]
 analysis=analyze(rows)
 save('analysis.json',analysis);save('supplement.json',supp);save('records.json',records)
 figures=render(out,rows,analysis['primary'],curves)
@@ -193,9 +196,9 @@ export_table(2,['Model','Fixed ToM d′','Fixed c','Variable ToM d′','Variable
 export_table(3,['Model','Task d′','M-ratio','ToM d′','Hanabi 2P','Hanabi 3P','Hanabi 4P','Hanabi 5P','Hanabi mean ± SD'],[[r['name'],r['fixed_task'],r['fixed_m'],r['fixed_tom'],*r['mean'],fmt(r['average'])+' ± '+fmt(r['sd']) if r['average'] is not None else None] for r in rows])
 with zipfile.ZipFile(out/'tables.zip','w',compression=zipfile.ZIP_DEFLATED) as f:
     for p in sorted((out/'tables').glob('*')):f.write(p,p.name)
-    for name in ['analysis.json','supplement.json','summary.json','protocol.json']:f.write(out/name,name)
+    for name in ['analysis.json','supplement.json','summary.json','protocol.json','active-cohort.json']:f.write(out/name,name)
 findings=['# Thinking about Thinking', '', 'Formal evaluation snapshot, '+timestamp+'.',
-          '',f"Completed Hanabi games: {sum(sum(r['hanabi']) for r in rows)}/720. Smoke tests are excluded.",'']
+          '',f"Completed Hanabi games: {sum(sum(r['hanabi']) for r in rows)}/{len(rows)*40}. Smoke tests are excluded.",'']
 for r in rows:
     m=supp[r['id']]['wordwolf'].get('meta_fixed')
     if m:
@@ -205,4 +208,4 @@ for r in rows:
 findings+=['','Primary model-level correlations:','']+[f"- {r['name']}: n = {r['n']}, rho = {fmt(r['rho'])}, Holm-adjusted p = {fmt(r['adjusted'])}." for r in analysis['primary']]
 findings+=['','The supplement reports exact included configurations, partial and leave-family-out analyses. Missing measurements and non-estimable fits remain blank. The number of model configurations limits precision. Homogeneous self-play also involves memory, game strategy and general reasoning. Observational associations cannot establish causation.']
 (out/'findings.md').write_text('\n'.join(findings)+'\n')
-print(timestamp, 'formal Hanabi:',sum(map(len,games.values())),'raw replays:',len(replays),'wordwolf:',[(r['name'],r['meta'],r['tom']) for r in rows if any(r['meta']+r['tom'])])
+print(timestamp, 'formal Hanabi:',sum(sum(r['hanabi']) for r in rows),'raw replays:',len(replays),'wordwolf:',[(r['name'],r['meta'],r['tom']) for r in rows if any(r['meta']+r['tom'])])
