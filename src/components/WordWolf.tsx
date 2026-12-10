@@ -2,9 +2,10 @@ import {useEffect,useMemo,useState} from 'react';
 import {LockKeyhole} from 'lucide-react';
 import {useLocale} from '../i18n/Locale';
 import {download} from '../core/storage';
-import {WordWolfProtocolComparison} from './WordWolfTom1';
+import {WordWolfProtocolComparison,WordWolfTomResults} from './WordWolfTom1';
 import {WordWolfPlayEntries} from './WordWolfPlay';
 import {WordWolfNavigation} from './WordWolfNavigation';
+import {WordWolfHomeResults} from './WordWolfCandidate';
 import {WordWolfCurrentResults} from './WordWolfCurrent';
 import type {Role} from '../core/types';
 import {
@@ -172,7 +173,12 @@ export function WordWolf({section}:{section:string}){
     </header>
     <WordWolfPlayEntries/>
     <WordWolfCurrentResults/>
-    <p><a href="#/wordwolf/history">{t('Historical experiments and results','历史实验与结果')}</a></p>
+    <section aria-label={t('Historical experimental results','历史实验结果')}>
+      <p>{t('The tables below report the previous candidate-identity experiments. Both tables need new evaluations under the revised protocols.','下方表格为旧的指定玩家判断实验结果。两项实验都需要按修订后的协议重新评测。')}</p>
+      <WordWolfHomeResults/>
+      <WordWolfTomResults t={t}/>
+      <p><a href="#/wordwolf/history">{t('Historical experiments and results','历史实验与结果')}</a></p>
+    </section>
     <WordWolfProtocolComparison t={t}/>
   </article>;
   return <article className="page wordwolf">

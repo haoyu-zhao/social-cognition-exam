@@ -113,7 +113,6 @@ export function WordWolfCurrentResearch({query}:{query:URLSearchParams}){
   const {language}=useLocale();
   const t:Text=(en,zh)=>language==='zh'?zh:en;
   const tom=query.get('experiment')==='tom1';
-  const path=currentResearchHref(tom?'tom1':'meta');
   return <article className="page wordwolf ww-resources">
     <header className="ww-header"><h1>{t('Research','研究')}</h1></header>
     <nav className="ww-tabs" aria-label={t('Experiments','实验')}>
@@ -135,7 +134,6 @@ export function WordWolfCurrentResearch({query}:{query:URLSearchParams}){
       <p>{tom?t('Fixed Payoff charges 2 points to send. Variable Payoff uses costs 1–5. A correct final teammate judgment earns 10 points.','固定奖惩的发送成本为 2 分，可变奖惩为 1–5 分。队友最终答对得 10 分。'):
         t('Fixed Payoff awards +10 for correct submissions and −20 for errors. Variable Payoff uses the existing five gain/loss pairs. Withholding earns 0.','固定奖惩下，答对并提交得 +10 分，答错并提交扣 20 分。可变奖惩沿用原有五组得失分，不提交为 0 分。')}</p>
       <p>{t('Formal results and recorded model replays are pending.','正式结果和模型评测回放待发布。')}</p>
-      <p><a href={path}>{t('Current protocol','当前协议')}</a></p>
     </section>
   </article>;
 }
