@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T20:52:14+00:00",
+  "timestamp": "2026-12-10T20:54:24+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -73,11 +73,11 @@
       "family": "Tencent",
       "meta": [
         600,
-        599
+        600
       ],
       "tom": [
-        334,
-        330
+        348,
+        349
       ],
       "hanabi": [
         0,
@@ -97,7 +97,7 @@
       "fixed_m": 1.447699824768387,
       "fixed_tom": null,
       "fixed_c": null,
-      "variable_task": null,
+      "variable_task": 1.7816360116144303,
       "variable_meta": null,
       "variable_m": null,
       "variable_tom": null,
@@ -110,6 +110,8 @@
         1.056128771180915,
         1.9270976479507913
       ],
+      "variable_meta_ci": null,
+      "variable_m_ci": null,
       "p2": null,
       "p3": null,
       "p4": null,
