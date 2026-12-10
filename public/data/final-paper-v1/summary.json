@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T20:39:54+00:00",
+  "timestamp": "2026-12-10T20:43:03+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -72,12 +72,12 @@
       "name": "Hy4 Flash",
       "family": "Tencent",
       "meta": [
-        502,
-        499
+        528,
+        524
       ],
       "tom": [
-        255,
-        251
+        278,
+        274
       ],
       "hanabi": [
         0,
@@ -117,8 +117,8 @@
         600
       ],
       "tom": [
-        544,
-        545
+        600,
+        600
       ],
       "hanabi": [
         0,
@@ -136,12 +136,12 @@
       "fixed_task": 2.2961044417609466,
       "fixed_meta": 2.8121667745459153,
       "fixed_m": 1.2247556005724138,
-      "fixed_tom": null,
-      "fixed_c": null,
+      "fixed_tom": 1.2211652000153146,
+      "fixed_c": 0.22462830247853685,
       "variable_task": 2.2961044417609466,
       "variable_meta": null,
       "variable_m": null,
-      "variable_tom": null,
+      "variable_tom": 1.0205394775424728,
       "variable_c": null,
       "fixed_meta_ci": [
         2.2178373290437525,
@@ -153,6 +153,23 @@
       ],
       "variable_meta_ci": null,
       "variable_m_ci": null,
+      "fixed_tom_ci": [
+        1.0094863391380855,
+        1.4430102442703536
+      ],
+      "fixed_c_ci": [
+        0.10325493716527123,
+        0.33206860122832565
+      ],
+      "cost1_tom": 0.6225959582756884,
+      "cost2_tom": 1.1264516681851453,
+      "cost3_tom": 1.0190057428024963,
+      "cost4_tom": 1.1075825021904064,
+      "cost5_tom": 1.2127481629880665,
+      "criterion_range": [
+        -0.06789380158225464,
+        0.8656082806164174
+      ],
       "p2": null,
       "p3": null,
       "p4": null,

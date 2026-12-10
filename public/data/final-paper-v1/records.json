@@ -23,6 +23,11 @@
         "file": "records/codex_gpt-6.2-sol-meta-records.json.gz",
         "sha256": "115e40473d6405a2e799ee7c035344d1a6e92123d0db94eb4840d509c7813a27",
         "source_sha256": "115e40473d6405a2e799ee7c035344d1a6e92123d0db94eb4840d509c7813a27"
+      },
+      {
+        "file": "records/codex_gpt-6.2-sol-tom-records.json.gz",
+        "sha256": "83863d16cc19ae4d87d9ccc53d4e7581dbcfb5b704f7bcc0c3da8fc191304711",
+        "source_sha256": "83863d16cc19ae4d87d9ccc53d4e7581dbcfb5b704f7bcc0c3da8fc191304711"
       }
     ],
     "openai/gpt-6-luna": [],
@@ -86,28 +91,28 @@
   "hanabi": {
     "openai/gpt-6.2-sol": {
       "file": "records/openai_gpt-6.2-sol-watson.ndjson.gz",
-      "sha256": "0ae6c23eb57aaa1b95609014d9955b79d210f3a7ce56a19171ea919d3c1eedbf",
-      "calls": 8
+      "sha256": "52fb7f1d90c1eb1740cb9330fc60bf442426fc7a15a14581e01eaac33be2ed44",
+      "calls": 48
     },
     "deepseek/deepseek-v4.1-flash-1017": {
       "file": "records/deepseek_deepseek-v4.1-flash-1017-watson.ndjson.gz",
-      "sha256": "0ed58051c2e940e3f21d722278be9a25d15bbdf7f0aa6b8c4773b128b6b84ade",
-      "calls": 91
+      "sha256": "6dfa32153939f4623f484c0c3ae9e79d35c2e39af7d0ce36d1bcb2954401d380",
+      "calls": 168
     },
     "tencent/hy4-flash": {
       "file": "records/tencent_hy4-flash-watson.ndjson.gz",
-      "sha256": "93f3d8351d4c15979866429aa8d8817bb366f2af5a3d6ef9d83f57a109b677a8",
-      "calls": 4
+      "sha256": "7f577a85c96f588f26e03d6262b8a727f596ba08e8672840deed12c92229ad29",
+      "calls": 22
     }
   },
   "hanabi_usage": {
     "formal": {
-      "requests": 36,
-      "responses_with_cost": 28,
-      "cost": 0.023214526309999997,
-      "prompt_tokens": 84254,
-      "completion_tokens": 69167,
-      "reasoning_tokens": 58313
+      "requests": 171,
+      "responses_with_cost": 123,
+      "cost": 0.19555403959999998,
+      "prompt_tokens": 462167,
+      "completion_tokens": 641094,
+      "reasoning_tokens": 578640
     },
     "smoke": {
       "requests": 67,

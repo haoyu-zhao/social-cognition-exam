@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-10T20:39:54.705365</dc:date>
+    <dc:date>2026-12-10T20:43:03.221065</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -235,6 +235,34 @@ z
      <use xlink:href="#mc7ae58c883" x="386.377273" y="132.051509" style="fill: #1f77b4; stroke: #1f77b4"/>
     </g>
    </g>
+   <g id="line2d_17">
+    <path d="M 55.222727 102.535786
+L 138.011364 135.003082
+L 220.8 142.382013
+L 303.588636 154.188302
+L 386.377273 157.139874
+" clip-path="url(#pcbbaa0d515)" style="fill: none; stroke: #aec7e8; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="m811ec8036a" d="M 0 1.5
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066
+C 1.341951 0.77937 1.5 0.397805 1.5 0
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066
+C -0.77937 1.341951 -0.397805 1.5 0 1.5
+z
+" style="stroke: #aec7e8"/>
+    </defs>
+    <g clip-path="url(#pcbbaa0d515)">
+     <use xlink:href="#m811ec8036a" x="55.222727" y="102.535786" style="fill: #aec7e8; stroke: #aec7e8"/>
+     <use xlink:href="#m811ec8036a" x="138.011364" y="135.003082" style="fill: #aec7e8; stroke: #aec7e8"/>
+     <use xlink:href="#m811ec8036a" x="220.8" y="142.382013" style="fill: #aec7e8; stroke: #aec7e8"/>
+     <use xlink:href="#m811ec8036a" x="303.588636" y="154.188302" style="fill: #aec7e8; stroke: #aec7e8"/>
+     <use xlink:href="#m811ec8036a" x="386.377273" y="157.139874" style="fill: #aec7e8; stroke: #aec7e8"/>
+    </g>
+   </g>
    <g id="patch_3">
     <path d="M 38.665 194.92
 L 38.665 7.2
@@ -247,19 +275,19 @@ L 402.935 194.92
    </g>
    <g id="legend_1">
     <g id="patch_5">
-     <path d="M 407.135 20.806875
-L 507.174687 20.806875
-Q 508.374687 20.806875 508.374687 19.606875
+     <path d="M 407.135 29.61375
+L 507.174687 29.61375
+Q 508.374687 29.61375 508.374687 28.41375
 L 508.374687 11.4
 Q 508.374687 10.2 507.174687 10.2
 L 407.135 10.2
 Q 405.935 10.2 405.935 11.4
-L 405.935 19.606875
-Q 405.935 20.806875 407.135 20.806875
+L 405.935 28.41375
+Q 405.935 29.61375 407.135 29.61375
 z
 " style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"/>
     </g>
-    <g id="line2d_17">
+    <g id="line2d_18">
      <path d="M 408.335 15.059062
 L 414.335 15.059062
 L 420.335 15.059062
@@ -270,6 +298,18 @@ L 420.335 15.059062
     </g>
     <g id="text_18">
      <text style="font: 6px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="425.135" y="17.159062" transform="rotate(-0 425.135 17.159062)">DeepSeek V4.1 Flash 1017</text>
+    </g>
+    <g id="line2d_19">
+     <path d="M 408.335 23.865937
+L 414.335 23.865937
+L 420.335 23.865937
+" style="fill: none; stroke: #aec7e8; stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m811ec8036a" x="414.335" y="23.865937" style="fill: #aec7e8; stroke: #aec7e8"/>
+     </g>
+    </g>
+    <g id="text_19">
+     <text style="font: 6px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="425.135" y="25.965937" transform="rotate(-0 425.135 25.965937)">GPT-6.2 Sol</text>
     </g>
    </g>
   </g>

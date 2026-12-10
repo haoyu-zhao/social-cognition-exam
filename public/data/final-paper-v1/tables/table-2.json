@@ -15,9 +15,9 @@
   },
   {
     "Model": "GPT-6.2 Sol",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
+    "Fixed ToM d′": 1.2211652000153146,
+    "Fixed c": 0.22462830247853685,
+    "Variable ToM d′": 1.0205394775424728,
+    "Variable criterion range": "-0.068 to 0.866"
   }
 ]
