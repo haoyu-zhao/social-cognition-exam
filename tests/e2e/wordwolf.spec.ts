@@ -249,7 +249,9 @@ test('shows all three reference conditions and replays the matched formal study 
 test('unifies results, dataset and method on one Research page for each experiment',async({page})=>{
   await page.goto('/');
   const main=page.getByRole('navigation',{name:'Main navigation'});
-  await expect(main.getByRole('link')).toHaveText(['Home','Play the game','Research','Results']);
+  await expect(main.getByRole('link')).toHaveText(['Home','Play the game','Research','Results','Team']);
+  await main.getByRole('link',{name:'Team',exact:true}).click();
+  await expect(page.getByRole('main').getByText('TBD',{exact:true})).toBeVisible();
   await main.getByRole('link',{name:'Research',exact:true}).click();
   const current=page.getByRole('navigation',{name:'Research by experiment'});
   await expect(page.getByText(/D is undercover in 300 and civilian in 300/)).toBeVisible();

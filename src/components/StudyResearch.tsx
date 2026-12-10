@@ -29,7 +29,7 @@ export function StudyResearch({experiment='meta',method=false}:{experiment?:stri
  const {t}=useCopy();
  const selected=experiment==='tom1'||experiment==='tom'?'tom1':experiment==='hanabi'?'hanabi':'meta';
  const tabs=[['meta',t('Metacognition','元认知')],['tom1',t('First-order ToM','一阶心智理论')],['hanabi','Hanabi']];
- return <article className="page wordwolf ww-resources"><header className="ww-header"><h1>{method?t('Methods','研究方法'):t('Research','研究')}</h1></header>
+ return <article className={method?"page wordwolf ww-resources":"page wordwolf ww-resources ww-compact-heading"}><header className="ww-header"><h1>{method?t('Methods','研究方法'):t('Research','研究')}</h1></header>
   {method&&<WordWolfProtocolComparison t={t}/>}
   <nav className="study-tabs" aria-label={t('Research by experiment','按实验查看研究设计')}>{tabs.map(([id,label])=><a key={id} href={'#/'+(method?'method':'research')+'?experiment='+id} aria-current={id===selected?'page':undefined}>{label}</a>)}</nav>
   {selected==='hanabi'?<><WatsonProtocol/><p>{t('The primary analysis relates fixed-payoff task d′, M-ratio and fixed-cost ToM d′ to average Hanabi score using three Spearman rank correlations. Each model configuration contributes one observation.','主要分析检验三项 Spearman 秩相关：固定奖惩任务 d′、M-ratio 和固定成本 ToM d′ 分别与 Hanabi 平均分的关系。每种模型配置提供一个观测值。')}</p><p><a href="#/results?experiment=hanabi">{t('Hanabi results','Hanabi 结果')}</a> · <a href="#/hanabi/replay">{t('Recorded games','真实对局回放')}</a></p></>:<CurrentWordWolfProtocol experiment={selected}/>}
