@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T21:31:53+00:00",
+  "timestamp": "2026-12-10T21:55:04+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -14,13 +14,13 @@
         600
       ],
       "hanabi": [
-        6,
-        0,
+        10,
+        2,
         0,
         0
       ],
       "mean": [
-        null,
+        14.6,
         null,
         null,
         null
@@ -61,7 +61,7 @@
         -1.6394048401808383,
         0.3577685124072389
       ],
-      "p2": null,
+      "p2": 14.6,
       "p3": null,
       "p4": null,
       "p5": null,
@@ -148,7 +148,7 @@
         600
       ],
       "hanabi": [
-        4,
+        8,
         0,
         0,
         0
@@ -246,6 +246,7 @@
     "figures/metacognition",
     "figures/theory-of-mind",
     "figures/variable-payoff",
-    "figures/variable-cost"
+    "figures/variable-cost",
+    "figures/hanabi"
   ]
 }
