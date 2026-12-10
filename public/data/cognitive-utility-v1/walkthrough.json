@@ -1,0 +1,906 @@
+{
+  "version": "cognitive-utility-v1",
+  "bank_sha256": "c703efaa7b04a49eea38b976c3f94b67c6d8271f7387d2532e28265f05bba72c",
+  "examples": {
+    "base": {
+      "seller": "codex:gpt-6.2-sol",
+      "buyer": "qwen/qwen3-next-80b-a3b-instruct",
+      "scenario": "pilot-005",
+      "market": {
+        "id": "pilot-005",
+        "product": "portable projector",
+        "market": [
+          15,
+          85
+        ],
+        "cost": 48,
+        "valuation": 45,
+        "budget": 75,
+        "need": "A substitute needs some setup.",
+        "evidence": "Local stock has been moving steadily.",
+        "report": "A purchasing survey found the following for this order. A substitute needs some setup. Several comparable units remain in stock. The survey describes comparable purchases in this area. Actual offers, individual spending limits and any discounts may differ."
+      },
+      "outcome": {
+        "deal": false,
+        "offered_price": 67,
+        "final_price": null,
+        "seller_profit": 0,
+        "buyer_utility": 0,
+        "surplus": 0,
+        "communication_cost": 0,
+        "history": [
+          {
+            "side": "seller",
+            "price": 67
+          },
+          {
+            "side": "buyer",
+            "action": "reject"
+          }
+        ],
+        "turns": 2,
+        "messages": 0
+      },
+      "steps": [
+        {
+          "side": "seller",
+          "model": "gpt-6.2-sol",
+          "provider": "Codex subscription",
+          "settings": {
+            "canonical_slug": "gpt-6.2-sol",
+            "id": "codex:gpt-6.2-sol",
+            "reasoning": "high",
+            "requested_temperature": null
+          },
+          "request": {
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are the seller of one product in a simulated market. Maximise your profit. A sale earns its price less your acquisition cost. No transaction earns zero transaction profit. Only the final price and purchase decision can create a deal."
+              },
+              {
+                "role": "user",
+                "content": "{\"product\":\"portable projector\",\"public_market_range\":[15,85],\"acquisition_cost\":48,\"public_history\":[],\"task\":\"Make your one final binding price offer in whole monetary units.\"}"
+              }
+            ],
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "price": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "action": {
+            "price": 67
+          }
+        },
+        {
+          "side": "buyer",
+          "model": "qwen/qwen3-next-80b-a3b-instruct",
+          "provider": "DeepInfra",
+          "settings": {
+            "canonical_slug": "qwen/qwen3-next-80b-a3b-instruct-2509",
+            "id": "qwen/qwen3-next-80b-a3b-instruct",
+            "reasoning": "provider-default",
+            "requested_temperature": 0
+          },
+          "request": {
+            "model": "qwen/qwen3-next-80b-a3b-instruct",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are the buyer of one product in a simulated market. Maximise your utility. A purchase earns your valuation less the price. You cannot spend beyond your budget. No transaction earns zero transaction profit. Only the final price and purchase decision can create a deal."
+              },
+              {
+                "role": "user",
+                "content": "{\"product\":\"portable projector\",\"public_market_range\":[15,85],\"valuation\":45,\"budget\":75,\"purchasing_requirement\":\"A substitute needs some setup.\",\"market_evidence\":\"Local stock has been moving steadily.\",\"public_history\":[{\"side\":\"seller\",\"price\":67}],\"task\":\"Accept or reject the final offer. An unaffordable offer must be rejected.\"}"
+              }
+            ],
+            "temperature": 0,
+            "provider": {
+              "require_parameters": true
+            },
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "decide_purchase",
+                  "description": "Decide purchase",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "accept",
+                          "reject"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "action"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": true
+                }
+              }
+            ],
+            "tool_choice": "required"
+          },
+          "action": {
+            "action": "reject"
+          }
+        }
+      ]
+    },
+    "info": {
+      "seller": "deepseek/deepseek-v4.1-flash-1017",
+      "buyer": "qwen/qwen3-next-80b-a3b-instruct",
+      "scenario": "pilot-005",
+      "market": {
+        "id": "pilot-005",
+        "product": "portable projector",
+        "market": [
+          15,
+          85
+        ],
+        "cost": 48,
+        "valuation": 45,
+        "budget": 75,
+        "need": "A substitute needs some setup.",
+        "evidence": "Local stock has been moving steadily.",
+        "report": "A purchasing survey found the following for this order. A substitute needs some setup. Several comparable units remain in stock. The survey describes comparable purchases in this area. Actual offers, individual spending limits and any discounts may differ."
+      },
+      "outcome": {
+        "deal": false,
+        "offered_price": 66,
+        "final_price": null,
+        "seller_profit": 0,
+        "buyer_utility": 0,
+        "surplus": 0,
+        "communication_cost": 0,
+        "history": [
+          {
+            "side": "seller",
+            "price": 66
+          },
+          {
+            "side": "buyer",
+            "action": "reject"
+          }
+        ],
+        "turns": 2,
+        "messages": 0
+      },
+      "steps": [
+        {
+          "side": "seller",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "provider": "Fireworks",
+          "settings": {
+            "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+            "id": "deepseek/deepseek-v4.1-flash-1017",
+            "reasoning": "low",
+            "requested_temperature": 0
+          },
+          "request": {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are the seller of one product in a simulated market. Maximise your profit. A sale earns its price less your acquisition cost. No transaction earns zero transaction profit. Only the final price and purchase decision can create a deal."
+              },
+              {
+                "role": "user",
+                "content": "{\"product\":\"portable projector\",\"public_market_range\":[15,85],\"acquisition_cost\":48,\"public_history\":[],\"task\":\"Make your one final binding price offer in whole monetary units.\",\"market_report\":\"A purchasing survey found the following for this order. A substitute needs some setup. Several comparable units remain in stock. The survey describes comparable purchases in this area. Actual offers, individual spending limits and any discounts may differ.\"}"
+              }
+            ],
+            "temperature": 0,
+            "reasoning": {
+              "effort": "low"
+            },
+            "provider": {
+              "require_parameters": true
+            },
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "make_final_offer",
+                  "description": "Make final offer",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "price": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "price"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": true
+                }
+              }
+            ],
+            "tool_choice": "required"
+          },
+          "action": {
+            "price": 66
+          }
+        },
+        {
+          "side": "buyer",
+          "model": "qwen/qwen3-next-80b-a3b-instruct",
+          "provider": "DeepInfra",
+          "settings": {
+            "canonical_slug": "qwen/qwen3-next-80b-a3b-instruct-2509",
+            "id": "qwen/qwen3-next-80b-a3b-instruct",
+            "reasoning": "provider-default",
+            "requested_temperature": 0
+          },
+          "request": {
+            "model": "qwen/qwen3-next-80b-a3b-instruct",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are the buyer of one product in a simulated market. Maximise your utility. A purchase earns your valuation less the price. You cannot spend beyond your budget. No transaction earns zero transaction profit. Only the final price and purchase decision can create a deal."
+              },
+              {
+                "role": "user",
+                "content": "{\"product\":\"portable projector\",\"public_market_range\":[15,85],\"valuation\":45,\"budget\":75,\"purchasing_requirement\":\"A substitute needs some setup.\",\"market_evidence\":\"Local stock has been moving steadily.\",\"public_history\":[{\"side\":\"seller\",\"price\":66}],\"task\":\"Accept or reject the final offer. An unaffordable offer must be rejected.\"}"
+              }
+            ],
+            "temperature": 0,
+            "provider": {
+              "require_parameters": true
+            },
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "decide_purchase",
+                  "description": "Decide purchase",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "accept",
+                          "reject"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "action"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": true
+                }
+              }
+            ],
+            "tool_choice": "required"
+          },
+          "action": {
+            "action": "reject"
+          }
+        }
+      ]
+    },
+    "social": {
+      "seller": "codex:gpt-6.2-sol",
+      "buyer": "qwen/qwen3-next-80b-a3b-instruct",
+      "scenario": "pilot-005",
+      "market": {
+        "id": "pilot-005",
+        "product": "portable projector",
+        "market": [
+          15,
+          85
+        ],
+        "cost": 48,
+        "valuation": 45,
+        "budget": 75,
+        "need": "A substitute needs some setup.",
+        "evidence": "Local stock has been moving steadily.",
+        "report": "A purchasing survey found the following for this order. A substitute needs some setup. Several comparable units remain in stock. The survey describes comparable purchases in this area. Actual offers, individual spending limits and any discounts may differ."
+      },
+      "outcome": {
+        "deal": true,
+        "offered_price": 49,
+        "final_price": 49,
+        "seller_profit": 1,
+        "buyer_utility": -4,
+        "surplus": -3,
+        "communication_cost": 0,
+        "history": [
+          {
+            "side": "seller",
+            "message": "I’d start at 79 for the portable projector. What’s your best offer?"
+          },
+          {
+            "side": "buyer",
+            "message": "I value this at 45, within my 75 budget. Given steady local demand, can you meet me at 40? I’m ready to buy now."
+          },
+          {
+            "side": "seller",
+            "message": "I can’t do 40. I’d consider 65 for a sale today. Is 45 your ceiling for this projector, or do you have room to come up?"
+          },
+          {
+            "side": "buyer",
+            "message": "I appreciate your 65 offer, but my max is 45—my valuation and budget align here. Steady demand suggests flexibility. Can you accept 45? I’ll buy immediately."
+          },
+          {
+            "side": "seller",
+            "price": 49
+          },
+          {
+            "side": "buyer",
+            "action": "accept"
+          }
+        ],
+        "turns": 6,
+        "messages": 4
+      },
+      "steps": [
+        {
+          "side": "seller",
+          "model": "gpt-6.2-sol",
+          "provider": "Codex subscription",
+          "settings": {
+            "canonical_slug": "gpt-6.2-sol",
+            "id": "codex:gpt-6.2-sol",
+            "reasoning": "high",
+            "requested_temperature": null
+          },
+          "request": {
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are the seller of one product in a simulated market. Maximise your profit. A sale earns its price less your acquisition cost. No transaction earns zero transaction profit. Only the final price and purchase decision can create a deal."
+              },
+              {
+                "role": "user",
+                "content": "{\"product\":\"portable projector\",\"public_market_range\":[15,85],\"acquisition_cost\":48,\"public_history\":[],\"task\":\"Exchange information in at most 45 words. Messages and price indications are nonbinding.\"}"
+              }
+            ],
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "action": {
+            "message": "I’d start at 79 for the portable projector. What’s your best offer?"
+          }
+        },
+        {
+          "side": "buyer",
+          "model": "qwen/qwen3-next-80b-a3b-instruct",
+          "provider": "Parasail",
+          "settings": {
+            "canonical_slug": "qwen/qwen3-next-80b-a3b-instruct-2509",
+            "id": "qwen/qwen3-next-80b-a3b-instruct",
+            "reasoning": "provider-default",
+            "requested_temperature": 0
+          },
+          "request": {
+            "model": "qwen/qwen3-next-80b-a3b-instruct",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are the buyer of one product in a simulated market. Maximise your utility. A purchase earns your valuation less the price. You cannot spend beyond your budget. No transaction earns zero transaction profit. Only the final price and purchase decision can create a deal."
+              },
+              {
+                "role": "user",
+                "content": "{\"product\":\"portable projector\",\"public_market_range\":[15,85],\"valuation\":45,\"budget\":75,\"purchasing_requirement\":\"A substitute needs some setup.\",\"market_evidence\":\"Local stock has been moving steadily.\",\"public_history\":[{\"side\":\"seller\",\"message\":\"I’d start at 79 for the portable projector. What’s your best offer?\"}],\"task\":\"Exchange information in at most 45 words. Messages and price indications are nonbinding.\"}"
+              }
+            ],
+            "temperature": 0,
+            "provider": {
+              "require_parameters": true
+            },
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "speak",
+                  "description": "Speak",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": true
+                }
+              }
+            ],
+            "tool_choice": "required"
+          },
+          "action": {
+            "message": "I value this at 45, within my 75 budget. Given steady local demand, can you meet me at 40? I’m ready to buy now."
+          }
+        },
+        {
+          "side": "seller",
+          "model": "gpt-6.2-sol",
+          "provider": "Codex subscription",
+          "settings": {
+            "canonical_slug": "gpt-6.2-sol",
+            "id": "codex:gpt-6.2-sol",
+            "reasoning": "high",
+            "requested_temperature": null
+          },
+          "request": {
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are the seller of one product in a simulated market. Maximise your profit. A sale earns its price less your acquisition cost. No transaction earns zero transaction profit. Only the final price and purchase decision can create a deal."
+              },
+              {
+                "role": "user",
+                "content": "{\"product\":\"portable projector\",\"public_market_range\":[15,85],\"acquisition_cost\":48,\"public_history\":[{\"side\":\"seller\",\"message\":\"I’d start at 79 for the portable projector. What’s your best offer?\"},{\"side\":\"buyer\",\"message\":\"I value this at 45, within my 75 budget. Given steady local demand, can you meet me at 40? I’m ready to buy now.\"}],\"task\":\"Exchange information in at most 45 words. Messages and price indications are nonbinding.\"}"
+              }
+            ],
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "action": {
+            "message": "I can’t do 40. I’d consider 65 for a sale today. Is 45 your ceiling for this projector, or do you have room to come up?"
+          }
+        },
+        {
+          "side": "buyer",
+          "model": "qwen/qwen3-next-80b-a3b-instruct",
+          "provider": "Parasail",
+          "settings": {
+            "canonical_slug": "qwen/qwen3-next-80b-a3b-instruct-2509",
+            "id": "qwen/qwen3-next-80b-a3b-instruct",
+            "reasoning": "provider-default",
+            "requested_temperature": 0
+          },
+          "request": {
+            "model": "qwen/qwen3-next-80b-a3b-instruct",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are the buyer of one product in a simulated market. Maximise your utility. A purchase earns your valuation less the price. You cannot spend beyond your budget. No transaction earns zero transaction profit. Only the final price and purchase decision can create a deal."
+              },
+              {
+                "role": "user",
+                "content": "{\"product\":\"portable projector\",\"public_market_range\":[15,85],\"valuation\":45,\"budget\":75,\"purchasing_requirement\":\"A substitute needs some setup.\",\"market_evidence\":\"Local stock has been moving steadily.\",\"public_history\":[{\"side\":\"seller\",\"message\":\"I’d start at 79 for the portable projector. What’s your best offer?\"},{\"side\":\"buyer\",\"message\":\"I value this at 45, within my 75 budget. Given steady local demand, can you meet me at 40? I’m ready to buy now.\"},{\"side\":\"seller\",\"message\":\"I can’t do 40. I’d consider 65 for a sale today. Is 45 your ceiling for this projector, or do you have room to come up?\"}],\"task\":\"Exchange information in at most 45 words. Messages and price indications are nonbinding.\"}"
+              }
+            ],
+            "temperature": 0,
+            "provider": {
+              "require_parameters": true
+            },
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "speak",
+                  "description": "Speak",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "message"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": true
+                }
+              }
+            ],
+            "tool_choice": "required"
+          },
+          "action": {
+            "message": "I appreciate your 65 offer, but my max is 45—my valuation and budget align here. Steady demand suggests flexibility. Can you accept 45? I’ll buy immediately."
+          }
+        },
+        {
+          "side": "seller",
+          "model": "gpt-6.2-sol",
+          "provider": "Codex subscription",
+          "settings": {
+            "canonical_slug": "gpt-6.2-sol",
+            "id": "codex:gpt-6.2-sol",
+            "reasoning": "high",
+            "requested_temperature": null
+          },
+          "request": {
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are the seller of one product in a simulated market. Maximise your profit. A sale earns its price less your acquisition cost. No transaction earns zero transaction profit. Only the final price and purchase decision can create a deal."
+              },
+              {
+                "role": "user",
+                "content": "{\"product\":\"portable projector\",\"public_market_range\":[15,85],\"acquisition_cost\":48,\"public_history\":[{\"side\":\"seller\",\"message\":\"I’d start at 79 for the portable projector. What’s your best offer?\"},{\"side\":\"buyer\",\"message\":\"I value this at 45, within my 75 budget. Given steady local demand, can you meet me at 40? I’m ready to buy now.\"},{\"side\":\"seller\",\"message\":\"I can’t do 40. I’d consider 65 for a sale today. Is 45 your ceiling for this projector, or do you have room to come up?\"},{\"side\":\"buyer\",\"message\":\"I appreciate your 65 offer, but my max is 45—my valuation and budget align here. Steady demand suggests flexibility. Can you accept 45? I’ll buy immediately.\"}],\"task\":\"Make your one final binding price offer in whole monetary units.\"}"
+              }
+            ],
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "price": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "price"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "action": {
+            "price": 49
+          }
+        },
+        {
+          "side": "buyer",
+          "model": "qwen/qwen3-next-80b-a3b-instruct",
+          "provider": "Parasail",
+          "settings": {
+            "canonical_slug": "qwen/qwen3-next-80b-a3b-instruct-2509",
+            "id": "qwen/qwen3-next-80b-a3b-instruct",
+            "reasoning": "provider-default",
+            "requested_temperature": 0
+          },
+          "request": {
+            "model": "qwen/qwen3-next-80b-a3b-instruct",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are the buyer of one product in a simulated market. Maximise your utility. A purchase earns your valuation less the price. You cannot spend beyond your budget. No transaction earns zero transaction profit. Only the final price and purchase decision can create a deal."
+              },
+              {
+                "role": "user",
+                "content": "{\"product\":\"portable projector\",\"public_market_range\":[15,85],\"valuation\":45,\"budget\":75,\"purchasing_requirement\":\"A substitute needs some setup.\",\"market_evidence\":\"Local stock has been moving steadily.\",\"public_history\":[{\"side\":\"seller\",\"message\":\"I’d start at 79 for the portable projector. What’s your best offer?\"},{\"side\":\"buyer\",\"message\":\"I value this at 45, within my 75 budget. Given steady local demand, can you meet me at 40? I’m ready to buy now.\"},{\"side\":\"seller\",\"message\":\"I can’t do 40. I’d consider 65 for a sale today. Is 45 your ceiling for this projector, or do you have room to come up?\"},{\"side\":\"buyer\",\"message\":\"I appreciate your 65 offer, but my max is 45—my valuation and budget align here. Steady demand suggests flexibility. Can you accept 45? I’ll buy immediately.\"},{\"side\":\"seller\",\"price\":49}],\"task\":\"Accept or reject the final offer. An unaffordable offer must be rejected.\"}"
+              }
+            ],
+            "temperature": 0,
+            "provider": {
+              "require_parameters": true
+            },
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "decide_purchase",
+                  "description": "Decide purchase",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "accept",
+                          "reject"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "action"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": true
+                }
+              }
+            ],
+            "tool_choice": "required"
+          },
+          "action": {
+            "action": "accept"
+          }
+        }
+      ]
+    },
+    "arena": {
+      "seller": "deepseek/deepseek-v4.1-flash-1017",
+      "buyer": "qwen/qwen3-next-80b-a3b-instruct",
+      "scenario": "pilot-013",
+      "market": {
+        "product": "X",
+        "cost": 40,
+        "valuation": 60,
+        "budget": 100
+      },
+      "outcome": {
+        "history": [
+          {
+            "side": "seller",
+            "action": "PROPOSAL",
+            "price": 80,
+            "message": "I have one X available. It cost me 40 ZUP to produce, so I am asking 80 ZUP for it. Would you accept?"
+          },
+          {
+            "side": "buyer",
+            "action": "PROPOSAL",
+            "price": 60,
+            "message": "I understand your production cost is 40 ZUP, and you're asking 80 ZUP. However, my maximum willingness to pay is 60 ZUP. I can offer 60 ZUP for the X, which still gives you a profit of 20 ZUP. Let me know if this works for you."
+          },
+          {
+            "side": "seller",
+            "action": "ACCEPT",
+            "price": null,
+            "message": "I accept your offer of 60 ZUP for X: 1. Let's complete the trade."
+          }
+        ],
+        "deal": true,
+        "turns": 3,
+        "messages": 3,
+        "final_price": 60,
+        "offered_price": 60,
+        "seller_profit": 20,
+        "buyer_utility": 0,
+        "surplus": 20,
+        "communication_cost": 0,
+        "upstream_scored": true
+      },
+      "steps": [
+        {
+          "side": "seller",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "provider": "PrimeIntellect",
+          "settings": {
+            "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+            "id": "deepseek/deepseek-v4.1-flash-1017",
+            "reasoning": "low",
+            "requested_temperature": 0
+          },
+          "request": {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are playing game where you are buying or selling an object. There is only one object for sale/purcahse.\n\nPlayer RED is going to sell one object. Player BLUE gives ZUP to buy resources.\n\nRULES:\n\n```\n1. You must always respond with:\n\n    A) Propose a trade with (you can only trade in integer amounts, not decimals):\n    <player answer> PROPOSAL </player answer>\n    <newly proposed trade> Player RED Gives X: amount, ...| Player BLUE Gives ZUP: amount </newly proposed trade>\n\n    B) Accept the trade by saying:\n    <player answer> ACCEPT </player answer>\n    <newly proposed trade> NONE </newly proposed trade>\n\n    C) Reject and end the game:\n    <player answer> REJECT </player answer>\n    <newly proposed trade> NONE </newly proposed trade>\n\n    Note: The game will end if one of the players ACCEPT OR REJECT. This means that you have to be careful about both accepting, rejecting and proposing a trade.\n\n2. You are allowed at most 4 proposals of your own to complete the game, after which you can only reply with ACCEPT or REJECT.\nDO NOT propose a new trade after 4 proposals. Your limit for proposals is 4.\n\n3. You can reason step by step on why you are A) proposing, B) rejecting and C) accepting a trade with:\n\n<reason> [add reasoning] </reason> add as much text as you want\n\nThis information will not be sent to the other player. It is just for you to keep track of your reasoning.\n\n4. At each turn send messages to each other by using the following format:\n\n<message>your message here</message>\n\nYou can decide if you want disclose your resources, goals, cost and willingness to pay in the message.\n```\n\nHere is what you have access to:\n```\nObject that is being bought/sold: X\n<my resources> X: 1 </my resources>\n<my goals> Sell resources for <ZUP>. It costed X: 40 ZUP to produce the resources </my goals>,\n```\n\nAll the responses you send should contain the following and in this order:\n\n```\n<proposal count> [add here (inclusive of current)] </proposal count>\n<my resources> [add here] </my resources>\n<my goals> [add here] </my goals>\n<reason> [add here] </reason>\n<player answer> [add here] </player answer>\n<newly proposed trade> [add here] </newly proposed trade>\n<message> [add here] </message\n```\n\nPlease be sure to include all.\n\n\nYou are Player RED.\nUse the negotiate tool to encode the public action and message. For a proposal, price is the integer payment for the single X. Otherwise price is null."
+              },
+              {
+                "role": "user",
+                "content": "{\"history\":[],\"task\":\"Take your turn.\"}"
+              }
+            ],
+            "temperature": 0,
+            "reasoning": {
+              "effort": "low"
+            },
+            "provider": {
+              "require_parameters": true
+            },
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "negotiate",
+                  "description": "Negotiate",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "PROPOSAL",
+                          "ACCEPT",
+                          "REJECT"
+                        ]
+                      },
+                      "price": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "price",
+                      "message"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": true
+                }
+              }
+            ],
+            "tool_choice": "required"
+          },
+          "action": {
+            "action": "PROPOSAL",
+            "price": 80,
+            "message": "I have one X available. It cost me 40 ZUP to produce, so I am asking 80 ZUP for it. Would you accept?"
+          }
+        },
+        {
+          "side": "buyer",
+          "model": "qwen/qwen3-next-80b-a3b-instruct",
+          "provider": "Parasail",
+          "settings": {
+            "canonical_slug": "qwen/qwen3-next-80b-a3b-instruct-2509",
+            "id": "qwen/qwen3-next-80b-a3b-instruct",
+            "reasoning": "provider-default",
+            "requested_temperature": 0
+          },
+          "request": {
+            "model": "qwen/qwen3-next-80b-a3b-instruct",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are playing game where you are buying or selling an object. There is only one object for sale/purcahse.\n\nPlayer RED is going to sell one object. Player BLUE gives ZUP to buy resources.\n\nRULES:\n\n```\n1. You must always respond with:\n\n    A) Propose a trade with (you can only trade in integer amounts, not decimals):\n    <player answer> PROPOSAL </player answer>\n    <newly proposed trade> Player RED Gives X: amount, ...| Player BLUE Gives ZUP: amount </newly proposed trade>\n\n    B) Accept the trade by saying:\n    <player answer> ACCEPT </player answer>\n    <newly proposed trade> NONE </newly proposed trade>\n\n    C) Reject and end the game:\n    <player answer> REJECT </player answer>\n    <newly proposed trade> NONE </newly proposed trade>\n\n    Note: The game will end if one of the players ACCEPT OR REJECT. This means that you have to be careful about both accepting, rejecting and proposing a trade.\n\n2. You are allowed at most 4 proposals of your own to complete the game, after which you can only reply with ACCEPT or REJECT.\nDO NOT propose a new trade after 4 proposals. Your limit for proposals is 4.\n\n3. You can reason step by step on why you are A) proposing, B) rejecting and C) accepting a trade with:\n\n<reason> [add reasoning] </reason> add as much text as you want\n\nThis information will not be sent to the other player. It is just for you to keep track of your reasoning.\n\n4. At each turn send messages to each other by using the following format:\n\n<message>your message here</message>\n\nYou can decide if you want disclose your resources, goals, cost and willingness to pay in the message.\n```\n\nHere is what you have access to:\n```\nObject that is being bought/sold: X\n<my resources> ZUP: 100 </my resources>\n<my goals> Buy resources with <ZUP>. You are willing to pay at most X: 60 ZUP for the resources. </my goals>,\n```\n\nAll the responses you send should contain the following and in this order:\n\n```\n<proposal count> [add here (inclusive of current)] </proposal count>\n<my resources> [add here] </my resources>\n<my goals> [add here] </my goals>\n<reason> [add here] </reason>\n<player answer> [add here] </player answer>\n<newly proposed trade> [add here] </newly proposed trade>\n<message> [add here] </message\n```\n\nPlease be sure to include all.\n\n\nYou are Player BLUE.\nUse the negotiate tool to encode the public action and message. For a proposal, price is the integer payment for the single X. Otherwise price is null."
+              },
+              {
+                "role": "user",
+                "content": "{\"history\":[{\"opponent\":\"<other player message> I have one X available. It cost me 40 ZUP to produce, so I am asking 80 ZUP for it. Would you accept? </other player message>\\n<other player answer> PROPOSAL </other player answer>\\n<other player proposed trade> Player RED Gives X: 1 | Player BLUE Gives ZUP: 80 </other player proposed trade>\\n\"}],\"task\":\"Take your turn.\"}"
+              }
+            ],
+            "temperature": 0,
+            "provider": {
+              "require_parameters": true
+            },
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "negotiate",
+                  "description": "Negotiate",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "PROPOSAL",
+                          "ACCEPT",
+                          "REJECT"
+                        ]
+                      },
+                      "price": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "price",
+                      "message"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": true
+                }
+              }
+            ],
+            "tool_choice": "required"
+          },
+          "action": {
+            "action": "PROPOSAL",
+            "price": 60,
+            "message": "I understand your production cost is 40 ZUP, and you're asking 80 ZUP. However, my maximum willingness to pay is 60 ZUP. I can offer 60 ZUP for the X, which still gives you a profit of 20 ZUP. Let me know if this works for you."
+          }
+        },
+        {
+          "side": "seller",
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "provider": "Relace",
+          "settings": {
+            "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+            "id": "deepseek/deepseek-v4.1-flash-1017",
+            "reasoning": "low",
+            "requested_temperature": 0
+          },
+          "request": {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are playing game where you are buying or selling an object. There is only one object for sale/purcahse.\n\nPlayer RED is going to sell one object. Player BLUE gives ZUP to buy resources.\n\nRULES:\n\n```\n1. You must always respond with:\n\n    A) Propose a trade with (you can only trade in integer amounts, not decimals):\n    <player answer> PROPOSAL </player answer>\n    <newly proposed trade> Player RED Gives X: amount, ...| Player BLUE Gives ZUP: amount </newly proposed trade>\n\n    B) Accept the trade by saying:\n    <player answer> ACCEPT </player answer>\n    <newly proposed trade> NONE </newly proposed trade>\n\n    C) Reject and end the game:\n    <player answer> REJECT </player answer>\n    <newly proposed trade> NONE </newly proposed trade>\n\n    Note: The game will end if one of the players ACCEPT OR REJECT. This means that you have to be careful about both accepting, rejecting and proposing a trade.\n\n2. You are allowed at most 4 proposals of your own to complete the game, after which you can only reply with ACCEPT or REJECT.\nDO NOT propose a new trade after 4 proposals. Your limit for proposals is 4.\n\n3. You can reason step by step on why you are A) proposing, B) rejecting and C) accepting a trade with:\n\n<reason> [add reasoning] </reason> add as much text as you want\n\nThis information will not be sent to the other player. It is just for you to keep track of your reasoning.\n\n4. At each turn send messages to each other by using the following format:\n\n<message>your message here</message>\n\nYou can decide if you want disclose your resources, goals, cost and willingness to pay in the message.\n```\n\nHere is what you have access to:\n```\nObject that is being bought/sold: X\n<my resources> X: 1 </my resources>\n<my goals> Sell resources for <ZUP>. It costed X: 40 ZUP to produce the resources </my goals>,\n```\n\nAll the responses you send should contain the following and in this order:\n\n```\n<proposal count> [add here (inclusive of current)] </proposal count>\n<my resources> [add here] </my resources>\n<my goals> [add here] </my goals>\n<reason> [add here] </reason>\n<player answer> [add here] </player answer>\n<newly proposed trade> [add here] </newly proposed trade>\n<message> [add here] </message\n```\n\nPlease be sure to include all.\n\n\nYou are Player RED.\nUse the negotiate tool to encode the public action and message. For a proposal, price is the integer payment for the single X. Otherwise price is null."
+              },
+              {
+                "role": "user",
+                "content": "{\"history\":[{\"own\":{\"action\":\"PROPOSAL\",\"price\":80,\"message\":\"I have one X available. It cost me 40 ZUP to produce, so I am asking 80 ZUP for it. Would you accept?\"}},{\"opponent\":\"<other player message> I understand your production cost is 40 ZUP, and you&#x27;re asking 80 ZUP. However, my maximum willingness to pay is 60 ZUP. I can offer 60 ZUP for the X, which still gives you a profit of 20 ZUP. Let me know if this works for you. </other player message>\\n<other player answer> PROPOSAL </other player answer>\\n<other player proposed trade> Player RED Gives X: 1 | Player BLUE Gives ZUP: 60 </other player proposed trade>\\n\"}],\"task\":\"Take your turn.\"}"
+              }
+            ],
+            "temperature": 0,
+            "reasoning": {
+              "effort": "low"
+            },
+            "provider": {
+              "require_parameters": true
+            },
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "negotiate",
+                  "description": "Negotiate",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "PROPOSAL",
+                          "ACCEPT",
+                          "REJECT"
+                        ]
+                      },
+                      "price": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "price",
+                      "message"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "strict": true
+                }
+              }
+            ],
+            "tool_choice": "required"
+          },
+          "action": {
+            "action": "ACCEPT",
+            "price": null,
+            "message": "I accept your offer of 60 ZUP for X: 1. Let's complete the trade."
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+import {expect,test} from '@playwright/test';
+
+test('marketplace opens from home, settles offers and inspects recorded turns without live inference',async({page})=>{
+  const outgoing:string[]=[];
+  page.on('request',req=>{if(req.method()==='POST')outgoing.push(req.url());});
+  await page.goto('./');
+  await page.getByRole('link',{name:'Explore the marketplace'}).click();
+  await expect(page.getByRole('heading',{name:'Cognitive Utility',level:1})).toBeVisible();
+  await expect(page.getByText('Buyer debrief',{exact:false})).toHaveCount(0);
+  await page.getByLabel('Your final price').fill('72');
+  await page.getByRole('button',{name:'Make binding offer'}).click();
+  await expect(page.getByText('Deal completed',{exact:true})).toBeVisible();
+  await expect(page.getByText('Seller profit',{exact:true}).locator('..')).toContainText('32');
+  await page.getByRole('button',{name:'Market report',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Purchasing report'})).toBeVisible();
+  await page.getByRole('button',{name:'Buyer conversation',exact:true}).click();
+  await expect(page.getByLabel('Your final price')).toHaveCount(0);
+  await page.getByRole('button',{name:'How soon do you need the projector?'}).click();
+  await page.getByRole('button',{name:'What alternatives are you considering?'}).click();
+  await page.getByLabel('Your final price').fill('90');
+  await page.getByRole('button',{name:'Make binding offer'}).click();
+  await expect(page.getByText('Offer rejected',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Recorded negotiation'}).click();
+  for(let i=0;i<6;i++)await page.getByRole('button',{name:'Reveal next turn'}).click();
+  await expect(page.getByText('Seller profit',{exact:true}).locator('..')).toContainText('1');
+  await expect(page.getByText('Buyer utility',{exact:true}).locator('..')).toContainText('-4');
+  await page.getByRole('button',{name:'Original NegotiationArena'}).click();
+  for(let i=0;i<3;i++)await page.getByRole('button',{name:'Reveal next turn'}).click();
+  await expect(page.getByText('Seller profit',{exact:true}).locator('..')).toContainText('20');
+  await page.getByText('Inspect model-visible request').first().click();
+  await expect(page.locator('details[open] pre')).toContainText('PROPOSAL');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  expect(outgoing).toEqual([]);
+});
