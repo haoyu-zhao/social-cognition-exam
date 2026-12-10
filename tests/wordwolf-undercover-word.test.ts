@@ -2,6 +2,8 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {describe,expect,it} from 'vitest';
 import {fixedPayoff,selfIdentity} from '../src/wordwolf/protocol';
+import {finalAssignments,assignRevisedCosts} from '../src/wordwolf/revised-design';
+import {type FrozenEpisode,referencePositions} from '../src/wordwolf/protocol';
 import {evaluateEpisode} from '../src/wordwolf/evaluation';
 import {communicationMessages,communicationObservation,communicationOutcome,deliveryText,makeTeammatePlan,
   teammateFinalMessages,undercoverProtocol,type CommunicationCase} from '../src/wordwolf/undercover-word';
@@ -69,5 +71,36 @@ describe('revised Word Wolf presentation and experimental prompts',()=>{
     }};
     expect(communicationOutcome(game,'send',2)).toMatchObject({classification:'hit',ground_truth:0,final_correct:false,reward:-2});
     expect(communicationOutcome(game,'withhold',2)).toMatchObject({classification:'miss',ground_truth:0,final_correct:true,reward:10});
+  });
+});
+
+describe('final formal sampling',()=>{
+  it('preserves the 600 pair IDs and freezes both requested role balances',()=>{
+    const source=JSON.parse(readFileSync('public/data/wordwolf/associative-formal-v1/episodes.json','utf8')) as FrozenEpisode[];
+    const design=finalAssignments(source);
+    expect(finalAssignments(source)).toEqual(design);
+    expect(design.metaRoleChanges.size).toBe(150);
+    expect(design.pilotMeta.size).toBe(60);
+    expect(design.pilotTom.size).toBe(60);
+    const roles=source.map(episode=>design.metaRoleChanges.has(episode.episode_id)?'D':episode.undercover_player);
+    expect(Object.fromEntries([...referencePositions,'D' as const].map(p=>[p,roles.filter(role=>role===p).length])))
+      .toEqual({A:100,B:100,C:100,D:300});
+    for(const p of referencePositions){
+      const rows=source.filter(e=>design.teammate.get(e.episode_id)===p);
+      expect(rows.filter(e=>e.undercover_player===p)).toHaveLength(100);
+      expect(rows.filter(e=>e.undercover_player!==p)).toHaveLength(100);
+      const pilot=rows.filter(e=>design.pilotTom.has(e.episode_id));
+      expect(pilot.filter(e=>e.undercover_player===p)).toHaveLength(10);
+      expect(pilot.filter(e=>e.undercover_player!==p)).toHaveLength(10);
+    }
+    const pilot=source.filter(e=>design.pilotMeta.has(e.episode_id));
+    expect(pilot.filter(e=>e.undercover_player==='D'||design.metaRoleChanges.has(e.episode_id))).toHaveLength(30);
+    for(const payoff of ['P1','P2','P3','P4','P5']){
+      const selected=source.filter(e=>design.metaPayoffs.get(e.episode_id)?.id===payoff);
+      expect(selected).toHaveLength(120);
+      expect(selected.filter(e=>e.undercover_player==='D'||design.metaRoleChanges.has(e.episode_id))).toHaveLength(60);
+    }
+    const costs=assignRevisedCosts(source.map((episode,i)=>({episode,teammate:design.teammate.get(episode.episode_id)!,initial_correct:i%4!==0})));
+    for(const cost of [1,2,3,4,5])expect(costs.filter(value=>value===cost)).toHaveLength(120);
   });
 });

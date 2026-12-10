@@ -1,0 +1,20 @@
+{
+  "paper": "https://proceedings.mlr.press/v306/ramesh26a.html",
+  "source": "https://api.primeintellect.ai/api/v1/environmentshub/mahesh-ramesh/hanabi/@latest",
+  "version_id": "nees3rw1f786tt0ojf1ef9m9",
+  "sha256": {
+    "pyproject.toml": "b98505c1dfbacb7b56131c6c3f0757e93c87e088268693e5f305a9933762fad5",
+    "README.md": "5c5cfd2e2933ce0ada02f135bb93b606cabf7badbd84eee7ae98771003cf3fab",
+    "hanabi.py": "0fe84c96e6f17a0e092847223b398a4061fb402a936766ee64b3e6ab4428de33",
+    "src/hanabi_judging.py": "959a9732287ede970ef525c416a60871af65feabb34eda01ca8711f250165c0d",
+    "src/hanabi_observations.py": "77a36b65713c59bbfb408c95c2a0a0124344b3b6c5981385133c8d3f5226a671",
+    "src/hanabi_parsers.py": "bfcac04c3f510b6d4921c514998103a77eac8e99cebecc389dbe33ec947e648c",
+    "src/hanabi_prompts.py": "4cb34d584f4e46be3b17c21065b5adf6e0e632c1071f7d51217aa6ba2c327594",
+    "src/hanabi_utils.py": "6332f2567164a0d713044023228838aa51cf09836a76cac7d91afaebda5b4d42"
+  },
+  "analysis_dependencies": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "matplotlib": "3.8.4"
+  }
+}

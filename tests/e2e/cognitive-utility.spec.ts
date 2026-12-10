@@ -3,7 +3,7 @@ import {expect,test} from '@playwright/test';
 test('marketplace opens from home, settles offers and inspects recorded turns without live inference',async({page})=>{
   const outgoing:string[]=[];
   page.on('request',req=>{if(req.method()==='POST')outgoing.push(req.url());});
-  await page.goto('./');
+  await page.goto('./#/research-archive');
   await page.getByRole('link',{name:'Development alternative · Marketplace negotiation'}).click();
   await expect(page.getByRole('heading',{name:'Cognitive Utility',level:1})).toBeVisible();
   const main=page.getByRole('region',{name:'Main task',exact:true});

@@ -13,10 +13,12 @@ export class Claude {
   #threads = new Map();
   #empty;
   #isolated;
+  #model;
 
-  constructor({cwd,isolated=false}={}) {
+  constructor({cwd,isolated=false,requestedModel=model}={}) {
     this.#empty = cwd??mkdtempSync(join(tmpdir(),'wordwolf-claude-player-'));
     this.#isolated = isolated;
+    this.#model = requestedModel;
   }
 
   #environment() {
@@ -29,7 +31,7 @@ export class Claude {
   #run(args, input) {
     const env = this.#environment();
     return new Promise((resolve,reject) => {
-      const proc = spawn(process.env.WORDWOLF_CLAUDE_BIN ?? 'claude', ['-p', '--model', model, '--effort', effort,
+      const proc = spawn(process.env.WORDWOLF_CLAUDE_BIN ?? 'claude', ['-p', '--model', this.#model, '--effort', effort,
         '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--exclude-dynamic-system-prompt-sections',
         '--disable-slash-commands', '--output-format', 'json',
         ...(this.#isolated?['--safe-mode','--restricted','--no-chrome']:[]), ...args],
@@ -49,7 +51,7 @@ export class Claude {
           return;
         }
         const models=Object.keys(result.modelUsage??{});
-        if(this.#isolated&&(models.length!==1||models[0]!==model)){
+        if(this.#isolated&&(models.length!==1||models[0]!==this.#model)){
           reject(Error('Unexpected Claude response model: '+models.join(', ')));
           return;
         }
@@ -78,7 +80,7 @@ export class Claude {
     const version = await new Promise(resolve => {
       const p = spawn(binary, ['--version']); let s=''; p.stdout.on('data', d => s += d); p.on('close', () => resolve(s.trim()));
     });
-    return {client:'Claude Code CLI (-p)', agent:`social_cognition_exam/${version}`, model, effort,
+    return {client:'Claude Code CLI (-p)', agent:`social_cognition_exam/${version}`, model:this.#model, effort,
       limits:{ordinaryUsageAllowed:true}};
   }
 

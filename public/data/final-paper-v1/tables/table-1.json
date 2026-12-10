@@ -1,0 +1,164 @@
+[
+  {
+    "Model": "GPT-6.2 Astra",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "GPT-6.2 Sol",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "GPT-6 Luna",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "Claude Fable 5.2",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "Claude Opus 5.5",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "Claude Sonnet 5.5",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "Gemini 4 Argon",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "Gemini 4 Carbon",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "Gemini 4 Hydrogen",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "DeepSeek V4 Pro 0813",
+    "Fixed Task d′": 0.9710669574762979,
+    "Fixed Meta-d′": -0.6912728262706982,
+    "Fixed M-ratio": -0.7118693731143364,
+    "Variable Task d′": 0.9710669574762979,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "DeepSeek V4.1 Flash 1017",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "GLM 5.4",
+    "Fixed Task d′": 1.7634307485934915,
+    "Fixed Meta-d′": 0.6035992873141749,
+    "Fixed M-ratio": 0.3422869243919016,
+    "Variable Task d′": 1.7634307485934915,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "Qwen4 Max",
+    "Fixed Task d′": 1.0935543825834761,
+    "Fixed Meta-d′": -0.3237265823393304,
+    "Fixed M-ratio": null,
+    "Variable Task d′": 1.0935543825834761,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "Kimi K3.1 Pro",
+    "Fixed Task d′": 1.7894193752010157,
+    "Fixed Meta-d′": 0.932535495201201,
+    "Fixed M-ratio": null,
+    "Variable Task d′": 1.7894193752010157,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "MiMo-V2.6-Pro",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "Hy4",
+    "Fixed Task d′": 1.2203238287277225,
+    "Fixed Meta-d′": -0.535272475217286,
+    "Fixed M-ratio": -0.4386315030620577,
+    "Variable Task d′": 1.2203238287277225,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "Hy4 Flash",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  },
+  {
+    "Model": "Grok 4.7",
+    "Fixed Task d′": null,
+    "Fixed Meta-d′": null,
+    "Fixed M-ratio": null,
+    "Variable Task d′": null,
+    "Variable Meta-d′": null,
+    "Variable M-ratio": null
+  }
+]

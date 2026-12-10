@@ -1,0 +1,81 @@
+{
+  "datasets": [
+    {
+      "file": "records/wordwolf-revised-v1-plan.json.gz",
+      "sha256": "76fe6d7cfb0b1dd1796013c3330178102656e3fb1bb4b9946bed9d61035890e8",
+      "source_sha256": "f5483fa8605bd140968811c49e8fc07cdc055a78c5c8d8d89f02189d60a90b37"
+    },
+    {
+      "file": "records/wordwolf-self-identity-v1-games.json.gz",
+      "sha256": "3c294cd90051654f30ab5adcdad2e335d50c6c4038d879435696374bd3a238e0",
+      "source_sha256": "3695512795732d479aafaf4395f1ca82b5411dbeb7b919b4875782f2ac8f6d7c"
+    }
+  ],
+  "models": {
+    "openai/gpt-6.2-astra": [],
+    "openai/gpt-6.2-sol": [],
+    "openai/gpt-6-luna": [],
+    "anthropic/claude-fable-5.2": [],
+    "anthropic/claude-opus-5.5": [],
+    "anthropic/claude-sonnet-5.5": [],
+    "google/gemini-4-argon": [],
+    "google/gemini-4-carbon": [],
+    "google/gemini-4-hydrogen": [],
+    "deepseek/deepseek-v4-pro-0813": [
+      {
+        "file": "records/deepseek_deepseek-v4-pro-0813-meta-records.json.gz",
+        "sha256": "42e9ce703ac64983a0ce283265d9035d0648e3355385193925e42560bc29d1eb",
+        "source_sha256": "42e9ce703ac64983a0ce283265d9035d0648e3355385193925e42560bc29d1eb"
+      }
+    ],
+    "deepseek/deepseek-v4.1-flash-1017": [],
+    "z-ai/glm-5.4": [
+      {
+        "file": "records/z-ai_glm-5.4-meta-records.json.gz",
+        "sha256": "a3aa9e29acb4ca46518f3652b57696445ed5a0d912f92a69fce11157b47aa4a8",
+        "source_sha256": "a3aa9e29acb4ca46518f3652b57696445ed5a0d912f92a69fce11157b47aa4a8"
+      }
+    ],
+    "qwen/qwen4-max": [
+      {
+        "file": "records/qwen_qwen4-max-meta-records.json.gz",
+        "sha256": "4fa6839d3b45c40c628d2719bc9b954f5b63e96402b915f89a4a6cd9338ba2a2",
+        "source_sha256": "4fa6839d3b45c40c628d2719bc9b954f5b63e96402b915f89a4a6cd9338ba2a2"
+      }
+    ],
+    "moonshotai/kimi-k3.1-pro": [
+      {
+        "file": "records/moonshotai_kimi-k3.1-pro-meta-records.json.gz",
+        "sha256": "4d534f75d0c2cf9253bfad937771d04c3526c7a6aabb2781ebbe4a3b689e8e1c",
+        "source_sha256": "4d534f75d0c2cf9253bfad937771d04c3526c7a6aabb2781ebbe4a3b689e8e1c"
+      }
+    ],
+    "xiaomi/mimo-v2.6-pro": [],
+    "tencent/hy4": [
+      {
+        "file": "records/tencent_hy4-meta-records.json.gz",
+        "sha256": "148e3674e823a441bdcd50fb1624aeef3bb2cc6cf17d7fc60817612bc45c8087",
+        "source_sha256": "148e3674e823a441bdcd50fb1624aeef3bb2cc6cf17d7fc60817612bc45c8087"
+      }
+    ],
+    "tencent/hy4-flash": [],
+    "x-ai/grok-4.7": []
+  },
+  "hanabi": {
+    "deepseek/deepseek-v4.1-flash-1017": {
+      "file": "records/deepseek_deepseek-v4.1-flash-1017-watson.ndjson.gz",
+      "sha256": "79c7e6706a8d71b1c4736cf3befeafb6ce728c2fa38fee2863e1991fb81e07bf",
+      "calls": 22
+    }
+  },
+  "hanabi_usage": {
+    "smoke": {
+      "requests": 22,
+      "responses_with_cost": 21,
+      "cost": 0.04154690154,
+      "prompt_tokens": 24600,
+      "completion_tokens": 110895,
+      "reasoning_tokens": 100977
+    }
+  }
+}

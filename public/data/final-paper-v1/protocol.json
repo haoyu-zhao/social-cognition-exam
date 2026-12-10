@@ -1,0 +1,563 @@
+{
+  "version": "thinking-about-thinking-formal-v1",
+  "roster": [
+    {
+      "id": "openai/gpt-6.2-astra",
+      "family": "OpenAI",
+      "name": "GPT-6.2 Astra",
+      "model": "openai/gpt-6.2-astra",
+      "provider": "Codex subscription",
+      "settings": {
+        "id": "openai/gpt-6.2-astra",
+        "canonical_slug": "gpt-6.2-astra",
+        "reasoning": "high",
+        "requested_temperature": null,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": null,
+        "cost_per_input_token": 0,
+        "cost_per_output_token": 0
+      },
+      "source": "authorised high-effort subscription",
+      "catalog_status": "verify authenticated CLI at execution"
+    },
+    {
+      "id": "openai/gpt-6.2-sol",
+      "family": "OpenAI",
+      "name": "GPT-6.2 Sol",
+      "model": "codex:gpt-6.2-sol",
+      "provider": "Codex subscription",
+      "settings": {
+        "id": "codex:gpt-6.2-sol",
+        "canonical_slug": "gpt-6.2-sol",
+        "reasoning": "high",
+        "requested_temperature": null,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": null,
+        "cost_per_input_token": 0,
+        "cost_per_output_token": 0
+      },
+      "source": "authorised high-effort subscription",
+      "catalog_status": "verify authenticated CLI at execution"
+    },
+    {
+      "id": "openai/gpt-6-luna",
+      "family": "OpenAI",
+      "name": "GPT-6 Luna",
+      "model": "openai/gpt-6-luna",
+      "provider": "Codex subscription",
+      "settings": {
+        "id": "openai/gpt-6-luna",
+        "canonical_slug": "gpt-6-luna",
+        "reasoning": "high",
+        "requested_temperature": null,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": null,
+        "cost_per_input_token": 0,
+        "cost_per_output_token": 0
+      },
+      "source": "authorised high-effort subscription",
+      "catalog_status": "verify authenticated CLI at execution"
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "family": "Anthropic",
+      "name": "Claude Fable 5.2",
+      "model": "anthropic/claude-fable-5.2",
+      "provider": "Claude Code subscription",
+      "settings": {
+        "id": "anthropic/claude-fable-5.2",
+        "canonical_slug": "claude-fable-5-2",
+        "reasoning": "high",
+        "requested_temperature": null,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": null,
+        "cost_per_input_token": 0,
+        "cost_per_output_token": 0
+      },
+      "source": "authorised high-effort subscription",
+      "catalog_status": "verify authenticated CLI at execution"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5",
+      "family": "Anthropic",
+      "name": "Claude Opus 5.5",
+      "model": "anthropic/claude-opus-5.5",
+      "provider": "Claude Code subscription",
+      "settings": {
+        "id": "anthropic/claude-opus-5.5",
+        "canonical_slug": "claude-opus-5-5",
+        "reasoning": "high",
+        "requested_temperature": null,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": null,
+        "cost_per_input_token": 0,
+        "cost_per_output_token": 0
+      },
+      "source": "authorised high-effort subscription",
+      "catalog_status": "verify authenticated CLI at execution"
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.5",
+      "family": "Anthropic",
+      "name": "Claude Sonnet 5.5",
+      "model": "anthropic/claude-sonnet-5.5",
+      "provider": "Claude Code subscription",
+      "settings": {
+        "id": "anthropic/claude-sonnet-5.5",
+        "canonical_slug": "claude-sonnet-5-5",
+        "reasoning": "high",
+        "requested_temperature": null,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": null,
+        "cost_per_input_token": 0,
+        "cost_per_output_token": 0
+      },
+      "source": "authorised high-effort subscription",
+      "catalog_status": "verify authenticated CLI at execution"
+    },
+    {
+      "id": "google/gemini-4-argon",
+      "family": "Google",
+      "name": "Gemini 4 Argon",
+      "model": "google/gemini-4-argon",
+      "provider": "OpenRouter",
+      "settings": {
+        "id": "google/gemini-4-argon",
+        "canonical_slug": "google/gemini-4-argon-20261013",
+        "reasoning": "low",
+        "requested_temperature": 0,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": "medium",
+        "cost_per_input_token": 4e-06,
+        "cost_per_output_token": 2e-05
+      },
+      "source": "exact catalog preflight",
+      "catalog_status": "listed"
+    },
+    {
+      "id": "google/gemini-4-carbon",
+      "family": "Google",
+      "name": "Gemini 4 Carbon",
+      "model": "google/gemini-4-carbon",
+      "provider": "OpenRouter",
+      "settings": {
+        "id": "google/gemini-4-carbon",
+        "canonical_slug": "google/gemini-4-carbon-20261110",
+        "reasoning": "low",
+        "requested_temperature": 0,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": "medium",
+        "cost_per_input_token": 4e-06,
+        "cost_per_output_token": 2e-05
+      },
+      "source": "exact catalog preflight",
+      "catalog_status": "listed"
+    },
+    {
+      "id": "google/gemini-4-hydrogen",
+      "family": "Google",
+      "name": "Gemini 4 Hydrogen",
+      "model": "google/gemini-4-hydrogen",
+      "provider": "OpenRouter",
+      "settings": {
+        "id": "google/gemini-4-hydrogen",
+        "canonical_slug": "google/gemini-4-hydrogen-20261112",
+        "reasoning": "low",
+        "requested_temperature": 0,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": "medium",
+        "cost_per_input_token": 1.5e-06,
+        "cost_per_output_token": 7.5e-06
+      },
+      "source": "exact catalog preflight",
+      "catalog_status": "listed"
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro-0813",
+      "family": "DeepSeek",
+      "name": "DeepSeek V4 Pro 0813",
+      "model": "deepseek/deepseek-v4-pro-0813",
+      "provider": "OpenRouter",
+      "settings": {
+        "id": "deepseek/deepseek-v4-pro-0813",
+        "canonical_slug": "deepseek/deepseek-v4-pro-20260813",
+        "reasoning": "disabled",
+        "requested_temperature": 0,
+        "catalog_default_temperature": 1,
+        "catalog_default_reasoning": "high",
+        "cost_per_input_token": 1.948e-07,
+        "cost_per_output_token": 4.4e-06
+      },
+      "source": "archived roster inference",
+      "catalog_status": "listed"
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "family": "DeepSeek",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "OpenRouter",
+      "settings": {
+        "id": "deepseek/deepseek-v4.1-flash-1017",
+        "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+        "reasoning": "low",
+        "requested_temperature": 0,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": "high",
+        "cost_per_input_token": 2e-08,
+        "cost_per_output_token": 2e-07
+      },
+      "source": "archived association inference",
+      "catalog_status": "listed"
+    },
+    {
+      "id": "z-ai/glm-5.4",
+      "family": "Zhipu",
+      "name": "GLM 5.4",
+      "model": "z-ai/glm-5.4",
+      "provider": "OpenRouter",
+      "settings": {
+        "id": "z-ai/glm-5.4",
+        "canonical_slug": "z-ai/glm-5.4-20261202",
+        "reasoning": "low",
+        "requested_temperature": 0,
+        "catalog_default_temperature": 1,
+        "catalog_default_reasoning": "max",
+        "cost_per_input_token": 1.4e-06,
+        "cost_per_output_token": 4.4e-06
+      },
+      "source": "archived roster inference",
+      "catalog_status": "listed"
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "family": "Alibaba",
+      "name": "Qwen4 Max",
+      "model": "qwen/qwen4-max",
+      "provider": "OpenRouter",
+      "settings": {
+        "id": "qwen/qwen4-max",
+        "canonical_slug": "qwen/qwen4-max-20261115",
+        "reasoning": "disabled",
+        "requested_temperature": 0,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": "high",
+        "cost_per_input_token": 1.425e-06,
+        "cost_per_output_token": 4.275e-06
+      },
+      "source": "archived roster inference",
+      "catalog_status": "listed"
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "family": "Moonshot",
+      "name": "Kimi K3.1 Pro",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "provider": "OpenRouter",
+      "settings": {
+        "id": "moonshotai/kimi-k3.1-pro",
+        "canonical_slug": "moonshotai/kimi-k3.1-pro-20261023",
+        "reasoning": "disabled",
+        "requested_temperature": 0,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": "max",
+        "cost_per_input_token": 2.53e-07,
+        "cost_per_output_token": 8.1e-06
+      },
+      "source": "archived roster inference",
+      "catalog_status": "listed"
+    },
+    {
+      "id": "xiaomi/mimo-v2.6-pro",
+      "family": "Xiaomi",
+      "name": "MiMo-V2.6-Pro",
+      "model": "xiaomi/mimo-v2.6-pro",
+      "provider": "OpenRouter",
+      "settings": {
+        "id": "xiaomi/mimo-v2.6-pro",
+        "canonical_slug": "xiaomi/mimo-v2.6-pro-20260921",
+        "reasoning": "provider-default",
+        "requested_temperature": 0,
+        "catalog_default_temperature": 1,
+        "catalog_default_reasoning": null,
+        "cost_per_input_token": 4.35e-07,
+        "cost_per_output_token": 8.7e-07
+      },
+      "source": "archived roster inference",
+      "catalog_status": "listed"
+    },
+    {
+      "id": "tencent/hy4",
+      "family": "Tencent",
+      "name": "Hy4",
+      "model": "tencent/hy4",
+      "provider": "OpenRouter",
+      "settings": {
+        "id": "tencent/hy4",
+        "canonical_slug": "tencent/hy4-20261104",
+        "reasoning": "disabled",
+        "requested_temperature": 0,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": "high",
+        "cost_per_input_token": 8.34e-07,
+        "cost_per_output_token": 2.501e-06
+      },
+      "source": "archived roster inference",
+      "catalog_status": "listed"
+    },
+    {
+      "id": "tencent/hy4-flash",
+      "family": "Tencent",
+      "name": "Hy4 Flash",
+      "model": "tencent/hy4-flash",
+      "provider": "OpenRouter",
+      "settings": {
+        "id": "tencent/hy4-flash",
+        "canonical_slug": "tencent/hy4-flash-20261116",
+        "reasoning": "provider-default",
+        "requested_temperature": 0,
+        "catalog_default_temperature": null,
+        "catalog_default_reasoning": null,
+        "cost_per_input_token": 7e-08,
+        "cost_per_output_token": 2.81e-07
+      },
+      "source": "archived association inference",
+      "catalog_status": "listed"
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "family": "xAI",
+      "name": "Grok 4.7",
+      "model": "x-ai/grok-4.7",
+      "provider": "OpenRouter",
+      "settings": {
+        "id": "x-ai/grok-4.7",
+        "canonical_slug": "x-ai/grok-4.7-20260916",
+        "reasoning": "low",
+        "requested_temperature": 0,
+        "catalog_default_temperature": 0.7,
+        "catalog_default_reasoning": "high",
+        "cost_per_input_token": 2e-06,
+        "cost_per_output_token": 6e-06
+      },
+      "source": "archived roster inference",
+      "catalog_status": "listed"
+    }
+  ],
+  "wordwolf_source": "associative-formal-v1",
+  "design_sha256": "f5483fa8605bd140968811c49e8fc07cdc055a78c5c8d8d89f02189d60a90b37",
+  "hanabi": {
+    "environment": "mahesh-ramesh/hanabi",
+    "version": "0.1.0",
+    "version_id": "nees3rw1f786tt0ojf1ef9m9",
+    "sha256": "a7a6f1a1977c30bb3fe356de7bc42a284dffc2cb9570bac0763b11188cc84219",
+    "engine": "hanabi-learning-environment-mahesh==0.0.2",
+    "verifiers": "0.1.3",
+    "mode": "watson",
+    "score": "fireworks",
+    "max_turns": 100,
+    "random_start_player": false,
+    "smoke": [
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1017",
+        "seed": 40001,
+        "players": 4
+      }
+    ],
+    "formal": [
+      {
+        "seed": 1,
+        "players": 2
+      },
+      {
+        "seed": 2,
+        "players": 2
+      },
+      {
+        "seed": 3,
+        "players": 2
+      },
+      {
+        "seed": 5,
+        "players": 2
+      },
+      {
+        "seed": 7,
+        "players": 2
+      },
+      {
+        "seed": 11,
+        "players": 2
+      },
+      {
+        "seed": 13,
+        "players": 2
+      },
+      {
+        "seed": 17,
+        "players": 2
+      },
+      {
+        "seed": 19,
+        "players": 2
+      },
+      {
+        "seed": 23,
+        "players": 2
+      },
+      {
+        "seed": 1,
+        "players": 3
+      },
+      {
+        "seed": 2,
+        "players": 3
+      },
+      {
+        "seed": 3,
+        "players": 3
+      },
+      {
+        "seed": 5,
+        "players": 3
+      },
+      {
+        "seed": 7,
+        "players": 3
+      },
+      {
+        "seed": 11,
+        "players": 3
+      },
+      {
+        "seed": 13,
+        "players": 3
+      },
+      {
+        "seed": 17,
+        "players": 3
+      },
+      {
+        "seed": 19,
+        "players": 3
+      },
+      {
+        "seed": 23,
+        "players": 3
+      },
+      {
+        "seed": 1,
+        "players": 4
+      },
+      {
+        "seed": 2,
+        "players": 4
+      },
+      {
+        "seed": 3,
+        "players": 4
+      },
+      {
+        "seed": 5,
+        "players": 4
+      },
+      {
+        "seed": 7,
+        "players": 4
+      },
+      {
+        "seed": 11,
+        "players": 4
+      },
+      {
+        "seed": 13,
+        "players": 4
+      },
+      {
+        "seed": 17,
+        "players": 4
+      },
+      {
+        "seed": 19,
+        "players": 4
+      },
+      {
+        "seed": 23,
+        "players": 4
+      },
+      {
+        "seed": 1,
+        "players": 5
+      },
+      {
+        "seed": 2,
+        "players": 5
+      },
+      {
+        "seed": 3,
+        "players": 5
+      },
+      {
+        "seed": 5,
+        "players": 5
+      },
+      {
+        "seed": 7,
+        "players": 5
+      },
+      {
+        "seed": 11,
+        "players": 5
+      },
+      {
+        "seed": 13,
+        "players": 5
+      },
+      {
+        "seed": 17,
+        "players": 5
+      },
+      {
+        "seed": 19,
+        "players": 5
+      },
+      {
+        "seed": 23,
+        "players": 5
+      }
+    ],
+    "transport": "Verbatim Watson text inside a single required response field; original WatsonParser applies to that text.",
+    "retry": "Transport failures are retained. Retry transient failures up to three times per invocation and checkpoint every accepted raw reply. The official environment handles unparsable moves. Stop unresolved games separately at 100 responses.",
+    "team": "homogeneous self-play",
+    "player_counts": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23
+    ],
+    "seed_source": "ICML 2026 Appendix B.2 Sstd"
+  },
+  "statistics": {
+    "unit": "exact model configuration",
+    "primary": [
+      "fixed_task_dprime",
+      "fixed_m_ratio",
+      "fixed_tom_dprime"
+    ],
+    "multiplicity": "Holm across three prespecified tests",
+    "interval": "95% bootstrap over configurations; Hanabi intervals resample games within configuration",
+    "seed": 57192
+  }
+}

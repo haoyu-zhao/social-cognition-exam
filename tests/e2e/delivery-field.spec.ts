@@ -3,7 +3,7 @@ for(const zh of [false,true]) test('complete '+(zh?'Chinese':'English')+' tutori
  const t=(a:string,b:string)=>zh?b:a;
  await page.addInitScript(lang=>localStorage.setItem('mindfold-language',lang),zh?'zh':'en');
  const posts:string[]=[];page.on('request',r=>{if(r.method()==='POST')posts.push(r.url());});
- await page.goto('./');await page.getByRole('link',{name:t('Play the Delivery Game','试玩协作配送')}).click();
+ await page.goto('./#/research-archive');await page.getByRole('link',{name:t('Play the Delivery Game','试玩协作配送')}).click();
  const button=(en:string,cn:string)=>page.getByRole('button',{name:t(en,cn),exact:true});
  await expect(page.locator('.field-card')).toHaveCount(2);
  await expect(page.locator('.field-board')).not.toContainText(/%|P\(A\)|JSON|Bayes/);

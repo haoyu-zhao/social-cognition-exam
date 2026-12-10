@@ -1,3 +1,4 @@
+import {Hanabi,ResearchArchive} from './hanabi/Hanabi';
 import {Delivery} from './delivery/Delivery';
 import {CognitiveUtility} from './components/CognitiveUtility';
 import {WordWolf} from './components/WordWolf';
@@ -60,7 +61,9 @@ export default function App(){
  ] as const;
  const selfPractice=segments[0]==='play'&&segments[1]==='meta'&&
   !taskOptions.has('dataset')&&taskOptions.get('task')!=='self_identity';
- if(segments[0]==='delivery')page=<Delivery tab={segments[1]??'play'} settings={settings}/>;
+ if(segments[0]==='hanabi')page=<Hanabi key={route} tab={segments[1]??'protocol'}/>;
+ else if(segments[0]==='research-archive')page=<ResearchArchive/>;
+ else if(segments[0]==='delivery')page=<Delivery tab={segments[1]??'play'} settings={settings}/>;
  else if(segments[0]==='cognitive-utility')page=<CognitiveUtility/>;
  else if(segments[0]==='play'&&!segments[1])page=<WordWolfPlayLobby/>;
  else if(researchRoute&&segments[1]==='current')page=<WordWolfCurrentResearch query={taskOptions}/>;
