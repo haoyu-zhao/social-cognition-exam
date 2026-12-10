@@ -8,10 +8,10 @@
   },
   {
     "Model": "Hy4 Flash",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
+    "Fixed ToM d′": 0.4431781840951281,
+    "Fixed c": -1.0031931501136935,
+    "Variable ToM d′": 0.5534393629910132,
+    "Variable criterion range": "-1.760 to 0.495"
   },
   {
     "Model": "GPT-6.2 Sol",

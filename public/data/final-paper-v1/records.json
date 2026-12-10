@@ -90,6 +90,11 @@
         "file": "records/tencent_hy4-flash-meta-records.json.gz",
         "sha256": "cd5595d5e0ee151770d393a3c8b550a16f40bb8fff3442ad7f893f8500f438f4",
         "source_sha256": "cd5595d5e0ee151770d393a3c8b550a16f40bb8fff3442ad7f893f8500f438f4"
+      },
+      {
+        "file": "records/tencent_hy4-flash-tom-records.json.gz",
+        "sha256": "61a7075e9de4947192c93deb9d93da8cd3b0e112fa1b68231e234495ae7f742d",
+        "source_sha256": "61a7075e9de4947192c93deb9d93da8cd3b0e112fa1b68231e234495ae7f742d"
       }
     ],
     "x-ai/grok-4.7": []
@@ -97,28 +102,28 @@
   "hanabi": {
     "openai/gpt-6.2-sol": {
       "file": "records/openai_gpt-6.2-sol-watson.ndjson.gz",
-      "sha256": "449e07535440e1395ef131c69320af74de93c2e36fbcc226c43653535fa236be",
-      "calls": 287
+      "sha256": "15ee26c73ef14d223c32a8930f668d1cbc95204f22a00a93fec37322e36a1323",
+      "calls": 402
     },
     "deepseek/deepseek-v4.1-flash-1017": {
       "file": "records/deepseek_deepseek-v4.1-flash-1017-watson.ndjson.gz",
-      "sha256": "86741240635b3cd84f4e80017d3a7a0aab0b90d6e22b0f077dbf93eb42058831",
-      "calls": 659
+      "sha256": "f90cdb574267452fa878b178abd97402f828adda26e3c6b10a48e6b32f1c9bac",
+      "calls": 837
     },
     "tencent/hy4-flash": {
       "file": "records/tencent_hy4-flash-watson.ndjson.gz",
-      "sha256": "ce838559b7a59075851f8c1754daa1ec0a175506e3c3d9b63c80ee3716a0a1e9",
-      "calls": 165
+      "sha256": "dbf4d8ffd6f8d7a7662535d832a8cab011539bc01c5c87b07d78315f5c1b5613",
+      "calls": 228
     }
   },
   "hanabi_usage": {
     "formal": {
-      "requests": 1044,
-      "responses_with_cost": 741,
-      "cost": 2.168912769000003,
-      "prompt_tokens": 2824542,
-      "completion_tokens": 6549158,
-      "reasoning_tokens": 6059841
+      "requests": 1400,
+      "responses_with_cost": 968,
+      "cost": 2.965939821530004,
+      "prompt_tokens": 3887388,
+      "completion_tokens": 8995878,
+      "reasoning_tokens": 8324926
     },
     "smoke": {
       "requests": 67,

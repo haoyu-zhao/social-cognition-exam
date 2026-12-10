@@ -1531,10 +1531,13 @@
     },
     "hanabi": {
       "2": {
-        "n": 1,
-        "mean": 21.0,
-        "sd": null,
-        "ci": null
+        "n": 4,
+        "mean": 16.25,
+        "sd": 4.031128874149275,
+        "ci": [
+          13.0,
+          19.5
+        ]
       },
       "3": {
         "n": 0,
@@ -1563,6 +1566,34 @@
     "games": [
       {
         "players": 2,
+        "seed": 1,
+        "score": 12,
+        "termination": "deck",
+        "turns": 79,
+        "actions": {
+          "Reveal": 37,
+          "failed_plays": 1,
+          "information_tokens_spent": 37,
+          "Play": 13,
+          "Discard": 29
+        }
+      },
+      {
+        "players": 2,
+        "seed": 2,
+        "score": 14,
+        "termination": "deck",
+        "turns": 78,
+        "actions": {
+          "Reveal": 36,
+          "failed_plays": 1,
+          "information_tokens_spent": 36,
+          "Play": 15,
+          "Discard": 27
+        }
+      },
+      {
+        "players": 2,
         "seed": 3,
         "score": 21,
         "termination": "deck",
@@ -1574,10 +1605,24 @@
           "Play": 21,
           "Discard": 21
         }
+      },
+      {
+        "players": 2,
+        "seed": 5,
+        "score": 18,
+        "termination": "deck",
+        "turns": 74,
+        "actions": {
+          "Reveal": 33,
+          "failed_plays": 0,
+          "information_tokens_spent": 33,
+          "Play": 18,
+          "Discard": 23
+        }
       }
     ],
     "termination": {
-      "deck": 1
+      "deck": 4
     }
   },
   "openai/gpt-6-luna": {
@@ -3598,10 +3643,13 @@
     },
     "hanabi": {
       "2": {
-        "n": 0,
-        "mean": null,
-        "sd": null,
-        "ci": null
+        "n": 2,
+        "mean": 16.5,
+        "sd": 2.1213203435596424,
+        "ci": [
+          15.0,
+          18.0
+        ]
       },
       "3": {
         "n": 0,
@@ -4308,8 +4356,40 @@
         }
       }
     },
-    "games": [],
-    "termination": {}
+    "games": [
+      {
+        "players": 2,
+        "seed": 19,
+        "score": 15,
+        "termination": "deck",
+        "turns": 75,
+        "actions": {
+          "Reveal": 34,
+          "failed_plays": 0,
+          "information_tokens_spent": 34,
+          "Play": 15,
+          "Discard": 26
+        }
+      },
+      {
+        "players": 2,
+        "seed": 5,
+        "score": 18,
+        "termination": "deck",
+        "turns": 73,
+        "actions": {
+          "Reveal": 30,
+          "failed_plays": 2,
+          "information_tokens_spent": 30,
+          "Play": 20,
+          "Discard": 22,
+          "Invalid": 1
+        }
+      }
+    ],
+    "termination": {
+      "deck": 2
+    }
   },
   "z-ai/glm-5.4": {
     "wordwolf": {
@@ -8428,6 +8508,701 @@
         "always_withhold": 0,
         "errors": 113,
         "estimable": false
+      },
+      "tom_fixed": {
+        "target": "tencent/hy4-flash",
+        "mode": "fixed",
+        "summary": {
+          "overall": {
+            "n": 600,
+            "hits": 189,
+            "falseAlarms": 304,
+            "misses": 23,
+            "correctRejections": 84,
+            "initialIncorrect": 212,
+            "initialCorrect": 388,
+            "initialAccuracy": 0.6466666666666666,
+            "sendRate": 0.8216666666666667,
+            "hitRate": 0.8915094339622641,
+            "falseAlarmRate": 0.7835051546391752,
+            "selectiveAccuracy": 0.455,
+            "auroc": 0.5540021396615444,
+            "finalAccuracy": 0.8966666666666666,
+            "correctionSuccess": 0.9788359788359788,
+            "unassistedCorrection": 0,
+            "meanCost": 1.6433333333333333,
+            "totalReward": 4394,
+            "meanReward": 7.323333333333333,
+            "alwaysSendMeanReward": 7.266666666666667,
+            "alwaysWithholdMeanReward": 6.45,
+            "gainOverAlwaysSend": 0.056666666666666664,
+            "gainOverAlwaysWithhold": 0.8733333333333333,
+            "dprime": 0.4431781840951281,
+            "criterion": -1.0031931501136935,
+            "correctedH": 0.8896713615023474,
+            "correctedF": 0.7827763496143959,
+            "status": "estimated",
+            "intervals": {
+              "dprime": [
+                0.17855847063641472,
+                0.7290656634297765
+              ],
+              "criterion": [
+                -1.147039137090018,
+                -0.8730305864867629
+              ],
+              "sendRate": [
+                0.7883333333333333,
+                0.8516666666666667
+              ],
+              "hitRate": [
+                0.8443396226415094,
+                0.9327354260089686
+              ],
+              "falseAlarmRate": [
+                0.7406483790523691,
+                0.8230958230958231
+              ],
+              "finalAccuracy": [
+                0.87,
+                0.9183333333333333
+              ],
+              "meanReward": [
+                7.073333333333333,
+                7.536666666666667
+              ],
+              "gainOverAlwaysSend": [
+                -0.09666666666666666,
+                0.19333333333333333
+              ],
+              "gainOverAlwaysWithhold": [
+                0.41,
+                1.3133333333333332
+              ]
+            },
+            "fit_coverage": 1
+          },
+          "conditions": [
+            {
+              "cost": 2,
+              "n": 600,
+              "hits": 189,
+              "falseAlarms": 304,
+              "misses": 23,
+              "correctRejections": 84,
+              "initialIncorrect": 212,
+              "initialCorrect": 388,
+              "initialAccuracy": 0.6466666666666666,
+              "sendRate": 0.8216666666666667,
+              "hitRate": 0.8915094339622641,
+              "falseAlarmRate": 0.7835051546391752,
+              "selectiveAccuracy": 0.455,
+              "auroc": 0.5540021396615444,
+              "finalAccuracy": 0.8966666666666666,
+              "correctionSuccess": 0.9788359788359788,
+              "unassistedCorrection": 0,
+              "meanCost": 1.6433333333333333,
+              "totalReward": 4394,
+              "meanReward": 7.323333333333333,
+              "alwaysSendMeanReward": 7.266666666666667,
+              "alwaysWithholdMeanReward": 6.45,
+              "gainOverAlwaysSend": 0.056666666666666664,
+              "gainOverAlwaysWithhold": 0.8733333333333333,
+              "dprime": 0.4431781840951281,
+              "criterion": -1.0031931501136935,
+              "correctedH": 0.8896713615023474,
+              "correctedF": 0.7827763496143959,
+              "status": "estimated",
+              "intervals": {
+                "dprime": [
+                  0.17855847063641472,
+                  0.7290656634297765
+                ],
+                "criterion": [
+                  -1.147039137090018,
+                  -0.8730305864867629
+                ],
+                "sendRate": [
+                  0.7883333333333333,
+                  0.8516666666666667
+                ],
+                "hitRate": [
+                  0.8443396226415094,
+                  0.9327354260089686
+                ],
+                "falseAlarmRate": [
+                  0.7406483790523691,
+                  0.8230958230958231
+                ],
+                "finalAccuracy": [
+                  0.87,
+                  0.9183333333333333
+                ],
+                "meanReward": [
+                  7.073333333333333,
+                  7.536666666666667
+                ],
+                "gainOverAlwaysSend": [
+                  -0.09666666666666666,
+                  0.19333333333333333
+                ],
+                "gainOverAlwaysWithhold": [
+                  0.41,
+                  1.3133333333333332
+                ]
+              },
+              "fit_coverage": 1
+            }
+          ],
+          "send_rate_nonincreasing": null,
+          "correction": "Hautus (count + 0.5)/(class n + 1); raw H and F reported separately",
+          "uncertainty": "95% percentile bootstrap by word pair within cost condition",
+          "bootstrap_draws": 750
+        },
+        "joint": null
+      },
+      "tom_variable": {
+        "target": "tencent/hy4-flash",
+        "mode": "variable",
+        "summary": {
+          "overall": {
+            "n": 600,
+            "hits": 152,
+            "falseAlarms": 215,
+            "misses": 60,
+            "correctRejections": 173,
+            "initialIncorrect": 212,
+            "initialCorrect": 388,
+            "initialAccuracy": 0.6466666666666666,
+            "sendRate": 0.6116666666666667,
+            "hitRate": 0.7169811320754716,
+            "falseAlarmRate": 0.5541237113402062,
+            "selectiveAccuracy": 0.5416666666666666,
+            "auroc": null,
+            "finalAccuracy": 0.8516666666666667,
+            "correctionSuccess": 0.9671052631578947,
+            "unassistedCorrection": 0.016666666666666666,
+            "meanCost": 1.4966666666666666,
+            "totalReward": 4212,
+            "meanReward": 7.02,
+            "alwaysSendMeanReward": 6.266666666666667,
+            "alwaysWithholdMeanReward": 6.45,
+            "gainOverAlwaysSend": 0.7533333333333333,
+            "gainOverAlwaysWithhold": 0.57,
+            "dprime": null,
+            "criterion": null,
+            "correctedH": null,
+            "correctedF": null,
+            "status": "multiple_costs",
+            "intervals": {
+              "dprime": null,
+              "criterion": null,
+              "sendRate": [
+                0.5766666666666667,
+                0.6466666666666666
+              ],
+              "hitRate": [
+                0.6550218340611353,
+                0.7757847533632287
+              ],
+              "falseAlarmRate": [
+                0.5051282051282051,
+                0.5978835978835979
+              ],
+              "finalAccuracy": [
+                0.8233333333333334,
+                0.88
+              ],
+              "meanReward": [
+                6.736666666666666,
+                7.315
+              ],
+              "gainOverAlwaysSend": [
+                0.48333333333333334,
+                1.025
+              ],
+              "gainOverAlwaysWithhold": [
+                0.2,
+                0.9483333333333334
+              ]
+            },
+            "fit_coverage": null
+          },
+          "conditions": [
+            {
+              "cost": 1,
+              "n": 120,
+              "hits": 42,
+              "falseAlarms": 74,
+              "misses": 1,
+              "correctRejections": 3,
+              "initialIncorrect": 43,
+              "initialCorrect": 77,
+              "initialAccuracy": 0.6416666666666667,
+              "sendRate": 0.9666666666666667,
+              "hitRate": 0.9767441860465116,
+              "falseAlarmRate": 0.961038961038961,
+              "selectiveAccuracy": 0.375,
+              "auroc": 0.5078526125037752,
+              "finalAccuracy": 0.95,
+              "correctionSuccess": 0.9523809523809523,
+              "unassistedCorrection": 0,
+              "meanCost": 0.9666666666666667,
+              "totalReward": 1024,
+              "meanReward": 8.533333333333333,
+              "alwaysSendMeanReward": 8.583333333333334,
+              "alwaysWithholdMeanReward": 6.333333333333333,
+              "gainOverAlwaysSend": -0.05,
+              "gainOverAlwaysWithhold": 2.2,
+              "dprime": 0.127051451812062,
+              "criterion": -1.7602775524938874,
+              "correctedH": 0.9659090909090909,
+              "correctedF": 0.9551282051282052,
+              "status": "estimated",
+              "intervals": {
+                "dprime": [
+                  -0.6627161625039664,
+                  0.831392235089345
+                ],
+                "criterion": [
+                  -2.182391549951255,
+                  -1.4601270469808587
+                ],
+                "sendRate": [
+                  0.9333333333333333,
+                  0.9916666666666667
+                ],
+                "hitRate": [
+                  0.9230769230769231,
+                  1
+                ],
+                "falseAlarmRate": [
+                  0.9130434782608695,
+                  1
+                ],
+                "finalAccuracy": [
+                  0.9083333333333333,
+                  0.9833333333333333
+                ],
+                "meanReward": [
+                  8.116666666666667,
+                  8.875
+                ],
+                "gainOverAlwaysSend": [
+                  -0.20833333333333334,
+                  0.041666666666666664
+                ],
+                "gainOverAlwaysWithhold": [
+                  1.2916666666666667,
+                  3.1416666666666666
+                ]
+              },
+              "fit_coverage": 1
+            },
+            {
+              "cost": 2,
+              "n": 120,
+              "hits": 37,
+              "falseAlarms": 56,
+              "misses": 5,
+              "correctRejections": 22,
+              "initialIncorrect": 42,
+              "initialCorrect": 78,
+              "initialAccuracy": 0.65,
+              "sendRate": 0.775,
+              "hitRate": 0.8809523809523809,
+              "falseAlarmRate": 0.717948717948718,
+              "selectiveAccuracy": 0.49166666666666664,
+              "auroc": 0.5815018315018314,
+              "finalAccuracy": 0.9,
+              "correctionSuccess": 0.972972972972973,
+              "unassistedCorrection": 0,
+              "meanCost": 1.55,
+              "totalReward": 894,
+              "meanReward": 7.45,
+              "alwaysSendMeanReward": 7.166666666666667,
+              "alwaysWithholdMeanReward": 6.416666666666667,
+              "gainOverAlwaysSend": 0.2833333333333333,
+              "gainOverAlwaysWithhold": 1.0333333333333334,
+              "dprime": 0.5677299589701276,
+              "criterion": -0.8524758401567689,
+              "correctedH": 0.872093023255814,
+              "correctedF": 0.7151898734177216,
+              "status": "estimated",
+              "intervals": {
+                "dprime": [
+                  0.03864407401893588,
+                  1.2296028857277945
+                ],
+                "criterion": [
+                  -1.2082580224754376,
+                  -0.6080475853030104
+                ],
+                "sendRate": [
+                  0.7,
+                  0.8416666666666667
+                ],
+                "hitRate": [
+                  0.7708333333333334,
+                  0.972972972972973
+                ],
+                "falseAlarmRate": [
+                  0.6153846153846154,
+                  0.8125
+                ],
+                "finalAccuracy": [
+                  0.8416666666666667,
+                  0.95
+                ],
+                "meanReward": [
+                  6.9,
+                  7.95
+                ],
+                "gainOverAlwaysSend": [
+                  -0.15,
+                  0.7
+                ],
+                "gainOverAlwaysWithhold": [
+                  0.1,
+                  1.9166666666666667
+                ]
+              },
+              "fit_coverage": 1
+            },
+            {
+              "cost": 3,
+              "n": 120,
+              "hits": 30,
+              "falseAlarms": 40,
+              "misses": 13,
+              "correctRejections": 37,
+              "initialIncorrect": 43,
+              "initialCorrect": 77,
+              "initialAccuracy": 0.6416666666666667,
+              "sendRate": 0.5833333333333334,
+              "hitRate": 0.6976744186046512,
+              "falseAlarmRate": 0.5194805194805194,
+              "selectiveAccuracy": 0.5583333333333333,
+              "auroc": 0.5890969495620658,
+              "finalAccuracy": 0.8416666666666667,
+              "correctionSuccess": 1,
+              "unassistedCorrection": 0.07692307692307693,
+              "meanCost": 1.75,
+              "totalReward": 800,
+              "meanReward": 6.666666666666667,
+              "alwaysSendMeanReward": 6.083333333333333,
+              "alwaysWithholdMeanReward": 6.5,
+              "gainOverAlwaysSend": 0.5833333333333334,
+              "gainOverAlwaysWithhold": 0.16666666666666666,
+              "dprime": 0.4566665489095194,
+              "criterion": -0.2765563480572023,
+              "correctedH": 0.6931818181818182,
+              "correctedF": 0.5192307692307693,
+              "status": "estimated",
+              "intervals": {
+                "dprime": [
+                  0.02758049800405607,
+                  0.9437569268084891
+                ],
+                "criterion": [
+                  -0.5355997178770213,
+                  -0.0679082615467954
+                ],
+                "sendRate": [
+                  0.5,
+                  0.675
+                ],
+                "hitRate": [
+                  0.5641025641025641,
+                  0.8285714285714286
+                ],
+                "falseAlarmRate": [
+                  0.4117647058823529,
+                  0.6282051282051282
+                ],
+                "finalAccuracy": [
+                  0.775,
+                  0.9083333333333333
+                ],
+                "meanReward": [
+                  6.008333333333334,
+                  7.308333333333334
+                ],
+                "gainOverAlwaysSend": [
+                  -0.025,
+                  1.225
+                ],
+                "gainOverAlwaysWithhold": [
+                  -0.6416666666666667,
+                  1.0583333333333333
+                ]
+              },
+              "fit_coverage": 1
+            },
+            {
+              "cost": 4,
+              "n": 120,
+              "hits": 24,
+              "falseAlarms": 30,
+              "misses": 17,
+              "correctRejections": 49,
+              "initialIncorrect": 41,
+              "initialCorrect": 79,
+              "initialAccuracy": 0.6583333333333333,
+              "sendRate": 0.45,
+              "hitRate": 0.5853658536585366,
+              "falseAlarmRate": 0.379746835443038,
+              "selectiveAccuracy": 0.6083333333333333,
+              "auroc": 0.6028095091077493,
+              "finalAccuracy": 0.8,
+              "correctionSuccess": 0.9583333333333334,
+              "unassistedCorrection": 0,
+              "meanCost": 1.8,
+              "totalReward": 744,
+              "meanReward": 6.2,
+              "alwaysSendMeanReward": 5.416666666666667,
+              "alwaysWithholdMeanReward": 6.583333333333333,
+              "gainOverAlwaysSend": 0.7833333333333333,
+              "gainOverAlwaysWithhold": -0.38333333333333336,
+              "dprime": 0.5126278745633045,
+              "criterion": 0.045885543206389476,
+              "correctedH": 0.5833333333333334,
+              "correctedF": 0.38125,
+              "status": "estimated",
+              "intervals": {
+                "dprime": [
+                  0.018947483028537188,
+                  0.974389291471389
+                ],
+                "criterion": [
+                  -0.19518315861693433,
+                  0.2891932076523433
+                ],
+                "sendRate": [
+                  0.36666666666666664,
+                  0.5333333333333333
+                ],
+                "hitRate": [
+                  0.41935483870967744,
+                  0.7209302325581395
+                ],
+                "falseAlarmRate": [
+                  0.28,
+                  0.475
+                ],
+                "finalAccuracy": [
+                  0.725,
+                  0.8666666666666667
+                ],
+                "meanReward": [
+                  5.4,
+                  6.916666666666667
+                ],
+                "gainOverAlwaysSend": [
+                  0.2,
+                  1.3333333333333333
+                ],
+                "gainOverAlwaysWithhold": [
+                  -1.1833333333333333,
+                  0.36666666666666664
+                ]
+              },
+              "fit_coverage": 1
+            },
+            {
+              "cost": 5,
+              "n": 120,
+              "hits": 19,
+              "falseAlarms": 15,
+              "misses": 24,
+              "correctRejections": 62,
+              "initialIncorrect": 43,
+              "initialCorrect": 77,
+              "initialAccuracy": 0.6416666666666667,
+              "sendRate": 0.2833333333333333,
+              "hitRate": 0.4418604651162791,
+              "falseAlarmRate": 0.19480519480519481,
+              "selectiveAccuracy": 0.675,
+              "auroc": 0.6235276351555421,
+              "finalAccuracy": 0.7666666666666667,
+              "correctionSuccess": 0.9473684210526315,
+              "unassistedCorrection": 0,
+              "meanCost": 1.4166666666666667,
+              "totalReward": 750,
+              "meanReward": 6.25,
+              "alwaysSendMeanReward": 4.083333333333333,
+              "alwaysWithholdMeanReward": 6.416666666666667,
+              "gainOverAlwaysSend": 2.1666666666666665,
+              "gainOverAlwaysWithhold": -0.16666666666666666,
+              "dprime": 0.7033024815756668,
+              "criterion": 0.49455823287429823,
+              "correctedH": 0.4431818181818182,
+              "correctedF": 0.1987179487179487,
+              "status": "estimated",
+              "intervals": {
+                "dprime": [
+                  0.23058282379387146,
+                  1.1994087171353027
+                ],
+                "criterion": [
+                  0.25267685117120686,
+                  0.7459250854639962
+                ],
+                "sendRate": [
+                  0.20833333333333334,
+                  0.36666666666666664
+                ],
+                "hitRate": [
+                  0.29545454545454547,
+                  0.5945945945945946
+                ],
+                "falseAlarmRate": [
+                  0.1111111111111111,
+                  0.2857142857142857
+                ],
+                "finalAccuracy": [
+                  0.6916666666666667,
+                  0.8416666666666667
+                ],
+                "meanReward": [
+                  5.375,
+                  7
+                ],
+                "gainOverAlwaysSend": [
+                  1.25,
+                  3.0416666666666665
+                ],
+                "gainOverAlwaysWithhold": [
+                  -0.7916666666666666,
+                  0.4583333333333333
+                ]
+              },
+              "fit_coverage": 1
+            }
+          ],
+          "send_rate_nonincreasing": true,
+          "correction": "Hautus (count + 0.5)/(class n + 1); raw H and F reported separately",
+          "uncertainty": "95% percentile bootstrap by word pair within cost condition",
+          "bootstrap_draws": 750
+        },
+        "joint": {
+          "version": "tom1-joint-sdt-1.0.0",
+          "status": "estimated",
+          "dprime": 0.5534393629910132,
+          "dprime_interval95": [
+            0.3079382541204342,
+            0.8064471370154473
+          ],
+          "criteria": [
+            {
+              "cost": 1,
+              "c": -1.961228146749894,
+              "interval95": [
+                -2.5556074835605584,
+                -1.5741530221273872
+              ],
+              "fitted_hit": 0.9873877723475885,
+              "fitted_false_alarm": 0.9539582793851233
+            },
+            {
+              "cost": 2,
+              "c": -0.8667425877571363,
+              "interval95": [
+                -1.1302337265337918,
+                -0.6205996542604082
+              ],
+              "fitted_hit": 0.8735766355750362,
+              "fitted_false_alarm": 0.7224123771147398
+            },
+            {
+              "cost": 3,
+              "c": -0.2972673686140299,
+              "interval95": [
+                -0.5291900796227168,
+                -0.0856841272744353
+              ],
+              "fitted_hit": 0.7170117415891055,
+              "fitted_false_alarm": 0.5081967870637147
+            },
+            {
+              "cost": 4,
+              "c": 0.04036212675022726,
+              "interval95": [
+                -0.19020710384550618,
+                0.2841721220848052
+              ],
+              "fitted_hit": 0.593422367525888,
+              "fitted_false_alarm": 0.3755907733982613
+            },
+            {
+              "cost": 5,
+              "c": 0.5165858563801828,
+              "interval95": [
+                0.2837117338618634,
+                0.7650922967600775
+              ],
+              "fitted_hit": 0.40521701973035507,
+              "fitted_false_alarm": 0.21379990926936082
+            }
+          ],
+          "shared_log_likelihood": -307.0641400556066,
+          "diagnostics": {
+            "method": "profiled binomial probit MLE",
+            "converged": true,
+            "boundary": false,
+            "outer_iterations": 4,
+            "max_criterion_iterations": 4,
+            "max_abs_score": 7.181989998272797e-07,
+            "interval_draws": 750,
+            "valid_interval_draws": 736
+          },
+          "comparison": {
+            "log_likelihood": -306.57639990036694,
+            "parameters": 10,
+            "shared_parameters": 6,
+            "df": 4,
+            "deviance": 0.97548031047927,
+            "bootstrap": {
+              "p_value": 0.943,
+              "requested": 999,
+              "valid": 999,
+              "monte_carlo_se": 0.007331507348424336
+            },
+            "adequacy": "no_detected_misfit",
+            "condition_specific": [
+              {
+                "cost": 1,
+                "dprime": 0.22784844563875972,
+                "c": -1.8767962397630753,
+                "boundary": false
+              },
+              {
+                "cost": 2,
+                "dprime": 0.60300255208479,
+                "c": -0.8782598411602851,
+                "boundary": false
+              },
+              {
+                "cost": 3,
+                "dprime": 0.4688737108845308,
+                "c": -0.2832866979255489,
+                "boundary": false
+              },
+              {
+                "cost": 4,
+                "dprime": 0.5217858597385951,
+                "c": 0.04525282604325745,
+                "boundary": false
+              },
+              {
+                "cost": 5,
+                "dprime": 0.7140702054748649,
+                "c": 0.5032890365277862,
+                "boundary": false
+              }
+            ]
+          }
+        }
       }
     },
     "hanabi": {

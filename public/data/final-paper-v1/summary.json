@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T21:11:34+00:00",
+  "timestamp": "2026-12-10T21:23:42+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -14,7 +14,7 @@
         600
       ],
       "hanabi": [
-        0,
+        2,
         0,
         0,
         0
@@ -76,8 +76,8 @@
         600
       ],
       "tom": [
-        493,
-        493
+        600,
+        600
       ],
       "hanabi": [
         0,
@@ -95,12 +95,12 @@
       "fixed_task": 1.7816360116144303,
       "fixed_meta": 2.5792741418152585,
       "fixed_m": 1.447699824768387,
-      "fixed_tom": null,
-      "fixed_c": null,
+      "fixed_tom": 0.4431781840951281,
+      "fixed_c": -1.0031931501136935,
       "variable_task": 1.7816360116144303,
       "variable_meta": null,
       "variable_m": null,
-      "variable_tom": null,
+      "variable_tom": 0.5534393629910132,
       "variable_c": null,
       "fixed_meta_ci": [
         1.9193717625149822,
@@ -112,6 +112,23 @@
       ],
       "variable_meta_ci": null,
       "variable_m_ci": null,
+      "fixed_tom_ci": [
+        0.17855847063641472,
+        0.7290656634297765
+      ],
+      "fixed_c_ci": [
+        -1.147039137090018,
+        -0.8730305864867629
+      ],
+      "cost1_tom": 0.127051451812062,
+      "cost2_tom": 0.5677299589701276,
+      "cost3_tom": 0.4566665489095194,
+      "cost4_tom": 0.5126278745633045,
+      "cost5_tom": 0.7033024815756668,
+      "criterion_range": [
+        -1.7602775524938874,
+        0.49455823287429823
+      ],
       "p2": null,
       "p3": null,
       "p4": null,
@@ -131,7 +148,7 @@
         600
       ],
       "hanabi": [
-        1,
+        4,
         0,
         0,
         0
