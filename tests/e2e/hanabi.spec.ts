@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 
 test('four-player practice, language switch, protocol, formal release and development archive',async({page})=>{
   await page.addInitScript(()=>localStorage.setItem('mindfold-language','en'));
-  await page.goto('/');
+  await page.goto('/#/play');
   await page.getByRole('link',{name:'Play Hanabi',exact:true}).click();
   await expect(page.locator('.hb-hands section')).toHaveCount(4);
   await expect(page.locator('.hb-hands section').first().locator('.hb-card b')).toHaveText(['?','?','?','?']);

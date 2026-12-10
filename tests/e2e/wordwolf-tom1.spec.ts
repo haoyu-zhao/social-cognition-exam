@@ -51,10 +51,10 @@ test('shows both experiments and plays recorded ToM branches without exposing th
   await expect(home.getByText('Thinking about your thinking',{exact:true})).toHaveCount(1);
   await expect(home.getByText(/^(Experiment I|Experiment II|Results & replay)$/)).toHaveCount(0);
   await play.click();
-  await expect(page.getByRole('heading',{name:'Play Word Wolf',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Choose a game',exact:true})).toBeVisible();
   await expect(play).toHaveAttribute('aria-current','page');
   await expect(page.locator('.ww-two-experiments > section > h2')).toHaveText([
-    'Metacognition in Word Wolf','First-order Theory of Mind in Word Wolf',
+    'Metacognition in Word Wolf','First-order Theory of Mind in Word Wolf','Cooperation in Hanabi',
   ]);
   await page.getByRole('link',{name:'Play Metacognition',exact:true}).click();
   await expect(page.getByRole('button',{name:'Play as D',exact:true})).toBeVisible();
