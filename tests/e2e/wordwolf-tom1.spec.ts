@@ -5,6 +5,11 @@ test('shows both experiments and plays recorded ToM branches without exposing th
   await expect(page.getByRole('heading',{name:'Metacognition in Word Wolf',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'First-order Theory of Mind in Word Wolf',exact:true})).toBeVisible();
   const home=page.locator('.ww-home');
+  const brand=page.getByRole('link',{name:'Social Cognition Exam home',exact:true});
+  const mark=brand.locator('img');
+  await expect(mark).toHaveAttribute('src',/social-cognition\.svg$/);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href',/social-cognition\.svg$/);
+  await expect.poll(()=>mark.evaluate(image=>(image as HTMLImageElement).naturalWidth>0)).toBe(true);
   const marks=home.locator('.ww-affiliation img');
   await expect(marks).toHaveCount(2);
   await expect.poll(()=>marks.evaluateAll(images=>images.every(image=>(image as HTMLImageElement).naturalWidth>0))).toBe(true);
