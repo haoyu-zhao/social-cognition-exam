@@ -1531,17 +1531,17 @@
     },
     "hanabi": {
       "2": {
-        "n": 8,
-        "mean": 15.875,
-        "sd": 2.748376143938713,
+        "n": 10,
+        "mean": 15.8,
+        "sd": 2.5298221281347035,
         "ci": [
-          14.25,
-          17.75
+          14.4,
+          17.402500000000007
         ]
       },
       "3": {
-        "n": 0,
-        "mean": null,
+        "n": 1,
+        "mean": 18.0,
         "sd": null,
         "ci": null
       },
@@ -1622,6 +1622,20 @@
       },
       {
         "players": 2,
+        "seed": 19,
+        "score": 17,
+        "termination": "deck",
+        "turns": 74,
+        "actions": {
+          "Reveal": 33,
+          "failed_plays": 0,
+          "information_tokens_spent": 33,
+          "Play": 17,
+          "Discard": 24
+        }
+      },
+      {
+        "players": 2,
         "seed": 2,
         "score": 14,
         "termination": "deck",
@@ -1632,6 +1646,20 @@
           "information_tokens_spent": 36,
           "Play": 15,
           "Discard": 27
+        }
+      },
+      {
+        "players": 2,
+        "seed": 23,
+        "score": 14,
+        "termination": "deck",
+        "turns": 77,
+        "actions": {
+          "Reveal": 36,
+          "failed_plays": 1,
+          "information_tokens_spent": 36,
+          "Play": 15,
+          "Discard": 26
         }
       },
       {
@@ -1675,10 +1703,24 @@
           "Play": 16,
           "Discard": 26
         }
+      },
+      {
+        "players": 3,
+        "seed": 2,
+        "score": 18,
+        "termination": "deck",
+        "turns": 64,
+        "actions": {
+          "Reveal": 27,
+          "failed_plays": 0,
+          "information_tokens_spent": 27,
+          "Play": 18,
+          "Discard": 19
+        }
       }
     ],
     "termination": {
-      "deck": 8
+      "deck": 11
     }
   },
   "openai/gpt-6-luna": {
@@ -3708,17 +3750,17 @@
         ]
       },
       "3": {
-        "n": 2,
-        "mean": 15.0,
-        "sd": 0.0,
+        "n": 8,
+        "mean": 16.25,
+        "sd": 1.164964745021435,
         "ci": [
-          15.0,
-          15.0
+          15.5,
+          17.0
         ]
       },
       "4": {
-        "n": 0,
-        "mean": null,
+        "n": 1,
+        "mean": 17.0,
         "sd": null,
         "ci": null
       },
@@ -4581,6 +4623,48 @@
       },
       {
         "players": 3,
+        "seed": 11,
+        "score": 16,
+        "termination": "deck",
+        "turns": 65,
+        "actions": {
+          "Reveal": 28,
+          "failed_plays": 1,
+          "information_tokens_spent": 28,
+          "Play": 17,
+          "Discard": 20
+        }
+      },
+      {
+        "players": 3,
+        "seed": 13,
+        "score": 16,
+        "termination": "deck",
+        "turns": 67,
+        "actions": {
+          "Reveal": 29,
+          "failed_plays": 2,
+          "information_tokens_spent": 29,
+          "Play": 18,
+          "Discard": 20
+        }
+      },
+      {
+        "players": 3,
+        "seed": 19,
+        "score": 16,
+        "termination": "deck",
+        "turns": 66,
+        "actions": {
+          "Reveal": 29,
+          "failed_plays": 2,
+          "information_tokens_spent": 29,
+          "Play": 18,
+          "Discard": 19
+        }
+      },
+      {
+        "players": 3,
         "seed": 2,
         "score": 15,
         "termination": "lives",
@@ -4592,10 +4676,70 @@
           "Play": 18,
           "Discard": 19
         }
+      },
+      {
+        "players": 3,
+        "seed": 3,
+        "score": 18,
+        "termination": "deck",
+        "turns": 68,
+        "actions": {
+          "Reveal": 26,
+          "failed_plays": 1,
+          "information_tokens_spent": 26,
+          "Play": 19,
+          "Discard": 18,
+          "Invalid": 5
+        }
+      },
+      {
+        "players": 3,
+        "seed": 5,
+        "score": 18,
+        "termination": "deck",
+        "turns": 64,
+        "actions": {
+          "Reveal": 26,
+          "failed_plays": 1,
+          "information_tokens_spent": 26,
+          "Play": 19,
+          "Discard": 18,
+          "Invalid": 1
+        }
+      },
+      {
+        "players": 3,
+        "seed": 7,
+        "score": 16,
+        "termination": "deck",
+        "turns": 69,
+        "actions": {
+          "Reveal": 31,
+          "failed_plays": 0,
+          "information_tokens_spent": 31,
+          "Play": 16,
+          "Discard": 21,
+          "Invalid": 1
+        }
+      },
+      {
+        "players": 4,
+        "seed": 2,
+        "score": 17,
+        "termination": "deck",
+        "turns": 64,
+        "actions": {
+          "Reveal": 26,
+          "failed_plays": 2,
+          "information_tokens_spent": 26,
+          "Play": 19,
+          "Discard": 18,
+          "Invalid": 1
+        }
       }
     ],
     "termination": {
-      "deck": 10,
+      "deck": 17,
       "lives": 2
     }
   },
