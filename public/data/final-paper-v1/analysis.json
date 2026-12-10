@@ -84,8 +84,10 @@
       "outcome": "p3",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -135,8 +137,10 @@
       "outcome": "p3",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -186,8 +190,10 @@
       "outcome": "p3",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
