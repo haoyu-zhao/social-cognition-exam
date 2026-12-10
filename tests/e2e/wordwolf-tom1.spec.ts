@@ -5,6 +5,13 @@ test('shows both experiments and plays recorded ToM branches without exposing th
   await expect(page.getByRole('heading',{name:'Metacognition in Word Wolf',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'First-order Theory of Mind in Word Wolf',exact:true})).toBeVisible();
   const home=page.locator('.ww-home');
+  const marks=home.locator('.ww-affiliation img');
+  await expect(marks).toHaveCount(2);
+  await expect.poll(()=>marks.evaluateAll(images=>images.every(image=>(image as HTMLImageElement).naturalWidth>0))).toBe(true);
+  await expect(home.getByRole('img',{name:'UCL (University College London)',exact:true})).toBeVisible();
+  await expect(home.getByRole('img',{name:'Huawei',exact:true})).toBeVisible();
+  await expect(home.getByText('London',{exact:true})).toBeVisible();
+  await expect(home.locator('.ww-play-formats a')).toHaveText(['Play Metacognition','Play First-order ToM']);
   const results=home.getByRole('region',{name:'Experiment results',exact:true});
   await expect(results.getByText('The results below are from earlier experiments and will be updated after the new evaluations.',{exact:true})).toBeVisible();
   await expect(results.getByRole('heading',{level:2})).toHaveText(['Metacognition results','First-order ToM results']);

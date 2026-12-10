@@ -7,6 +7,9 @@ import {WordWolfPlayEntries} from './WordWolfPlay';
 import {WordWolfNavigation} from './WordWolfNavigation';
 import {WordWolfHomeResults} from './WordWolfCandidate';
 import {WordWolfResultsNotice} from './WordWolfCurrent';
+// Original marks from cdn.ucl.ac.uk and the Huawei UK website header.
+import uclLogo from '../assets/affiliations/ucl.svg';
+import huaweiLogo from '../assets/affiliations/huawei.png';
 import type {Role} from '../core/types';
 import {
   actionMessages,fixedPayoff,judgmentMessages,officialModels,referenceMessages,referencePositions,wordWolfV2Models,
@@ -166,7 +169,14 @@ export function WordWolf({section}:{section:string}){
     `${pair.word_a} ${pair.word_b} ${pair.source_id}`.toLowerCase().includes(query.toLowerCase()));
   if(section==='home')return <article className="page wordwolf ww-home">
     <header className="ww-header">
-      <p className="ww-affiliation" translate="no">UCL × Huawei London</p>
+      <p className="ww-affiliation" translate="no">
+        <img src={uclLogo} alt="UCL (University College London)" width={83} height={23}/>
+        <span className="ww-affiliation-separator">×</span>
+        <span className="ww-affiliation-partner">
+          <img src={huaweiLogo} alt="Huawei" width={112} height={25}/>
+          <span>London</span>
+        </span>
+      </p>
       <h1>Social Cognition Exam</h1>
       <p className="ww-research-title">Thinking about Thinking</p>
       <p className="ww-research-subtitle">{t('Behavioural Evaluation of Metacognition and Theory of Mind in Large Language Models','大语言模型的元认知与心智理论行为评估')}</p>
