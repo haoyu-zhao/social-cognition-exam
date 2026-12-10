@@ -35,7 +35,7 @@ export function WordWolfPlayEntries(){
 
 export function WordWolfPlayLobby(){
   const {language}=useLocale();
-  return <article className="page wordwolf ww-resources">
+  return <article className="page wordwolf ww-resources ww-play-lobby">
     <header className="ww-header">
       <h1>{language==='zh'?'选择游戏':'Choose a game'}</h1>
     </header>

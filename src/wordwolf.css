@@ -49,6 +49,10 @@
 .ww-payoff dt{font-size:.83rem;color:var(--muted)}
 .ww-payoff dd{margin:0;font-size:1.5rem;font-weight:650;font-variant-numeric:tabular-nums}
 
+.page.ww-play-lobby{padding-top:clamp(1.25rem,3vw,2.25rem)}
+.ww-play-lobby .ww-header{padding:0}
+.ww-play-lobby .ww-header h1{margin:0}
+.ww-play-lobby .ww-two-experiments{margin-top:clamp(1.1rem,2.5vw,1.75rem)}
 .ww-two-experiments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem);margin:2rem 0}
 .ww-two-experiments>section{display:flex;flex-direction:column;border-block-start:1px solid var(--border,#ccc);padding-block:1rem;min-width:0}
 .ww-two-experiments h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15;margin:.3rem 0}
