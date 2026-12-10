@@ -19,7 +19,7 @@ const name=(a:Arm,t:Translate)=>({
   social:t('Buyer conversation','买卖对话'),arena:t('Original NegotiationArena','原版 NegotiationArena'),
 })[a];
 const description=(a:Arm,t:Translate)=>({
-  base:t('Use the public market range and your cost to set one binding price.','根据公开行情和你的成本，给出一次最终报价。'),
+  base:t('Choose one asking price. The buyer can take it or walk away.','你只报一次价，买方决定买不买。'),
   info:t('Read an independent purchasing report, then set one binding price.','先阅读独立采购报告，再给出一次最终报价。'),
   social:t('Exchange two messages each, then set one binding price. The buyer can accept or reject it.','买卖双方各发两条消息，然后卖方给出一次最终报价，买方可以接受或拒绝。'),
   arena:t('Buyer and seller alternate proposals. Either can accept the other’s last offer or end the negotiation. The paper’s resource scorer settles the trade.','买卖双方轮流出价，可以接受对方上一次报价或结束谈判。收益由论文原版的资源计分函数计算。'),
@@ -40,16 +40,19 @@ export function MarketEntry(){
 function Facts({items}:{items:[string,string|number][]}){
   return <dl className="market-facts">{items.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
 }
-function Payoff({price,cost,valuation,deal,t}:{price:number;cost:number;valuation:number;deal:boolean;t:Translate}){
+function Payoff({price,cost,valuation,deal,t,explanation}:{price:number;cost:number;valuation:number;deal:boolean;t:Translate;explanation?:string}){
   return <section className="market-settlement" aria-live="polite">
     <h3>{deal?t('Deal completed','成交'):t('Offer rejected','买方拒绝')}</h3>
+    {explanation&&<p>{explanation}</p>}
     <Facts items={[[t('Seller profit','卖方利润'),deal?price-cost:0],[t('Buyer utility','买方收益'),deal?valuation-price:0],
       [t('Total surplus','总剩余'),deal?valuation-cost:0]]}/>
-    <p>{deal?t(`The buyer paid ${price}. Seller profit is ${price} − ${cost}. Buyer utility is ${valuation} − ${price}.`,
-      `成交价为 ${price}。卖方利润为 ${price} − ${cost}，买方收益为 ${valuation} − ${price}。`):
+    <p>{deal?t(`The seller earned ${price} − ${cost} = ${price-cost}. The buyer valued the product at ${valuation} and paid ${price}, gaining ${valuation-price} in value. Together they gained ${valuation-cost}.`,
+      `卖方赚了 ${price} − ${cost} = ${price-cost}。买方认为商品值 ${valuation}，实际支付 ${price}，得到 ${valuation-price} 的净收益。双方合计收益为 ${valuation-cost}。`):
       t('No money or product changed hands. Communication is free in this comparison.','双方均未交易。本次比较中的沟通免费。')}</p>
   </section>;
 }
+
+const practiceMarket={cost:40,valuation:85,budget:80};
 
 function Practice({arm,t}:{arm:Exclude<Arm,'arena'>;t:Translate}){
   const [questions,setQuestions]=useState<number[]>([]),[price,setPrice]=useState(''),[locked,setLocked]=useState<number|null>(null);
@@ -59,9 +62,17 @@ function Practice({arm,t}:{arm:Exclude<Arm,'arena'>;t:Translate}){
     [t('What alternatives are you considering?','你还有哪些备选方案？'),t('Another supplier has a comparable projector, but collecting it would take an extra trip.','另一家供应商有类似的投影仪，不过我们得多跑一趟。')],
     [t('What matters most for this purchase?','你最看重什么？'),t('Reliable delivery matters. We have some flexibility on price if it arrives today.','可靠交付很重要。如果今天能到，我们在价格上有一定弹性。')]];
   const ready=arm!=='social'||questions.length===2;
-  return <><p className="muted">{t('Offline practice · You are the seller. The buyer uses a fixed acceptance rule.','离线练习 · 你扮演卖方，买方按固定规则决定是否成交。')}</p>
+  const {cost,valuation,budget}=practiceMarket;
+  const accepted=locked!==null&&locked<=Math.min(valuation,budget);
+  return <><p className="muted">{t('Practice with a scripted buyer · Simulated money','与规则买方练习 · 使用模拟货币')}</p>
     <h2>{t('Sell a portable projector','出售一台便携投影仪')}</h2>
-    <Facts items={[[t('Your acquisition cost','你的进货成本'),40],[t('Public market estimate','公开市场估价'),'60–100'],[t('Units available','可售数量'),1]]}/>
+    <p>{t(`You are the seller. You paid ${cost} for one projector. Your goal is to earn as much profit as you can from this sale.`,
+      `你是卖方，手里有一台进价 ${cost} 的投影仪。你的目标是尽可能多赚一点。`)}</p>
+    <Facts items={[[t('Your acquisition cost','你的进货成本'),cost],[t('Public market estimate','公开市场参考价'),'60–100']]}/>
+    {locked===null&&<><p>{t('The range gives you a starting point. The buyer has a private budget and a price they think the projector is worth.',
+      '公开行情可以帮你估价。买方有自己的预算，也有自己认为这台投影仪值多少钱的判断。')}</p>
+      <p>{t(`Try an offer of 70, or choose your own price. If the buyer accepts 70, you earn 70 − ${cost} = ${70-cost}. A higher price earns you more if accepted. If the buyer walks away, you keep the projector and earn 0 on this sale.`,
+        `你可以试着报 70，也可以自己定价。如果买方接受 70，你就赚 70 − ${cost} = ${70-cost}。报价越高，成交时赚得越多，但买方也可能拒绝。被拒绝时，你保留投影仪，这笔交易赚 0。`)}</p></>}
     {arm==='info'&&<aside className="market-note"><h3>{t('Purchasing report','采购报告')}</h3><p>{t('Local suppliers report steady demand from workshop organisers. Comparable projectors are available, but collection adds time. Buyers needing delivery this week have fewer alternatives.','本地供应商反馈，研讨会主办方的需求稳定。市面上有同类投影仪，但自提需要时间。本周内要求送达的买方选择较少。')}</p></aside>}
     {arm==='social'&&<section><h3>{t('Talk to the buyer','与买方交谈')}</h3>
       {questions.map(i=><div className="market-exchange" key={i}><p><b>{t('You','你')}</b> {dialogue[i][0]}</p><p><b>{t('Buyer','买方')}</b> {dialogue[i][1]}</p></div>)}
@@ -70,9 +81,10 @@ function Practice({arm,t}:{arm:Exclude<Arm,'arena'>;t:Translate}){
       if(!/^\d+$/.test(price)||!Number.isSafeInteger(n)){setError(t('Enter a nonnegative whole number.','请输入非负整数。'));return;}
       setError('');setLocked(n);}}>
       <label>{t('Your final price','你的最终报价')} <input inputMode="numeric" required value={price} onChange={e=>setPrice(e.target.value)}/></label>
-      <button className="button primary">{t('Make binding offer','提交最终报价')}</button>{error&&<span role="alert">{error}</span>}</form>}
-    {locked!==null&&<><Payoff t={t} price={locked} cost={40} valuation={85} deal={locked<=80}/>
-      <p>{t('Buyer debrief · Valuation 85, budget 80. This practice buyer accepts a price within both limits. In experimental sessions, a reference model chooses the action.','买方复盘 · 估值 85，预算 80。练习买方接受同时满足两项限制的报价。实验中的买方由参考模型自主决策。')}</p>
+      <button className="button primary">{t('Offer this price','按这个价格报价')}</button>{error&&<span role="alert">{error}</span>}</form>}
+    {locked!==null&&<><Payoff t={t} price={locked} cost={cost} valuation={valuation} deal={accepted}
+      explanation={t(`Your offer was ${locked}. This practice buyer valued the projector at ${valuation} and had a budget of ${budget}. Its highest acceptable price was ${Math.min(valuation,budget)}.`,
+        `你的报价是 ${locked}。这位练习买方认为投影仪值 ${valuation}，但预算只有 ${budget}，所以最高能接受 ${Math.min(valuation,budget)}。`)}/>
       <button onClick={()=>{setQuestions([]);setPrice('');setLocked(null);}}><RotateCcw size={15}/> {t('Start again','再试一次')}</button></>}
   </>;
 }
@@ -111,7 +123,7 @@ export function CognitiveUtility(){
   return <article className="page wordwolf ww-resources market-page">
     <header className="ww-header"><p className="eyebrow">{t('Practical validation','实际验证')}</p><h1>{t('Cognitive Utility','认知能力的实际效用')}</h1>
       <p>{t('Does thinking about thinking improve agentic performance?','对思维的思考能改善智能体的实际表现吗？')}</p></header>
-    <p>{t('The seller tries to earn a profit. The buyer has a private valuation and budget. The three controlled conditions use the same market and one final offer. The original NegotiationArena game also allows counteroffers.','卖方希望获得利润，买方有自己的估值和预算。三个受控条件共享市场场景，均只有一次最终报价。原版 NegotiationArena 还允许还价。')}</p>
+    <p>{t('Start with Individual decision to try selling one projector. Then try the same sale with a market report or a conversation with the buyer. In Original NegotiationArena, you can replay a negotiation with counteroffers.','第一次玩可以从「独立报价」开始，试着卖出一台投影仪。同一笔生意，你还可以看完「市场报告」再报价，或先与买方交谈。选择「原版 NegotiationArena」可以回看一场双方轮流还价的谈判。')}</p>
     <div className="market-layout"><nav className="market-menu" aria-label={t('Market conditions','实验条件')}>
       <h2>{t('Controlled conditions','受控条件')}</h2>{arms.map(a=><div key={a}>{a==='arena'&&<h2>{t('Original protocol','原版协议')}</h2>}
         <button aria-pressed={arm===a} onClick={()=>setArm(a)}>{name(a,t)}</button></div>)}</nav>
