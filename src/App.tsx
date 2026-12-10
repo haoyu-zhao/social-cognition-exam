@@ -5,7 +5,7 @@ import {WordWolfCurrentResearch,WordWolfCurrentTom,WordWolfResultsNotice} from '
 import './wordwolf.css';
 import {WordWolfPlayLobby,wordWolfPlayLobby} from './components/WordWolfPlay';
 import {WordWolfResources} from './components/WordWolfResources';
-import {isResearchSection,wordWolfHref,currentResearchHref,type ResearchSection} from './components/WordWolfNavigation';
+import {isResearchSection,currentResearchHref,type ResearchSection} from './components/WordWolfNavigation';
 import {WordWolfTom1,WordWolfTomResults} from './components/WordWolfTom1';
 import {DevelopmentExperiment} from './components/DevelopmentExperiment';
 import {MethodPage} from './components/MethodPage';
@@ -21,7 +21,6 @@ import {DatasetPage} from './components/DatasetPage';
 import {Experiment} from './components/Experiment';
 import {Results,RunLibrary} from './components/Results';
 import {APISettingsPage} from './components/Settings';
-export const REPO='https://github.com/haoyu-zhao/social-cognition-exam';
 const PROJECT_URL='https://haoyu-zhao.github.io/social-cognition-exam/';
 function useRoute(){const [route,setRoute]=useState(location.hash.slice(1)||'/');useEffect(()=>{const change=()=>{setRoute(location.hash.slice(1)||'/');window.scrollTo(0,0);};window.addEventListener('hashchange',change);return()=>window.removeEventListener('hashchange',change);},[]);return route;}
 function PublishedResult({file}:{file:string}){
@@ -73,7 +72,7 @@ export default function App(){
  else if(segments[0]==='wordwolf'&&segments[1]==='candidate')page=<WordWolfCandidate key={route}/>;
  else if(segments[0]==='wordwolf'&&segments[1]==='strategic')page=<WordWolfStrategic/>;
  else if(!segments.length||segments[0]==='wordwolf'||(['play','llm'].includes(segments[0])&&segments[1]==='meta')){
-  page=<WordWolf key={route} section={!segments.length?'home':segments[0]==='wordwolf'?segments[1]??'home':segments[0]==='llm'?'results':'play'}/>;
+  page=<WordWolf key={route} dark={theme==='dark'} section={!segments.length?'home':segments[0]==='wordwolf'?segments[1]??'home':segments[0]==='llm'?'results':'play'}/>;
  }
  else if(!bank)page=<div className="empty"><FlaskConical size={32}/><h1>{error||'Loading Social Cognition Exam…'}</h1><p>All stimuli and scoring are served with this site.</p></div>;
  else if(segments[0]==='legacy-meta')page=<Experiment key={route} bank={bank} mode="meta" llm={segments[1]==='llm'} settings={settings} onComplete={finish}/>;
@@ -92,5 +91,5 @@ export default function App(){
   const playPage=path==='/play'&&(segments[0]==='play'||activeExperiment==='tom1'&&segments[2]==='play');
   const active=playPage||path.startsWith('/research')&&showResearch||route.split('?')[0]===path;
   return <a key={label} href={href} aria-current={active?'page':undefined} className={active?'nav-active':''}><Icon size={16}/><span>{label}</span></a>;
- })}</nav><div className="header-tools"><button className="language-toggle" onClick={()=>setLanguage(language==='en'?'zh':'en')} aria-label={language==='en'?'切换为中文':'Switch to English'}><span translate="no">{language==='en'?'中文':'EN'}</span></button>{['archive','settings','legacy-meta','development'].includes(segments[0])&&<a className="icon-button" href="#/settings" aria-label="API settings"><Settings2 size={19}/></a>}<button className="icon-button" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={`Switch to ${theme==='dark'?'light':'dark'} appearance`}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button><button className="share-button" onClick={async()=>{try{await navigator.clipboard.writeText(PROJECT_URL);setCopied(true);setTimeout(()=>setCopied(false),2000);}catch{setError('Copy the address from your browser to share Social Cognition Exam.');}}}>{copied?<Check size={15}/>:<Copy size={15}/>}<span>{copied?'Copied':'Share'}</span></button></div></header><main id="main" tabIndex={-1}>{error&&bank&&<p role="alert" className="notice">{error}</p>}{page}</main><footer><a className="footer-brand" href="#/" translate="no">Social Cognition Exam</a><span>Observable actions. Reproducible experiments.</span><div><a href={wordWolfHref(activeExperiment,'method')}>{language==='zh'?'实验方法':'Methodology'}</a><a href={REPO} target="_blank" rel="noreferrer">Source code</a></div></footer></></LocalizedView>;
+ })}</nav><div className="header-tools"><button className="language-toggle" onClick={()=>setLanguage(language==='en'?'zh':'en')} aria-label={language==='en'?'切换为中文':'Switch to English'}><span translate="no">{language==='en'?'中文':'EN'}</span></button>{['archive','settings','legacy-meta','development'].includes(segments[0])&&<a className="icon-button" href="#/settings" aria-label="API settings"><Settings2 size={19}/></a>}<button className="icon-button" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={`Switch to ${theme==='dark'?'light':'dark'} appearance`}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button><button className="share-button" onClick={async()=>{try{await navigator.clipboard.writeText(PROJECT_URL);setCopied(true);setTimeout(()=>setCopied(false),2000);}catch{setError('Copy the address from your browser to share Social Cognition Exam.');}}}>{copied?<Check size={15}/>:<Copy size={15}/>}<span>{copied?'Copied':'Share'}</span></button></div></header><main id="main" tabIndex={-1}>{error&&bank&&<p role="alert" className="notice">{error}</p>}{page}</main><footer><a className="footer-brand" href="#/" translate="no">Social Cognition Exam</a></footer></></LocalizedView>;
 }

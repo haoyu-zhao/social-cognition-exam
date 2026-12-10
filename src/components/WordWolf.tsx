@@ -9,7 +9,10 @@ import {WordWolfHomeResults} from './WordWolfCandidate';
 import {WordWolfResultsNotice} from './WordWolfCurrent';
 // Original marks from cdn.ucl.ac.uk and the Huawei UK website header.
 import uclLogo from '../assets/affiliations/ucl.svg';
+import uclReversed from '../assets/affiliations/ucl-reversed.svg';
 import huaweiLogo from '../assets/affiliations/huawei.png';
+// The reverse artwork is from p. 7 of Huawei’s Partner Co-Branding Guidelines.
+import huaweiReversed from '../assets/affiliations/huawei-reversed.png';
 import type {Role} from '../core/types';
 import {
   actionMessages,fixedPayoff,judgmentMessages,officialModels,referenceMessages,referencePositions,wordWolfV2Models,
@@ -47,7 +50,7 @@ const historicalRun = 'pilot-access-diagnostic';
 
 function getMessage(error:unknown){return error instanceof Error?error.message:String(error);}
 
-export function WordWolf({section}:{section:string}){
+export function WordWolf({section,dark}:{section:string;dark:boolean}){
   const {language}=useLocale();
   const t=(en:string,zh:string)=>language==='zh'?zh:en;
   const [episodes,setEpisodes]=useState<FrozenEpisode[]>([]),[release,setRelease]=useState<Release|null>(null);
@@ -170,12 +173,9 @@ export function WordWolf({section}:{section:string}){
   if(section==='home')return <article className="page wordwolf ww-home">
     <header className="ww-header">
       <p className="ww-affiliation" translate="no">
-        <img src={uclLogo} alt="UCL (University College London)" width={83} height={23}/>
+        <img src={dark?uclReversed:uclLogo} alt="UCL (University College London)" width={83} height={23}/>
         <span className="ww-affiliation-separator">×</span>
-        <span className="ww-affiliation-partner">
-          <img src={huaweiLogo} alt="Huawei" width={112} height={25}/>
-          <span>London</span>
-        </span>
+        <img src={dark?huaweiReversed:huaweiLogo} alt="Huawei" width={112} height={25}/>
       </p>
       <h1>Social Cognition Exam</h1>
       <p className="ww-research-title">Thinking about Thinking</p>

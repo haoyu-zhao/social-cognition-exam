@@ -250,7 +250,6 @@ export const zhControls: Record<string, string> = {
   'Copied': '已复制',
   'Share': '分享',
   'Undercover Arena': 'MINDFOLD',
-  'Observable actions. Reproducible experiments.': '观察行动，复现实验。',
   'Protocol ua-1.0.0': '实验协议 ua-1.0.0',
   'Source code': '源代码',
 };

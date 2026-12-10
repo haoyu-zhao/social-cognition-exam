@@ -270,5 +270,4 @@ export const zhPolish: Record<string, string> = {
   'Method': '研究方法',
   'Measure actions. State assumptions.': '实验如何设计，指标如何计算？',
   'Reproducibility and limits': '复现方式与研究局限',
-  'Observable actions. Reproducible experiments.': '记录真实选择，让实验可以复现。',
 };

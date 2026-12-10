@@ -27,10 +27,9 @@
 
 .page.ww-home{padding-block-start:0}
 .ww-home .ww-header{padding-block:clamp(1.5rem,4vw,3.5rem) .75rem}
-.ww-affiliation{display:inline-flex;align-items:center;gap:.85rem;max-width:100%;margin:0 0 .9rem;padding:.55rem .75rem;background:#fff;color:#434954;border:1px solid #e3e6ec;border-radius:8px;font-size:.78rem;font-weight:600}
+.ww-affiliation{display:inline-flex;align-items:center;gap:.85rem;max-width:100%;margin:0 0 1.05rem;color:var(--muted)}
 .ww-affiliation img{display:block;object-fit:contain}
 .ww-affiliation-separator{font-size:1rem;font-weight:500}
-.ww-affiliation-partner{display:inline-flex;align-items:center;gap:.45rem}
 .ww-home .ww-header h1{font-size:clamp(2.75rem,8vw,6.1rem);margin:0 0 .2em}
 .ww-home .ww-research-title{font-size:clamp(1.25rem,3.5vw,2rem);margin:0;font-weight:600}
 .ww-home .ww-research-subtitle{margin:.4em 0 0}

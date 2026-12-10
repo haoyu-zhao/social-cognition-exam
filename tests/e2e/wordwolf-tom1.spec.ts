@@ -15,7 +15,14 @@ test('shows both experiments and plays recorded ToM branches without exposing th
   await expect.poll(()=>marks.evaluateAll(images=>images.every(image=>(image as HTMLImageElement).naturalWidth>0))).toBe(true);
   await expect(home.getByRole('img',{name:'UCL (University College London)',exact:true})).toBeVisible();
   await expect(home.getByRole('img',{name:'Huawei',exact:true})).toBeVisible();
-  await expect(home.getByText('London',{exact:true})).toBeVisible();
+  await expect(home.locator('.ww-affiliation')).toHaveText('×');
+  const footer=page.getByRole('contentinfo');
+  await expect(footer).toHaveText('Social Cognition Exam');
+  await expect(footer.getByRole('link')).toHaveCount(1);
+  await page.getByRole('button',{name:'Switch to dark appearance'}).click();
+  await expect.poll(()=>marks.evaluateAll(images=>images.every(image=>(image as HTMLImageElement).naturalWidth>0))).toBe(true);
+  await expect(home.locator('.ww-affiliation')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+  await page.getByRole('button',{name:'Switch to light appearance'}).click();
   await expect(home.locator('.ww-play-formats a')).toHaveText(['Play Metacognition','Play First-order ToM']);
   const results=home.getByRole('region',{name:'Experiment results',exact:true});
   await expect(results.getByText('The results below are from earlier experiments and will be updated after the new evaluations.',{exact:true})).toBeVisible();
