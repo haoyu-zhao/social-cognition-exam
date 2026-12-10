@@ -10,9 +10,9 @@
   },
   {
     "Model": "Hy4 Flash",
-    "Fixed Task d′": null,
-    "Fixed Meta-d′": null,
-    "Fixed M-ratio": null,
+    "Fixed Task d′": 1.7816360116144303,
+    "Fixed Meta-d′": 2.5792741418152585,
+    "Fixed M-ratio": 1.447699824768387,
     "Variable Task d′": null,
     "Variable Meta-d′": null,
     "Variable M-ratio": null
