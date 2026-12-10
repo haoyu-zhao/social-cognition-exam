@@ -23,14 +23,16 @@ export function wordWolfResearchHref(experiment:WordWolfExperiment,section?:Rese
   return '#/research'+(query.size?'?'+query.toString():'');
 }
 
+export const currentResearchHref=(experiment:WordWolfExperiment)=>'#/research/current'+(experiment==='tom1'?'?experiment=tom1':'');
+
 const routes={
-  meta:{play:'#/play/meta?communication=associative',replay:'#/wordwolf/candidate?view=inspect&sample=associative-formal'},
+  meta:{play:'#/play/meta?communication=associative&example=potato',replay:'#/wordwolf/candidate?view=inspect&sample=associative-formal'},
   tom1:{play:'#/wordwolf/tom1/play',replay:'#/wordwolf/tom1/replay'},
 };
 
 export function wordWolfHref(experiment:WordWolfExperiment,section:WordWolfSection){
   return section==='play'||section==='replay'?routes[experiment][section]:
-    wordWolfResearchHref(experiment,isResearchSection(section)?section:undefined);
+    currentResearchHref(experiment);
 }
 
 export const researchSectionId=(section:ResearchSection)=>'research-'+section;

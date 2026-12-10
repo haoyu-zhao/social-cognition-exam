@@ -2,10 +2,10 @@ import {useEffect,useMemo,useState} from 'react';
 import {LockKeyhole} from 'lucide-react';
 import {useLocale} from '../i18n/Locale';
 import {download} from '../core/storage';
-import {WordWolfProtocolComparison,WordWolfTomResults} from './WordWolfTom1';
+import {WordWolfProtocolComparison} from './WordWolfTom1';
 import {WordWolfPlayEntries} from './WordWolfPlay';
 import {WordWolfNavigation} from './WordWolfNavigation';
-import {WordWolfHomeResults} from './WordWolfCandidate';
+import {WordWolfCurrentResults} from './WordWolfCurrent';
 import type {Role} from '../core/types';
 import {
   actionMessages,fixedPayoff,judgmentMessages,officialModels,referenceMessages,referencePositions,wordWolfV2Models,
@@ -171,8 +171,8 @@ export function WordWolf({section}:{section:string}){
       <p className="ww-research-subtitle">{t('Behavioural Evaluation of Metacognition and Theory of Mind in Large Language Models','大语言模型的元认知与心智理论行为评估')}</p>
     </header>
     <WordWolfPlayEntries/>
-    <WordWolfHomeResults/>
-    <WordWolfTomResults t={t}/>
+    <WordWolfCurrentResults/>
+    <p><a href="#/wordwolf/history">{t('Historical experiments and results','历史实验与结果')}</a></p>
     <WordWolfProtocolComparison t={t}/>
   </article>;
   return <article className="page wordwolf">

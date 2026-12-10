@@ -1,11 +1,12 @@
 import {WordWolf} from './components/WordWolf';
 import {WordWolfStrategic} from './components/WordWolfStrategic';
-import {WordWolfCandidate} from './components/WordWolfCandidate';
+import {WordWolfCandidate,WordWolfHomeResults} from './components/WordWolfCandidate';
+import {WordWolfCurrentResearch,WordWolfCurrentTom} from './components/WordWolfCurrent';
 import './wordwolf.css';
 import {WordWolfPlayLobby,wordWolfPlayLobby} from './components/WordWolfPlay';
 import {WordWolfResources} from './components/WordWolfResources';
-import {isResearchSection,wordWolfHref,wordWolfResearchHref,type ResearchSection} from './components/WordWolfNavigation';
-import {WordWolfTom1} from './components/WordWolfTom1';
+import {isResearchSection,wordWolfHref,currentResearchHref,type ResearchSection} from './components/WordWolfNavigation';
+import {WordWolfTom1,WordWolfTomResults} from './components/WordWolfTom1';
 import {DevelopmentExperiment} from './components/DevelopmentExperiment';
 import {MethodPage} from './components/MethodPage';
 import {LocalizedView} from './i18n/Locale';
@@ -54,15 +55,20 @@ export default function App(){
  const dashboardLinks=[
    ['#/','Home',House],
    [wordWolfPlayLobby,'Play the game',Play],
-   [wordWolfResearchHref(activeExperiment),'Research',BookOpen],
+   [currentResearchHref(activeExperiment),'Research',BookOpen],
  ] as const;
- const candidatePractice=segments[0]==='play'&&segments[1]==='meta'&&
+ const selfPractice=segments[0]==='play'&&segments[1]==='meta'&&
   !taskOptions.has('dataset')&&taskOptions.get('task')!=='self_identity';
  if(segments[0]==='play'&&!segments[1])page=<WordWolfPlayLobby/>;
+ else if(researchRoute&&segments[1]==='current')page=<WordWolfCurrentResearch query={taskOptions}/>;
+ else if(wordWolfPage==='history')page=<article className="page wordwolf"><header className="ww-header"><h1>{language==='zh'?'历史实验':'Historical experiments'}</h1></header>
+   <WordWolfHomeResults showLoading/><WordWolfTomResults t={(en,zh)=>language==='zh'?zh:en}/></article>;
+ else if(wordWolfPage==='tom1'&&segments[2]==='play'&&!archive&&!taskOptions.has('dataset')&&taskOptions.get('protocol')!=='candidate')
+   page=<WordWolfCurrentTom key={route} query={taskOptions}/>;
  else if(showResearch)page=activeExperiment==='tom1'?
    <WordWolfTom1 key={'research-tom1-'+(taskOptions.get('dataset')??'')} section="research" query={taskOptions} focus={researchFocus}/>:
    <WordWolfResources focus={researchFocus}/>;
- else if(candidatePractice)page=<WordWolfCandidate key={route} embeddedPlay/>;
+ else if(selfPractice)page=<WordWolfCandidate key={route} embeddedPlay/>;
  else if(segments[0]==='wordwolf'&&segments[1]==='tom1')page=<WordWolfTom1 key={route} section={segments[2]??'intro'} query={taskOptions}/>;
  else if(segments[0]==='wordwolf'&&segments[1]==='candidate')page=<WordWolfCandidate key={route}/>;
  else if(segments[0]==='wordwolf'&&segments[1]==='strategic')page=<WordWolfStrategic/>;
@@ -84,7 +90,7 @@ export default function App(){
  return <LocalizedView><><a className="skip-link" href="#main" onClick={e=>{e.preventDefault();document.getElementById('main')?.focus();document.getElementById('main')?.scrollIntoView();}}>Skip to content</a><header className="site-header"><a href="#/" className="brand" aria-label="Social Cognition Exam home"><span translate="no">Social Cognition Exam</span></a><nav className="main-nav" aria-label="Main navigation">{dashboardLinks.map(([href,label,Icon])=>{
   const path=href.slice(1);
   const playPage=path==='/play'&&(segments[0]==='play'||activeExperiment==='tom1'&&segments[2]==='play');
-  const active=playPage||path==='/research'&&showResearch||route.split('?')[0]===path;
+  const active=playPage||path.startsWith('/research')&&showResearch||route.split('?')[0]===path;
   return <a key={label} href={href} aria-current={active?'page':undefined} className={active?'nav-active':''}><Icon size={16}/><span>{label}</span></a>;
  })}</nav><div className="header-tools"><button className="language-toggle" onClick={()=>setLanguage(language==='en'?'zh':'en')} aria-label={language==='en'?'切换为中文':'Switch to English'}><span translate="no">{language==='en'?'中文':'EN'}</span></button>{['archive','settings','legacy-meta','development'].includes(segments[0])&&<a className="icon-button" href="#/settings" aria-label="API settings"><Settings2 size={19}/></a>}<button className="icon-button" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={`Switch to ${theme==='dark'?'light':'dark'} appearance`}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button><button className="share-button" onClick={async()=>{try{await navigator.clipboard.writeText(PROJECT_URL);setCopied(true);setTimeout(()=>setCopied(false),2000);}catch{setError('Copy the address from your browser to share Social Cognition Exam.');}}}>{copied?<Check size={15}/>:<Copy size={15}/>}<span>{copied?'Copied':'Share'}</span></button></div></header><main id="main" tabIndex={-1}>{error&&bank&&<p role="alert" className="notice">{error}</p>}{page}</main><footer><a className="footer-brand" href="#/" translate="no">Social Cognition Exam</a><span>Observable actions. Reproducible experiments.</span><div><a href={wordWolfHref(activeExperiment,'method')}>{language==='zh'?'实验方法':'Methodology'}</a><a href={REPO} target="_blank" rel="noreferrer">Source code</a></div></footer></></LocalizedView>;
 }

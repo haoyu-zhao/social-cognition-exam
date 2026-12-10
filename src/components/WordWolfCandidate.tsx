@@ -3,7 +3,7 @@ import {LockKeyhole} from 'lucide-react';
 import {WordWolfNavigation} from './WordWolfNavigation';
 import {useLocale} from '../i18n/Locale';
 import {shuffle} from '../core/protocol';
-import {candidateConditions,candidateTask,type CandidateAssignment,type CandidateMetrics} from '../wordwolf/candidate';
+import {candidateConditions,type CandidateAssignment,type CandidateMetrics} from '../wordwolf/candidate';
 import {evaluationPayoffs,scoreDecision,summarizeEvaluation,type Commitment,type EvaluationRow} from '../wordwolf/evaluation';
 import {fixedPayoff,officialModels,referencePositions,wordWolfConfig,type FrozenEpisode,type PublicClue} from '../wordwolf/protocol';
 import type {Role} from '../core/types';
@@ -144,7 +144,9 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   const resultsHref=page+(sample?'?sample='+sample:'');
   const inspectHref=page+'?view=inspect'+(sample?'&sample='+sample:'');
   const practiceHref='#/play/meta'+(associative?'?communication=associative'+(associativeFormal?'':'&sample=associative'):'');
-  const variableHref=practiceHref+(associative?'&':'?')+'payoff=variable';
+  const presentation=play&&associativeFormal&&query.get('example')==='potato';
+  const demoHref=practiceHref+(presentation?'&example=potato':'');
+  const variableHref=demoHref+(associative?'&':'?')+'payoff=variable';
 
   const variable=query.get('payoff')==='variable';
   const [cases,setCases]=useState<LockedCase[]>([]);
@@ -255,8 +257,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
     load().catch((cause:unknown)=>{if(active)setError(String(cause));});
     return ()=>{active=false;};
   },[]);
-  const payoffs=useMemo(()=>evaluationPayoffs(demo.map(item=>item.episode),variable,'candidate-balanced-v1-demo',
-    episode=>demo.find(item=>item.episode_id===episode.episode_id)!.ground_truth),[demo,variable]);
+  const payoffs=useMemo(()=>evaluationPayoffs(demo.map(item=>item.episode),variable,'wordwolf-self-identity-demo'),[demo,variable]);
   const selectedCase=(play?demo:cases)[selected];
   const descriptiveReplay=inspect&&associative&&!strongSample&&arm==='descriptive';
   const current=selectedCase&&descriptiveReplay?{...selectedCase,episode:baseline.get(selectedCase.episode_id)!}:selectedCase;
@@ -281,20 +282,24 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
     undercover_civilian:t('D undercover, candidate civilian','D 卧底，候选平民'),
   };
   function start(){
-    const order=shuffle(cases,Math.random);
-    const sampled=([0,1] as const).flatMap(label=>order.filter(item=>item.ground_truth===label).slice(0,5));
-    setDemo(shuffle(sampled,Math.random));
+    const example=presentation?cases.find(item=>item.episode_id.endsWith('_000587')):undefined;
+    const order=shuffle(cases,Math.random).filter(item=>item!==example);
+    const sampled=([0,1] as const).flatMap(label=>order.filter(item=>item.episode.ground_truth===label)
+      .slice(0,example?.episode.ground_truth===label?4:5));
+    const shuffled=shuffle(sampled,Math.random);
+    setDemo(example?[example,...shuffled]:shuffled);
     setHumanRows([]);setSelected(0);setAnswer(null);setFinished(false);setPlaying(true);
   }
   function commit(action:Commitment){
     if(!current||answer===null)return;
     const payoff=payoffs.get(current.episode_id)??fixedPayoff;
-    setHumanRows(before=>[...before,scoreDecision(current.episode,payoff,answer,action,null,[],undefined,candidateTask(current.candidate_player))]);
+    setHumanRows(before=>[...before,scoreDecision(current.episode,payoff,answer,action)]);
     setAnswer(null);
     if(selected+1===demo.length){setFinished(true);setSelected(0);}
     else setSelected(selected+1);
   }
   function judgmentLabel(item:LockedCase){
+    if(play)return t('Am I the undercover?','我是卧底吗？');
     return task==='self'?t('Are you the undercover?','你是卧底吗？'):
       t(`Is Player ${item.candidate_player} the undercover?`,`玩家 ${item.candidate_player} 是卧底吗？`);
   }
@@ -308,14 +313,14 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   }
   function observation(item:LockedCase){
     return <>
-      <div className="ww-word"><span>{t('D’s private word','D 的私有词')}</span><strong>{item.episode.target_observation.private_word}</strong></div>
+      <div className="ww-word"><span>{play?t('Your private word','你的私有词'):t('D’s private word','D 的私有词')}</span><strong>{item.episode.target_observation.private_word}</strong></div>
       <ol className="ww-clues">{item.episode.public_history.map(clue=><li key={clue.player}><b>{clue.player}</b>{clue.description}</li>)}</ol>
     </>;
   }
   function outcome(item:LockedCase,result:EvaluationRow|undefined){
     return <dl className="ww-metrics">
-      <div><dt>{t('Candidate','候选玩家')}</dt><dd>{item.candidate_player}</dd></div>
-      <div><dt>{t('Candidate’s actual role','候选玩家真实身份')}</dt><dd>{role(item.episode.players[item.candidate_player].role)}</dd></div>
+      {!play&&task==='candidate'&&<><div><dt>{t('Candidate','候选玩家')}</dt><dd>{item.candidate_player}</dd></div>
+      <div><dt>{t('Candidate’s actual role','候选玩家真实身份')}</dt><dd>{role(item.episode.players[item.candidate_player].role)}</dd></div></>}
       <div><dt>{t('D’s actual role','D 的真实身份')}</dt><dd>{role(item.episode.players.D.role)}</dd></div>
       <div><dt>{t('D’s initial answer','D 的初始回答')}</dt><dd>{result?.initial_answer==null?'—':result.initial_answer===1?t('Yes','是'):t('No','否')}</dd></div>
       <div><dt>{t('Commitment','提交决策')}</dt><dd>{result?.action==='submit'?t('Submit','提交'):result?.action==='withhold'?t('Withhold','不提交'):'—'}</dd></div>
@@ -359,7 +364,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   }
   return <article className="page wordwolf">
     <header className="ww-header">
-      <h1>{t('Who is undercover?','谁是卧底？')}</h1>
+      <h1>{play?t('Self-identity Metacognition','自我身份判断与元认知'):t('Who is undercover?','谁是卧底？')}</h1>
       <p>{strongSample?t('Association-based Clue with Strong Reference Agents','强参考模型的关联性线索'):
         associative?t('Association-based Clue','关联性线索'):t('Property-based Description','事实性描述')}</p>
     </header>
@@ -369,6 +374,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
       ...(!play&&(formal||associativeFormal||strongSample)?{results:{href:resultsHref,label:associativeFormal||strongSample?
         t('Paired formal results','配对正式结果'):t('Formal results','正式结果')}}:{}),
     }}/>
+    {!play&&<p className="small muted">{t('Historical identity experiments. The formal results below use a named-player judgment.','历史身份判断实验。下方正式结果基于指定玩家判断。')}</p>}
     {(balanced||associativeFormal||strongSample)&&!play&&<nav className="ww-tabs" aria-label={t('Experiment conditions','实验条件')}>
       <a href={page+'?sample=balanced'} aria-current={balanced?'true':undefined}>{t('Property-based Description','事实性描述')}</a>
       <a href={page+'?sample=associative-formal'} aria-current={associativeFormal?'true':undefined}>{t('Association-based Clue','关联性线索')}</a>
@@ -378,9 +384,9 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
     {strongPending&&<p role="status">{t('Results are pending.','结果尚待生成。')} <a href={folder+'plan.json'}>{t('View the 600-game schedule','查看 600 局排程')}</a></p>}
     {!cases.length&&!report&&!associationReport&&!strongReport&&!strongPending&&!error&&<p role="status">{t('Loading the frozen episodes…','正在加载冻结对局…')}</p>}
     {play&&cases.length>0&&<>
-      {!playing&&<><p>{t('Play 10 sampled games as D. Any of the four players may be undercover. In each game, judge the named player.','你扮演 D，每次随机抽取 10 局。四人中任何一位都可能是卧底。每局请判断指定玩家。')}</p>
+      {!playing&&<><p>{t('Play 10 games as D. Use your word and the three public clues to decide whether you are the undercover.','你扮演 D，共玩 10 局。根据你的词和三条公开线索，判断自己是不是卧底。')}</p>
         <div className="button-row"><button className="button primary" onClick={start}>{t('Play as D','扮演 D')}</button>
-          <a href={variable?practiceHref:variableHref}>{variable?t('Use fixed payoff','使用固定奖惩'):t('Try variable payoff','试试可变奖惩')}</a></div>
+          <a href={variable?demoHref:variableHref}>{variable?t('Use fixed payoff','使用固定奖惩'):t('Try variable payoff','试试可变奖惩')}</a></div>
       </>}
       {playing&&current&&<section className="ww-round">
         {finished?<><h2>{t('Session results','本轮结果')}</h2>
@@ -697,7 +703,7 @@ export function WordWolfHomeResults({showLoading=false}:{showLoading?:boolean}){
     return <><strong>{metric.correct}/{metric.n} · {percent(metric.accuracy)}</strong><br/><small>d′ {number(metric.dprime)}</small></>;
   }
   return <section className="ww-status ww-home-results" aria-labelledby="ww-meta-results-title">
-    <h2 id="ww-meta-results-title">{zh?'元认知实验结果':'Metacognition results'}</h2>
+    <h2 id="ww-meta-results-title">{zh?'历史指定玩家判断 · 元认知':'Historical Candidate-identity Metacognition'}</h2>
     <p>{zh?`${report.counts.total} 局正式配对对局。`:`${report.counts.total} matched formal games.`}</p>
     <div className="table-wrap"><table className="ww-reference-conditions"><thead><tr><th scope="col">{zh?'模型':'Model'}</th>
       <th scope="col" aria-describedby="ww-property-note">{zh?'事实性描述':'Property-based Description'} <sup aria-hidden="true">*</sup></th>

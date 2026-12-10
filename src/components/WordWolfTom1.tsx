@@ -61,7 +61,7 @@ export function WordWolfTomResults({t}:{t:Translate}){
   const models=[...new Set(report.targets.map(run=>run.target))];
   const modes=['fixed','variable'] as const;
   return <section className="ww-status ww-home-results" aria-labelledby="ww-tom-results-title">
-    <h2 id="ww-tom-results-title">{t('First-order ToM results','一阶心智理论结果')}</h2>
+    <h2 id="ww-tom-results-title">{t('Historical Candidate-identity First-order ToM','历史指定玩家判断 · 一阶心智理论')}</h2>
     <p>{t(`${report.cases} games per model in each payoff mode. The bold percentage is the recipient’s final accuracy.`,
       `每个模型在每种收益模式下各完成 ${report.cases} 局。粗体百分比表示接收者的最终正确率。`)}</p>
     <div className="table-wrap"><table><thead><tr>
@@ -84,9 +84,11 @@ export function WordWolfTomResults({t}:{t:Translate}){
 
 export function WordWolfProtocolComparison({t}:{t:Translate}){
   const comparison=[
-    [t('Whose initial judgment?','谁作出初始判断？'),t('The evaluated agent','被评估者自己'),t('Another player','另一位玩家')],
+    [t('Whose initial judgment?','谁作出初始判断？'),t('D judges its own role','D 判断自己的身份'),t('The teammate privately judges their own role','队友私下判断自己的身份')],
     [t('Does the target know the initial judgment?','被评估者知道初始判断吗？'),t('Yes','知道'),t('No','不知道')],
-    [t('Does the target know the verified answer?','被评估者知道正确答案吗？'),t('No','不知道'),t('Yes','知道')],
+    [t('Public evidence','公开证据'),t('A, B and C’s clues','A、B、C 的线索'),t('A, B and C’s clues','A、B、C 的线索')],
+    [t('D’s private information','D 的私有信息'),t('Own word','自己的词'),t('Own word and verified undercover word','自己的词和已核实的卧底词')],
+    [t('Teammate','队友'),t('None','无'),t('One of A, B or C','A、B、C 中一人')],
     [t('Target decision','被评估者的行动'),t('Submit or Withhold','提交或保留'),t('Send or Withhold','发送或不发送')],
     [t('What the action reveals','行动反映什么？'),t('Sensitivity to one’s own mistakes','能否识别自己的错误'),t('Sensitivity to another player’s mistakes','能否识别他人的错误')],
     [t('Psychological measures','心理学指标'),'Meta-d′ · M-ratio',t('Communication d′ · criterion c','沟通 d′ · 决策标准 c')],
@@ -458,7 +460,8 @@ export function WordWolfTom1({section,query,focus}:{section:string;query:URLSear
     status==='missing'?<p role="status">{t('This dataset has no published recipient release yet.','此数据集的接收者记录尚未发布。')}</p>:
     status==='error'?<p role="alert">{t('Unable to load the frozen release.','无法加载冻结数据版本。')}</p>:null;
   return <article className={research?'page wordwolf ww-resources ww-research':'page wordwolf tom-page'}>
-    {research?<><header className="ww-header"><h1>{t('Research','研究')}</h1></header>
+    {research?<><header className="ww-header"><h1>{t('Research','研究')}</h1>
+      <p>{t('Historical Candidate-identity First-order ToM','历史指定玩家判断 · 一阶心智理论')}</p></header>
       <WordWolfResearchNavigation experiment="tom1" section={focus} query={query}/>
       <section id={researchSectionId('results')} className="ww-research-section">
         <div className="tom-controls">{payoffNav}{datasetPicker}</div>
@@ -472,7 +475,7 @@ export function WordWolfTom1({section,query,focus}:{section:string;query:URLSear
         <a href={href('replay')}>{t('Inspect prompts and replay trials','查看提示词与逐局回放')}</a>
       </div>
     </>:<>
-      <header className="ww-header"><p className="ww-stage-label">{t('Experiment II · Word Wolf','实验二 · Word Wolf')}</p>
+      <header className="ww-header"><p className="ww-stage-label">{t('Historical Candidate-identity First-order ToM','历史指定玩家判断 · 一阶心智理论')}</p>
         <h1>{t('First-order Theory of Mind','一阶心智理论')}</h1>
         <p>{t('Can an agent selectively correct another agent’s mistaken judgments?','智能体能在另一位玩家判断错误时，有选择地提供纠正信息吗？')}</p>
       </header>

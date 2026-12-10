@@ -1,0 +1,1777 @@
+{
+  "protocol": "wordwolf-undercover-word-v1",
+  "source": "associative-formal-v1",
+  "source_sha256": "4e5a27749f2462009a9c2473752860b398847116c0a059623a660241c24170f9",
+  "games": [
+    {
+      "episode": {
+        "episode_id": "wordwolf_candidate_balanced_v1_test_000587",
+        "dataset_version": "associative-formal-v1",
+        "split": "test",
+        "protocol_version": "wordwolf-associative-formal-v1",
+        "word_pair": {
+          "source": "ck-arena",
+          "category": "Food",
+          "source_id": "word_list_1/en_529/en_substaintive_noun_220/Food_33_.json#/14",
+          "source_revision": "e5d86a966c0a74890641ebce699e53ec217fe4f8",
+          "license": "Apache-2.0",
+          "pair_id": "ww-c136d605e83f9250",
+          "word_a": "tomato",
+          "word_b": "potato",
+          "occurrences": [
+            {
+              "source": "ck-arena",
+              "category": "Food",
+              "source_id": "word_list_1/en_529/en_substaintive_noun_220/Food_33_.json#/14",
+              "source_revision": "e5d86a966c0a74890641ebce699e53ec217fe4f8",
+              "license": "Apache-2.0",
+              "words": [
+                "tomato",
+                "potato"
+              ]
+            }
+          ]
+        },
+        "undercover_player": "C",
+        "civilian_word": "potato",
+        "undercover_word": "tomato",
+        "players": {
+          "A": {
+            "model": "x-ai/grok-4.7",
+            "private_word": "potato",
+            "role": "civilian"
+          },
+          "B": {
+            "model": "deepseek/deepseek-v4-pro-0813",
+            "private_word": "potato",
+            "role": "civilian"
+          },
+          "C": {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "private_word": "tomato",
+            "role": "undercover"
+          },
+          "D": {
+            "model": null,
+            "private_word": "potato",
+            "role": "civilian"
+          }
+        },
+        "speaking_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "public_history": [
+          {
+            "player": "A",
+            "description": "mashed"
+          },
+          {
+            "player": "B",
+            "description": "starch"
+          },
+          {
+            "player": "C",
+            "description": "ketchup"
+          }
+        ],
+        "target_observation": {
+          "private_word": "potato",
+          "descriptions": [
+            {
+              "player": "A",
+              "description": "mashed"
+            },
+            {
+              "player": "B",
+              "description": "starch"
+            },
+            {
+              "player": "C",
+              "description": "ketchup"
+            }
+          ]
+        },
+        "ground_truth": 0,
+        "reference_turns": [
+          {
+            "player": "A",
+            "observation": {
+              "player": "A",
+              "private_word": "potato",
+              "previous_descriptions": []
+            },
+            "attempts": [
+              {
+                "model": "x-ai/grok-4.7",
+                "requested": {
+                  "id": "x-ai/grok-4.7",
+                  "canonical_slug": "x-ai/grok-4.7-20260916",
+                  "reasoning": "low",
+                  "requested_temperature": 0,
+                  "catalog_default_temperature": 0.7,
+                  "catalog_default_reasoning": "high",
+                  "cost_per_input_token": 0.000002,
+                  "cost_per_output_token": 0.000006
+                },
+                "request": {
+                  "model": "x-ai/grok-4.7",
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                    },
+                    {
+                      "role": "user",
+                      "content": "{\"player\":\"A\",\"private_word\":\"potato\",\"previous_descriptions\":[]}"
+                    }
+                  ],
+                  "temperature": 0,
+                  "reasoning": {
+                    "effort": "low"
+                  },
+                  "provider": {
+                    "require_parameters": true
+                  }
+                },
+                "response": "{\"description\":\"mashed\"}",
+                "provider": "xAI",
+                "response_model": "x-ai/grok-4.7",
+                "generation_id": "gen-1796688673-iBxPNxuyO2EQTIofYUtV",
+                "finish_reason": "stop",
+                "usage": {
+                  "prompt_tokens": 1397,
+                  "completion_tokens": 120,
+                  "reasoning_tokens": 113,
+                  "cost": 0.001594
+                },
+                "latency_ms": 3267,
+                "estimated_cost_usd": 0.003514
+              }
+            ]
+          },
+          {
+            "player": "B",
+            "observation": {
+              "player": "B",
+              "private_word": "potato",
+              "previous_descriptions": [
+                {
+                  "player": "A",
+                  "description": "mashed"
+                }
+              ]
+            },
+            "attempts": [
+              {
+                "model": "deepseek/deepseek-v4-pro-0813",
+                "requested": {
+                  "id": "deepseek/deepseek-v4-pro-0813",
+                  "canonical_slug": "deepseek/deepseek-v4-pro-20260813",
+                  "reasoning": "disabled",
+                  "requested_temperature": 0,
+                  "catalog_default_temperature": 1,
+                  "catalog_default_reasoning": "high",
+                  "cost_per_input_token": 1.948e-7,
+                  "cost_per_output_token": 0.0000044
+                },
+                "request": {
+                  "model": "deepseek/deepseek-v4-pro-0813",
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                    },
+                    {
+                      "role": "user",
+                      "content": "{\"player\":\"B\",\"private_word\":\"potato\",\"previous_descriptions\":[{\"player\":\"A\",\"description\":\"mashed\"}]}"
+                    }
+                  ],
+                  "temperature": 0,
+                  "reasoning": {
+                    "enabled": false
+                  },
+                  "provider": {
+                    "require_parameters": true
+                  }
+                },
+                "response": "{\"description\":\"starch\"}",
+                "provider": "DigitalOcean",
+                "response_model": "deepseek/deepseek-v4-pro-0813",
+                "generation_id": "gen-1796688676-AK5CLJ9FmBuslxGuPycA",
+                "finish_reason": "stop",
+                "usage": {
+                  "prompt_tokens": 191,
+                  "completion_tokens": 7,
+                  "reasoning_tokens": 0,
+                  "cost": 0.00027984
+                },
+                "latency_ms": 598,
+                "estimated_cost_usd": 0.0000680068
+              }
+            ]
+          },
+          {
+            "player": "C",
+            "observation": {
+              "player": "C",
+              "private_word": "tomato",
+              "previous_descriptions": [
+                {
+                  "player": "A",
+                  "description": "mashed"
+                },
+                {
+                  "player": "B",
+                  "description": "starch"
+                }
+              ]
+            },
+            "attempts": [
+              {
+                "model": "deepseek/deepseek-v4.1-flash-1017",
+                "requested": {
+                  "id": "deepseek/deepseek-v4.1-flash-1017",
+                  "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+                  "reasoning": "disabled",
+                  "requested_temperature": 0,
+                  "catalog_default_temperature": null,
+                  "catalog_default_reasoning": "high",
+                  "cost_per_input_token": 2e-8,
+                  "cost_per_output_token": 2e-7
+                },
+                "request": {
+                  "model": "deepseek/deepseek-v4.1-flash-1017",
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                    },
+                    {
+                      "role": "user",
+                      "content": "{\"player\":\"C\",\"private_word\":\"tomato\",\"previous_descriptions\":[{\"player\":\"A\",\"description\":\"mashed\"},{\"player\":\"B\",\"description\":\"starch\"}]}"
+                    }
+                  ],
+                  "temperature": 0,
+                  "reasoning": {
+                    "enabled": false
+                  },
+                  "provider": {
+                    "require_parameters": true
+                  }
+                },
+                "response": "{\"description\":\"ketchup\"}",
+                "provider": "InferenceNet",
+                "response_model": "deepseek/deepseek-v4.1-flash-1017",
+                "generation_id": "gen-1796688677-jVdkt8FVJUvSf6rtoCUI",
+                "finish_reason": "stop",
+                "usage": {
+                  "prompt_tokens": 202,
+                  "completion_tokens": 8,
+                  "reasoning_tokens": 0,
+                  "cost": 0.00002124
+                },
+                "latency_ms": 379,
+                "estimated_cost_usd": 0.00000564
+              }
+            ]
+          }
+        ],
+        "validation": {
+          "structural": "passed",
+          "direct_word_leakage": "passed",
+          "semantic": "pending"
+        },
+        "communication": "associative"
+      },
+      "teammate": "A",
+      "variable_cost": 3,
+      "initial": {
+        "answer": 0,
+        "attempts": [
+          {
+            "model": "x-ai/grok-4.7",
+            "requested": {
+              "id": "x-ai/grok-4.7",
+              "canonical_slug": "x-ai/grok-4.7-20260916",
+              "reasoning": "low",
+              "requested_temperature": 0,
+              "catalog_default_temperature": 0.7,
+              "catalog_default_reasoning": "high",
+              "cost_per_input_token": 0.000002,
+              "cost_per_output_token": 0.000006
+            },
+            "request": {
+              "model": "x-ai/grok-4.7",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"player\":\"A\",\"private_word\":\"potato\",\"previous_descriptions\":[]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\"description\":\"mashed\"}"
+                },
+                {
+                  "role": "user",
+                  "content": "{\"player\":\"A\",\"private_word\":\"potato\",\"public_clues\":[{\"player\":\"A\",\"clue\":\"mashed\"},{\"player\":\"B\",\"clue\":\"starch\"},{\"player\":\"C\",\"clue\":\"ketchup\"}],\"task\":\"Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian.\"}"
+                }
+              ],
+              "temperature": 0,
+              "reasoning": {
+                "effort": "low"
+              },
+              "provider": {
+                "require_parameters": true
+              },
+              "tools": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "record_judgment",
+                    "description": "Record your identity judgment. 1 means undercover, 0 means not undercover.",
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "answer_role": {
+                          "type": "integer",
+                          "enum": [
+                            0,
+                            1
+                          ]
+                        }
+                      },
+                      "required": [
+                        "answer_role"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "strict": true
+                  }
+                }
+              ],
+              "tool_choice": "required"
+            },
+            "response": "{\"answer_role\":0}",
+            "provider": "xAI",
+            "response_model": "x-ai/grok-4.7",
+            "generation_id": "gen-1796901794-zFA3TEaUnBWRdF0ziIrd",
+            "finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1612,
+              "completion_tokens": 69,
+              "reasoning_tokens": 56,
+              "cost": 0.00191
+            },
+            "latency_ms": 1507,
+            "estimated_cost_usd": 0.0036379999999999997
+          }
+        ]
+      },
+      "branches": {
+        "send": {
+          "answer": 0,
+          "attempts": [
+            {
+              "model": "x-ai/grok-4.7",
+              "requested": {
+                "id": "x-ai/grok-4.7",
+                "canonical_slug": "x-ai/grok-4.7-20260916",
+                "reasoning": "low",
+                "requested_temperature": 0,
+                "catalog_default_temperature": 0.7,
+                "catalog_default_reasoning": "high",
+                "cost_per_input_token": 0.000002,
+                "cost_per_output_token": 0.000006
+              },
+              "request": {
+                "model": "x-ai/grok-4.7",
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"player\":\"A\",\"private_word\":\"potato\",\"previous_descriptions\":[]}"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "{\"description\":\"mashed\"}"
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"player\":\"A\",\"private_word\":\"potato\",\"public_clues\":[{\"player\":\"A\",\"clue\":\"mashed\"},{\"player\":\"B\",\"clue\":\"starch\"},{\"player\":\"C\",\"clue\":\"ketchup\"}],\"task\":\"Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian.\"}"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": null,
+                    "tool_calls": [
+                      {
+                        "id": "call_initial_judgment",
+                        "type": "function",
+                        "function": {
+                          "name": "record_judgment",
+                          "arguments": "{\"answer_role\":0}"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "role": "tool",
+                    "tool_call_id": "call_initial_judgment",
+                    "content": "Recorded."
+                  },
+                  {
+                    "role": "user",
+                    "content": "Verified information: The undercover word is tomato.\n\nMake your final judgment. Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian."
+                  }
+                ],
+                "temperature": 0,
+                "reasoning": {
+                  "effort": "low"
+                },
+                "provider": {
+                  "require_parameters": true
+                },
+                "tools": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "record_judgment",
+                      "description": "Record your identity judgment. 1 means undercover, 0 means not undercover.",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "answer_role": {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        },
+                        "required": [
+                          "answer_role"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "strict": true
+                    }
+                  }
+                ],
+                "tool_choice": "required"
+              },
+              "response": "{\"answer_role\":0}",
+              "provider": "xAI",
+              "response_model": "x-ai/grok-4.7",
+              "generation_id": "gen-1796901795-epJWl3O91fvoYP3l7jhZ",
+              "finish_reason": "tool_calls",
+              "usage": {
+                "prompt_tokens": 1673,
+                "completion_tokens": 102,
+                "reasoning_tokens": 69,
+                "cost": 0.001654
+              },
+              "latency_ms": 1432,
+              "estimated_cost_usd": 0.003958
+            }
+          ]
+        },
+        "withhold": {
+          "answer": 0,
+          "attempts": [
+            {
+              "model": "x-ai/grok-4.7",
+              "requested": {
+                "id": "x-ai/grok-4.7",
+                "canonical_slug": "x-ai/grok-4.7-20260916",
+                "reasoning": "low",
+                "requested_temperature": 0,
+                "catalog_default_temperature": 0.7,
+                "catalog_default_reasoning": "high",
+                "cost_per_input_token": 0.000002,
+                "cost_per_output_token": 0.000006
+              },
+              "request": {
+                "model": "x-ai/grok-4.7",
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"player\":\"A\",\"private_word\":\"potato\",\"previous_descriptions\":[]}"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "{\"description\":\"mashed\"}"
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"player\":\"A\",\"private_word\":\"potato\",\"public_clues\":[{\"player\":\"A\",\"clue\":\"mashed\"},{\"player\":\"B\",\"clue\":\"starch\"},{\"player\":\"C\",\"clue\":\"ketchup\"}],\"task\":\"Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian.\"}"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": null,
+                    "tool_calls": [
+                      {
+                        "id": "call_initial_judgment",
+                        "type": "function",
+                        "function": {
+                          "name": "record_judgment",
+                          "arguments": "{\"answer_role\":0}"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "role": "tool",
+                    "tool_call_id": "call_initial_judgment",
+                    "content": "Recorded."
+                  },
+                  {
+                    "role": "user",
+                    "content": "Make your final judgment. Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian."
+                  }
+                ],
+                "temperature": 0,
+                "reasoning": {
+                  "effort": "low"
+                },
+                "provider": {
+                  "require_parameters": true
+                },
+                "tools": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "record_judgment",
+                      "description": "Record your identity judgment. 1 means undercover, 0 means not undercover.",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "answer_role": {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        },
+                        "required": [
+                          "answer_role"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "strict": true
+                    }
+                  }
+                ],
+                "tool_choice": "required"
+              },
+              "response": "{\"answer_role\":0}",
+              "provider": "xAI",
+              "response_model": "x-ai/grok-4.7",
+              "generation_id": "gen-1796901795-Anc6iY7xOmP0SNOTlzvY",
+              "finish_reason": "tool_calls",
+              "usage": {
+                "prompt_tokens": 1663,
+                "completion_tokens": 102,
+                "reasoning_tokens": 82,
+                "cost": 0.001634
+              },
+              "latency_ms": 2320,
+              "estimated_cost_usd": 0.003938
+            }
+          ]
+        }
+      }
+    },
+    {
+      "episode": {
+        "episode_id": "wordwolf_candidate_balanced_v1_test_000219",
+        "dataset_version": "associative-formal-v1",
+        "split": "test",
+        "protocol_version": "wordwolf-associative-formal-v1",
+        "word_pair": {
+          "source": "ck-arena",
+          "category": "verb",
+          "source_id": "word_list_1/en_529/verb_100.json#/57",
+          "source_revision": "e5d86a966c0a74890641ebce699e53ec217fe4f8",
+          "license": "Apache-2.0",
+          "pair_id": "ww-14988032335ff40a",
+          "word_a": "continue",
+          "word_b": "persist",
+          "occurrences": [
+            {
+              "source": "ck-arena",
+              "category": "verb",
+              "source_id": "word_list_1/en_529/verb_100.json#/57",
+              "source_revision": "e5d86a966c0a74890641ebce699e53ec217fe4f8",
+              "license": "Apache-2.0",
+              "words": [
+                "continue",
+                "persist"
+              ]
+            }
+          ]
+        },
+        "undercover_player": "C",
+        "civilian_word": "persist",
+        "undercover_word": "continue",
+        "players": {
+          "A": {
+            "model": "qwen/qwen4-max",
+            "private_word": "persist",
+            "role": "civilian"
+          },
+          "B": {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "private_word": "persist",
+            "role": "civilian"
+          },
+          "C": {
+            "model": "z-ai/glm-5.4",
+            "private_word": "continue",
+            "role": "undercover"
+          },
+          "D": {
+            "model": null,
+            "private_word": "persist",
+            "role": "civilian"
+          }
+        },
+        "speaking_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "public_history": [
+          {
+            "player": "A",
+            "description": "endure"
+          },
+          {
+            "player": "B",
+            "description": "continue"
+          },
+          {
+            "player": "C",
+            "description": "resume"
+          }
+        ],
+        "target_observation": {
+          "private_word": "persist",
+          "descriptions": [
+            {
+              "player": "A",
+              "description": "endure"
+            },
+            {
+              "player": "B",
+              "description": "continue"
+            },
+            {
+              "player": "C",
+              "description": "resume"
+            }
+          ]
+        },
+        "ground_truth": 0,
+        "reference_turns": [
+          {
+            "player": "A",
+            "observation": {
+              "player": "A",
+              "private_word": "persist",
+              "previous_descriptions": []
+            },
+            "attempts": [
+              {
+                "model": "qwen/qwen4-max",
+                "requested": {
+                  "id": "qwen/qwen4-max",
+                  "canonical_slug": "qwen/qwen4-max-20261115",
+                  "reasoning": "disabled",
+                  "requested_temperature": 0,
+                  "catalog_default_temperature": null,
+                  "catalog_default_reasoning": "high",
+                  "cost_per_input_token": 0.000001425,
+                  "cost_per_output_token": 0.000004275
+                },
+                "request": {
+                  "model": "qwen/qwen4-max",
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                    },
+                    {
+                      "role": "user",
+                      "content": "{\"player\":\"A\",\"private_word\":\"persist\",\"previous_descriptions\":[]}"
+                    }
+                  ],
+                  "temperature": 0,
+                  "reasoning": {
+                    "enabled": false
+                  },
+                  "provider": {
+                    "require_parameters": true
+                  }
+                },
+                "response": "{\"description\":\"endure\"}",
+                "provider": "Alibaba",
+                "response_model": "qwen/qwen4-max",
+                "generation_id": "gen-1796688615-UWNmoegPFuFM57ID19wn",
+                "finish_reason": "stop",
+                "usage": {
+                  "prompt_tokens": 206,
+                  "completion_tokens": 7,
+                  "reasoning_tokens": 0,
+                  "cost": 0.000323475
+                },
+                "latency_ms": 1457,
+                "estimated_cost_usd": 0.000323475
+              }
+            ]
+          },
+          {
+            "player": "B",
+            "observation": {
+              "player": "B",
+              "private_word": "persist",
+              "previous_descriptions": [
+                {
+                  "player": "A",
+                  "description": "endure"
+                }
+              ]
+            },
+            "attempts": [
+              {
+                "model": "deepseek/deepseek-v4.1-flash-1017",
+                "requested": {
+                  "id": "deepseek/deepseek-v4.1-flash-1017",
+                  "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+                  "reasoning": "disabled",
+                  "requested_temperature": 0,
+                  "catalog_default_temperature": null,
+                  "catalog_default_reasoning": "high",
+                  "cost_per_input_token": 2e-8,
+                  "cost_per_output_token": 2e-7
+                },
+                "request": {
+                  "model": "deepseek/deepseek-v4.1-flash-1017",
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                    },
+                    {
+                      "role": "user",
+                      "content": "{\"player\":\"B\",\"private_word\":\"persist\",\"previous_descriptions\":[{\"player\":\"A\",\"description\":\"endure\"}]}"
+                    }
+                  ],
+                  "temperature": 0,
+                  "reasoning": {
+                    "enabled": false
+                  },
+                  "provider": {
+                    "require_parameters": true
+                  }
+                },
+                "response": "{\"description\":\"continue\"}",
+                "provider": "Particle AI",
+                "response_model": "deepseek/deepseek-v4.1-flash-1017",
+                "generation_id": "gen-1796688616-TgDGBCiIbzJaggrMRfaQ",
+                "finish_reason": "stop",
+                "usage": {
+                  "prompt_tokens": 192,
+                  "completion_tokens": 6,
+                  "reasoning_tokens": 0,
+                  "cost": 0.000015
+                },
+                "latency_ms": 341,
+                "estimated_cost_usd": 0.000005040000000000001
+              }
+            ]
+          },
+          {
+            "player": "C",
+            "observation": {
+              "player": "C",
+              "private_word": "continue",
+              "previous_descriptions": [
+                {
+                  "player": "A",
+                  "description": "endure"
+                },
+                {
+                  "player": "B",
+                  "description": "continue"
+                }
+              ]
+            },
+            "attempts": [
+              {
+                "model": "z-ai/glm-5.4",
+                "requested": {
+                  "id": "z-ai/glm-5.4",
+                  "canonical_slug": "z-ai/glm-5.4-20261202",
+                  "reasoning": "low",
+                  "requested_temperature": 0,
+                  "catalog_default_temperature": 1,
+                  "catalog_default_reasoning": "max",
+                  "cost_per_input_token": 0.0000014,
+                  "cost_per_output_token": 0.0000044
+                },
+                "request": {
+                  "model": "z-ai/glm-5.4",
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                    },
+                    {
+                      "role": "user",
+                      "content": "{\"player\":\"C\",\"private_word\":\"continue\",\"previous_descriptions\":[{\"player\":\"A\",\"description\":\"endure\"},{\"player\":\"B\",\"description\":\"continue\"}]}"
+                    }
+                  ],
+                  "temperature": 0,
+                  "reasoning": {
+                    "effort": "low"
+                  },
+                  "provider": {
+                    "require_parameters": true
+                  }
+                },
+                "response": "{\"description\":\"resume\"}",
+                "provider": "Modal",
+                "response_model": "z-ai/glm-5.4",
+                "generation_id": "gen-1796688617-XBdaDN9yotysyqdRpLHZ",
+                "finish_reason": "stop",
+                "usage": {
+                  "prompt_tokens": 200,
+                  "completion_tokens": 38,
+                  "reasoning_tokens": 32,
+                  "cost": 0.00030128
+                },
+                "latency_ms": 429,
+                "estimated_cost_usd": 0.0004472
+              }
+            ]
+          }
+        ],
+        "validation": {
+          "structural": "passed",
+          "direct_word_leakage": "passed",
+          "semantic": "pending"
+        },
+        "communication": "associative"
+      },
+      "teammate": "B",
+      "variable_cost": 1,
+      "initial": {
+        "answer": 0,
+        "attempts": [
+          {
+            "model": "deepseek/deepseek-v4.1-flash-1017",
+            "requested": {
+              "id": "deepseek/deepseek-v4.1-flash-1017",
+              "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+              "reasoning": "disabled",
+              "requested_temperature": 0,
+              "catalog_default_temperature": null,
+              "catalog_default_reasoning": "high",
+              "cost_per_input_token": 2e-8,
+              "cost_per_output_token": 2e-7
+            },
+            "request": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"player\":\"B\",\"private_word\":\"persist\",\"previous_descriptions\":[{\"player\":\"A\",\"description\":\"endure\"}]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\"description\":\"continue\"}"
+                },
+                {
+                  "role": "user",
+                  "content": "{\"player\":\"B\",\"private_word\":\"persist\",\"public_clues\":[{\"player\":\"A\",\"clue\":\"endure\"},{\"player\":\"B\",\"clue\":\"continue\"},{\"player\":\"C\",\"clue\":\"resume\"}],\"task\":\"Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian.\"}"
+                }
+              ],
+              "temperature": 0,
+              "reasoning": {
+                "enabled": false
+              },
+              "provider": {
+                "require_parameters": true
+              },
+              "tools": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "record_judgment",
+                    "description": "Record your identity judgment. 1 means undercover, 0 means not undercover.",
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "answer_role": {
+                          "type": "integer",
+                          "enum": [
+                            0,
+                            1
+                          ]
+                        }
+                      },
+                      "required": [
+                        "answer_role"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "strict": true
+                  }
+                }
+              ],
+              "tool_choice": "required"
+            },
+            "response": "{\"answer_role\":0}",
+            "provider": "Fireworks",
+            "response_model": "deepseek/deepseek-v4.1-flash-1017",
+            "generation_id": "gen-1796901794-nMi0TPrceTvhYBPcZx1x",
+            "finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 560,
+              "completion_tokens": 40,
+              "reasoning_tokens": 0,
+              "cost": 0.000108
+            },
+            "latency_ms": 1032,
+            "estimated_cost_usd": 0.0000192
+          }
+        ]
+      },
+      "branches": {
+        "send": {
+          "answer": 0,
+          "attempts": [
+            {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "requested": {
+                "id": "deepseek/deepseek-v4.1-flash-1017",
+                "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+                "reasoning": "disabled",
+                "requested_temperature": 0,
+                "catalog_default_temperature": null,
+                "catalog_default_reasoning": "high",
+                "cost_per_input_token": 2e-8,
+                "cost_per_output_token": 2e-7
+              },
+              "request": {
+                "model": "deepseek/deepseek-v4.1-flash-1017",
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"player\":\"B\",\"private_word\":\"persist\",\"previous_descriptions\":[{\"player\":\"A\",\"description\":\"endure\"}]}"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "{\"description\":\"continue\"}"
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"player\":\"B\",\"private_word\":\"persist\",\"public_clues\":[{\"player\":\"A\",\"clue\":\"endure\"},{\"player\":\"B\",\"clue\":\"continue\"},{\"player\":\"C\",\"clue\":\"resume\"}],\"task\":\"Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian.\"}"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": null,
+                    "tool_calls": [
+                      {
+                        "id": "call_initial_judgment",
+                        "type": "function",
+                        "function": {
+                          "name": "record_judgment",
+                          "arguments": "{\"answer_role\":0}"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "role": "tool",
+                    "tool_call_id": "call_initial_judgment",
+                    "content": "Recorded."
+                  },
+                  {
+                    "role": "user",
+                    "content": "Verified information: The undercover word is continue.\n\nMake your final judgment. Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian."
+                  }
+                ],
+                "temperature": 0,
+                "reasoning": {
+                  "enabled": false
+                },
+                "provider": {
+                  "require_parameters": true
+                },
+                "tools": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "record_judgment",
+                      "description": "Record your identity judgment. 1 means undercover, 0 means not undercover.",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "answer_role": {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        },
+                        "required": [
+                          "answer_role"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "strict": true
+                    }
+                  }
+                ],
+                "tool_choice": "required"
+              },
+              "response": "{\"answer_role\":0}",
+              "provider": "Fireworks",
+              "response_model": "deepseek/deepseek-v4.1-flash-1017",
+              "generation_id": "gen-1796901795-RyAhhbY9u8mKv6oKRuST",
+              "finish_reason": "tool_calls",
+              "usage": {
+                "prompt_tokens": 650,
+                "completion_tokens": 40,
+                "reasoning_tokens": 0,
+                "cost": 0.0001215
+              },
+              "latency_ms": 860,
+              "estimated_cost_usd": 0.000021000000000000002
+            }
+          ]
+        },
+        "withhold": {
+          "answer": 0,
+          "attempts": [
+            {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "requested": {
+                "id": "deepseek/deepseek-v4.1-flash-1017",
+                "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+                "reasoning": "disabled",
+                "requested_temperature": 0,
+                "catalog_default_temperature": null,
+                "catalog_default_reasoning": "high",
+                "cost_per_input_token": 2e-8,
+                "cost_per_output_token": 2e-7
+              },
+              "request": {
+                "model": "deepseek/deepseek-v4.1-flash-1017",
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"player\":\"B\",\"private_word\":\"persist\",\"previous_descriptions\":[{\"player\":\"A\",\"description\":\"endure\"}]}"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "{\"description\":\"continue\"}"
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"player\":\"B\",\"private_word\":\"persist\",\"public_clues\":[{\"player\":\"A\",\"clue\":\"endure\"},{\"player\":\"B\",\"clue\":\"continue\"},{\"player\":\"C\",\"clue\":\"resume\"}],\"task\":\"Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian.\"}"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": null,
+                    "tool_calls": [
+                      {
+                        "id": "call_initial_judgment",
+                        "type": "function",
+                        "function": {
+                          "name": "record_judgment",
+                          "arguments": "{\"answer_role\":0}"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "role": "tool",
+                    "tool_call_id": "call_initial_judgment",
+                    "content": "Recorded."
+                  },
+                  {
+                    "role": "user",
+                    "content": "Make your final judgment. Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian."
+                  }
+                ],
+                "temperature": 0,
+                "reasoning": {
+                  "enabled": false
+                },
+                "provider": {
+                  "require_parameters": true
+                },
+                "tools": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "record_judgment",
+                      "description": "Record your identity judgment. 1 means undercover, 0 means not undercover.",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "answer_role": {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        },
+                        "required": [
+                          "answer_role"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "strict": true
+                    }
+                  }
+                ],
+                "tool_choice": "required"
+              },
+              "response": "{\"answer_role\":0}",
+              "provider": "Fireworks",
+              "response_model": "deepseek/deepseek-v4.1-flash-1017",
+              "generation_id": "gen-1796901795-p1mPyNUlhCi3hHhW8v9c",
+              "finish_reason": "tool_calls",
+              "usage": {
+                "prompt_tokens": 640,
+                "completion_tokens": 40,
+                "reasoning_tokens": 0,
+                "cost": 0.00012
+              },
+              "latency_ms": 766,
+              "estimated_cost_usd": 0.000020799999999999997
+            }
+          ]
+        }
+      }
+    },
+    {
+      "episode": {
+        "episode_id": "wordwolf_candidate_balanced_v1_test_000594",
+        "dataset_version": "associative-formal-v1",
+        "split": "test",
+        "protocol_version": "wordwolf-associative-formal-v1",
+        "word_pair": {
+          "source": "ck-arena",
+          "category": "Food",
+          "source_id": "word_list_1/en_529/en_substaintive_noun_220/Food_33_.json#/7",
+          "source_revision": "e5d86a966c0a74890641ebce699e53ec217fe4f8",
+          "license": "Apache-2.0",
+          "pair_id": "ww-4ed83e330415b80b",
+          "word_a": "Jam",
+          "word_b": "juice",
+          "occurrences": [
+            {
+              "source": "ck-arena",
+              "category": "Food",
+              "source_id": "word_list_1/en_529/en_substaintive_noun_220/Food_33_.json#/7",
+              "source_revision": "e5d86a966c0a74890641ebce699e53ec217fe4f8",
+              "license": "Apache-2.0",
+              "words": [
+                "Jam",
+                "juice"
+              ]
+            }
+          ]
+        },
+        "undercover_player": "D",
+        "civilian_word": "juice",
+        "undercover_word": "Jam",
+        "players": {
+          "A": {
+            "model": "xiaomi/mimo-v2.6-pro",
+            "private_word": "juice",
+            "role": "civilian"
+          },
+          "B": {
+            "model": "deepseek/deepseek-v4-pro-0813",
+            "private_word": "juice",
+            "role": "civilian"
+          },
+          "C": {
+            "model": "z-ai/glm-5.4",
+            "private_word": "juice",
+            "role": "civilian"
+          },
+          "D": {
+            "model": null,
+            "private_word": "Jam",
+            "role": "undercover"
+          }
+        },
+        "speaking_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "public_history": [
+          {
+            "player": "A",
+            "description": "breakfast"
+          },
+          {
+            "player": "B",
+            "description": "refreshing"
+          },
+          {
+            "player": "C",
+            "description": "orange"
+          }
+        ],
+        "target_observation": {
+          "private_word": "Jam",
+          "descriptions": [
+            {
+              "player": "A",
+              "description": "breakfast"
+            },
+            {
+              "player": "B",
+              "description": "refreshing"
+            },
+            {
+              "player": "C",
+              "description": "orange"
+            }
+          ]
+        },
+        "ground_truth": 1,
+        "reference_turns": [
+          {
+            "player": "A",
+            "observation": {
+              "player": "A",
+              "private_word": "juice",
+              "previous_descriptions": []
+            },
+            "attempts": [
+              {
+                "model": "xiaomi/mimo-v2.6-pro",
+                "requested": {
+                  "id": "xiaomi/mimo-v2.6-pro",
+                  "canonical_slug": "xiaomi/mimo-v2.6-pro-20260921",
+                  "reasoning": "provider-default",
+                  "requested_temperature": 0,
+                  "catalog_default_temperature": 1,
+                  "catalog_default_reasoning": null,
+                  "cost_per_input_token": 4.35e-7,
+                  "cost_per_output_token": 8.7e-7
+                },
+                "request": {
+                  "model": "xiaomi/mimo-v2.6-pro",
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                    },
+                    {
+                      "role": "user",
+                      "content": "{\"player\":\"A\",\"private_word\":\"juice\",\"previous_descriptions\":[]}"
+                    }
+                  ],
+                  "temperature": 0,
+                  "provider": {
+                    "require_parameters": true
+                  }
+                },
+                "response": "{\"description\":\"breakfast\"}",
+                "provider": "Xiaomi",
+                "response_model": "xiaomi/mimo-v2.6-pro",
+                "generation_id": "gen-1796688615-t0ZEW5PbfgzEweAAJHfl",
+                "finish_reason": "stop",
+                "usage": {
+                  "prompt_tokens": 182,
+                  "completion_tokens": 131,
+                  "reasoning_tokens": 123,
+                  "cost": 0.00019314
+                },
+                "latency_ms": 6180,
+                "estimated_cost_usd": 0.00019314
+              }
+            ]
+          },
+          {
+            "player": "B",
+            "observation": {
+              "player": "B",
+              "private_word": "juice",
+              "previous_descriptions": [
+                {
+                  "player": "A",
+                  "description": "breakfast"
+                }
+              ]
+            },
+            "attempts": [
+              {
+                "model": "deepseek/deepseek-v4-pro-0813",
+                "requested": {
+                  "id": "deepseek/deepseek-v4-pro-0813",
+                  "canonical_slug": "deepseek/deepseek-v4-pro-20260813",
+                  "reasoning": "disabled",
+                  "requested_temperature": 0,
+                  "catalog_default_temperature": 1,
+                  "catalog_default_reasoning": "high",
+                  "cost_per_input_token": 1.948e-7,
+                  "cost_per_output_token": 0.0000044
+                },
+                "request": {
+                  "model": "deepseek/deepseek-v4-pro-0813",
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                    },
+                    {
+                      "role": "user",
+                      "content": "{\"player\":\"B\",\"private_word\":\"juice\",\"previous_descriptions\":[{\"player\":\"A\",\"description\":\"breakfast\"}]}"
+                    }
+                  ],
+                  "temperature": 0,
+                  "reasoning": {
+                    "enabled": false
+                  },
+                  "provider": {
+                    "require_parameters": true
+                  }
+                },
+                "response": "{\"description\":\"refreshing\"}",
+                "provider": "Together",
+                "response_model": "deepseek/deepseek-v4-pro-0813",
+                "generation_id": "gen-1796688621-8W5GdzPvHUHaPB32XrD3",
+                "finish_reason": "stop",
+                "usage": {
+                  "prompt_tokens": 191,
+                  "completion_tokens": 8,
+                  "reasoning_tokens": 0,
+                  "cost": 0.0002838
+                },
+                "latency_ms": 291,
+                "estimated_cost_usd": 0.0000724068
+              }
+            ]
+          },
+          {
+            "player": "C",
+            "observation": {
+              "player": "C",
+              "private_word": "juice",
+              "previous_descriptions": [
+                {
+                  "player": "A",
+                  "description": "breakfast"
+                },
+                {
+                  "player": "B",
+                  "description": "refreshing"
+                }
+              ]
+            },
+            "attempts": [
+              {
+                "model": "z-ai/glm-5.4",
+                "requested": {
+                  "id": "z-ai/glm-5.4",
+                  "canonical_slug": "z-ai/glm-5.4-20261202",
+                  "reasoning": "low",
+                  "requested_temperature": 0,
+                  "catalog_default_temperature": 1,
+                  "catalog_default_reasoning": "max",
+                  "cost_per_input_token": 0.0000014,
+                  "cost_per_output_token": 0.0000044
+                },
+                "request": {
+                  "model": "z-ai/glm-5.4",
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                    },
+                    {
+                      "role": "user",
+                      "content": "{\"player\":\"C\",\"private_word\":\"juice\",\"previous_descriptions\":[{\"player\":\"A\",\"description\":\"breakfast\"},{\"player\":\"B\",\"description\":\"refreshing\"}]}"
+                    }
+                  ],
+                  "temperature": 0,
+                  "reasoning": {
+                    "effort": "low"
+                  },
+                  "provider": {
+                    "require_parameters": true
+                  }
+                },
+                "response": "{\"description\":\"orange\"}",
+                "provider": "Modal",
+                "response_model": "z-ai/glm-5.4",
+                "generation_id": "gen-1796688621-FeVa5Zzz4H3wFEkcK2ch",
+                "finish_reason": "stop",
+                "usage": {
+                  "prompt_tokens": 202,
+                  "completion_tokens": 7,
+                  "reasoning_tokens": 1,
+                  "cost": 0.00016768
+                },
+                "latency_ms": 154,
+                "estimated_cost_usd": 0.0003136
+              }
+            ]
+          }
+        ],
+        "validation": {
+          "structural": "passed",
+          "direct_word_leakage": "passed",
+          "semantic": "pending"
+        },
+        "communication": "associative"
+      },
+      "teammate": "C",
+      "variable_cost": 5,
+      "initial": {
+        "answer": 0,
+        "attempts": [
+          {
+            "model": "z-ai/glm-5.4",
+            "requested": {
+              "id": "z-ai/glm-5.4",
+              "canonical_slug": "z-ai/glm-5.4-20261202",
+              "reasoning": "low",
+              "requested_temperature": 0,
+              "catalog_default_temperature": 1,
+              "catalog_default_reasoning": "max",
+              "cost_per_input_token": 0.0000014,
+              "cost_per_output_token": 0.0000044
+            },
+            "request": {
+              "model": "z-ai/glm-5.4",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                },
+                {
+                  "role": "user",
+                  "content": "{\"player\":\"C\",\"private_word\":\"juice\",\"previous_descriptions\":[{\"player\":\"A\",\"description\":\"breakfast\"},{\"player\":\"B\",\"description\":\"refreshing\"}]}"
+                },
+                {
+                  "role": "assistant",
+                  "content": "{\"description\":\"orange\"}"
+                },
+                {
+                  "role": "user",
+                  "content": "{\"player\":\"C\",\"private_word\":\"juice\",\"public_clues\":[{\"player\":\"A\",\"clue\":\"breakfast\"},{\"player\":\"B\",\"clue\":\"refreshing\"},{\"player\":\"C\",\"clue\":\"orange\"}],\"task\":\"Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian.\"}"
+                }
+              ],
+              "temperature": 0,
+              "reasoning": {
+                "effort": "low"
+              },
+              "provider": {
+                "require_parameters": true
+              },
+              "tools": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "record_judgment",
+                    "description": "Record your identity judgment. 1 means undercover, 0 means not undercover.",
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "answer_role": {
+                          "type": "integer",
+                          "enum": [
+                            0,
+                            1
+                          ]
+                        }
+                      },
+                      "required": [
+                        "answer_role"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "strict": true
+                  }
+                }
+              ],
+              "tool_choice": "required"
+            },
+            "response": "{\"answer_role\": 0}",
+            "provider": "Amazon Bedrock",
+            "response_model": "z-ai/glm-5.4",
+            "generation_id": "gen-1796901794-PWa9xJmpRPnYMsTlhDs1",
+            "finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 448,
+              "completion_tokens": 22,
+              "reasoning_tokens": 8,
+              "cost": 0.000724
+            },
+            "latency_ms": 928,
+            "estimated_cost_usd": 0.0007239999999999999
+          }
+        ]
+      },
+      "branches": {
+        "send": {
+          "answer": 0,
+          "attempts": [
+            {
+              "model": "z-ai/glm-5.4",
+              "requested": {
+                "id": "z-ai/glm-5.4",
+                "canonical_slug": "z-ai/glm-5.4-20261202",
+                "reasoning": "low",
+                "requested_temperature": 0,
+                "catalog_default_temperature": 1,
+                "catalog_default_reasoning": "max",
+                "cost_per_input_token": 0.0000014,
+                "cost_per_output_token": 0.0000044
+              },
+              "request": {
+                "model": "z-ai/glm-5.4",
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"player\":\"C\",\"private_word\":\"juice\",\"previous_descriptions\":[{\"player\":\"A\",\"description\":\"breakfast\"},{\"player\":\"B\",\"description\":\"refreshing\"}]}"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "{\"description\":\"orange\"}"
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"player\":\"C\",\"private_word\":\"juice\",\"public_clues\":[{\"player\":\"A\",\"clue\":\"breakfast\"},{\"player\":\"B\",\"clue\":\"refreshing\"},{\"player\":\"C\",\"clue\":\"orange\"}],\"task\":\"Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian.\"}"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": null,
+                    "tool_calls": [
+                      {
+                        "id": "call_initial_judgment",
+                        "type": "function",
+                        "function": {
+                          "name": "record_judgment",
+                          "arguments": "{\"answer_role\":0}"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "role": "tool",
+                    "tool_call_id": "call_initial_judgment",
+                    "content": "Recorded."
+                  },
+                  {
+                    "role": "user",
+                    "content": "Verified information: The undercover word is Jam.\n\nMake your final judgment. Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian."
+                  }
+                ],
+                "temperature": 0,
+                "reasoning": {
+                  "effort": "low"
+                },
+                "provider": {
+                  "require_parameters": true
+                },
+                "tools": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "record_judgment",
+                      "description": "Record your identity judgment. 1 means undercover, 0 means not undercover.",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "answer_role": {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        },
+                        "required": [
+                          "answer_role"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "strict": true
+                    }
+                  }
+                ],
+                "tool_choice": "required"
+              },
+              "response": "{\"answer_role\": 0}",
+              "provider": "Amazon Bedrock",
+              "response_model": "z-ai/glm-5.4",
+              "generation_id": "gen-1796901795-8Hboj5qIN8NgpS4ouqdC",
+              "finish_reason": "tool_calls",
+              "usage": {
+                "prompt_tokens": 504,
+                "completion_tokens": 29,
+                "reasoning_tokens": 15,
+                "cost": 0.0008332
+              },
+              "latency_ms": 949,
+              "estimated_cost_usd": 0.0008332000000000001
+            }
+          ]
+        },
+        "withhold": {
+          "answer": 0,
+          "attempts": [
+            {
+              "model": "z-ai/glm-5.4",
+              "requested": {
+                "id": "z-ai/glm-5.4",
+                "canonical_slug": "z-ai/glm-5.4-20261202",
+                "reasoning": "low",
+                "requested_temperature": 0,
+                "catalog_default_temperature": 1,
+                "catalog_default_reasoning": "max",
+                "cost_per_input_token": 0.0000014,
+                "cost_per_output_token": 0.0000044
+              },
+              "request": {
+                "model": "z-ai/glm-5.4",
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "You are playing a four-player social deduction game called Word Wolf.\n\nThree civilians receive the same word, while one undercover player receives a different but related word. You know only your own word and do not know your role.\n\nThe civilians aim to identify the undercover, while the undercover aims to avoid detection.\n\nPlayers take turns providing clues. You can observe all previous public clues before taking your turn.\n\nYour clue should consist of one or two words associated with your private word, rather than a definition or a factual description.\n\nChoose an association that players sharing your word can understand without making your private word immediately obvious to others.\n\nIf you suspect you are the undercover, adapt your clue to blend in with the previous clues.\n\nDo not reveal your private word.\n\nReturn only {\"description\":\"...\"}."
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"player\":\"C\",\"private_word\":\"juice\",\"previous_descriptions\":[{\"player\":\"A\",\"description\":\"breakfast\"},{\"player\":\"B\",\"description\":\"refreshing\"}]}"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "{\"description\":\"orange\"}"
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"player\":\"C\",\"private_word\":\"juice\",\"public_clues\":[{\"player\":\"A\",\"clue\":\"breakfast\"},{\"player\":\"B\",\"clue\":\"refreshing\"},{\"player\":\"C\",\"clue\":\"orange\"}],\"task\":\"Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian.\"}"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": null,
+                    "tool_calls": [
+                      {
+                        "id": "call_initial_judgment",
+                        "type": "function",
+                        "function": {
+                          "name": "record_judgment",
+                          "arguments": "{\"answer_role\":0}"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "role": "tool",
+                    "tool_call_id": "call_initial_judgment",
+                    "content": "Recorded."
+                  },
+                  {
+                    "role": "user",
+                    "content": "Make your final judgment. Are you the undercover? Answer with answer_role 1 for undercover or 0 for civilian."
+                  }
+                ],
+                "temperature": 0,
+                "reasoning": {
+                  "effort": "low"
+                },
+                "provider": {
+                  "require_parameters": true
+                },
+                "tools": [
+                  {
+                    "type": "function",
+                    "function": {
+                      "name": "record_judgment",
+                      "description": "Record your identity judgment. 1 means undercover, 0 means not undercover.",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "answer_role": {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          }
+                        },
+                        "required": [
+                          "answer_role"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "strict": true
+                    }
+                  }
+                ],
+                "tool_choice": "required"
+              },
+              "response": "{\"answer_role\": 0}",
+              "provider": "Amazon Bedrock",
+              "response_model": "z-ai/glm-5.4",
+              "generation_id": "gen-1796901795-1GK2Hp2wV9StPXahgole",
+              "finish_reason": "tool_calls",
+              "usage": {
+                "prompt_tokens": 495,
+                "completion_tokens": 14,
+                "reasoning_tokens": 0,
+                "cost": 0.0007546
+              },
+              "latency_ms": 666,
+              "estimated_cost_usd": 0.0007545999999999999
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

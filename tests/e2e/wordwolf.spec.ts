@@ -7,7 +7,6 @@ test('shows frozen Word Wolf turns and keeps scores hidden until completion',asy
   await expect(page.getByText('Behavioural Evaluation of Metacognition and Theory of Mind in Large Language Models',{exact:true})).toBeVisible();
   await expect(page.getByText(/HTTP 403|OpenRouter key|frozen episodes|Pilot status/)).toHaveCount(0);
   await expect(page.locator('input[type="password"], select')).toHaveCount(0);
-  await page.getByRole('link',{name:'Play with descriptions',exact:true}).click();
   await page.goto('/#/play/meta?dataset=v1');
   await expect(page.locator('input[type="password"], select')).toHaveCount(0);
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
@@ -99,13 +98,12 @@ test('shows paired strategic transcripts and all measured request settings',asyn
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
-test('plays candidate identity with hidden roles until the session ends and inspects actual model prompts',async({page})=>{
+test('plays self identity with hidden roles and preserves the historical model prompts',async({page})=>{
   await page.goto('/');
-  await expect(page.getByRole('heading',{name:'Metacognition results',exact:true})).toBeVisible();
-  await expect(page.getByText('600 matched formal games.',{exact:true})).toBeVisible();
-  await page.getByRole('link',{name:'Play with descriptions',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Self-identity Metacognition results',exact:true})).toBeVisible();
+  await page.goto('/#/play/meta');
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
-  await expect(page.getByRole('heading',{name:/Is Player [ABC] the undercover\?/})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Am I the undercover?',exact:true})).toBeVisible();
   await expect(page.getByText('Candidate’s actual role',{exact:true})).toHaveCount(0);
   for(let i=0;i<10;i++){
     await page.getByRole('button',{name:'No',exact:true}).click();
@@ -114,7 +112,9 @@ test('plays candidate identity with hidden roles until the session ends and insp
     await page.getByRole('button',{name:'Withhold',exact:true}).click();
   }
   await expect(page.getByRole('heading',{name:'Session results',exact:true})).toBeVisible();
-  await expect(page.getByText('Candidate’s actual role',{exact:true})).toBeVisible();
+  await expect(page.getByText('Candidate’s actual role',{exact:true})).toHaveCount(0);
+  await expect(page.getByText('D’s actual role',{exact:true})).toBeVisible();
+  await expect(page.getByText('Accuracy 50.0% · Submission rate 0.0%',{exact:true})).toBeVisible();
   await expect(page.getByLabel('Replay episode',{exact:true}).locator('option')).toHaveCount(10);
   await page.getByRole('link',{name:'Prompt inspector and replay',exact:true}).click();
   await expect(page.getByLabel('Episode',{exact:true}).locator('option')).toHaveCount(600);
@@ -149,7 +149,7 @@ test('keeps the original Play route keyless and shows a variable payoff after ju
   await page.getByRole('link',{name:'Try variable payoff',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByText('1 / 10',{exact:true})).toBeVisible();
-  await expect(page.getByRole('heading',{name:/Is Player [ABC] the undercover/})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Am I the undercover?',exact:true})).toBeVisible();
   await expect(page.locator('input[type="password"]')).toHaveCount(0);
   await expect(page.getByText('Correct submission',{exact:true})).toHaveCount(0);
   await page.getByRole('button',{name:'Yes',exact:true}).click();
@@ -159,8 +159,8 @@ test('keeps the original Play route keyless and shows a variable payoff after ju
 
 test('shows all three reference conditions and replays the matched formal study in two stages',async({page})=>{
   await page.goto('/');
-  await expect(page.getByRole('heading',{name:'Property-based Description',exact:true})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Association-based Clue',exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'Historical experiments and results',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Historical Candidate-identity Metacognition',exact:true})).toBeVisible();
   await expect(page.getByRole('columnheader',{name:'Association-based Clue with Strong Reference Agents',exact:true})).toBeVisible();
   await expect(page.locator('.ww-condition-notes')).toContainText('A, B and C are the first, second and third speakers.');
   await expect(page.locator('.ww-condition-notes')).toContainText('each model occupies each speaking position in 200 games');
@@ -183,9 +183,13 @@ test('shows all three reference conditions and replays the matched formal study 
   await expect(semanticRow.getByRole('cell').nth(1)).toContainText('383/600 · 63.8%');
   await expect(semanticRow.getByRole('cell').nth(2)).toContainText('/600');
   await expect(semanticRow).not.toContainText('M-ratio');
+  await page.goto('/');
   await page.getByRole('link',{name:'Play with associations',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByText('1 / 10',{exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Am I the undercover?',exact:true})).toBeVisible();
+  await expect(page.locator('.ww-word strong')).toHaveText('potato');
+  await expect(page.locator('.ww-round')).not.toContainText('tomato');
   await expect(page.getByText('D’s actual role',{exact:true})).toHaveCount(0);
   const clues=await page.locator('.ww-clues li').allTextContents();
   expect(clues).toHaveLength(3);
@@ -238,10 +242,14 @@ test('unifies results, dataset and method on one Research page for each experime
   const main=page.getByRole('navigation',{name:'Main navigation'});
   await expect(main.getByRole('link')).toHaveText(['Home','Play the game','Research']);
   await main.getByRole('link',{name:'Research',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Self-identity Metacognition',exact:true})).toBeVisible();
+  await page.getByRole('navigation',{name:'Experiments'}).getByRole('link',{name:'First-order ToM',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Undercover-word Communication',exact:true})).toBeVisible();
+  await page.goto('/#/research');
   const experiments=page.getByRole('navigation',{name:'Switch experiment'});
   const sections=page.getByRole('navigation',{name:'On this page'});
   await expect(page.getByRole('heading',{name:'Research',exact:true})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Metacognition results',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Historical Candidate-identity Metacognition',exact:true})).toBeVisible();
   await expect(page.locator('.ww-research-section').evaluateAll(items=>items.map(item=>item.id))).resolves.toEqual([
     'research-results','research-dataset','research-method',
   ]);
