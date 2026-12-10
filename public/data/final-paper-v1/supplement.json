@@ -1549,10 +1549,13 @@
         ]
       },
       "4": {
-        "n": 1,
-        "mean": 18.0,
-        "sd": null,
-        "ci": null
+        "n": 3,
+        "mean": 17.333333333333332,
+        "sd": 1.1547005383792515,
+        "ci": [
+          16.0,
+          18.0
+        ]
       },
       "5": {
         "n": 0,
@@ -1860,10 +1863,38 @@
           "Play": 18,
           "Discard": 19
         }
+      },
+      {
+        "players": 4,
+        "seed": 2,
+        "score": 18,
+        "termination": "deck",
+        "turns": 63,
+        "actions": {
+          "Reveal": 26,
+          "failed_plays": 1,
+          "information_tokens_spent": 26,
+          "Play": 19,
+          "Discard": 18
+        }
+      },
+      {
+        "players": 4,
+        "seed": 3,
+        "score": 16,
+        "termination": "deck",
+        "turns": 66,
+        "actions": {
+          "Reveal": 29,
+          "failed_plays": 0,
+          "information_tokens_spent": 29,
+          "Play": 16,
+          "Discard": 21
+        }
       }
     ],
     "termination": {
-      "deck": 21
+      "deck": 23
     }
   },
   "openai/gpt-6-luna": {
@@ -10027,12 +10058,12 @@
     },
     "hanabi": {
       "2": {
-        "n": 6,
-        "mean": 17.166666666666668,
-        "sd": 1.9407902170679516,
+        "n": 7,
+        "mean": 17.285714285714285,
+        "sd": 1.7994708216848745,
         "ci": [
-          15.833333333333334,
-          18.5
+          16.142857142857142,
+          18.571428571428573
         ]
       },
       "3": {
@@ -10134,6 +10165,21 @@
       },
       {
         "players": 2,
+        "seed": 5,
+        "score": 18,
+        "termination": "deck",
+        "turns": 72,
+        "actions": {
+          "Reveal": 30,
+          "failed_plays": 1,
+          "information_tokens_spent": 30,
+          "Play": 19,
+          "Discard": 22,
+          "Invalid": 1
+        }
+      },
+      {
+        "players": 2,
         "seed": 7,
         "score": 16,
         "termination": "deck",
@@ -10149,7 +10195,7 @@
       }
     ],
     "termination": {
-      "deck": 6
+      "deck": 7
     }
   },
   "x-ai/grok-4.7": {
