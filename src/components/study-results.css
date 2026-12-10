@@ -9,3 +9,10 @@
 .study-switch{display:inline-flex;gap:.2rem;padding:.2rem;border:1px solid var(--line);border-radius:.45rem}
 .study-switch button{padding:.45rem .8rem;border:0;background:transparent;color:var(--text);border-radius:.3rem}
 .study-switch button[aria-pressed=true]{background:var(--text);color:var(--panel)}
+.study-tabs{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;border-bottom:1px solid var(--line);margin-bottom:1.6rem}
+.study-tabs a{display:inline-block;padding:.6rem 0;border-bottom:3px solid transparent;color:var(--text);text-decoration:none}
+.study-tabs a[aria-current=page]{border-bottom-color:currentColor;font-weight:700}
+.study-results figure img{display:block;max-width:100%;height:auto}
+.study-details{margin:1.4rem 0}
+.study-details summary{cursor:pointer;margin:.65rem 0;font-weight:600}
+@media(min-width:980px){.ww-two-experiments.ww-home-experiments{grid-template-columns:repeat(3,minmax(0,1fr))}}

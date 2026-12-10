@@ -1,4 +1,3 @@
-import {HanabiEntry} from '../hanabi/Hanabi';
 import {useEffect,useMemo,useState} from 'react';
 import {LockKeyhole} from 'lucide-react';
 import {useLocale} from '../i18n/Locale';
@@ -179,8 +178,7 @@ export function WordWolf({section,dark}:{section:string;dark:boolean}){
       <p className="ww-research-title">Thinking about Thinking</p>
       <p className="ww-research-subtitle">{t('Behavioural Evaluation of Metacognition and Theory of Mind in Large Language Models','大语言模型的元认知与心智理论行为评估')}</p>
     </header>
-    <WordWolfPlayEntries/>
-    <HanabiEntry/>
+    <WordWolfPlayEntries includeHanabi/>
   </article>;
   return <article className="page wordwolf">
     <header className="ww-header">

@@ -63,8 +63,9 @@ export default function App(){
  ] as const;
  const selfPractice=segments[0]==='play'&&segments[1]==='meta'&&
   !taskOptions.has('dataset')&&taskOptions.get('task')!=='self_identity';
- if(segments[0]==='hanabi')page=<Hanabi key={route} tab={segments[1]??'protocol'}/>;
- else if(segments[0]==='results'&&!segments[1]&&!archive)page=<StudyResults/>;
+ if(segments[0]==='hanabi'&&segments[1]==='results')page=<StudyResults experiment="hanabi"/>;
+ else if(segments[0]==='hanabi')page=<Hanabi key={route} tab={segments[1]??'protocol'}/>;
+ else if(segments[0]==='results'&&!segments[1]&&!archive)page=<StudyResults experiment={taskOptions.get('experiment')??'meta'}/>;
  else if(segments[0]==='research-archive')page=<ResearchArchive/>;
  else if(segments[0]==='delivery')page=<Delivery tab={segments[1]??'play'} settings={settings}/>;
  else if(segments[0]==='cognitive-utility')page=<CognitiveUtility/>;

@@ -166,6 +166,7 @@ test('keeps the original Play route keyless and shows a variable payoff after ju
 test('shows all three reference conditions and replays the matched formal study in two stages',async({page})=>{
   await page.goto('/');
   await page.getByRole('link',{name:'Results',exact:true}).click();
+  await page.getByText('Previous results',{exact:true}).click();
   await page.getByRole('link',{name:'Historical experiments and results',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Metacognition results',exact:true})).toBeVisible();
   await expect(page.getByRole('columnheader',{name:'Association-based Clue with Strong Reference Agents',exact:true})).toBeVisible();
