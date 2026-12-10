@@ -25,18 +25,6 @@ const description=(a:Arm,t:Translate)=>({
   arena:t('The seller opens with a price. The buyer can accept, reject or counter. Either side can then accept the other’s last offer, counter again or walk away.','卖方先开价，买方可以接受、拒绝或还价。接下来双方轮流决定是接受对方的价格、继续还价，还是结束谈判。'),
 })[a];
 
-export function MarketEntry(){
-  const {language}=useLocale();
-  const t:Translate=(en,zh)=>language==='zh'?zh:en;
-  return <section className="market-entry">
-    <div><p className="eyebrow">{t('Practical validation','实际验证')}</p>
-      <h2>{t('Cognitive Utility','认知能力的实际效用')}</h2>
-      <p className="ww-experiment-lead">{t('Does thinking about thinking improve agentic performance?','对思维的思考能改善智能体的实际表现吗？')}</p>
-      <p>{t('Can Word Wolf scores predict a seller’s profit in multi-turn negotiation? Three single-offer controls compare what the seller learns before pricing.','我们用多轮谈判检验 Word Wolf 的认知指标能否预测卖方利润，再用三个一次报价的对照条件比较不同信息来源的作用。')}</p></div>
-    <a className="button secondary" href="#/cognitive-utility">{t('Watch the negotiation','观看多轮谈判')} <ArrowRight size={16}/></a>
-  </section>;
-}
-
 function Facts({items}:{items:[string,string|number][]}){
   return <dl className="market-facts">{items.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
 }
@@ -127,9 +115,10 @@ export function CognitiveUtility(){
       .catch(()=>{if(!abort.signal.aborted)setFailed(true);});return()=>abort.abort();},[]);
   const effective=arm==='arena'?'replay':mode;
   return <article className="page wordwolf ww-resources market-page">
-    <header className="ww-header"><p className="eyebrow">{t('Practical validation','实际验证')}</p><h1>{t('Cognitive Utility','认知能力的实际效用')}</h1>
+    <header className="ww-header"><p className="eyebrow">{t('Development alternative','备选开发环境')}</p><h1>{t('Cognitive Utility','认知能力的实际效用')}</h1>
       <p>{t('Does thinking about thinking improve agentic performance?','对思维的思考能改善智能体的实际表现吗？')}</p></header>
     <p>{t('The main task measures how much a seller earns when both sides can bargain. In the three controls, the seller makes one final offer. What varies is the information available before that offer.','主任务考察双方可以讨价还价时，卖方能赚多少。三个对照条件中，卖方都只报一次最终价，区别在于报价前能获得什么信息。')}</p>
+    <p><a href="#/delivery">{t('Candidate environment · Collaborative Delivery Game','候选环境 · 协作配送')}</a></p>
     <div className="market-layout"><nav className="market-menu" aria-label={t('Market conditions','市场任务')}>
       <section aria-labelledby="market-main-task">
         <h2 id="market-main-task">{t('Main task','主任务')}</h2>

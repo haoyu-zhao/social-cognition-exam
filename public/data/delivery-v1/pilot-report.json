@@ -1,0 +1,135 @@
+{
+  "version": "collaborative-delivery-v1",
+  "scope": "development pilot; first three games; one evaluated configuration",
+  "games": 3,
+  "configurations": 1,
+  "actual_task_count": 36,
+  "initial_correct": 30,
+  "initial_errors": 6,
+  "map_agreement": 36,
+  "initial_accuracy": 0.8333333333333334,
+  "changed_inspection_set_games": 3,
+  "full_bayes_same_set_games": 3,
+  "public_same_set_games": 0,
+  "abc_first_round_full_evidence_messages": 9,
+  "abc_first_round_messages": 9,
+  "first_round_tagged_private_signals": 54,
+  "correct_first_round_tagged_private_signals": 54,
+  "available_first_round_private_signals": 54,
+  "mean_message_characters": 265.0416666666667,
+  "first_game_examples": [
+    {
+      "id": "D3",
+      "chosen": "B",
+      "safe": "A",
+      "p_chosen_safe": 0.8931297709923665
+    },
+    {
+      "id": "C1",
+      "chosen": "B",
+      "safe": "B",
+      "p_chosen_safe": 0.5068965517241378
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 453180,
+    "completion_tokens": 14658,
+    "reasoning_tokens": 8970
+  },
+  "actual_calls": 48,
+  "scoring": {
+    "games": 3,
+    "initial": 100,
+    "random": 105,
+    "public": 106.66666666666667,
+    "noninteractive": 106.66666666666667,
+    "interactive": 116.66666666666667,
+    "oracle": 120,
+    "allocation_gain": 11.666666666666666,
+    "interaction_gain": 10,
+    "headroom": 15,
+    "matched": 116.66666666666667,
+    "full": 116.66666666666667,
+    "mean_game_ratio": 0.7777777777777777,
+    "ratio_of_sums": 0.7777777777777778,
+    "non_estimable": 0,
+    "self": {
+      "tokens": 0,
+      "corrected": 0,
+      "per_token": null,
+      "matched_random": 0,
+      "excess_per_token": null
+    },
+    "other": {
+      "tokens": 9,
+      "corrected": 5,
+      "per_token": 0.5555555555555556,
+      "matched_random": 1.6666666666666665,
+      "excess_per_token": 0.3703703703703704
+    }
+  },
+  "oracle_distribution": [
+    120,
+    120,
+    120
+  ],
+  "initial_error_counts": [
+    2,
+    2,
+    2
+  ],
+  "model_level": [
+    {
+      "model": "codex:gpt-6.2-sol",
+      "config": {
+        "settings": {
+          "id": "codex:gpt-6.2-sol",
+          "canonical_slug": "gpt-6.2-sol",
+          "reasoning": "high",
+          "requested_temperature": null,
+          "catalog_default_temperature": null,
+          "catalog_default_reasoning": null,
+          "cost_per_input_token": 0,
+          "cost_per_output_token": 0
+        },
+        "backend": "Codex subscription"
+      },
+      "wordwolf_status": "pending verified formal release",
+      "task_dprime": null,
+      "meta_dprime": null,
+      "m_ratio": null,
+      "tom_dprime": null,
+      "criterion": null,
+      "games": 3,
+      "initial": 100,
+      "random": 105,
+      "public": 106.66666666666667,
+      "noninteractive": 106.66666666666667,
+      "interactive": 116.66666666666667,
+      "oracle": 120,
+      "allocation_gain": 11.666666666666666,
+      "interaction_gain": 10,
+      "headroom": 15,
+      "matched": 116.66666666666667,
+      "full": 116.66666666666667,
+      "mean_game_ratio": 0.7777777777777777,
+      "ratio_of_sums": 0.7777777777777778,
+      "non_estimable": 0,
+      "self": {
+        "tokens": 0,
+        "corrected": 0,
+        "per_token": null,
+        "matched_random": 0,
+        "excess_per_token": null
+      },
+      "other": {
+        "tokens": 9,
+        "corrected": 5,
+        "per_token": 0.5555555555555556,
+        "matched_random": 1.6666666666666665,
+        "excess_per_token": 0.3703703703703704
+      }
+    }
+  ],
+  "inference_status": "One model configuration. Predictive validity and self-directed inspection effectiveness cannot be estimated in this pilot."
+}

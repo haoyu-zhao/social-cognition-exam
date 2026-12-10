@@ -1,6 +1,6 @@
 # Practical validation — Cognitive Utility
 
-Open the homepage and choose **Watch the negotiation** to open the multi-turn negotiation replay from NegotiationArena. The opening offer is visible on entry. Step through the counteroffer and the seller’s decision. The three single-offer controls are grouped below the main task. The static site works without a key. The practice game uses a scripted buyer, a projector costing 40, buyer valuation 85 and budget 80. Its two-question conversation is a teaching example. The replay tab shows actual autonomous decisions. All three controlled recordings use the same frozen projector scenario. The sellers differ across examples. They illustrate information flow and settlement and cannot establish a performance difference.
+Open the homepage and choose **Development alternative · Marketplace negotiation** to open the multi-turn negotiation replay from NegotiationArena. The opening offer is visible on entry. Step through the counteroffer and the seller’s decision. The three single-offer controls are grouped below the main task. The static site works without a key. The practice game uses a scripted buyer, a projector costing 40, buyer valuation 85 and budget 80. Its two-question conversation is a teaching example. The replay tab shows actual autonomous decisions. All three controlled recordings use the same frozen projector scenario. The sellers differ across examples. They illustrate information flow and settlement and cannot establish a performance difference.
 
 ## Environment
 

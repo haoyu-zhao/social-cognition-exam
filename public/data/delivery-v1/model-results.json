@@ -1,0 +1,84 @@
+{
+  "model_level": [
+    {
+      "model": "codex:gpt-6.2-sol",
+      "configuration": {
+        "settings": {
+          "id": "codex:gpt-6.2-sol",
+          "canonical_slug": "gpt-6.2-sol",
+          "reasoning": "high",
+          "requested_temperature": null,
+          "catalog_default_temperature": null,
+          "catalog_default_reasoning": null,
+          "cost_per_input_token": 0,
+          "cost_per_output_token": 0
+        },
+        "backend": "Codex subscription"
+      },
+      "task_dprime": null,
+      "meta_dprime": null,
+      "m_ratio": null,
+      "tom_dprime": null,
+      "criterion": null,
+      "release_status": {
+        "wordwolf-self-identity-v1": "current formal release unavailable",
+        "wordwolf-undercover-word-v1": "current formal release unavailable"
+      },
+      "games": 3,
+      "initial": 100,
+      "random": 105,
+      "public": 106.66666666666667,
+      "noninteractive": 106.66666666666667,
+      "interactive": 116.66666666666667,
+      "oracle": 120,
+      "allocation_gain": 11.666666666666666,
+      "interaction_gain": 10,
+      "headroom": 15,
+      "matched": 116.66666666666667,
+      "full": 116.66666666666667,
+      "mean_game_ratio": 0.7777777777777777,
+      "ratio_of_sums": 0.7777777777777778,
+      "non_estimable": 0,
+      "self": {
+        "tokens": 0,
+        "corrected": 0,
+        "per_token": null,
+        "matched_random": 0,
+        "excess_per_token": null
+      },
+      "other": {
+        "tokens": 9,
+        "corrected": 5,
+        "per_token": 0.5555555555555556,
+        "matched_random": 1.6666666666666665,
+        "excess_per_token": 0.3703703703703704
+      }
+    }
+  ],
+  "associations": {
+    "m_ratio vs self": {
+      "n": 0,
+      "pearson": null,
+      "spearman": null
+    },
+    "tom_dprime vs other": {
+      "n": 0,
+      "pearson": null,
+      "spearman": null
+    },
+    "m_ratio vs interactive": {
+      "n": 0,
+      "pearson": null,
+      "spearman": null
+    },
+    "tom_dprime vs interactive": {
+      "n": 0,
+      "pearson": null,
+      "spearman": null
+    }
+  },
+  "incremental_prediction": {
+    "status": "insufficient independent configurations or rank",
+    "n": 0
+  }
+}

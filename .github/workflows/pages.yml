@@ -52,6 +52,8 @@ jobs:
           cmp .tools/wordwolf-associative-formal-v1/plan.json public/data/wordwolf/associative-formal-v1/plan.json
           cmp .tools/wordwolf-associative-formal-v1/evaluation-plan.json public/data/wordwolf/associative-formal-v1/evaluation-plan.json
           cmp .tools/wordwolf-associative-formal-v1/recovery-plan.json public/data/wordwolf/associative-formal-v1/recovery-plan.json
+          node --import tsx scripts/delivery-bank.ts
+          node --import tsx scripts/delivery-report.ts
           git diff --exit-code -- public/data
       - name: Test marketplace rules offline
         run: python -m unittest discover -s experiments/cognitive_utility

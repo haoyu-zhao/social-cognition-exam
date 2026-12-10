@@ -1,3 +1,4 @@
+import {Delivery} from './delivery/Delivery';
 import {CognitiveUtility} from './components/CognitiveUtility';
 import {WordWolf} from './components/WordWolf';
 import {WordWolfStrategic} from './components/WordWolfStrategic';
@@ -59,7 +60,8 @@ export default function App(){
  ] as const;
  const selfPractice=segments[0]==='play'&&segments[1]==='meta'&&
   !taskOptions.has('dataset')&&taskOptions.get('task')!=='self_identity';
- if(segments[0]==='cognitive-utility')page=<CognitiveUtility/>;
+ if(segments[0]==='delivery')page=<Delivery tab={segments[1]??'play'} settings={settings}/>;
+ else if(segments[0]==='cognitive-utility')page=<CognitiveUtility/>;
  else if(segments[0]==='play'&&!segments[1])page=<WordWolfPlayLobby/>;
  else if(researchRoute&&segments[1]==='current')page=<WordWolfCurrentResearch query={taskOptions}/>;
  else if(wordWolfPage==='history')page=<article className="page wordwolf"><header className="ww-header"><h1>{language==='zh'?'历史实验':'Historical experiments'}</h1></header>

@@ -1,0 +1,10 @@
+{
+  "version": "collaborative-delivery-v1",
+  "candidate_status": "awaiting pilot review and formal approval",
+  "sha256": {
+    "development.json": "375d18cc1d3e6b261eeccb1427436b1da8e3b961751a12c09ae8bb2ed513c5a8",
+    "development-audit.json": "4e99f408c69508548e02dd92493839f0ac098ec1ba7fcce55a9a17e871995650",
+    "formal-candidate.json": "58f054ca18bc4da0e6959e86eb171d4750dd950b43d57de6ddc08772f6b4e901",
+    "formal-candidate-audit.json": "580e9ff3e9eaa3ff61b4189d69fab76c234b1f69b909d51b420fd5d34600dfea"
+  }
+}

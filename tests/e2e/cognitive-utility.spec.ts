@@ -4,7 +4,7 @@ test('marketplace opens from home, settles offers and inspects recorded turns wi
   const outgoing:string[]=[];
   page.on('request',req=>{if(req.method()==='POST')outgoing.push(req.url());});
   await page.goto('./');
-  await page.getByRole('link',{name:'Watch the negotiation'}).click();
+  await page.getByRole('link',{name:'Development alternative · Marketplace negotiation'}).click();
   await expect(page.getByRole('heading',{name:'Cognitive Utility',level:1})).toBeVisible();
   const main=page.getByRole('region',{name:'Main task',exact:true});
   await expect(main.getByRole('button',{name:'Multi-turn negotiation'})).toHaveAttribute('aria-pressed','true');
