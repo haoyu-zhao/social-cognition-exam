@@ -156,6 +156,13 @@
   {
     "model": "deepseek/deepseek-v4.1-flash-1017",
     "players": 4,
+    "seed": 13,
+    "phase": "formal",
+    "file": "replays/formal-deepseek_deepseek-v4.1-flash-1017-4p-13.json"
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "players": 4,
     "seed": 17,
     "phase": "formal",
     "file": "replays/formal-deepseek_deepseek-v4.1-flash-1017-4p-17.json"
@@ -208,6 +215,13 @@
     "seed": 1,
     "phase": "formal",
     "file": "replays/formal-deepseek_deepseek-v4.1-flash-1017-5p-1.json"
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "players": 5,
+    "seed": 2,
+    "phase": "formal",
+    "file": "replays/formal-deepseek_deepseek-v4.1-flash-1017-5p-2.json"
   },
   {
     "model": "deepseek/deepseek-v4.1-flash-1017",
@@ -317,9 +331,30 @@
   {
     "model": "openai/gpt-6.2-sol",
     "players": 3,
+    "seed": 17,
+    "phase": "formal",
+    "file": "replays/formal-openai_gpt-6.2-sol-3p-17.json"
+  },
+  {
+    "model": "openai/gpt-6.2-sol",
+    "players": 3,
+    "seed": 19,
+    "phase": "formal",
+    "file": "replays/formal-openai_gpt-6.2-sol-3p-19.json"
+  },
+  {
+    "model": "openai/gpt-6.2-sol",
+    "players": 3,
     "seed": 2,
     "phase": "formal",
     "file": "replays/formal-openai_gpt-6.2-sol-3p-2.json"
+  },
+  {
+    "model": "openai/gpt-6.2-sol",
+    "players": 3,
+    "seed": 23,
+    "phase": "formal",
+    "file": "replays/formal-openai_gpt-6.2-sol-3p-23.json"
   },
   {
     "model": "openai/gpt-6.2-sol",
@@ -341,6 +376,27 @@
     "seed": 7,
     "phase": "formal",
     "file": "replays/formal-openai_gpt-6.2-sol-3p-7.json"
+  },
+  {
+    "model": "tencent/hy4-flash",
+    "players": 2,
+    "seed": 19,
+    "phase": "formal",
+    "file": "replays/formal-tencent_hy4-flash-2p-19.json"
+  },
+  {
+    "model": "tencent/hy4-flash",
+    "players": 2,
+    "seed": 2,
+    "phase": "formal",
+    "file": "replays/formal-tencent_hy4-flash-2p-2.json"
+  },
+  {
+    "model": "tencent/hy4-flash",
+    "players": 2,
+    "seed": 23,
+    "phase": "formal",
+    "file": "replays/formal-tencent_hy4-flash-2p-23.json"
   },
   {
     "model": "tencent/hy4-flash",
