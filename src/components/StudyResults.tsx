@@ -27,8 +27,9 @@ const interval=(v:number[]|null|undefined)=>v?.map(metric).join(' – ')??'—';
 
 export function StudyResults({experiment}:{experiment:string}){
   const {t,zh}=useCopy();
-  const release=useFile<Summary>('../final-paper-v1/summary.json');
-  const supplement=useFile<Supplement>('../final-paper-v1/supplement.json');
+  const [snapshotRequest,refresh]=useState(()=>Date.now());
+  const release=useFile<Summary>('../final-paper-v1/summary.json?v='+snapshotRequest);
+  const supplement=useFile<Supplement>('../final-paper-v1/supplement.json?v='+snapshotRequest);
   const [mode,setMode]=useState<Mode>('fixed');
   const fixed=mode==='fixed',index=fixed?0:1;
   const rows=release.value?.rows??[];
@@ -46,6 +47,7 @@ export function StudyResults({experiment}:{experiment:string}){
   return <article className="page study-results">
     <header className="page-heading"><h1>{t('Results','实验结果')}</h1>
       {release.value&&<p>{t('Current formal evaluation','本轮正式评测')} · {t('Updated','更新于')} <time dateTime={release.value.timestamp}>{new Date(release.value.timestamp).toLocaleString(zh?'zh-CN':'en-GB',{timeZone:'UTC',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})} UTC</time></p>}
+      <button className="text-link" onClick={()=>refresh(Date.now())}>{t('Refresh published results','刷新已发布的结果')}</button>
     </header>
     <nav className="study-tabs" aria-label={t('Results by experiment','按实验查看结果')}>{tabs.map(([key,label])=>
       <a key={key} href={'#/results?experiment='+key} aria-current={key===kind?'page':undefined}>{label}</a>)}</nav>
