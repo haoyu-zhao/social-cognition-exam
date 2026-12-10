@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-10T20:09:59+00:00",
+  "timestamp": "2026-12-10T20:30:14+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
       "name": "DeepSeek V4.1 Flash 1017",
       "family": "DeepSeek",
       "meta": [
-        493,
-        489
+        600,
+        599
       ],
       "tom": [
-        82,
-        82
+        600,
+        600
       ],
       "hanabi": [
         0,
@@ -26,33 +26,58 @@
         null
       ],
       "average": null,
-      "fixed_task": null,
-      "fixed_meta": null,
-      "fixed_m": null,
-      "fixed_tom": null,
-      "fixed_c": null,
+      "fixed_task": 1.6063604774808686,
+      "fixed_meta": 1.6897409693363643,
+      "fixed_m": 1.0519064637261586,
+      "fixed_tom": 0.6792699933842282,
+      "fixed_c": -0.9104524467893913,
       "variable_task": null,
       "variable_meta": null,
       "variable_m": null,
-      "variable_tom": null,
+      "variable_tom": 0.5120437442338913,
       "variable_c": null,
+      "fixed_meta_ci": [
+        0.9867797314527961,
+        2.328213219210128
+      ],
+      "fixed_m_ci": [
+        0.625118268475449,
+        1.4470893493056958
+      ],
+      "fixed_tom_ci": [
+        0.4406797225726652,
+        0.9503695956036727
+      ],
+      "fixed_c_ci": [
+        -1.0646900290137162,
+        -0.782631474675783
+      ],
+      "cost1_tom": -0.11469397281403637,
+      "cost2_tom": 0.49976330535918734,
+      "cost3_tom": 0.6660946904981406,
+      "cost4_tom": 0.16805476391823918,
+      "cost5_tom": 0.886652031942479,
+      "criterion_range": [
+        -1.6394048401808383,
+        0.3577685124072389
+      ],
       "p2": null,
       "p3": null,
       "p4": null,
       "p5": null,
-      "status": "partial"
+      "status": "partial / blocked"
     },
     {
       "id": "tencent/hy4-flash",
       "name": "Hy4 Flash",
       "family": "Tencent",
       "meta": [
-        99,
-        94
+        402,
+        397
       ],
       "tom": [
-        33,
-        31
+        187,
+        189
       ],
       "hanabi": [
         0,
@@ -88,12 +113,12 @@
       "name": "GPT-6.2 Sol",
       "family": "OpenAI",
       "meta": [
-        188,
-        187
+        513,
+        512
       ],
       "tom": [
-        56,
-        56
+        376,
+        375
       ],
       "hanabi": [
         0,
@@ -163,5 +188,9 @@
       "adjusted": null
     }
   ],
-  "figures": []
+  "figures": [
+    "figures/metacognition",
+    "figures/theory-of-mind",
+    "figures/variable-cost"
+  ]
 }

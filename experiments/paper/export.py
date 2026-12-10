@@ -117,20 +117,27 @@ for cfg in plan['roster']:
             for branch in json.load(gzip.open(logs)):
                 raw[branch['mode']]=branch['records']
             records['models'][model].append(archive(logs))
-        blocked=(work/(exp+'-'+code+'.log'))
-        if blocked.exists():
-            msg=blocked.read_text(errors='replace')
-            for key,replacement in [('HTTP 403','HTTP 403 · provider terms/access restriction'),('HTTP 402','HTTP 402 · provider funds unavailable'),('Configured API budget reached','Configured API spending limit reached'),('not advertised','Requested subscription model unavailable'),('usage limit','Subscription usage limit reached')]:
-                if key.lower() in msg.lower():s['blockers'][exp]=replacement;break
+        unresolved=[]
+        for path in sorted(target.glob('*/*.json')):
+            saved=read(path)
+            if saved['value'] is not None or not saved['attempts']:continue
+            error=saved['attempts'][-1].get('error','')
+            unresolved.append(dict(episode=path.parent.name,stage=path.stem,error=error,attempts=len(saved['attempts'])))
+            if 'HTTP 403' in error or 'HTTP 402' in error or 'HTTP 401' in error:
+                s['blockers'][exp+' '+path.stem]=error.split(':',1)[0]+' · '+('provider content restriction on a trial' if 'data_inspection_failed' in error else 'provider access restriction')
+        s.setdefault('unresolved_stages',{})[exp]=unresolved
         initial=finished_ids(target,'judgment') if exp=='meta' else ids
         for i,mode in enumerate(['fixed','variable']):
             count=len(initial & finished_ids(target,mode));row[exp][i]=count
-            if count!=600 or not data:continue
+            if not data:continue
             assert data['phase']=='formal' and data['plan_sha256']==plan['design_sha256']
             run=next((r for r in data[series] if r['mode']==mode and r['target']==cfg['model']),None)
             if run is None:continue
             m=run['summary']
-            assert (m['n'] if exp=='meta' else m['overall']['n'])==600
+            measured=m['n'] if exp=='meta' else m['overall']['n']
+            if measured!=600 or count!=600:
+                s.setdefault('partial_estimates',{})[exp+'_'+mode]={'valid_trials_at_fit':measured,'expected':600,'summary':m}
+                continue
             s['wordwolf'][exp+'_'+mode]=run
             if exp=='meta':
                 row.update({mode+'_task':m['first_order']['dprime'],mode+'_meta':m['fit']['meta_d'],mode+'_m':bounded(m),

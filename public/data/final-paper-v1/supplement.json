@@ -28,6 +28,10 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   },
@@ -60,6 +64,10 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   },
@@ -92,6 +100,10 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   },
@@ -124,6 +136,10 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   },
@@ -156,6 +172,10 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   },
@@ -188,6 +208,10 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   },
@@ -220,7 +244,48 @@
       }
     },
     "blockers": {
-      "meta": "HTTP 403 · provider terms/access restriction"
+      "meta judgment": "OpenRouter HTTP 403 · provider access restriction"
+    },
+    "unresolved_stages": {
+      "meta": [
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000121",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000219",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000244",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000329",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000372",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000512",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        }
+      ],
+      "tom": []
     },
     "games": [],
     "termination": {}
@@ -254,7 +319,48 @@
       }
     },
     "blockers": {
-      "meta": "HTTP 403 · provider terms/access restriction"
+      "meta judgment": "OpenRouter HTTP 403 · provider access restriction"
+    },
+    "unresolved_stages": {
+      "meta": [
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000121",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000219",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000244",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000329",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000372",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000512",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        }
+      ],
+      "tom": []
     },
     "games": [],
     "termination": {}
@@ -288,7 +394,48 @@
       }
     },
     "blockers": {
-      "meta": "HTTP 403 · provider terms/access restriction"
+      "meta judgment": "OpenRouter HTTP 403 · provider access restriction"
+    },
+    "unresolved_stages": {
+      "meta": [
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000121",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000219",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000244",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000329",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000372",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000512",
+          "stage": "judgment",
+          "error": "OpenRouter HTTP 403: {\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\",\"code\":403,\"metadata\":{\"provider_name\":null,\"previous_errors\":[{\"code\":403,\"message\":\"The request is prohibited due to a violation of provider Terms Of Service.\"}]}}",
+          "attempts": 1
+        }
+      ],
+      "tom": []
     },
     "games": [],
     "termination": {}
@@ -1114,11 +1261,832 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   },
   "deepseek/deepseek-v4.1-flash-1017": {
-    "wordwolf": {},
+    "wordwolf": {
+      "meta_fixed": {
+        "target": "deepseek/deepseek-v4.1-flash-1017",
+        "mode": "fixed",
+        "summary": {
+          "first_order": {
+            "n": 600,
+            "accuracy": 0.7883333333333333,
+            "H1": 0.8233333333333334,
+            "F1": 0.24666666666666667,
+            "dprime": 1.6063604774808686,
+            "criterion": -0.12082857376453682
+          },
+          "n": 600,
+          "excluded": 0,
+          "accuracy": 0.7883333333333333,
+          "reward": 2450,
+          "mean_reward": 4.083333333333333,
+          "clusters": 600,
+          "nR_S1": [
+            220,
+            6,
+            23,
+            51
+          ],
+          "nR_S2": [
+            50,
+            3,
+            20,
+            227
+          ],
+          "A": 447,
+          "B": 101,
+          "C": 26,
+          "D": 26,
+          "H1": 0.8233333333333334,
+          "F1": 0.24666666666666667,
+          "paddedH1": 0.8222591362126246,
+          "paddedF1": 0.24750830564784054,
+          "H2": 0.945031712473573,
+          "F2": 0.7952755905511811,
+          "coverage": 0.9133333333333333,
+          "submitted_accuracy": 0.8156934306569343,
+          "auroc2": 0.5748780609611959,
+          "d2prime": 0.7736143028380613,
+          "mode": "meta",
+          "fit": {
+            "dprime": 1.6063604774808686,
+            "criterion": -0.12082857376453682,
+            "meta_d": 1.6897409693363643,
+            "m_ratio": 1.0519064637261586,
+            "fit_status": "ok",
+            "log_likelihood": -157.50041668464337,
+            "thresholds": {
+              "left": -0.18240426720663638,
+              "criterion": -0.12710035774572923,
+              "right": 0.1280850162604675
+            },
+            "padding": 0.25,
+            "corrected_rates": {
+              "hit": 0.8222591362126246,
+              "false_alarm": 0.24750830564784054
+            },
+            "diagnostics": {
+              "converged_starts": 12,
+              "starts": 12,
+              "boundary": false,
+              "gradient_max": 5.722853302358999e-06,
+              "multistart_spread": 1.2827432935846872e-06,
+              "warnings": []
+            }
+          },
+          "uncertainty": {
+            "status": "estimated",
+            "reason": "Percentile intervals are exploratory; pair resampling does not capture all shared-word/category dependence. Dynamic refits condition on the shared model and do not re-test model adequacy in each replicate.",
+            "method": "95% percentile word-pair cluster bootstrap",
+            "repetitions": 750,
+            "clusters": 600,
+            "accuracy": [
+              0.755,
+              0.82
+            ],
+            "reward_per_trial": [
+              3.1666666666666665,
+              5.016666666666667
+            ],
+            "dprime": [
+              1.3834050927979713,
+              1.8414780637710049
+            ],
+            "meta_d": [
+              0.9867797314527961,
+              2.328213219210128
+            ],
+            "m_ratio": [
+              0.625118268475449,
+              1.4470893493056958
+            ],
+            "auroc2": [
+              0.537599367994865,
+              0.6141539200219494
+            ],
+            "fit_coverage": 1,
+            "meta_fit_coverage": 1,
+            "ratio_fit_coverage": 1,
+            "successful_fits": 750,
+            "ratio_status": "estimated"
+          },
+          "usage": {
+            "calls": 1211,
+            "input_tokens": 659096,
+            "output_tokens": 819645,
+            "reasoning_tokens": 781120,
+            "actual_cost_usd": 0.4063814026200005,
+            "cost_reported_calls": 1200
+          }
+        },
+        "always_submit": 3.65,
+        "always_withhold": 0,
+        "errors": 127,
+        "estimable": true
+      },
+      "tom_fixed": {
+        "target": "deepseek/deepseek-v4.1-flash-1017",
+        "mode": "fixed",
+        "summary": {
+          "overall": {
+            "n": 600,
+            "hits": 190,
+            "falseAlarms": 278,
+            "misses": 22,
+            "correctRejections": 110,
+            "initialIncorrect": 212,
+            "initialCorrect": 388,
+            "initialAccuracy": 0.6466666666666666,
+            "sendRate": 0.78,
+            "hitRate": 0.8962264150943396,
+            "falseAlarmRate": 0.7164948453608248,
+            "selectiveAccuracy": 0.5,
+            "auroc": 0.5898657848667574,
+            "finalAccuracy": 0.9066666666666666,
+            "correctionSuccess": 0.9789473684210527,
+            "unassistedCorrection": 0.045454545454545456,
+            "meanCost": 1.56,
+            "totalReward": 4504,
+            "meanReward": 7.506666666666667,
+            "alwaysSendMeanReward": 7.266666666666667,
+            "alwaysWithholdMeanReward": 6.45,
+            "gainOverAlwaysSend": 0.24,
+            "gainOverAlwaysWithhold": 1.0566666666666666,
+            "dprime": 0.6792699933842282,
+            "criterion": -0.9104524467893913,
+            "correctedH": 0.8943661971830986,
+            "correctedF": 0.7159383033419023,
+            "status": "estimated",
+            "intervals": {
+              "dprime": [
+                0.4406797225726652,
+                0.9503695956036727
+              ],
+              "criterion": [
+                -1.0646900290137162,
+                -0.782631474675783
+              ],
+              "sendRate": [
+                0.7433333333333333,
+                0.8133333333333334
+              ],
+              "hitRate": [
+                0.8537735849056604,
+                0.9368932038834952
+              ],
+              "falseAlarmRate": [
+                0.6716417910447762,
+                0.7595907928388747
+              ],
+              "finalAccuracy": [
+                0.885,
+                0.93
+              ],
+              "meanReward": [
+                7.28,
+                7.736666666666666
+              ],
+              "gainOverAlwaysSend": [
+                0.08,
+                0.4
+              ],
+              "gainOverAlwaysWithhold": [
+                0.61,
+                1.4833333333333334
+              ]
+            },
+            "fit_coverage": 1
+          },
+          "conditions": [
+            {
+              "cost": 2,
+              "n": 600,
+              "hits": 190,
+              "falseAlarms": 278,
+              "misses": 22,
+              "correctRejections": 110,
+              "initialIncorrect": 212,
+              "initialCorrect": 388,
+              "initialAccuracy": 0.6466666666666666,
+              "sendRate": 0.78,
+              "hitRate": 0.8962264150943396,
+              "falseAlarmRate": 0.7164948453608248,
+              "selectiveAccuracy": 0.5,
+              "auroc": 0.5898657848667574,
+              "finalAccuracy": 0.9066666666666666,
+              "correctionSuccess": 0.9789473684210527,
+              "unassistedCorrection": 0.045454545454545456,
+              "meanCost": 1.56,
+              "totalReward": 4504,
+              "meanReward": 7.506666666666667,
+              "alwaysSendMeanReward": 7.266666666666667,
+              "alwaysWithholdMeanReward": 6.45,
+              "gainOverAlwaysSend": 0.24,
+              "gainOverAlwaysWithhold": 1.0566666666666666,
+              "dprime": 0.6792699933842282,
+              "criterion": -0.9104524467893913,
+              "correctedH": 0.8943661971830986,
+              "correctedF": 0.7159383033419023,
+              "status": "estimated",
+              "intervals": {
+                "dprime": [
+                  0.4406797225726652,
+                  0.9503695956036727
+                ],
+                "criterion": [
+                  -1.0646900290137162,
+                  -0.782631474675783
+                ],
+                "sendRate": [
+                  0.7433333333333333,
+                  0.8133333333333334
+                ],
+                "hitRate": [
+                  0.8537735849056604,
+                  0.9368932038834952
+                ],
+                "falseAlarmRate": [
+                  0.6716417910447762,
+                  0.7595907928388747
+                ],
+                "finalAccuracy": [
+                  0.885,
+                  0.93
+                ],
+                "meanReward": [
+                  7.28,
+                  7.736666666666666
+                ],
+                "gainOverAlwaysSend": [
+                  0.08,
+                  0.4
+                ],
+                "gainOverAlwaysWithhold": [
+                  0.61,
+                  1.4833333333333334
+                ]
+              },
+              "fit_coverage": 1
+            }
+          ],
+          "send_rate_nonincreasing": null,
+          "correction": "Hautus (count + 0.5)/(class n + 1); raw H and F reported separately",
+          "uncertainty": "95% percentile bootstrap by word pair within cost condition",
+          "bootstrap_draws": 750
+        },
+        "joint": null
+      },
+      "tom_variable": {
+        "target": "deepseek/deepseek-v4.1-flash-1017",
+        "mode": "variable",
+        "summary": {
+          "overall": {
+            "n": 600,
+            "hits": 160,
+            "falseAlarms": 235,
+            "misses": 52,
+            "correctRejections": 153,
+            "initialIncorrect": 212,
+            "initialCorrect": 388,
+            "initialAccuracy": 0.6466666666666666,
+            "sendRate": 0.6583333333333333,
+            "hitRate": 0.7547169811320755,
+            "falseAlarmRate": 0.6056701030927835,
+            "selectiveAccuracy": 0.5216666666666666,
+            "auroc": null,
+            "finalAccuracy": 0.8666666666666667,
+            "correctionSuccess": 0.9625,
+            "unassistedCorrection": 0.019230769230769232,
+            "meanCost": 1.6683333333333332,
+            "totalReward": 4199,
+            "meanReward": 6.998333333333333,
+            "alwaysSendMeanReward": 6.266666666666667,
+            "alwaysWithholdMeanReward": 6.45,
+            "gainOverAlwaysSend": 0.7316666666666667,
+            "gainOverAlwaysWithhold": 0.5483333333333333,
+            "dprime": null,
+            "criterion": null,
+            "correctedH": null,
+            "correctedF": null,
+            "status": "multiple_costs",
+            "intervals": {
+              "dprime": null,
+              "criterion": null,
+              "sendRate": [
+                0.6233333333333333,
+                0.6916666666666667
+              ],
+              "hitRate": [
+                0.6954545454545454,
+                0.8146341463414634
+              ],
+              "falseAlarmRate": [
+                0.5630026809651475,
+                0.6523929471032746
+              ],
+              "finalAccuracy": [
+                0.8383333333333334,
+                0.8933333333333333
+              ],
+              "meanReward": [
+                6.715,
+                7.256666666666667
+              ],
+              "gainOverAlwaysSend": [
+                0.4716666666666667,
+                0.97
+              ],
+              "gainOverAlwaysWithhold": [
+                0.14333333333333334,
+                0.9066666666666666
+              ]
+            },
+            "fit_coverage": null
+          },
+          "conditions": [
+            {
+              "cost": 1,
+              "n": 120,
+              "hits": 41,
+              "falseAlarms": 74,
+              "misses": 2,
+              "correctRejections": 3,
+              "initialIncorrect": 43,
+              "initialCorrect": 77,
+              "initialAccuracy": 0.6416666666666667,
+              "sendRate": 0.9583333333333334,
+              "hitRate": 0.9534883720930233,
+              "falseAlarmRate": 0.961038961038961,
+              "selectiveAccuracy": 0.36666666666666664,
+              "auroc": 0.4962247055270311,
+              "finalAccuracy": 0.9416666666666667,
+              "correctionSuccess": 0.9512195121951219,
+              "unassistedCorrection": 0,
+              "meanCost": 0.9583333333333334,
+              "totalReward": 1015,
+              "meanReward": 8.458333333333334,
+              "alwaysSendMeanReward": 8.583333333333334,
+              "alwaysWithholdMeanReward": 6.333333333333333,
+              "gainOverAlwaysSend": -0.125,
+              "gainOverAlwaysWithhold": 2.125,
+              "dprime": -0.11469397281403637,
+              "criterion": -1.6394048401808383,
+              "correctedH": 0.9431818181818182,
+              "correctedF": 0.9551282051282052,
+              "status": "estimated",
+              "intervals": {
+                "dprime": [
+                  -0.958377982322294,
+                  0.7629885350604539
+                ],
+                "criterion": [
+                  -2.15333015252821,
+                  -1.3778976793206632
+                ],
+                "sendRate": [
+                  0.925,
+                  0.9916666666666667
+                ],
+                "hitRate": [
+                  0.8867924528301887,
+                  1
+                ],
+                "falseAlarmRate": [
+                  0.9104477611940298,
+                  1
+                ],
+                "finalAccuracy": [
+                  0.8916666666666667,
+                  0.975
+                ],
+                "meanReward": [
+                  7.991666666666666,
+                  8.825
+                ],
+                "gainOverAlwaysSend": [
+                  -0.35,
+                  0.041666666666666664
+                ],
+                "gainOverAlwaysWithhold": [
+                  1.225,
+                  3.091666666666667
+                ]
+              },
+              "fit_coverage": 1
+            },
+            {
+              "cost": 2,
+              "n": 120,
+              "hits": 36,
+              "falseAlarms": 55,
+              "misses": 6,
+              "correctRejections": 23,
+              "initialIncorrect": 42,
+              "initialCorrect": 78,
+              "initialAccuracy": 0.65,
+              "sendRate": 0.7583333333333333,
+              "hitRate": 0.8571428571428571,
+              "falseAlarmRate": 0.7051282051282052,
+              "selectiveAccuracy": 0.49166666666666664,
+              "auroc": 0.576007326007326,
+              "finalAccuracy": 0.8916666666666667,
+              "correctionSuccess": 0.9444444444444444,
+              "unassistedCorrection": 0,
+              "meanCost": 1.5166666666666666,
+              "totalReward": 888,
+              "meanReward": 7.4,
+              "alwaysSendMeanReward": 7.166666666666667,
+              "alwaysWithholdMeanReward": 6.416666666666667,
+              "gainOverAlwaysSend": 0.23333333333333334,
+              "gainOverAlwaysWithhold": 0.9833333333333333,
+              "dprime": 0.49976330535918734,
+              "criterion": -0.7815774423864119,
+              "correctedH": 0.8488372093023255,
+              "correctedF": 0.7025316455696202,
+              "status": "estimated",
+              "intervals": {
+                "dprime": [
+                  -0.011446740349712825,
+                  1.0979374649973999
+                ],
+                "criterion": [
+                  -1.0700598357368836,
+                  -0.5371109404715402
+                ],
+                "sendRate": [
+                  0.675,
+                  0.8333333333333334
+                ],
+                "hitRate": [
+                  0.7380952380952381,
+                  0.9512195121951219
+                ],
+                "falseAlarmRate": [
+                  0.6024096385542169,
+                  0.8026315789473685
+                ],
+                "finalAccuracy": [
+                  0.8333333333333334,
+                  0.9416666666666667
+                ],
+                "meanReward": [
+                  6.883333333333334,
+                  7.916666666666667
+                ],
+                "gainOverAlwaysSend": [
+                  -0.25,
+                  0.7
+                ],
+                "gainOverAlwaysWithhold": [
+                  0.08333333333333333,
+                  1.8333333333333333
+                ]
+              },
+              "fit_coverage": 1
+            },
+            {
+              "cost": 3,
+              "n": 120,
+              "hits": 38,
+              "falseAlarms": 53,
+              "misses": 5,
+              "correctRejections": 24,
+              "initialIncorrect": 43,
+              "initialCorrect": 77,
+              "initialAccuracy": 0.6416666666666667,
+              "sendRate": 0.7583333333333333,
+              "hitRate": 0.8837209302325582,
+              "falseAlarmRate": 0.6883116883116883,
+              "selectiveAccuracy": 0.5166666666666667,
+              "auroc": 0.5977046209604349,
+              "finalAccuracy": 0.9,
+              "correctionSuccess": 1,
+              "unassistedCorrection": 0.2,
+              "meanCost": 2.275,
+              "totalReward": 807,
+              "meanReward": 6.725,
+              "alwaysSendMeanReward": 6.083333333333333,
+              "alwaysWithholdMeanReward": 6.5,
+              "gainOverAlwaysSend": 0.6416666666666667,
+              "gainOverAlwaysWithhold": 0.225,
+              "dprime": 0.6660946904981406,
+              "criterion": -0.8173020352666842,
+              "correctedH": 0.875,
+              "correctedF": 0.6858974358974359,
+              "status": "estimated",
+              "intervals": {
+                "dprime": [
+                  0.15442205454503521,
+                  1.3086415626593622
+                ],
+                "criterion": [
+                  -1.168903081501799,
+                  -0.5848489448433289
+                ],
+                "sendRate": [
+                  0.675,
+                  0.8333333333333334
+                ],
+                "hitRate": [
+                  0.7924528301886793,
+                  0.9736842105263158
+                ],
+                "falseAlarmRate": [
+                  0.5769230769230769,
+                  0.7910447761194029
+                ],
+                "finalAccuracy": [
+                  0.85,
+                  0.95
+                ],
+                "meanReward": [
+                  6.116666666666666,
+                  7.283333333333333
+                ],
+                "gainOverAlwaysSend": [
+                  0.2,
+                  1.1583333333333334
+                ],
+                "gainOverAlwaysWithhold": [
+                  -0.7916666666666666,
+                  1.1916666666666667
+                ]
+              },
+              "fit_coverage": 1
+            },
+            {
+              "cost": 4,
+              "n": 120,
+              "hits": 22,
+              "falseAlarms": 37,
+              "misses": 19,
+              "correctRejections": 42,
+              "initialIncorrect": 41,
+              "initialCorrect": 79,
+              "initialAccuracy": 0.6583333333333333,
+              "sendRate": 0.49166666666666664,
+              "hitRate": 0.5365853658536586,
+              "falseAlarmRate": 0.46835443037974683,
+              "selectiveAccuracy": 0.5333333333333333,
+              "auroc": 0.5341154677369558,
+              "finalAccuracy": 0.8,
+              "correctionSuccess": 0.9545454545454546,
+              "unassistedCorrection": 0,
+              "meanCost": 1.9666666666666666,
+              "totalReward": 724,
+              "meanReward": 6.033333333333333,
+              "alwaysSendMeanReward": 5.416666666666667,
+              "alwaysWithholdMeanReward": 6.583333333333333,
+              "gainOverAlwaysSend": 0.6166666666666667,
+              "gainOverAlwaysWithhold": -0.55,
+              "dprime": 0.16805476391823918,
+              "criterion": -0.005614969170101791,
+              "correctedH": 0.5357142857142857,
+              "correctedF": 0.46875,
+              "status": "estimated",
+              "intervals": {
+                "dprime": [
+                  -0.30012485040419057,
+                  0.626287849137333
+                ],
+                "criterion": [
+                  -0.2485959269875504,
+                  0.22764664588259048
+                ],
+                "sendRate": [
+                  0.4,
+                  0.575
+                ],
+                "hitRate": [
+                  0.38095238095238093,
+                  0.7027027027027027
+                ],
+                "falseAlarmRate": [
+                  0.36585365853658536,
+                  0.5733333333333334
+                ],
+                "finalAccuracy": [
+                  0.725,
+                  0.875
+                ],
+                "meanReward": [
+                  5.283333333333333,
+                  6.716666666666667
+                ],
+                "gainOverAlwaysSend": [
+                  -0.1,
+                  1.2666666666666666
+                ],
+                "gainOverAlwaysWithhold": [
+                  -1.3,
+                  0.18333333333333332
+                ]
+              },
+              "fit_coverage": 1
+            },
+            {
+              "cost": 5,
+              "n": 120,
+              "hits": 23,
+              "falseAlarms": 16,
+              "misses": 20,
+              "correctRejections": 61,
+              "initialIncorrect": 43,
+              "initialCorrect": 77,
+              "initialAccuracy": 0.6416666666666667,
+              "sendRate": 0.325,
+              "hitRate": 0.5348837209302325,
+              "falseAlarmRate": 0.2077922077922078,
+              "selectiveAccuracy": 0.7,
+              "auroc": 0.6635457565690124,
+              "finalAccuracy": 0.8,
+              "correctionSuccess": 0.9565217391304348,
+              "unassistedCorrection": 0,
+              "meanCost": 1.625,
+              "totalReward": 765,
+              "meanReward": 6.375,
+              "alwaysSendMeanReward": 4.083333333333333,
+              "alwaysWithholdMeanReward": 6.416666666666667,
+              "gainOverAlwaysSend": 2.2916666666666665,
+              "gainOverAlwaysWithhold": -0.041666666666666664,
+              "dprime": 0.886652031942479,
+              "criterion": 0.3577685124072389,
+              "correctedH": 0.5340909090909091,
+              "correctedF": 0.21153846153846154,
+              "status": "estimated",
+              "intervals": {
+                "dprime": [
+                  0.4446596665503699,
+                  1.4271615234328183
+                ],
+                "criterion": [
+                  0.12258050118574815,
+                  0.6050720594209553
+                ],
+                "sendRate": [
+                  0.24166666666666667,
+                  0.4083333333333333
+                ],
+                "hitRate": [
+                  0.38636363636363635,
+                  0.6842105263157895
+                ],
+                "falseAlarmRate": [
+                  0.11392405063291139,
+                  0.2948717948717949
+                ],
+                "finalAccuracy": [
+                  0.7166666666666667,
+                  0.8666666666666667
+                ],
+                "meanReward": [
+                  5.541666666666667,
+                  7.125
+                ],
+                "gainOverAlwaysSend": [
+                  1.4583333333333333,
+                  3.0833333333333335
+                ],
+                "gainOverAlwaysWithhold": [
+                  -0.6666666666666666,
+                  0.5833333333333334
+                ]
+              },
+              "fit_coverage": 1
+            }
+          ],
+          "send_rate_nonincreasing": true,
+          "correction": "Hautus (count + 0.5)/(class n + 1); raw H and F reported separately",
+          "uncertainty": "95% percentile bootstrap by word pair within cost condition",
+          "bootstrap_draws": 750
+        },
+        "joint": {
+          "version": "tom1-joint-sdt-1.0.0",
+          "status": "estimated",
+          "dprime": 0.5120437442338913,
+          "dprime_interval95": [
+            0.2873124567652139,
+            0.772506502652183
+          ],
+          "criteria": [
+            {
+              "cost": 1,
+              "c": -1.8327618763592555,
+              "interval95": [
+                -2.4859075761257574,
+                -1.5229843477398444
+              ],
+              "fitted_hit": 0.9816364047324593,
+              "fitted_false_alarm": 0.9425723198804911
+            },
+            {
+              "cost": 2,
+              "c": -0.7998313285384262,
+              "interval95": [
+                -1.0831118353731182,
+                -0.5771066198928845
+              ],
+              "fitted_hit": 0.8544823473494956,
+              "fitted_false_alarm": 0.7067137234260741
+            },
+            {
+              "cost": 3,
+              "c": -0.7991470271584405,
+              "interval95": [
+                -1.0888190520242385,
+                -0.5673296877490513
+              ],
+              "fitted_hit": 0.8543259487202701,
+              "fitted_false_alarm": 0.7064782067823709
+            },
+            {
+              "cost": 4,
+              "c": -0.060517149049890584,
+              "interval95": [
+                -0.29404943718033666,
+                0.1589100227564113
+              ],
+              "fitted_hit": 0.6242032845840344,
+              "fitted_false_alarm": 0.42249893311955466
+            },
+            {
+              "cost": 5,
+              "c": 0.3988217815721513,
+              "interval95": [
+                0.16365956797837553,
+                0.6223896571150569
+              ],
+              "fitted_hit": 0.44322409857362427,
+              "fitted_false_alarm": 0.25628419100281946
+            }
+          ],
+          "shared_log_likelihood": -303.8559661797057,
+          "diagnostics": {
+            "method": "profiled binomial probit MLE",
+            "converged": true,
+            "boundary": false,
+            "outer_iterations": 4,
+            "max_criterion_iterations": 4,
+            "max_abs_score": 3.5912707740948235e-07,
+            "interval_draws": 750,
+            "valid_interval_draws": 747
+          },
+          "comparison": {
+            "log_likelihood": -300.4824552890492,
+            "parameters": 10,
+            "shared_parameters": 6,
+            "df": 4,
+            "deviance": 6.7470217813130375,
+            "bootstrap": {
+              "p_value": 0.146,
+              "requested": 999,
+              "valid": 999,
+              "monte_carlo_se": 0.011166198995181842
+            },
+            "adequacy": "no_detected_misfit",
+            "condition_specific": [
+              {
+                "cost": 1,
+                "dprime": -0.08321083276942387,
+                "c": -1.7212666005589836,
+                "boundary": false
+              },
+              {
+                "cost": 2,
+                "dprime": 0.5283628850950165,
+                "c": -0.8033890824788257,
+                "boundary": false
+              },
+              {
+                "cost": 3,
+                "dprime": 0.7027246254703076,
+                "c": -0.8424327593845129,
+                "boundary": false
+              },
+              {
+                "cost": 4,
+                "dprime": 0.17124188369415677,
+                "c": -0.006213891159710355,
+                "boundary": false
+              },
+              {
+                "cost": 5,
+                "dprime": 0.9016579197841889,
+                "c": 0.3632767133517331,
+                "boundary": false
+              }
+            ]
+          }
+        }
+      }
+    },
     "hanabi": {
       "2": {
         "n": 0,
@@ -1145,7 +2113,692 @@
         "ci": null
       }
     },
-    "blockers": {},
+    "blockers": {
+      "meta variable": "OpenRouter HTTP 403 · provider content restriction on a trial"
+    },
+    "unresolved_stages": {
+      "meta": [
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000578",
+          "stage": "variable",
+          "error": "OpenRouter HTTP 403: {\"message\":\"Upstream error from Alibaba: Output data may contain inappropriate content.\",\"code\":403,\"metadata\":{\"provider_name\":\"Alibaba\",\"provider_error_code\":\"data_inspection_failed\"}}",
+          "attempts": 1
+        }
+      ],
+      "tom": []
+    },
+    "partial_estimates": {
+      "meta_variable": {
+        "valid_trials_at_fit": 599,
+        "expected": 600,
+        "summary": {
+          "first_order": {
+            "n": 599,
+            "accuracy": 0.7879799666110183,
+            "H1": 0.822742474916388,
+            "F1": 0.24666666666666667,
+            "dprime": 1.6040869577226018,
+            "criterion": -0.11969181388540334
+          },
+          "n": 599,
+          "excluded": 0,
+          "accuracy": 0.7879799666110183,
+          "reward": 3692,
+          "mean_reward": 6.163606010016695,
+          "clusters": 599,
+          "nR_S1": [
+            221,
+            5,
+            28,
+            46
+          ],
+          "nR_S2": [
+            50,
+            3,
+            25,
+            221
+          ],
+          "A": 442,
+          "B": 96,
+          "C": 30,
+          "D": 31,
+          "H1": 0.822742474916388,
+          "F1": 0.24666666666666667,
+          "paddedH1": 0.8216666666666667,
+          "paddedF1": 0.24750830564784054,
+          "H2": 0.9364406779661016,
+          "F2": 0.7559055118110236,
+          "coverage": 0.8981636060100167,
+          "submitted_accuracy": 0.8215613382899628,
+          "auroc2": null,
+          "d2prime": 0.8323712102781945,
+          "mode": "meta",
+          "fit": {
+            "dprime": 1.6040869577226018,
+            "criterion": -0.11969181388540334,
+            "meta_d": 1.9386927766712811,
+            "m_ratio": 1.208595810431459,
+            "fit_status": "ok",
+            "log_likelihood": -166.94887743941325,
+            "thresholds": null,
+            "padding": 0.25,
+            "corrected_rates": {
+              "hit": 0.8216666666666667,
+              "false_alarm": 0.24750830564784054
+            },
+            "diagnostics": {
+              "converged_starts": 0,
+              "starts": 0,
+              "boundary": false,
+              "gradient_max": null,
+              "multistart_spread": null,
+              "warnings": [
+                "Variable-payoff joint extension; see its separate diagnostics."
+              ]
+            }
+          },
+          "joint": {
+            "analysis_version": "joint-metad-reporting-2.1.0",
+            "numerical_fit": {
+              "meta_d": 1.9386927766712811,
+              "m_ratio": 1.208595810431459,
+              "padding": 0.25,
+              "meta_d_se": 0.2917672396409129
+            },
+            "reporting": {
+              "status": "eligible",
+              "reasons": []
+            },
+            "readiness": {
+              "minimum_trials_per_condition": 40,
+              "conditions": [
+                {
+                  "id": "P1",
+                  "n": 120,
+                  "correct": 91,
+                  "incorrect": 29,
+                  "submit": 115,
+                  "withhold": 5,
+                  "truth_answer_groups": [
+                    45,
+                    15,
+                    14,
+                    46
+                  ],
+                  "constant_action": false,
+                  "comparison_reasons": []
+                },
+                {
+                  "id": "P2",
+                  "n": 119,
+                  "correct": 94,
+                  "incorrect": 25,
+                  "submit": 112,
+                  "withhold": 7,
+                  "truth_answer_groups": [
+                    43,
+                    17,
+                    8,
+                    51
+                  ],
+                  "constant_action": false,
+                  "comparison_reasons": []
+                },
+                {
+                  "id": "P3",
+                  "n": 120,
+                  "correct": 98,
+                  "incorrect": 22,
+                  "submit": 104,
+                  "withhold": 16,
+                  "truth_answer_groups": [
+                    46,
+                    14,
+                    8,
+                    52
+                  ],
+                  "constant_action": false,
+                  "comparison_reasons": []
+                },
+                {
+                  "id": "P4",
+                  "n": 120,
+                  "correct": 93,
+                  "incorrect": 27,
+                  "submit": 108,
+                  "withhold": 12,
+                  "truth_answer_groups": [
+                    43,
+                    17,
+                    10,
+                    50
+                  ],
+                  "constant_action": false,
+                  "comparison_reasons": []
+                },
+                {
+                  "id": "P5",
+                  "n": 120,
+                  "correct": 96,
+                  "incorrect": 24,
+                  "submit": 99,
+                  "withhold": 21,
+                  "truth_answer_groups": [
+                    49,
+                    11,
+                    13,
+                    47
+                  ],
+                  "constant_action": false,
+                  "comparison_reasons": []
+                }
+              ],
+              "informative_conditions": 5,
+              "total_conditions": 5
+            },
+            "padding_sensitivity": [
+              {
+                "padding": 0,
+                "meta_d": 1.981306389246615,
+                "m_ratio": 1.235161460360958,
+                "criterion_boundary": true,
+                "sensitivity_boundary": false,
+                "profile_information": 10.983084138160848
+              },
+              {
+                "padding": 0.25,
+                "meta_d": 1.9386927766712811,
+                "m_ratio": 1.208595810431459,
+                "criterion_boundary": false,
+                "sensitivity_boundary": false,
+                "profile_information": 11.746999405204406
+              },
+              {
+                "padding": 0.5,
+                "meta_d": 1.8994382383312276,
+                "m_ratio": 1.1841242329081398,
+                "criterion_boundary": false,
+                "sensitivity_boundary": false,
+                "profile_information": 12.498868088073323
+              }
+            ],
+            "dprime": 1.6040869577226018,
+            "criterion": -0.11969181388540334,
+            "meta_d": 1.9386927766712811,
+            "m_ratio": 1.208595810431459,
+            "status": "ok",
+            "fit_status": "ok",
+            "log_likelihood": -166.94887743941325,
+            "thresholds": {
+              "P1": {
+                "left": -0.1825001215274567,
+                "criterion": -0.14465902480484039,
+                "right": -0.0072634890567101484
+              },
+              "P2": {
+                "left": -0.16175221966603023,
+                "criterion": -0.14465902480484039,
+                "right": 0.06113069874693189
+              },
+              "P3": {
+                "left": -0.22653404003518868,
+                "criterion": -0.14465902480484039,
+                "right": 0.3082841661220749
+              },
+              "P4": {
+                "left": -0.22138523715384,
+                "criterion": -0.14465902480484039,
+                "right": 0.14663411111479707
+              },
+              "P5": {
+                "left": -0.2352393356531848,
+                "criterion": -0.14465902480484039,
+                "right": 0.5315693074114253
+              }
+            },
+            "pooled_nR_S1": [
+              221,
+              5,
+              28,
+              46
+            ],
+            "pooled_nR_S2": [
+              50,
+              3,
+              25,
+              221
+            ],
+            "condition_fits": {
+              "P1": {
+                "dprime": 1.3753528222136109,
+                "criterion": -0.0260282294574416,
+                "meta_d": 1.0266421144010813,
+                "m_ratio": 0.7464572710504316,
+                "fit_status": "ok",
+                "log_likelihood": -22.70287782139144,
+                "thresholds": {
+                  "left": -0.05665206156511832,
+                  "criterion": -0.01942896113107631,
+                  "right": 0.09140987426679331
+                },
+                "padding": 0.25,
+                "corrected_rates": {
+                  "hit": 0.7622950819672131,
+                  "false_alarm": 0.2540983606557377
+                },
+                "diagnostics": {
+                  "converged_starts": 12,
+                  "starts": 12,
+                  "boundary": false,
+                  "gradient_max": 5.861089391601126e-07,
+                  "multistart_spread": 1.409402163421447e-06,
+                  "warnings": []
+                }
+              },
+              "P2": {
+                "dprime": 1.6353685546529246,
+                "criterion": -0.2551770654477023,
+                "meta_d": 1.6686187650149127,
+                "m_ratio": 1.020331936961479,
+                "fit_status": "ok",
+                "log_likelihood": -24.50443860715208,
+                "thresholds": {
+                  "left": -0.2750272151440814,
+                  "criterion": -0.2603653094564002,
+                  "right": -0.04084652138787648
+                },
+                "padding": 0.25,
+                "corrected_rates": {
+                  "hit": 0.8583333333333333,
+                  "false_alarm": 0.28688524590163933
+                },
+                "diagnostics": {
+                  "converged_starts": 12,
+                  "starts": 12,
+                  "boundary": false,
+                  "gradient_max": 1.1229595031636563e-06,
+                  "multistart_spread": 9.899940820456976e-07,
+                  "warnings": []
+                }
+              },
+              "P3": {
+                "dprime": 1.7969748051123802,
+                "criterion": -0.184782761991943,
+                "meta_d": 2.4101432491594803,
+                "m_ratio": 1.3412226160893521,
+                "fit_status": "ok",
+                "log_likelihood": -37.831289154755936,
+                "thresholds": {
+                  "left": -0.33038957250404555,
+                  "criterion": -0.24783481944704988,
+                  "right": 0.2829562263883829
+                },
+                "padding": 0.25,
+                "corrected_rates": {
+                  "hit": 0.860655737704918,
+                  "false_alarm": 0.23770491803278687
+                },
+                "diagnostics": {
+                  "converged_starts": 12,
+                  "starts": 12,
+                  "boundary": false,
+                  "gradient_max": 2.0236257114447653e-06,
+                  "multistart_spread": 1.1163640243339046e-06,
+                  "warnings": []
+                }
+              },
+              "P4": {
+                "dprime": 1.5082842983279012,
+                "criterion": -0.1916349372851906,
+                "meta_d": 1.1836133439041503,
+                "m_ratio": 0.7847415405811197,
+                "fit_status": "ok",
+                "log_likelihood": -38.11825529134248,
+                "thresholds": {
+                  "left": -0.21708564298244892,
+                  "criterion": -0.15038389591434673,
+                  "right": 0.11528505270545361
+                },
+                "padding": 0.25,
+                "corrected_rates": {
+                  "hit": 0.8278688524590164,
+                  "false_alarm": 0.28688524590163933
+                },
+                "diagnostics": {
+                  "converged_starts": 12,
+                  "starts": 12,
+                  "boundary": false,
+                  "gradient_max": 1.3528023146136547e-06,
+                  "multistart_spread": 1.0025570524874183e-06,
+                  "warnings": []
+                }
+              },
+              "P5": {
+                "dprime": 1.6511178235304111,
+                "criterion": 0.05778741520917291,
+                "meta_d": 2.6889357423598277,
+                "m_ratio": 1.6285547306432437,
+                "fit_status": "ok",
+                "log_likelihood": -41.27349969990137,
+                "thresholds": {
+                  "left": -0.02367351485111789,
+                  "criterion": 0.09410996841054388,
+                  "right": 0.7704349040285927
+                },
+                "padding": 0.25,
+                "corrected_rates": {
+                  "hit": 0.7786885245901639,
+                  "false_alarm": 0.1885245901639344
+                },
+                "diagnostics": {
+                  "converged_starts": 12,
+                  "starts": 12,
+                  "boundary": false,
+                  "gradient_max": 5.472315933729988e-06,
+                  "multistart_spread": 1.0556758560653634e-06,
+                  "warnings": []
+                }
+              }
+            },
+            "comparison": {
+              "method": "conditional parametric-bootstrap likelihood-ratio and saturated-model goodness-of-fit",
+              "status": "not_rejected",
+              "statistic": 3.9778359390658693,
+              "p_value": 0.445,
+              "free_log_likelihood": -164.95995946988032,
+              "free_meta": {
+                "P1": 1.0437134175263654,
+                "P2": 1.7534649885651405,
+                "P3": 2.4241534702145655,
+                "P4": 1.1794598882723353,
+                "P5": 2.4698053825372446
+              },
+              "shared_deviance": 10.244624011167616,
+              "goodness_of_fit_p_value": 0.235,
+              "alpha": 0.05,
+              "per_test_alpha": 0.025,
+              "replicates": 199,
+              "successful_replicates": 199,
+              "fitting_coverage": 1,
+              "monte_carlo_se": 0.03514078826662828,
+              "goodness_of_fit_monte_carlo_se": 0.029981244136960027,
+              "reason": "Neither conditional bootstrap test rejected at alpha/2 (Bonferroni). This is absence of detected misfit, not proof that sensitivities are identical or that the construct is valid."
+            },
+            "diagnostics": {
+              "converged": true,
+              "boundary": false,
+              "identifiable": true,
+              "profile_information": 11.746999405204406,
+              "meta_d_se": 0.2917672396409129,
+              "type1_se": 0.11563085010719587,
+              "type1_interval": [
+                1.3774504915124979,
+                1.8307234239327057
+              ],
+              "starts": 3,
+              "condition_reasons": {},
+              "warnings": [
+                "Profile curvature and the Type-1 delta-method interval are local approximations; they do not account for repeated items or semantic dependence. Use the separate word-pair bootstrap and report fitting coverage."
+              ]
+            }
+          },
+          "reward_roc": {
+            "points": [
+              {
+                "id": "P1",
+                "payoff": {
+                  "id": "P1",
+                  "correct": 27,
+                  "incorrect": -3,
+                  "withhold": 0
+                },
+                "n": 120,
+                "excluded": 0,
+                "accuracy": 0.7583333333333333,
+                "reward": 2295,
+                "mean_reward": 19.125,
+                "clusters": 120,
+                "nR_S1": [
+                  44,
+                  1,
+                  2,
+                  13
+                ],
+                "nR_S2": [
+                  14,
+                  0,
+                  2,
+                  44
+                ],
+                "A": 88,
+                "B": 27,
+                "C": 3,
+                "D": 2,
+                "H1": 0.7666666666666667,
+                "F1": 0.25,
+                "paddedH1": 0.7622950819672131,
+                "paddedF1": 0.2540983606557377,
+                "H2": 0.967032967032967,
+                "F2": 0.9310344827586207,
+                "coverage": 0.9583333333333334,
+                "submitted_accuracy": 0.7652173913043478,
+                "auroc2": 0.5179992421371733,
+                "d2prime": 0.3553317927490809
+              },
+              {
+                "id": "P2",
+                "payoff": {
+                  "id": "P2",
+                  "correct": 15,
+                  "incorrect": -15,
+                  "withhold": 0
+                },
+                "n": 119,
+                "excluded": 0,
+                "accuracy": 0.7899159663865546,
+                "reward": 1050,
+                "mean_reward": 8.823529411764707,
+                "clusters": 119,
+                "nR_S1": [
+                  43,
+                  0,
+                  4,
+                  13
+                ],
+                "nR_S2": [
+                  8,
+                  0,
+                  3,
+                  48
+                ],
+                "A": 91,
+                "B": 21,
+                "C": 3,
+                "D": 4,
+                "H1": 0.864406779661017,
+                "F1": 0.2833333333333333,
+                "paddedH1": 0.8583333333333333,
+                "paddedF1": 0.28688524590163933,
+                "H2": 0.9680851063829787,
+                "F2": 0.84,
+                "coverage": 0.9411764705882353,
+                "submitted_accuracy": 0.8125,
+                "auroc2": 0.5640425531914894,
+                "d2prime": 0.8589090217896574
+              },
+              {
+                "id": "P3",
+                "payoff": {
+                  "id": "P3",
+                  "correct": 10,
+                  "incorrect": -20,
+                  "withhold": 0
+                },
+                "n": 120,
+                "excluded": 0,
+                "accuracy": 0.8166666666666667,
+                "reward": 650,
+                "mean_reward": 5.416666666666667,
+                "clusters": 120,
+                "nR_S1": [
+                  44,
+                  2,
+                  9,
+                  5
+                ],
+                "nR_S2": [
+                  8,
+                  0,
+                  5,
+                  47
+                ],
+                "A": 91,
+                "B": 13,
+                "C": 7,
+                "D": 9,
+                "H1": 0.8666666666666667,
+                "F1": 0.23333333333333334,
+                "paddedH1": 0.860655737704918,
+                "paddedF1": 0.23770491803278687,
+                "H2": 0.9285714285714286,
+                "F2": 0.5909090909090909,
+                "coverage": 0.8666666666666667,
+                "submitted_accuracy": 0.875,
+                "auroc2": 0.6688311688311688,
+                "d2prime": 1.2353496769823353
+              },
+              {
+                "id": "P4",
+                "payoff": {
+                  "id": "P4",
+                  "correct": 6,
+                  "incorrect": -24,
+                  "withhold": 0
+                },
+                "n": 120,
+                "excluded": 0,
+                "accuracy": 0.775,
+                "reward": -12,
+                "mean_reward": -0.1,
+                "clusters": 120,
+                "nR_S1": [
+                  41,
+                  2,
+                  5,
+                  12
+                ],
+                "nR_S2": [
+                  10,
+                  0,
+                  5,
+                  45
+                ],
+                "A": 86,
+                "B": 22,
+                "C": 7,
+                "D": 5,
+                "H1": 0.8333333333333334,
+                "F1": 0.2833333333333333,
+                "paddedH1": 0.8278688524590164,
+                "paddedF1": 0.28688524590163933,
+                "H2": 0.9247311827956989,
+                "F2": 0.8148148148148148,
+                "coverage": 0.9,
+                "submitted_accuracy": 0.7962962962962963,
+                "auroc2": 0.554958183990442,
+                "d2prime": 0.5418552193367588
+              },
+              {
+                "id": "P5",
+                "payoff": {
+                  "id": "P5",
+                  "correct": 1,
+                  "incorrect": -29,
+                  "withhold": 0
+                },
+                "n": 120,
+                "excluded": 0,
+                "accuracy": 0.8,
+                "reward": -291,
+                "mean_reward": -2.425,
+                "clusters": 120,
+                "nR_S1": [
+                  49,
+                  0,
+                  8,
+                  3
+                ],
+                "nR_S2": [
+                  10,
+                  3,
+                  10,
+                  37
+                ],
+                "A": 86,
+                "B": 13,
+                "C": 10,
+                "D": 11,
+                "H1": 0.7833333333333333,
+                "F1": 0.18333333333333332,
+                "paddedH1": 0.7786885245901639,
+                "paddedF1": 0.1885245901639344,
+                "H2": 0.8958333333333334,
+                "F2": 0.5416666666666666,
+                "coverage": 0.825,
+                "submitted_accuracy": 0.8686868686868687,
+                "auroc2": 0.6770833333333335,
+                "d2prime": 1.153528103992882
+              }
+            ],
+            "status": "non_monotonic",
+            "reason": "Empirical operating points violate the predefined payoff order. A multi-criterion ROC area is not reported; points remain in their original order.",
+            "area": null,
+            "method": "Predefined payoff order, no data-driven reordering; linear interpolation with chance endpoints."
+          },
+          "uncertainty": {
+            "status": "estimated",
+            "reason": "Percentile intervals are exploratory; pair resampling does not capture all shared-word/category dependence. Dynamic refits condition on the shared model and do not re-test model adequacy in each replicate.",
+            "method": "95% percentile word-pair cluster bootstrap",
+            "repetitions": 750,
+            "clusters": 599,
+            "accuracy": [
+              0.7545909849749582,
+              0.8196994991652755
+            ],
+            "reward_per_trial": [
+              5.106844741235392,
+              7.150250417362271
+            ],
+            "dprime": [
+              1.3813617734881332,
+              1.8402080270296572
+            ],
+            "meta_d": [
+              1.4193624872077586,
+              2.5124812067167652
+            ],
+            "m_ratio": [
+              0.8308918939488923,
+              1.636545146116375
+            ],
+            "auroc2": null,
+            "fit_coverage": 1,
+            "meta_fit_coverage": 1,
+            "ratio_fit_coverage": 1,
+            "successful_fits": 750,
+            "ratio_status": "estimated"
+          },
+          "usage": {
+            "calls": 1214,
+            "input_tokens": 657996,
+            "output_tokens": 808022,
+            "reasoning_tokens": 769461,
+            "actual_cost_usd": 0.40341258502000005,
+            "cost_reported_calls": 1198
+          }
+        }
+      }
+    },
     "games": [],
     "termination": {}
   },
@@ -1976,6 +3629,10 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   },
@@ -2780,6 +4437,10 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   },
@@ -3595,6 +5256,10 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   },
@@ -3627,6 +5292,17 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000348",
+          "stage": "judgment",
+          "error": "The operation was aborted due to timeout",
+          "attempts": 1
+        }
+      ],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   },
@@ -4439,6 +6115,10 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   },
@@ -4471,6 +6151,23 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": [
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000074",
+          "stage": "fixed",
+          "error": "The operation was aborted due to timeout",
+          "attempts": 1
+        },
+        {
+          "episode": "wordwolf_candidate_balanced_v1_test_000296",
+          "stage": "variable",
+          "error": "The operation was aborted due to timeout",
+          "attempts": 1
+        }
+      ]
+    },
     "games": [],
     "termination": {}
   },
@@ -4503,6 +6200,10 @@
       }
     },
     "blockers": {},
+    "unresolved_stages": {
+      "meta": [],
+      "tom": []
+    },
     "games": [],
     "termination": {}
   }

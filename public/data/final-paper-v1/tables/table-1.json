@@ -1,9 +1,9 @@
 [
   {
     "Model": "DeepSeek V4.1 Flash 1017",
-    "Fixed Task d′": null,
-    "Fixed Meta-d′": null,
-    "Fixed M-ratio": null,
+    "Fixed Task d′": 1.6063604774808686,
+    "Fixed Meta-d′": 1.6897409693363643,
+    "Fixed M-ratio": 1.0519064637261586,
     "Variable Task d′": null,
     "Variable Meta-d′": null,
     "Variable M-ratio": null

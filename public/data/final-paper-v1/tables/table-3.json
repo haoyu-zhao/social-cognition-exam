@@ -1,9 +1,9 @@
 [
   {
     "Model": "DeepSeek V4.1 Flash 1017",
-    "Task d′": null,
-    "M-ratio": null,
-    "ToM d′": null,
+    "Task d′": 1.6063604774808686,
+    "M-ratio": 1.0519064637261586,
+    "ToM d′": 0.6792699933842282,
     "Hanabi 2P": null,
     "Hanabi 3P": null,
     "Hanabi 4P": null,

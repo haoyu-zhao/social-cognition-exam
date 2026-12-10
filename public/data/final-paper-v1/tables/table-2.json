@@ -1,10 +1,10 @@
 [
   {
     "Model": "DeepSeek V4.1 Flash 1017",
-    "Fixed ToM d′": null,
-    "Fixed c": null,
-    "Variable ToM d′": null,
-    "Variable criterion range": null
+    "Fixed ToM d′": 0.6792699933842282,
+    "Fixed c": -0.9104524467893913,
+    "Variable ToM d′": 0.5120437442338913,
+    "Variable criterion range": "-1.639 to 0.358"
   },
   {
     "Model": "Hy4 Flash",

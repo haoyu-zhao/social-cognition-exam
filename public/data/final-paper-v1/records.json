@@ -33,7 +33,18 @@
         "source_sha256": "42e9ce703ac64983a0ce283265d9035d0648e3355385193925e42560bc29d1eb"
       }
     ],
-    "deepseek/deepseek-v4.1-flash-1017": [],
+    "deepseek/deepseek-v4.1-flash-1017": [
+      {
+        "file": "records/deepseek_deepseek-v4.1-flash-1017-meta-records.json.gz",
+        "sha256": "a6e7747ad82f316d959823500586bbbb8fb2c073cc523ce578c4332704dddea8",
+        "source_sha256": "a6e7747ad82f316d959823500586bbbb8fb2c073cc523ce578c4332704dddea8"
+      },
+      {
+        "file": "records/deepseek_deepseek-v4.1-flash-1017-tom-records.json.gz",
+        "sha256": "5cf703cf81ad33d4e6019b296fcad5326cdd09e61639480c1fc7dbba2f2e8e6c",
+        "source_sha256": "5cf703cf81ad33d4e6019b296fcad5326cdd09e61639480c1fc7dbba2f2e8e6c"
+      }
+    ],
     "z-ai/glm-5.4": [
       {
         "file": "records/z-ai_glm-5.4-meta-records.json.gz",
@@ -69,18 +80,18 @@
   "hanabi": {
     "deepseek/deepseek-v4.1-flash-1017": {
       "file": "records/deepseek_deepseek-v4.1-flash-1017-watson.ndjson.gz",
-      "sha256": "8f20fedaaa890a875569eb5773eb0ead157216d51bb3d54db9318eba6687c960",
-      "calls": 32
+      "sha256": "65c8d68dc67859c25e7458f9c6f820b3a41dc723417e2f53628c16871c7f2b71",
+      "calls": 56
     }
   },
   "hanabi_usage": {
     "smoke": {
-      "requests": 32,
-      "responses_with_cost": 31,
-      "cost": 0.06160369782000001,
-      "prompt_tokens": 36126,
-      "completion_tokens": 165916,
-      "reasoning_tokens": 153832
+      "requests": 56,
+      "responses_with_cost": 55,
+      "cost": 0.17069460040000006,
+      "prompt_tokens": 64659,
+      "completion_tokens": 471452,
+      "reasoning_tokens": 453018
     }
   }
 }
