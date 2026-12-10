@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T23:31:27+00:00",
+  "timestamp": "2026-12-10T23:49:39+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -17,15 +17,15 @@
         10,
         10,
         10,
-        5
+        10
       ],
       "mean": [
         14.6,
         16.2,
         16.4,
-        null
+        15.3
       ],
-      "average": null,
+      "average": 15.625,
       "fixed_task": 1.6063604774808686,
       "fixed_meta": 1.6897409693363643,
       "fixed_m": 1.0519064637261586,
@@ -64,7 +64,8 @@
       "p2": 14.6,
       "p3": 16.2,
       "p4": 16.4,
-      "p5": null,
+      "p5": 15.3,
+      "sd": 1.8904279803044466,
       "status": "partial / blocked"
     },
     {
@@ -80,7 +81,7 @@
         600
       ],
       "hanabi": [
-        5,
+        6,
         0,
         0,
         0
@@ -150,7 +151,7 @@
       "hanabi": [
         10,
         10,
-        0,
+        1,
         0
       ],
       "mean": [
@@ -210,8 +211,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -222,8 +225,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -234,8 +239,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -247,6 +254,7 @@
     "figures/theory-of-mind",
     "figures/variable-payoff",
     "figures/variable-cost",
-    "figures/hanabi"
+    "figures/hanabi",
+    "figures/external-validity"
   ]
 }

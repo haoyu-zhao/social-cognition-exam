@@ -1549,8 +1549,8 @@
         ]
       },
       "4": {
-        "n": 0,
-        "mean": null,
+        "n": 1,
+        "mean": 18.0,
         "sd": null,
         "ci": null
       },
@@ -1846,10 +1846,24 @@
           "Play": 18,
           "Discard": 20
         }
+      },
+      {
+        "players": 4,
+        "seed": 1,
+        "score": 18,
+        "termination": "deck",
+        "turns": 64,
+        "actions": {
+          "Reveal": 27,
+          "failed_plays": 0,
+          "information_tokens_spent": 27,
+          "Play": 18,
+          "Discard": 19
+        }
       }
     ],
     "termination": {
-      "deck": 20
+      "deck": 21
     }
   },
   "openai/gpt-6-luna": {
@@ -3897,12 +3911,21 @@
         ]
       },
       "5": {
-        "n": 5,
-        "mean": 16.0,
-        "sd": 1.5811388300841898,
+        "n": 10,
+        "mean": 15.3,
+        "sd": 1.8885620632287057,
         "ci": [
-          14.8,
-          17.2
+          14.1,
+          16.4
+        ]
+      },
+      "all": {
+        "n": 40,
+        "mean": 15.625,
+        "sd": 1.8904279803044466,
+        "ci": [
+          15.1,
+          16.15
         ]
       }
     },
@@ -5066,6 +5089,51 @@
       },
       {
         "players": 5,
+        "seed": 13,
+        "score": 15,
+        "termination": "deck",
+        "turns": 62,
+        "actions": {
+          "Reveal": 28,
+          "failed_plays": 0,
+          "information_tokens_spent": 28,
+          "Play": 15,
+          "Discard": 18,
+          "Invalid": 1
+        }
+      },
+      {
+        "players": 5,
+        "seed": 17,
+        "score": 17,
+        "termination": "deck",
+        "turns": 60,
+        "actions": {
+          "Reveal": 24,
+          "failed_plays": 2,
+          "information_tokens_spent": 24,
+          "Play": 19,
+          "Invalid": 2,
+          "Discard": 15
+        }
+      },
+      {
+        "players": 5,
+        "seed": 19,
+        "score": 16,
+        "termination": "deck",
+        "turns": 59,
+        "actions": {
+          "Reveal": 25,
+          "failed_plays": 0,
+          "information_tokens_spent": 25,
+          "Play": 16,
+          "Discard": 17,
+          "Invalid": 1
+        }
+      },
+      {
+        "players": 5,
         "seed": 2,
         "score": 15,
         "termination": "deck",
@@ -5077,6 +5145,20 @@
           "Play": 16,
           "Discard": 18,
           "Invalid": 1
+        }
+      },
+      {
+        "players": 5,
+        "seed": 23,
+        "score": 13,
+        "termination": "deck",
+        "turns": 59,
+        "actions": {
+          "Reveal": 26,
+          "failed_plays": 1,
+          "information_tokens_spent": 26,
+          "Play": 14,
+          "Discard": 19
         }
       },
       {
@@ -5107,10 +5189,25 @@
           "Discard": 15,
           "Invalid": 1
         }
+      },
+      {
+        "players": 5,
+        "seed": 7,
+        "score": 12,
+        "termination": "deck",
+        "turns": 60,
+        "actions": {
+          "Reveal": 24,
+          "failed_plays": 1,
+          "information_tokens_spent": 24,
+          "Play": 13,
+          "Invalid": 1,
+          "Discard": 22
+        }
       }
     ],
     "termination": {
-      "deck": 33,
+      "deck": 38,
       "lives": 2
     }
   },
@@ -9930,12 +10027,12 @@
     },
     "hanabi": {
       "2": {
-        "n": 5,
-        "mean": 16.6,
-        "sd": 1.5165750888103102,
+        "n": 6,
+        "mean": 17.166666666666668,
+        "sd": 1.9407902170679516,
         "ci": [
-          15.6,
-          17.8
+          15.833333333333334,
+          18.5
         ]
       },
       "3": {
@@ -9963,6 +10060,21 @@
       "tom": []
     },
     "games": [
+      {
+        "players": 2,
+        "seed": 11,
+        "score": 20,
+        "termination": "deck",
+        "turns": 70,
+        "actions": {
+          "Reveal": 27,
+          "failed_plays": 1,
+          "information_tokens_spent": 27,
+          "Play": 21,
+          "Discard": 20,
+          "Invalid": 2
+        }
+      },
       {
         "players": 2,
         "seed": 19,
@@ -10037,7 +10149,7 @@
       }
     ],
     "termination": {
-      "deck": 5
+      "deck": 6
     }
   },
   "x-ai/grok-4.7": {

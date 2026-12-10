@@ -5,8 +5,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -17,8 +19,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -29,8 +33,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -43,8 +49,10 @@
       "outcome": "average",
       "control": "fixed_task",
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -55,8 +63,10 @@
       "outcome": "average",
       "control": "fixed_task",
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -113,8 +123,10 @@
       "outcome": "p5",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -169,8 +181,10 @@
       "outcome": "p5",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -225,8 +239,10 @@
       "outcome": "p5",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -263,8 +279,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -275,8 +293,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -287,8 +307,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -299,8 +321,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -311,8 +335,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -323,8 +349,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": null,
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -373,8 +401,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": "OpenAI",
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -385,8 +415,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": "OpenAI",
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -397,8 +429,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": "OpenAI",
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -409,8 +443,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": "Tencent",
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -421,8 +457,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": "Tencent",
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
@@ -433,8 +471,10 @@
       "outcome": "average",
       "control": null,
       "omitted_family": "Tencent",
-      "models": [],
-      "n": 0,
+      "models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "n": 1,
       "rho": null,
       "ci": null,
       "p": null,
