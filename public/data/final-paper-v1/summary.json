@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T20:30:14+00:00",
+  "timestamp": "2026-12-10T20:38:45+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -72,12 +72,12 @@
       "name": "Hy4 Flash",
       "family": "Tencent",
       "meta": [
-        402,
-        397
+        490,
+        484
       ],
       "tom": [
-        187,
-        189
+        246,
+        245
       ],
       "hanabi": [
         0,
@@ -113,12 +113,12 @@
       "name": "GPT-6.2 Sol",
       "family": "OpenAI",
       "meta": [
-        513,
-        512
+        600,
+        600
       ],
       "tom": [
-        376,
-        375
+        518,
+        519
       ],
       "hanabi": [
         0,
@@ -133,16 +133,26 @@
         null
       ],
       "average": null,
-      "fixed_task": null,
-      "fixed_meta": null,
-      "fixed_m": null,
+      "fixed_task": 2.2961044417609466,
+      "fixed_meta": 2.8121667745459153,
+      "fixed_m": 1.2247556005724138,
       "fixed_tom": null,
       "fixed_c": null,
-      "variable_task": null,
+      "variable_task": 2.2961044417609466,
       "variable_meta": null,
       "variable_m": null,
       "variable_tom": null,
       "variable_c": null,
+      "fixed_meta_ci": [
+        2.2178373290437525,
+        3.528877704233117
+      ],
+      "fixed_m_ci": [
+        0.9341320824855842,
+        1.5815578669372696
+      ],
+      "variable_meta_ci": null,
+      "variable_m_ci": null,
       "p2": null,
       "p3": null,
       "p4": null,
@@ -191,6 +201,7 @@
   "figures": [
     "figures/metacognition",
     "figures/theory-of-mind",
+    "figures/variable-payoff",
     "figures/variable-cost"
   ]
 }

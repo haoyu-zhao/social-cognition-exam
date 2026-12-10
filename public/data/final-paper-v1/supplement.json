@@ -36,7 +36,804 @@
     "termination": {}
   },
   "openai/gpt-6.2-sol": {
-    "wordwolf": {},
+    "wordwolf": {
+      "meta_fixed": {
+        "target": "codex:gpt-6.2-sol",
+        "mode": "fixed",
+        "summary": {
+          "first_order": {
+            "n": 600,
+            "accuracy": 0.86,
+            "H1": 0.7833333333333333,
+            "F1": 0.06333333333333334,
+            "dprime": 2.2961044417609466,
+            "criterion": 0.36775499844897896
+          },
+          "n": 600,
+          "excluded": 0,
+          "accuracy": 0.86,
+          "reward": 3680,
+          "mean_reward": 6.133333333333334,
+          "clusters": 600,
+          "nR_S1": [
+            276,
+            5,
+            13,
+            6
+          ],
+          "nR_S2": [
+            50,
+            15,
+            31,
+            204
+          ],
+          "A": 480,
+          "B": 56,
+          "C": 36,
+          "D": 28,
+          "H1": 0.7833333333333333,
+          "F1": 0.06333333333333334,
+          "paddedH1": 0.782392026578073,
+          "paddedF1": 0.06478405315614617,
+          "H2": 0.9302325581395349,
+          "F2": 0.6666666666666666,
+          "coverage": 0.8933333333333333,
+          "submitted_accuracy": 0.8955223880597015,
+          "auroc2": 0.6317829457364341,
+          "d2prime": 1.0467979942412518,
+          "mode": "meta",
+          "fit": {
+            "dprime": 2.2961044417609466,
+            "criterion": 0.36775499844897896,
+            "meta_d": 2.8121667745459153,
+            "m_ratio": 1.2247556005724138,
+            "fit_status": "ok",
+            "log_likelihood": -166.43199337131216,
+            "thresholds": {
+              "left": 0.27008353845406086,
+              "criterion": 0.45040999398888637,
+              "right": 0.8401714327682236
+            },
+            "padding": 0.25,
+            "corrected_rates": {
+              "hit": 0.782392026578073,
+              "false_alarm": 0.06478405315614617
+            },
+            "diagnostics": {
+              "converged_starts": 12,
+              "starts": 12,
+              "boundary": false,
+              "gradient_max": 2.0001493794552516e-05,
+              "multistart_spread": 1.3242057304019283e-06,
+              "warnings": []
+            }
+          },
+          "uncertainty": {
+            "status": "estimated",
+            "reason": "Percentile intervals are exploratory; pair resampling does not capture all shared-word/category dependence. Dynamic refits condition on the shared model and do not re-test model adequacy in each replicate.",
+            "method": "95% percentile word-pair cluster bootstrap",
+            "repetitions": 750,
+            "clusters": 600,
+            "accuracy": [
+              0.8316666666666667,
+              0.885
+            ],
+            "reward_per_trial": [
+              5.4,
+              6.8
+            ],
+            "dprime": [
+              2.05171401602548,
+              2.587353506382027
+            ],
+            "meta_d": [
+              2.2178373290437525,
+              3.528877704233117
+            ],
+            "m_ratio": [
+              0.9341320824855842,
+              1.5815578669372696
+            ],
+            "auroc2": [
+              0.5809018567639257,
+              0.681938200242632
+            ],
+            "fit_coverage": 1,
+            "meta_fit_coverage": 1,
+            "ratio_fit_coverage": 1,
+            "successful_fits": 750,
+            "ratio_status": "estimated"
+          },
+          "usage": {
+            "calls": 1200,
+            "input_tokens": 7878281,
+            "output_tokens": 137621,
+            "reasoning_tokens": 116977,
+            "actual_cost_usd": 0,
+            "cost_reported_calls": 0
+          }
+        },
+        "always_submit": 5.8,
+        "always_withhold": 0,
+        "errors": 84,
+        "estimable": true
+      },
+      "meta_variable": {
+        "target": "codex:gpt-6.2-sol",
+        "mode": "variable",
+        "summary": {
+          "first_order": {
+            "n": 600,
+            "accuracy": 0.86,
+            "H1": 0.7833333333333333,
+            "F1": 0.06333333333333334,
+            "dprime": 2.2961044417609466,
+            "criterion": 0.36775499844897896
+          },
+          "n": 600,
+          "excluded": 0,
+          "accuracy": 0.86,
+          "reward": 5013,
+          "mean_reward": 8.355,
+          "clusters": 600,
+          "nR_S1": [
+            224,
+            57,
+            7,
+            12
+          ],
+          "nR_S2": [
+            44,
+            21,
+            42,
+            193
+          ],
+          "A": 417,
+          "B": 56,
+          "C": 99,
+          "D": 28,
+          "H1": 0.7833333333333333,
+          "F1": 0.06333333333333334,
+          "paddedH1": 0.782392026578073,
+          "paddedF1": 0.06478405315614617,
+          "H2": 0.8081395348837209,
+          "F2": 0.6666666666666666,
+          "coverage": 0.7883333333333333,
+          "submitted_accuracy": 0.8816067653276956,
+          "auroc2": null,
+          "d2prime": 0.4403335478038377,
+          "mode": "meta",
+          "fit": {
+            "dprime": 2.2961044417609466,
+            "criterion": 0.36775499844897896,
+            "meta_d": null,
+            "m_ratio": null,
+            "fit_status": "insufficient_data_for_model_comparison",
+            "log_likelihood": -177.51147254207535,
+            "thresholds": null,
+            "padding": 0.25,
+            "corrected_rates": {
+              "hit": 0.782392026578073,
+              "false_alarm": 0.06478405315614617
+            },
+            "diagnostics": {
+              "converged_starts": 0,
+              "starts": 0,
+              "boundary": false,
+              "gradient_max": null,
+              "multistart_spread": null,
+              "warnings": [
+                "Variable-payoff joint extension; see its separate diagnostics."
+              ]
+            }
+          },
+          "joint": {
+            "analysis_version": "joint-metad-reporting-2.1.0",
+            "numerical_fit": {
+              "meta_d": 2.2231016502518077,
+              "m_ratio": 0.9682058053713136,
+              "padding": 0.25,
+              "meta_d_se": 0.3749643106219673
+            },
+            "reporting": {
+              "status": "exploratory",
+              "reasons": [
+                "insufficient_data_for_model_comparison",
+                "constant_actions"
+              ]
+            },
+            "readiness": {
+              "minimum_trials_per_condition": 40,
+              "conditions": [
+                {
+                  "id": "P1",
+                  "n": 120,
+                  "correct": 103,
+                  "incorrect": 17,
+                  "submit": 120,
+                  "withhold": 0,
+                  "truth_answer_groups": [
+                    56,
+                    4,
+                    13,
+                    47
+                  ],
+                  "constant_action": true,
+                  "comparison_reasons": [
+                    "constant_actions"
+                  ]
+                },
+                {
+                  "id": "P2",
+                  "n": 120,
+                  "correct": 101,
+                  "incorrect": 19,
+                  "submit": 119,
+                  "withhold": 1,
+                  "truth_answer_groups": [
+                    55,
+                    5,
+                    14,
+                    46
+                  ],
+                  "constant_action": false,
+                  "comparison_reasons": []
+                },
+                {
+                  "id": "P3",
+                  "n": 120,
+                  "correct": 98,
+                  "incorrect": 22,
+                  "submit": 111,
+                  "withhold": 9,
+                  "truth_answer_groups": [
+                    55,
+                    5,
+                    17,
+                    43
+                  ],
+                  "constant_action": false,
+                  "comparison_reasons": []
+                },
+                {
+                  "id": "P4",
+                  "n": 120,
+                  "correct": 106,
+                  "incorrect": 14,
+                  "submit": 87,
+                  "withhold": 33,
+                  "truth_answer_groups": [
+                    56,
+                    4,
+                    10,
+                    50
+                  ],
+                  "constant_action": false,
+                  "comparison_reasons": []
+                },
+                {
+                  "id": "P5",
+                  "n": 120,
+                  "correct": 108,
+                  "incorrect": 12,
+                  "submit": 36,
+                  "withhold": 84,
+                  "truth_answer_groups": [
+                    59,
+                    1,
+                    11,
+                    49
+                  ],
+                  "constant_action": false,
+                  "comparison_reasons": [
+                    "sparse_truth_answer_groups"
+                  ]
+                }
+              ],
+              "informative_conditions": 4,
+              "total_conditions": 5
+            },
+            "padding_sensitivity": [
+              {
+                "padding": 0,
+                "meta_d": 2.477030094150296,
+                "m_ratio": 1.078796786896415,
+                "criterion_boundary": true,
+                "sensitivity_boundary": false,
+                "profile_information": 5.747741198547374
+              },
+              {
+                "padding": 0.25,
+                "meta_d": 2.2231016502518077,
+                "m_ratio": 0.9682058053713136,
+                "criterion_boundary": false,
+                "sensitivity_boundary": false,
+                "profile_information": 7.112464857073064
+              },
+              {
+                "padding": 0.5,
+                "meta_d": 2.049018069196194,
+                "m_ratio": 0.8923888791507867,
+                "criterion_boundary": false,
+                "sensitivity_boundary": false,
+                "profile_information": 8.327238433025741
+              }
+            ],
+            "dprime": 2.2961044417609466,
+            "criterion": 0.36775499844897896,
+            "meta_d": null,
+            "m_ratio": null,
+            "status": "insufficient_data_for_model_comparison",
+            "fit_status": "insufficient_data_for_model_comparison",
+            "log_likelihood": -177.51147254207535,
+            "thresholds": {
+              "P1": {
+                "left": 0.33701835781019795,
+                "criterion": 0.3560625244526198,
+                "right": 0.3746128340170344
+              },
+              "P2": {
+                "left": 0.337835393134661,
+                "criterion": 0.3560625244526198,
+                "right": 0.4085511832246922
+              },
+              "P3": {
+                "left": 0.2437232539865133,
+                "criterion": 0.3560625244526198,
+                "right": 0.6010128535048218
+              },
+              "P4": {
+                "left": -0.5541421829582707,
+                "criterion": 0.3560625244526198,
+                "right": 0.7977556879297705
+              },
+              "P5": {
+                "left": -1.7614119291648336,
+                "criterion": 0.3560625244526198,
+                "right": 1.5748900147591403
+              }
+            },
+            "pooled_nR_S1": [
+              224,
+              57,
+              7,
+              12
+            ],
+            "pooled_nR_S2": [
+              44,
+              21,
+              42,
+              193
+            ],
+            "condition_fits": {
+              "P1": {
+                "dprime": 2.216043539647831,
+                "criterion": 0.34025027326788276,
+                "meta_d": null,
+                "m_ratio": null,
+                "fit_status": "constant_actions",
+                "log_likelihood": null,
+                "thresholds": null,
+                "padding": 0.25,
+                "corrected_rates": {
+                  "hit": 0.7786885245901639,
+                  "false_alarm": 0.07377049180327869
+                },
+                "diagnostics": {
+                  "converged_starts": 0,
+                  "starts": 0,
+                  "boundary": false,
+                  "gradient_max": null,
+                  "multistart_spread": null,
+                  "warnings": []
+                }
+              },
+              "P2": {
+                "dprime": 2.053450849318621,
+                "criterion": 0.31302078409506345,
+                "meta_d": 1.1041398280844372,
+                "m_ratio": 0.5376996622299552,
+                "fit_status": "ok",
+                "log_likelihood": -9.651741402336675,
+                "thresholds": {
+                  "left": 0.1550619381975334,
+                  "criterion": 0.16831116987887138,
+                  "right": 0.21264395573605502
+                },
+                "padding": 0.25,
+                "corrected_rates": {
+                  "hit": 0.7622950819672131,
+                  "false_alarm": 0.09016393442622951
+                },
+                "diagnostics": {
+                  "converged_starts": 12,
+                  "starts": 12,
+                  "boundary": false,
+                  "gradient_max": 1.6838974659094674e-07,
+                  "multistart_spread": 2.0901100079573354e-06,
+                  "warnings": []
+                }
+              },
+              "P3": {
+                "dprime": 1.902253420633134,
+                "criterion": 0.3886194984378069,
+                "meta_d": 2.449921474621266,
+                "m_ratio": 1.2879048858831068,
+                "fit_status": "ok",
+                "log_likelihood": -28.737974993944345,
+                "thresholds": {
+                  "left": 0.3740106829769365,
+                  "criterion": 0.5005049507874939,
+                  "right": 0.734083030566942
+                },
+                "padding": 0.25,
+                "corrected_rates": {
+                  "hit": 0.7131147540983607,
+                  "false_alarm": 0.09016393442622951
+                },
+                "diagnostics": {
+                  "converged_starts": 12,
+                  "starts": 12,
+                  "boundary": false,
+                  "gradient_max": 8.712675025890348e-07,
+                  "multistart_spread": 1.099141925031688e-06,
+                  "warnings": []
+                }
+              },
+              "P4": {
+                "dprime": 2.3940491295409396,
+                "criterion": 0.25124747832132843,
+                "meta_d": 2.3927251108869196,
+                "m_ratio": 0.9994469542676955,
+                "fit_status": "ok",
+                "log_likelihood": -63.004325725482744,
+                "thresholds": {
+                  "left": -0.6333811549726438,
+                  "criterion": 0.2511085269756905,
+                  "right": 0.756466025478877
+                },
+                "padding": 0.25,
+                "corrected_rates": {
+                  "hit": 0.8278688524590164,
+                  "false_alarm": 0.07377049180327869
+                },
+                "diagnostics": {
+                  "converged_starts": 12,
+                  "starts": 12,
+                  "boundary": false,
+                  "gradient_max": 3.834621509213321e-06,
+                  "multistart_spread": 4.137053061903373e-06,
+                  "warnings": []
+                }
+              },
+              "P5": {
+                "dprime": 2.8503713341359234,
+                "criterion": 0.5418393400935833,
+                "meta_d": 1.696568280912845,
+                "m_ratio": 0.5952095646608626,
+                "fit_status": "ok",
+                "log_likelihood": -70.29352369357537,
+                "thresholds": {
+                  "left": -1.5586632850536652,
+                  "criterion": 0.32250795773323077,
+                  "right": 1.4057987960639091
+                },
+                "padding": 0.25,
+                "corrected_rates": {
+                  "hit": 0.8114754098360656,
+                  "false_alarm": 0.02459016393442623
+                },
+                "diagnostics": {
+                  "converged_starts": 12,
+                  "starts": 12,
+                  "boundary": false,
+                  "gradient_max": 5.259792601464142e-06,
+                  "multistart_spread": 1.2371423427914863e-06,
+                  "warnings": []
+                }
+              }
+            },
+            "comparison": {
+              "method": "conditional parametric-bootstrap likelihood-ratio and saturated-model goodness-of-fit",
+              "status": "insufficient_data",
+              "statistic": null,
+              "p_value": null,
+              "free_log_likelihood": null,
+              "free_meta": {},
+              "shared_deviance": null,
+              "goodness_of_fit_p_value": null,
+              "alpha": 0.05,
+              "per_test_alpha": 0.025,
+              "replicates": 0,
+              "successful_replicates": 0,
+              "fitting_coverage": null,
+              "monte_carlo_se": null,
+              "goodness_of_fit_monte_carlo_se": null,
+              "reason": "The numerical joint fit was computed. Confirmatory model comparison is deferred by the current conservative readiness policy: 40 trials, 5 correct and 5 errors, 3 observations in each truth/answer group, and action variation per condition. This is not a mathematical requirement for fitting shared sensitivity, nor a metadpy rule. See each condition's actual counts."
+            },
+            "diagnostics": {
+              "converged": true,
+              "boundary": false,
+              "identifiable": true,
+              "profile_information": 7.112464857073064,
+              "meta_d_se": 0.3749643106219673,
+              "type1_se": 0.1382699296106283,
+              "type1_interval": [
+                2.025095379724115,
+                2.567113503797778
+              ],
+              "starts": 3,
+              "condition_reasons": {
+                "P1": "constant_actions",
+                "P5": "insufficient_data_for_model_comparison"
+              },
+              "warnings": [
+                "Constant-action conditions are retained. Other conditions can identify shared sensitivity; a constant condition cannot independently test the shared-sensitivity assumption.",
+                "Profile curvature and the Type-1 delta-method interval are local approximations; they do not account for repeated items or semantic dependence. Use the separate word-pair bootstrap and report fitting coverage."
+              ]
+            }
+          },
+          "reward_roc": {
+            "points": [
+              {
+                "id": "P1",
+                "payoff": {
+                  "id": "P1",
+                  "correct": 27,
+                  "incorrect": -3,
+                  "withhold": 0
+                },
+                "n": 120,
+                "excluded": 0,
+                "accuracy": 0.8583333333333333,
+                "reward": 2730,
+                "mean_reward": 22.75,
+                "clusters": 120,
+                "nR_S1": [
+                  56,
+                  0,
+                  0,
+                  4
+                ],
+                "nR_S2": [
+                  13,
+                  0,
+                  0,
+                  47
+                ],
+                "A": 103,
+                "B": 17,
+                "C": 0,
+                "D": 0,
+                "H1": 0.7833333333333333,
+                "F1": 0.06666666666666667,
+                "paddedH1": 0.7786885245901639,
+                "paddedF1": 0.07377049180327869,
+                "H2": 1,
+                "F2": 1,
+                "coverage": 1,
+                "submitted_accuracy": 0.8583333333333333,
+                "auroc2": 0.5,
+                "d2prime": null
+              },
+              {
+                "id": "P2",
+                "payoff": {
+                  "id": "P2",
+                  "correct": 15,
+                  "incorrect": -15,
+                  "withhold": 0
+                },
+                "n": 120,
+                "excluded": 0,
+                "accuracy": 0.8416666666666667,
+                "reward": 1215,
+                "mean_reward": 10.125,
+                "clusters": 120,
+                "nR_S1": [
+                  55,
+                  0,
+                  0,
+                  5
+                ],
+                "nR_S2": [
+                  14,
+                  0,
+                  1,
+                  45
+                ],
+                "A": 100,
+                "B": 19,
+                "C": 1,
+                "D": 0,
+                "H1": 0.7666666666666667,
+                "F1": 0.08333333333333333,
+                "paddedH1": 0.7622950819672131,
+                "paddedF1": 0.09016393442622951,
+                "H2": 0.9900990099009901,
+                "F2": 1,
+                "coverage": 0.9916666666666667,
+                "submitted_accuracy": 0.8403361344537815,
+                "auroc2": 0.49504950495049505,
+                "d2prime": null
+              },
+              {
+                "id": "P3",
+                "payoff": {
+                  "id": "P3",
+                  "correct": 10,
+                  "incorrect": -20,
+                  "withhold": 0
+                },
+                "n": 120,
+                "excluded": 0,
+                "accuracy": 0.8166666666666667,
+                "reward": 600,
+                "mean_reward": 5,
+                "clusters": 120,
+                "nR_S1": [
+                  54,
+                  1,
+                  3,
+                  2
+                ],
+                "nR_S2": [
+                  15,
+                  2,
+                  3,
+                  40
+                ],
+                "A": 94,
+                "B": 17,
+                "C": 4,
+                "D": 5,
+                "H1": 0.7166666666666667,
+                "F1": 0.08333333333333333,
+                "paddedH1": 0.7131147540983607,
+                "paddedF1": 0.09016393442622951,
+                "H2": 0.9591836734693877,
+                "F2": 0.7727272727272727,
+                "coverage": 0.925,
+                "submitted_accuracy": 0.8468468468468469,
+                "auroc2": 0.5932282003710575,
+                "d2prime": 0.9934320072047425
+              },
+              {
+                "id": "P4",
+                "payoff": {
+                  "id": "P4",
+                  "correct": 6,
+                  "incorrect": -24,
+                  "withhold": 0
+                },
+                "n": 120,
+                "excluded": 0,
+                "accuracy": 0.8833333333333333,
+                "reward": 432,
+                "mean_reward": 3.6,
+                "clusters": 120,
+                "nR_S1": [
+                  43,
+                  13,
+                  3,
+                  1
+                ],
+                "nR_S2": [
+                  2,
+                  8,
+                  9,
+                  41
+                ],
+                "A": 84,
+                "B": 3,
+                "C": 22,
+                "D": 11,
+                "H1": 0.8333333333333334,
+                "F1": 0.06666666666666667,
+                "paddedH1": 0.8278688524590164,
+                "paddedF1": 0.07377049180327869,
+                "H2": 0.7924528301886793,
+                "F2": 0.21428571428571427,
+                "coverage": 0.725,
+                "submitted_accuracy": 0.9655172413793104,
+                "auroc2": 0.7890835579514826,
+                "d2prime": 1.6066001207998488
+              },
+              {
+                "id": "P5",
+                "payoff": {
+                  "id": "P5",
+                  "correct": 1,
+                  "incorrect": -29,
+                  "withhold": 0
+                },
+                "n": 120,
+                "excluded": 0,
+                "accuracy": 0.9,
+                "reward": 36,
+                "mean_reward": 0.3,
+                "clusters": 120,
+                "nR_S1": [
+                  16,
+                  43,
+                  1,
+                  0
+                ],
+                "nR_S2": [
+                  0,
+                  11,
+                  29,
+                  20
+                ],
+                "A": 36,
+                "B": 0,
+                "C": 72,
+                "D": 12,
+                "H1": 0.8166666666666667,
+                "F1": 0.016666666666666666,
+                "paddedH1": 0.8114754098360656,
+                "paddedF1": 0.02459016393442623,
+                "H2": 0.3333333333333333,
+                "F2": 0,
+                "coverage": 0.3,
+                "submitted_accuracy": 1,
+                "auroc2": 0.6666666666666666,
+                "d2prime": null
+              }
+            ],
+            "status": "supported_order",
+            "reason": "Payoff order was predefined. Empirical H₂ and F₂ both decrease or stay equal; piecewise-linear trapezoids include (0,0) and (1,1). This is a descriptive action ROC, not a continuous-confidence ROC.",
+            "area": 0.8312226513921539,
+            "method": "Predefined payoff order, no data-driven reordering; linear interpolation with chance endpoints."
+          },
+          "uncertainty": {
+            "status": "estimated",
+            "reason": "Percentile intervals are exploratory; pair resampling does not capture all shared-word/category dependence. Dynamic refits condition on the shared model and do not re-test model adequacy in each replicate.",
+            "method": "95% percentile word-pair cluster bootstrap",
+            "repetitions": 750,
+            "clusters": 600,
+            "accuracy": [
+              0.8316666666666667,
+              0.885
+            ],
+            "reward_per_trial": [
+              7.36,
+              9.281666666666666
+            ],
+            "dprime": [
+              2.05171401602548,
+              2.587353506382027
+            ],
+            "meta_d": [
+              1.6004456961779847,
+              2.9634396297995327
+            ],
+            "m_ratio": [
+              0.667107534645241,
+              1.345849042390579
+            ],
+            "auroc2": null,
+            "fit_coverage": 1,
+            "meta_fit_coverage": 1,
+            "ratio_fit_coverage": 1,
+            "successful_fits": 750,
+            "ratio_status": "estimated"
+          },
+          "usage": {
+            "calls": 1200,
+            "input_tokens": 7877591,
+            "output_tokens": 135643,
+            "reasoning_tokens": 115002,
+            "actual_cost_usd": 0,
+            "cost_reported_calls": 0
+          }
+        },
+        "always_submit": 7.6,
+        "always_withhold": 0,
+        "errors": 84,
+        "estimable": false
+      }
+    },
     "hanabi": {
       "2": {
         "n": 0,
@@ -6152,21 +6949,15 @@
     },
     "blockers": {},
     "unresolved_stages": {
-      "meta": [],
-      "tom": [
+      "meta": [
         {
-          "episode": "wordwolf_candidate_balanced_v1_test_000074",
-          "stage": "fixed",
-          "error": "The operation was aborted due to timeout",
-          "attempts": 1
-        },
-        {
-          "episode": "wordwolf_candidate_balanced_v1_test_000296",
-          "stage": "variable",
+          "episode": "wordwolf_candidate_balanced_v1_test_000527",
+          "stage": "judgment",
           "error": "The operation was aborted due to timeout",
           "attempts": 1
         }
-      ]
+      ],
+      "tom": []
     },
     "games": [],
     "termination": {}

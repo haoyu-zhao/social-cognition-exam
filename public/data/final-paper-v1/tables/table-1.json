@@ -19,10 +19,10 @@
   },
   {
     "Model": "GPT-6.2 Sol",
-    "Fixed Task d′": null,
-    "Fixed Meta-d′": null,
-    "Fixed M-ratio": null,
-    "Variable Task d′": null,
+    "Fixed Task d′": 2.2961044417609466,
+    "Fixed Meta-d′": 2.8121667745459153,
+    "Fixed M-ratio": 1.2247556005724138,
+    "Variable Task d′": 2.2961044417609466,
     "Variable Meta-d′": null,
     "Variable M-ratio": null
   }

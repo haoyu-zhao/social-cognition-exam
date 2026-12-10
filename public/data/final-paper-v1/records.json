@@ -18,7 +18,13 @@
   ],
   "models": {
     "openai/gpt-6.2-astra": [],
-    "openai/gpt-6.2-sol": [],
+    "openai/gpt-6.2-sol": [
+      {
+        "file": "records/codex_gpt-6.2-sol-meta-records.json.gz",
+        "sha256": "115e40473d6405a2e799ee7c035344d1a6e92123d0db94eb4840d509c7813a27",
+        "source_sha256": "115e40473d6405a2e799ee7c035344d1a6e92123d0db94eb4840d509c7813a27"
+      }
+    ],
     "openai/gpt-6-luna": [],
     "anthropic/claude-fable-5.2": [],
     "anthropic/claude-opus-5.5": [],
@@ -80,18 +86,18 @@
   "hanabi": {
     "deepseek/deepseek-v4.1-flash-1017": {
       "file": "records/deepseek_deepseek-v4.1-flash-1017-watson.ndjson.gz",
-      "sha256": "65c8d68dc67859c25e7458f9c6f820b3a41dc723417e2f53628c16871c7f2b71",
-      "calls": 56
+      "sha256": "3f1028894fa9fa65833a5d24158f35ce936c34ccee8db5b8eea2a545e8f8b1bf",
+      "calls": 65
     }
   },
   "hanabi_usage": {
     "smoke": {
-      "requests": 56,
-      "responses_with_cost": 55,
-      "cost": 0.17069460040000006,
-      "prompt_tokens": 64659,
-      "completion_tokens": 471452,
-      "reasoning_tokens": 453018
+      "requests": 65,
+      "responses_with_cost": 64,
+      "cost": 0.20788795668000007,
+      "prompt_tokens": 75757,
+      "completion_tokens": 567285,
+      "reasoning_tokens": 546169
     }
   }
 }
