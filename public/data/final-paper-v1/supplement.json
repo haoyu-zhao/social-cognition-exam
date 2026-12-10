@@ -3643,12 +3643,12 @@
     },
     "hanabi": {
       "2": {
-        "n": 2,
-        "mean": 16.5,
-        "sd": 2.1213203435596424,
+        "n": 6,
+        "mean": 15.5,
+        "sd": 1.760681686165901,
         "ci": [
-          15.0,
-          18.0
+          14.333333333333334,
+          16.833333333333332
         ]
       },
       "3": {
@@ -4359,6 +4359,35 @@
     "games": [
       {
         "players": 2,
+        "seed": 13,
+        "score": 13,
+        "termination": "deck",
+        "turns": 78,
+        "actions": {
+          "Reveal": 37,
+          "failed_plays": 0,
+          "information_tokens_spent": 37,
+          "Play": 13,
+          "Discard": 28
+        }
+      },
+      {
+        "players": 2,
+        "seed": 17,
+        "score": 15,
+        "termination": "deck",
+        "turns": 76,
+        "actions": {
+          "Reveal": 33,
+          "failed_plays": 1,
+          "information_tokens_spent": 33,
+          "Play": 16,
+          "Discard": 26,
+          "Invalid": 1
+        }
+      },
+      {
+        "players": 2,
         "seed": 19,
         "score": 15,
         "termination": "deck",
@@ -4369,6 +4398,21 @@
           "information_tokens_spent": 34,
           "Play": 15,
           "Discard": 26
+        }
+      },
+      {
+        "players": 2,
+        "seed": 3,
+        "score": 17,
+        "termination": "deck",
+        "turns": 75,
+        "actions": {
+          "Reveal": 32,
+          "failed_plays": 1,
+          "information_tokens_spent": 32,
+          "Play": 18,
+          "Discard": 24,
+          "Invalid": 1
         }
       },
       {
@@ -4385,10 +4429,25 @@
           "Discard": 22,
           "Invalid": 1
         }
+      },
+      {
+        "players": 2,
+        "seed": 7,
+        "score": 15,
+        "termination": "deck",
+        "turns": 77,
+        "actions": {
+          "Reveal": 33,
+          "failed_plays": 1,
+          "information_tokens_spent": 33,
+          "Play": 16,
+          "Invalid": 2,
+          "Discard": 26
+        }
       }
     ],
     "termination": {
-      "deck": 2
+      "deck": 6
     }
   },
   "z-ai/glm-5.4": {
