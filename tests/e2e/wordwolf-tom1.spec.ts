@@ -22,7 +22,7 @@ test('shows both experiments and plays recorded ToM branches without exposing th
   await expect(page.locator('.ww-two-experiments > section > h2')).toHaveText([
     'Metacognition in Word Wolf','First-order Theory of Mind in Word Wolf',
   ]);
-  await page.getByRole('link',{name:'Play with associations',exact:true}).click();
+  await page.getByRole('link',{name:'Play Metacognition',exact:true}).click();
   await expect(page.getByRole('button',{name:'Play as D',exact:true})).toBeVisible();
   const tabs=page.getByRole('navigation',{name:'Experiment pages'});
   const exp=page.getByRole('navigation',{name:'Switch experiment'});

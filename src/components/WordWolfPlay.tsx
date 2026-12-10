@@ -13,7 +13,7 @@ export function WordWolfPlayEntries(){
       <p>{t('Can an agent distinguish its own correct judgments from its mistakes?','智能体能区分自己答对和答错的时候吗？')}</p>
       <p className="muted">{t('Judge whether you are the undercover. Lock your answer, see the payoff, then choose Submit or Withhold.','判断自己是不是卧底。锁定答案后查看奖惩，再选择提交或不提交。')}</p>
       <div className="ww-play-formats">
-        <a href={wordWolfHref('meta','play')}>{t('Play with associations','试玩关联性线索')}</a>
+        <a href={wordWolfHref('meta','play')}>{t('Play Metacognition','试玩元认知')}</a>
       </div>
     </section>
     <section aria-labelledby="ww-tom1-title">

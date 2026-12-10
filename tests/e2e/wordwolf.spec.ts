@@ -190,7 +190,7 @@ test('shows all three reference conditions and replays the matched formal study 
   await expect(semanticRow.getByRole('cell').nth(2)).toContainText('/600');
   await expect(semanticRow).not.toContainText('M-ratio');
   await page.goto('/');
-  await page.getByRole('link',{name:'Play with associations',exact:true}).click();
+  await page.getByRole('link',{name:'Play Metacognition',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByText('1 / 10',{exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Am I the undercover?',exact:true})).toBeVisible();
