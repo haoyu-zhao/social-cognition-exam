@@ -1,3 +1,4 @@
+import {StudyResearch} from './components/StudyResearch';
 import {StudyResults} from './components/StudyResults';
 import {Hanabi,ResearchArchive} from './hanabi/Hanabi';
 import {Delivery} from './delivery/Delivery';
@@ -9,7 +10,7 @@ import {WordWolfCurrentResearch,WordWolfCurrentTom,WordWolfResultsNotice} from '
 import './wordwolf.css';
 import {WordWolfPlayLobby,wordWolfPlayLobby} from './components/WordWolfPlay';
 import {WordWolfResources} from './components/WordWolfResources';
-import {isResearchSection,currentResearchHref,type ResearchSection} from './components/WordWolfNavigation';
+import {isResearchSection,type ResearchSection} from './components/WordWolfNavigation';
 import {WordWolfTom1,WordWolfTomResults} from './components/WordWolfTom1';
 import {DevelopmentExperiment} from './components/DevelopmentExperiment';
 import {MethodPage} from './components/MethodPage';
@@ -58,7 +59,7 @@ export default function App(){
  const dashboardLinks=[
    ['#/','Home',House],
    [wordWolfPlayLobby,'Play the game',Play],
-   [currentResearchHref(activeExperiment),'Research',BookOpen],
+   ['#/research','Research',BookOpen],
    ['#/results','Results',BarChart3],
  ] as const;
  const selfPractice=segments[0]==='play'&&segments[1]==='meta'&&
@@ -71,6 +72,8 @@ export default function App(){
  else if(segments[0]==='cognitive-utility')page=<CognitiveUtility/>;
  else if(segments[0]==='play'&&!segments[1])page=<WordWolfPlayLobby/>;
  else if(researchRoute&&segments[1]==='current')page=<WordWolfCurrentResearch query={taskOptions}/>;
+ else if(researchRoute&&!segments[1]&&!archive&&!taskOptions.has('dataset'))page=<StudyResearch experiment={taskOptions.get('experiment')??'meta'}/>;
+ else if(segments[0]==='method'&&!archive)page=<StudyResearch method experiment={taskOptions.get('experiment')??'meta'}/>;
  else if(wordWolfPage==='history')page=<article className="page wordwolf"><header className="ww-header"><h1>{language==='zh'?'历史实验':'Historical experiments'}</h1></header>
    <WordWolfResultsNotice/><WordWolfHomeResults showLoading/><WordWolfTomResults t={(en,zh)=>language==='zh'?zh:en}/></article>;
  else if(wordWolfPage==='tom1'&&segments[2]==='play'&&!archive&&!taskOptions.has('dataset')&&taskOptions.get('protocol')!=='candidate')

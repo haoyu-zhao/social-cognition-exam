@@ -76,7 +76,7 @@ test('language changes preserve decisions; switching protocol resets the illustr
 
 test('home, human pre-session, and Method each expose the same accessible five-stage flow', async ({page}) => {
  await page.addInitScript(() => localStorage.setItem('mindfold-language', 'en'));
- for (const path of ['/#/archive', '/#/legacy-meta/play', '/#/method']) {
+ for (const path of ['/#/archive', '/#/legacy-meta/play', '/#/method?archive=1']) {
   await page.goto(path);
   const demo = page.locator('.protocol-demo');
   await expect(demo).toHaveCount(1);

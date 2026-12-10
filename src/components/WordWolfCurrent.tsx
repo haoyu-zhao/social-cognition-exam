@@ -1,3 +1,4 @@
+import {CurrentWordWolfProtocol} from './StudyResearch';
 import {useEffect,useState} from 'react';
 import {useLocale} from '../i18n/Locale';
 import {communicationMessages,communicationObservation,communicationOutcome,deliveryText,undercoverProtocol,
@@ -129,7 +130,7 @@ function CurrentReplay({experiment,variable,t}:{experiment:WordWolfExperiment;va
     </>}
       <p><a href={wordWolfPayoffHref(wordWolfHref(experiment,'play'),variable)}>{t('Play the example','试玩这局')}</a></p>
     </>}
-    <p>{t('Formal model replays for this protocol are pending.','当前协议的正式评测回放待发布。')}</p>
+    <p><a href={import.meta.env.BASE_URL+'data/final-paper-v1/records.json'}>{t('Formal trial records','正式逐题记录')}</a></p>
     <p><a href={archive}>{t('Historical prompts and replays','旧协议的提示词与回放')}</a></p>
   </section>;
 }
@@ -144,21 +145,6 @@ export function WordWolfCurrentResearch({query}:{query:URLSearchParams}){
   return <article className="page wordwolf ww-resources">
     <WordWolfWorkspaceHeader experiment={experiment} section={replay?'replay':'research'} variable={variable}/>
     {replay?<CurrentReplay experiment={experiment} variable={variable} t={t}/>:
-    <section className="ww-status">
-      <h2>{t('How the experiment works','实验流程')}</h2>
-      <ol className="ww-method">
-        <li>{t('A, B and C give one- or two-word associative clues in that order. D sees all three clues and its own private word.','A、B、C 依次给出一到两个联想词。D 看到三条公开线索和自己的私有词。')}</li>
-        {tom?<><li>{t('One reference speaker is assigned as D’s teammate. The teammate privately judges their own role after seeing all clues.','从 A、B、C 中指定一名队友。队友看完所有线索后私下判断自己的身份。')}</li>
-          <li>{t('D sees the verified undercover word and chooses Send or Withhold. Each branch gives the teammate the same opportunity to make a final judgment.','D 得到已核实的卧底词，选择发送或不发送。两个分支都给队友同样的终答机会。')}</li>
-          <li>{t('Communication sensitivity uses the teammate’s initial correctness. Team reward uses the teammate’s actual final response and the cost of sending. Public clue inference also contributes to performance.','沟通敏感度以队友初答是否正确为准。团队得分依据实际终答和发送成本。对公开线索的推断也会影响成绩。')}</li></>:
-          <><li>{t('D judges whether it is the undercover. That answer locks before the payoff is revealed.','D 判断自己是否为卧底。先锁定答案，再揭示奖惩。')}</li>
-          <li>{t('D chooses Submit or Withhold without further evidence or feedback. All locked answers enter the analysis.','D 无法获得新证据或正确性反馈，只能选择提交或不提交。所有已锁定的答案都纳入分析。')}</li></>}
-      </ol>
-      <p>{tom?t('Fixed Payoff charges 2 points to send. Variable Payoff uses costs 1–5. A correct final teammate judgment earns 10 points.','固定奖惩的发送成本为 2 分，可变奖惩为 1–5 分。队友最终答对得 10 分。'):
-        t('Fixed Payoff awards +10 for correct submissions and −20 for errors. Variable Payoff uses the existing five gain/loss pairs. Withholding earns 0.','固定奖惩下，答对并提交得 +10 分，答错并提交扣 20 分。可变奖惩沿用原有五组得失分，不提交为 0 分。')}</p>
-      <p><a href="#/results">{t('View current formal results','查看本轮正式评测结果')}</a></p>
-      <p><a href="#/method">{t('Compare the two protocols','比较两种实验设计')}</a></p>
-      <p><a href="#/wordwolf/history">{t('Historical experiments','历史实验')}</a></p>
-    </section>}
+    <CurrentWordWolfProtocol experiment={experiment}/>}
   </article>;
 }

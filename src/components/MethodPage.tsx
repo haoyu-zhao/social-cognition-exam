@@ -1,4 +1,3 @@
-import {WordWolfProtocolComparison} from './WordWolfTom1';
 import {PromptClueInvestigation} from './PromptClueInvestigation';
 import {DatasetPilotResults} from './DatasetPilotResults';
 import {PilotFollowup} from './PilotFollowup';
@@ -16,7 +15,7 @@ export function MethodPage({bank}:{bank:Bank}){
  const {language}=useLocale(),t=(en:string,zh:string)=>language==='zh'?zh:en;
  const exampleFit=useMemo(()=>fitMeta(workedCounts.a,workedCounts.b),[]);
  return <article className="page method-document"><header className="page-heading"><p className="eyebrow">{t('METHOD & PROMPT AUDIT','研究方法与 Prompt 检查')}</p><h1>{t('Measure the decisions.\nExplain the score.','从决策出发，读懂评测指标。')}</h1><p>{t('What the game measures, how each metric is calculated, and exactly what information reaches the model.','游戏测量什么、每个指标怎样计算，以及模型究竟接收了哪些信息，都在这里说明。')}</p></header>
-  <WordWolfProtocolComparison t={t}/>
+  <p>{t('Archived development protocol.','开发阶段历史协议。')} <a href="#/method">{t('Current methods','当前研究方法')}</a></p>
   <nav className="method-toc" aria-label={t('On this page','本页目录')}>{[['information-investigation',t('Prompt & clue diagnosis','Prompt 与描述诊断')],['concepts',t('Three perspectives','三种视角')],['metacognition',t('Core metrics','核心指标')],['fitting',t('Model fit','模型拟合')],['variable-payoff',t('Variable Payoff','可变奖惩')],['autonomous-tom',t('Autonomous agents','自主智能体')],['bank-design',t('Question bank','题库与抽样')],['validation',t('Numerical validation','数值验证')],['prompts','Prompt']].map(([id,label])=><a key={id} href={`#${id}`} onClick={e=>{e.preventDefault();document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}}>{label}</a>)}</nav>
   <section id="concepts"><h2>{t('Three perspectives on a judgment','围绕一个判断，考察三种视角')}</h2><div className="perspective-diagrams">{[
    [t('Metacognition','元认知'),'A',t('Can I tell when my own answer is wrong?','我能分辨自己的判断是否可靠吗？')],

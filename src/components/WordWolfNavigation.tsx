@@ -20,7 +20,7 @@ export function wordWolfResearchHref(experiment:WordWolfExperiment,section?:Rese
     }
   }
   if(section)query.set('section',section);
-  return '#/research'+(query.size?'?'+query.toString():'');
+  return '#/research/history'+(query.size?'?'+query.toString():'');
 }
 
 export const currentResearchHref=(experiment:WordWolfExperiment)=>'#/research/current'+(experiment==='tom1'?'?experiment=tom1':'');

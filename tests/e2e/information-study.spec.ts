@@ -25,7 +25,7 @@ test('development clues preserve locking, exports, version separation and mobile
  await page.locator('.setup').screenshot({path:`evidence/information-study/ui-${info.project.name}-zh.png`});
 });
 test('method exposes actual controlled results and both prompt versions',async({page},info)=>{
- await page.goto('/#/method');const section=page.locator('#information-investigation');
+ await page.goto('/#/method?archive=1');const section=page.locator('#information-investigation');
  await expect(section.getByTestId('information-study-results').locator('tbody tr')).toHaveCount(12);
  await expect(section).toContainText('not independent samples');
  const inspector=page.locator('#prompts');await inspector.getByLabel('Stage',{exact:true}).selectOption('commit');
