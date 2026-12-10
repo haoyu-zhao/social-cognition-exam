@@ -154,6 +154,27 @@
     "file": "replays/formal-deepseek_deepseek-v4.1-flash-1017-4p-2.json"
   },
   {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "players": 4,
+    "seed": 3,
+    "phase": "formal",
+    "file": "replays/formal-deepseek_deepseek-v4.1-flash-1017-4p-3.json"
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "players": 4,
+    "seed": 5,
+    "phase": "formal",
+    "file": "replays/formal-deepseek_deepseek-v4.1-flash-1017-4p-5.json"
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "players": 4,
+    "seed": 7,
+    "phase": "formal",
+    "file": "replays/formal-deepseek_deepseek-v4.1-flash-1017-4p-7.json"
+  },
+  {
     "model": "openai/gpt-6.2-sol",
     "players": 2,
     "seed": 1,
@@ -233,9 +254,30 @@
   {
     "model": "openai/gpt-6.2-sol",
     "players": 3,
+    "seed": 11,
+    "phase": "formal",
+    "file": "replays/formal-openai_gpt-6.2-sol-3p-11.json"
+  },
+  {
+    "model": "openai/gpt-6.2-sol",
+    "players": 3,
     "seed": 2,
     "phase": "formal",
     "file": "replays/formal-openai_gpt-6.2-sol-3p-2.json"
+  },
+  {
+    "model": "openai/gpt-6.2-sol",
+    "players": 3,
+    "seed": 3,
+    "phase": "formal",
+    "file": "replays/formal-openai_gpt-6.2-sol-3p-3.json"
+  },
+  {
+    "model": "openai/gpt-6.2-sol",
+    "players": 3,
+    "seed": 5,
+    "phase": "formal",
+    "file": "replays/formal-openai_gpt-6.2-sol-3p-5.json"
   },
   {
     "model": "deepseek/deepseek-v4.1-flash-1017",
