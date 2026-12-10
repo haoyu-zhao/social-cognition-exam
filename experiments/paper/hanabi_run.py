@@ -47,7 +47,8 @@ unpack=lambda x:json.loads(gzip.decompress(x))
 db.execute("insert or ignore into metadata values('manifest',?)",(digest(plan_bytes),))
 assert db.execute("select value from metadata where key='manifest'").fetchone()[0]==digest(plan_bytes)
 db.commit()
-lock=open(WORK/"hanabi-selfplay.lock","w")
+recovery_log=os.environ.get("HANABI_RETRY_LOG")
+lock=open(WORK/("hanabi-recovery.lock" if recovery_log else "hanabi-selfplay.lock"),"a")
 fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 network_capacity = asyncio.Semaphore(36)
 model_limits={r["id"]:asyncio.Semaphore(4 if "subscription" in r["provider"] else 12) for r in active}
@@ -145,6 +146,56 @@ async def game(phase,model,seed,players):
     db.execute("insert into completed values(?,?)",(key,pack(record)));db.commit()
     print(key,score,reason,len(turns),flush=True)
     return record
+async def locked_game(model, seed, players):
+    key=f"formal/{model}/{players}/{seed}"
+    folder=WORK/"game-locks"
+    folder.mkdir(exist_ok=True)
+    with (folder/digest(key.encode())).open("a") as owner:
+        while True:
+            try:
+                fcntl.flock(owner, fcntl.LOCK_EX|fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                await asyncio.sleep(3)
+        return await game("formal",model,seed,players)
+
+async def recover_abandoned(log_path):
+    # The initial runner logs INCOMPLETE only after releasing the failed game
+    # from its queue. All subsequent generations of workers take per-game locks.
+    attempted=set()
+    jobs=[]
+    scheduled={(entry["players"],entry["seed"]) for entry in protocol["formal"]}
+    async def resume(model,players,seed):
+        try:
+            print("Recovering",model,players,seed,flush=True)
+            await locked_game(model,seed,players)
+        except Exception as error:
+            print("Recovery incomplete",model,players,seed,str(error)[:220],flush=True)
+    with (WORK/"hanabi-selfplay.lock").open("a") as primary:
+        while True:
+            try:
+                fcntl.flock(primary,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                fcntl.flock(primary,fcntl.LOCK_UN)
+                break
+            except BlockingIOError:
+                pass
+            for line in log_path.read_text().splitlines():
+                parts=line.split(maxsplit=4)
+                if len(parts)!=5 or parts[0]!="INCOMPLETE" or "timeout" not in parts[4].lower():
+                    continue
+                _,model,p,s,_=parts
+                if model not in active_ids or (int(p),int(s)) not in scheduled:
+                    continue
+                key=f"formal/{model}/{p}/{s}"
+                if key in attempted or model in blocked:
+                    continue
+                attempted.add(key)
+                if db.execute("select 1 from completed where game=?",(key,)).fetchone():
+                    continue
+                jobs.append(asyncio.create_task(resume(model,int(p),int(s))))
+            await asyncio.sleep(20)
+    await asyncio.gather(*jobs)
+
 async def main():
     global proc,environments
     environments={n:hanabi.load_environment(num_players=n,mode="watson",num_games=1,seeds=[50000],judge_model=None,engine_random_start_player=False,final_score_mode="fireworks") for n in protocol["player_counts"]}
@@ -157,7 +208,10 @@ async def main():
         assert smoke and all(isinstance(r,dict) for r in smoke),"Completed self-play smoke required"
         assert all(any(t["valid"] for t in r["turns"]) for r in smoke)
         assert all(len(set(t["model"] for t in r["turns"]))==1 for r in smoke)
-        # A single process owns the database. Each worker takes a distinct frozen
+        if recovery_log:
+            await recover_abandoned(Path(recovery_log))
+            return
+        # Each worker takes a distinct frozen
         # game; moves within one game are always sequential.
         async def target(row):
             if not row["settings"] or row["catalog_status"]=="unavailable":return
@@ -165,7 +219,7 @@ async def main():
             async def worker():
                 while queue and row["id"] not in blocked:
                     x=queue.popleft()
-                    try:await game("formal",row["id"],x["seed"],x["players"])
+                    try:await locked_game(row["id"],x["seed"],x["players"])
                     except Exception as error:
                         print("INCOMPLETE",row["id"],x["players"],x["seed"],str(error)[:450],flush=True)
                         if row["id"] in blocked:return
