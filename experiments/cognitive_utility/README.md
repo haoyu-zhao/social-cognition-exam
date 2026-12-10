@@ -1,4 +1,4 @@
-# Experiment III — Cognitive Utility
+# Practical validation — Cognitive Utility
 
 Open the homepage and choose **Explore the marketplace**. The static site works without a key. The practice game uses a scripted buyer, a projector costing 40, buyer valuation 85 and budget 80. Its two-question conversation is a teaching example. The replay tab shows actual autonomous decisions. All three controlled recordings use the same frozen projector scenario. The sellers differ across examples. They illustrate information flow and settlement and cannot establish a performance difference.
 

@@ -29,11 +29,11 @@ export function MarketEntry(){
   const {language}=useLocale();
   const t:Translate=(en,zh)=>language==='zh'?zh:en;
   return <section className="market-entry">
-    <div><p className="eyebrow">{t('Experiment III','实验 III')}</p>
+    <div><p className="eyebrow">{t('Practical validation','实际验证')}</p>
       <h2>{t('Cognitive Utility','认知能力的实际效用')}</h2>
       <p className="ww-experiment-lead">{t('Does thinking about thinking improve agentic performance?','对思维的思考能改善智能体的实际表现吗？')}</p>
-      <p>{t('Take the seller’s seat, set a price and see what each side earns.','扮演卖方，为商品定价，查看买卖双方的收益。')}</p></div>
-    <a className="button secondary" href="#/cognitive-utility">{t('Explore the marketplace','进入市场实验')} <ArrowRight size={16}/></a>
+      <p>{t('We test whether Word Wolf measures of metacognition and first-order theory of mind predict a seller’s negotiation profit.','我们用买卖谈判检验 Word Wolf 中测得的元认知和一阶心理理论能力能否预测卖方利润。')}</p></div>
+    <a className="button secondary" href="#/cognitive-utility">{t('Explore the marketplace','体验市场谈判')} <ArrowRight size={16}/></a>
   </section>;
 }
 
@@ -109,7 +109,7 @@ export function CognitiveUtility(){
       .catch(()=>{if(!abort.signal.aborted)setFailed(true);});return()=>abort.abort();},[]);
   const effective=arm==='arena'?'replay':mode;
   return <article className="page wordwolf ww-resources market-page">
-    <header className="ww-header"><p className="eyebrow">{t('Experiment III','实验 III')}</p><h1>{t('Cognitive Utility','认知能力的实际效用')}</h1>
+    <header className="ww-header"><p className="eyebrow">{t('Practical validation','实际验证')}</p><h1>{t('Cognitive Utility','认知能力的实际效用')}</h1>
       <p>{t('Does thinking about thinking improve agentic performance?','对思维的思考能改善智能体的实际表现吗？')}</p></header>
     <p>{t('The seller tries to earn a profit. The buyer has a private valuation and budget. The three controlled conditions use the same market and one final offer. The original NegotiationArena game also allows counteroffers.','卖方希望获得利润，买方有自己的估值和预算。三个受控条件共享市场场景，均只有一次最终报价。原版 NegotiationArena 还允许还价。')}</p>
     <div className="market-layout"><nav className="market-menu" aria-label={t('Market conditions','实验条件')}>
