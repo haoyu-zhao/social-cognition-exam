@@ -6,7 +6,7 @@ import {WordWolfProtocolComparison,WordWolfTomResults} from './WordWolfTom1';
 import {WordWolfPlayEntries} from './WordWolfPlay';
 import {WordWolfNavigation} from './WordWolfNavigation';
 import {WordWolfHomeResults} from './WordWolfCandidate';
-import {WordWolfCurrentResults} from './WordWolfCurrent';
+import {WordWolfResultsNotice} from './WordWolfCurrent';
 import type {Role} from '../core/types';
 import {
   actionMessages,fixedPayoff,judgmentMessages,officialModels,referenceMessages,referencePositions,wordWolfV2Models,
@@ -172,9 +172,8 @@ export function WordWolf({section}:{section:string}){
       <p className="ww-research-subtitle">{t('Behavioural Evaluation of Metacognition and Theory of Mind in Large Language Models','大语言模型的元认知与心智理论行为评估')}</p>
     </header>
     <WordWolfPlayEntries/>
-    <WordWolfCurrentResults/>
-    <section aria-label={t('Historical experimental results','历史实验结果')}>
-      <p>{t('The tables below report the previous candidate-identity experiments. Both tables need new evaluations under the revised protocols.','下方表格为旧的指定玩家判断实验结果。两项实验都需要按修订后的协议重新评测。')}</p>
+    <section aria-label={t('Experiment results','实验结果')}>
+      <WordWolfResultsNotice/>
       <WordWolfHomeResults/>
       <WordWolfTomResults t={t}/>
       <p><a href="#/wordwolf/history">{t('Historical experiments and results','历史实验与结果')}</a></p>

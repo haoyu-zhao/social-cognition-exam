@@ -1,7 +1,7 @@
 import {WordWolf} from './components/WordWolf';
 import {WordWolfStrategic} from './components/WordWolfStrategic';
 import {WordWolfCandidate,WordWolfHomeResults} from './components/WordWolfCandidate';
-import {WordWolfCurrentResearch,WordWolfCurrentTom} from './components/WordWolfCurrent';
+import {WordWolfCurrentResearch,WordWolfCurrentTom,WordWolfResultsNotice} from './components/WordWolfCurrent';
 import './wordwolf.css';
 import {WordWolfPlayLobby,wordWolfPlayLobby} from './components/WordWolfPlay';
 import {WordWolfResources} from './components/WordWolfResources';
@@ -62,7 +62,7 @@ export default function App(){
  if(segments[0]==='play'&&!segments[1])page=<WordWolfPlayLobby/>;
  else if(researchRoute&&segments[1]==='current')page=<WordWolfCurrentResearch query={taskOptions}/>;
  else if(wordWolfPage==='history')page=<article className="page wordwolf"><header className="ww-header"><h1>{language==='zh'?'历史实验':'Historical experiments'}</h1></header>
-   <WordWolfHomeResults showLoading/><WordWolfTomResults t={(en,zh)=>language==='zh'?zh:en}/></article>;
+   <WordWolfResultsNotice/><WordWolfHomeResults showLoading/><WordWolfTomResults t={(en,zh)=>language==='zh'?zh:en}/></article>;
  else if(wordWolfPage==='tom1'&&segments[2]==='play'&&!archive&&!taskOptions.has('dataset')&&taskOptions.get('protocol')!=='candidate')
    page=<WordWolfCurrentTom key={route} query={taskOptions}/>;
  else if(showResearch)page=activeExperiment==='tom1'?

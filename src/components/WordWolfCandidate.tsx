@@ -376,7 +376,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
         t('Paired formal results','配对正式结果'):t('Formal results','正式结果')}}:{}),
     }}/>
     </>}
-    {!play&&<p className="small muted">{t('Historical identity experiments. The formal results below use a named-player judgment.','历史身份判断实验。下方正式结果基于指定玩家判断。')}</p>}
+    {!play&&<p className="small muted">{t('These results and replays are from an earlier experiment.','这些结果与回放来自之前的实验。')}</p>}
     {(balanced||associativeFormal||strongSample)&&!play&&<nav className="ww-tabs" aria-label={t('Experiment conditions','实验条件')}>
       <a href={page+'?sample=balanced'} aria-current={balanced?'true':undefined}>{t('Property-based Description','事实性描述')}</a>
       <a href={page+'?sample=associative-formal'} aria-current={associativeFormal?'true':undefined}>{t('Association-based Clue','关联性线索')}</a>
@@ -703,7 +703,7 @@ export function WordWolfHomeResults({showLoading=false}:{showLoading?:boolean}){
     return <><strong>{metric.correct}/{metric.n} · {percent(metric.accuracy)}</strong><br/><small>d′ {number(metric.dprime)}</small></>;
   }
   return <section className="ww-status ww-home-results" aria-labelledby="ww-meta-results-title">
-    <h2 id="ww-meta-results-title">{zh?'历史指定玩家判断 · 元认知':'Historical Candidate-identity Metacognition'}</h2>
+    <h2 id="ww-meta-results-title">{zh?'元认知实验结果':'Metacognition results'}</h2>
     <p>{zh?`${report.counts.total} 局正式配对对局。`:`${report.counts.total} matched formal games.`}</p>
     <div className="table-wrap"><table className="ww-reference-conditions"><thead><tr><th scope="col">{zh?'模型':'Model'}</th>
       <th scope="col" aria-describedby="ww-property-note">{zh?'事实性描述':'Property-based Description'} <sup aria-hidden="true">*</sup></th>

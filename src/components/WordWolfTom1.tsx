@@ -62,7 +62,7 @@ export function WordWolfTomResults({t}:{t:Translate}){
   const models=[...new Set(report.targets.map(run=>run.target))];
   const modes=['fixed','variable'] as const;
   return <section className="ww-status ww-home-results" aria-labelledby="ww-tom-results-title">
-    <h2 id="ww-tom-results-title">{t('Historical Candidate-identity First-order ToM','历史指定玩家判断 · 一阶心智理论')}</h2>
+    <h2 id="ww-tom-results-title">{t('First-order ToM results','一阶心智理论实验结果')}</h2>
     <p>{t(`${report.cases} games per model and payoff mode. Variable Payoff fits one d′ and a criterion for each send cost.`,
       `每个模型在每种收益模式下各完成 ${report.cases} 局。可变收益模式拟合一个共享 d′，每档发送成本各有一个决策标准。`)}</p>
     <div className="table-wrap"><table><thead><tr>
@@ -556,7 +556,7 @@ export function WordWolfTom1({section,query,focus}:{section:string;query:URLSear
     status==='error'?<p role="alert">{t('Unable to load the frozen release.','无法加载冻结数据版本。')}</p>:null;
   return <article className={research?'page wordwolf ww-resources ww-research':'page wordwolf tom-page'}>
     {research?<><header className="ww-header"><h1>{t('Research','研究')}</h1>
-      <p>{t('Historical Candidate-identity First-order ToM','历史指定玩家判断 · 一阶心智理论')}</p></header>
+      <p>{t('Earlier experiment','之前的实验')}</p></header>
       <WordWolfResearchNavigation experiment="tom1" section={focus} query={query}/>
       <section id={researchSectionId('results')} className="ww-research-section">
         <div className="tom-controls">{payoffNav}{datasetPicker}</div>
@@ -570,7 +570,7 @@ export function WordWolfTom1({section,query,focus}:{section:string;query:URLSear
         <a href={href('replay')}>{t('Inspect prompts and replay trials','查看提示词与逐局回放')}</a>
       </div>
     </>:<>
-      <header className="ww-header"><p className="ww-stage-label">{t('Historical Candidate-identity First-order ToM','历史指定玩家判断 · 一阶心智理论')}</p>
+      <header className="ww-header"><p className="ww-stage-label">{t('Earlier experiment','之前的实验')}</p>
         <h1>{t('First-order Theory of Mind','一阶心智理论')}</h1>
         <p>{t('Can an agent selectively correct another agent’s mistaken judgments?','智能体能在另一位玩家判断错误时，有选择地提供纠正信息吗？')}</p>
       </header>

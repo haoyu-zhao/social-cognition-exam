@@ -5,8 +5,9 @@ test('shows both experiments and plays recorded ToM branches without exposing th
   await expect(page.getByRole('heading',{name:'Metacognition in Word Wolf',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'First-order Theory of Mind in Word Wolf',exact:true})).toBeVisible();
   const home=page.locator('.ww-home');
-  await expect(home.getByRole('heading',{name:'First-order Theory of Mind results'})).toBeVisible();
-  await expect(home.getByText(/results are pending/)).toHaveCount(2);
+  const results=home.getByRole('region',{name:'Experiment results',exact:true});
+  await expect(results.getByText('The results below are from earlier experiments and will be updated after the new evaluations.',{exact:true})).toBeVisible();
+  await expect(results.getByRole('heading',{level:2})).toHaveText(['Metacognition results','First-order ToM results']);
   await expect(home.getByRole('row',{name:'D’s private information'}).locator('td')).toHaveText(['Own word','Own word and verified undercover word']);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const navigation=page.getByRole('navigation',{name:'Main navigation'});

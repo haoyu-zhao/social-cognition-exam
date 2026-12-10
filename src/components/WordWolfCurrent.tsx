@@ -99,19 +99,10 @@ export function WordWolfCurrentTom({query}:{query:URLSearchParams}){
   </article>;
 }
 
-export function WordWolfCurrentResults(){
+export function WordWolfResultsNotice(){
   const {language}=useLocale();
-  const t:Text=(en,zh)=>language==='zh'?zh:en;
-  return <div className="ww-two-experiments">
-    <section className="ww-status">
-      <h2>{t('Metacognition results','元认知实验结果')}</h2>
-      <p>{t('Fixed and Variable Payoff results are pending. Primary measures: meta-d′ and M-ratio.','固定与可变奖惩的评测结果待发布。主要指标为 meta-d′ 和 M-ratio。')}</p>
-    </section>
-    <section className="ww-status">
-      <h2>{t('First-order Theory of Mind results','一阶心智理论实验结果')}</h2>
-      <p>{t('Fixed and Variable Payoff results are pending. Primary measure: discrimination d′. Response criterion c measures communication strategy.','固定与可变奖惩的评测结果待发布。主要指标为辨别敏感度 d′，判断标准 c 反映沟通策略。')}</p>
-    </section>
-  </div>;
+  return <p className="muted">{language==='zh'?'以下结果来自之前的实验，待重新评测后更新。':
+    'The results below are from earlier experiments and will be updated after the new evaluations.'}</p>;
 }
 
 function CurrentReplay({experiment,variable,t}:{experiment:WordWolfExperiment;variable:boolean;t:Text}){

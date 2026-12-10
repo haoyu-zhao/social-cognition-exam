@@ -166,7 +166,7 @@ test('keeps the original Play route keyless and shows a variable payoff after ju
 test('shows all three reference conditions and replays the matched formal study in two stages',async({page})=>{
   await page.goto('/');
   await page.getByRole('link',{name:'Historical experiments and results',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Historical Candidate-identity Metacognition',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Metacognition results',exact:true})).toBeVisible();
   await expect(page.getByRole('columnheader',{name:'Association-based Clue with Strong Reference Agents',exact:true})).toBeVisible();
   await expect(page.locator('.ww-condition-notes')).toContainText('A, B and C are the first, second and third speakers.');
   await expect(page.locator('.ww-condition-notes')).toContainText('each model occupies each speaking position in 200 games');
@@ -256,7 +256,7 @@ test('unifies results, dataset and method on one Research page for each experime
   const experiments=page.getByRole('navigation',{name:'Switch experiment'});
   const sections=page.getByRole('navigation',{name:'On this page'});
   await expect(page.getByRole('heading',{name:'Research',exact:true})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Historical Candidate-identity Metacognition',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Metacognition results',exact:true})).toBeVisible();
   await expect(page.locator('.ww-research-section').evaluateAll(items=>items.map(item=>item.id))).resolves.toEqual([
     'research-results','research-dataset','research-method',
   ]);

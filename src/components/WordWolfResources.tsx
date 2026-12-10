@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {useLocale} from '../i18n/Locale';
 import {officialModels} from '../wordwolf/protocol';
+import {WordWolfResultsNotice} from './WordWolfCurrent';
 import {releaseAsset,WordWolfHomeResults} from './WordWolfCandidate';
 import {researchSectionId,useResearchScroll,WordWolfResearchNavigation,type ResearchSection} from './WordWolfNavigation';
 
@@ -29,7 +30,7 @@ export function WordWolfResources({focus}:{focus?:ResearchSection}){
     <header className="ww-header"><h1>{t('Research','研究')}</h1>
     </header>
     <WordWolfResearchNavigation experiment="meta" section={focus}/>
-    <div id={researchSectionId('results')} className="ww-research-section"><WordWolfHomeResults showLoading/></div>
+    <div id={researchSectionId('results')} className="ww-research-section"><WordWolfResultsNotice/><WordWolfHomeResults showLoading/></div>
     <section id={researchSectionId('dataset')} className="ww-status ww-research-section">
       <h2>{t('Dataset & models','数据与模型')}</h2>
       {dataset?<><p>{t(`${dataset.total} matched Word Wolf games use the same word pairs, player roles and candidate assignments in all three conditions.`,
