@@ -101,8 +101,8 @@ export function WordWolfCurrentTom({query}:{query:URLSearchParams}){
 
 export function WordWolfResultsNotice(){
   const {language}=useLocale();
-  return <p className="muted"><a href="#/hanabi/results">{language==='zh'?'查看当前正式评测结果与完成进度':'View current formal results and completion counts'}</a>. {language==='zh'?'以下结果来自之前的实验，待重新评测后更新。':
-    'The results below are from earlier experiments and will be updated after the new evaluations.'}</p>;
+  return <p className="muted"><a href="#/hanabi/results">{language==='zh'?'查看当前正式评测结果与完成进度':'View current formal results and completion counts'}</a>. <span>{language==='zh'?'以下结果来自之前的实验，待重新评测后更新。':
+    'The results below are from earlier experiments and will be updated after the new evaluations.'}</span></p>;
 }
 
 function CurrentReplay({experiment,variable,t}:{experiment:WordWolfExperiment;variable:boolean;t:Text}){
