@@ -10,6 +10,7 @@ import {judgmentTool,parseJudgment,type ToolSpec} from '../src/wordwolf/toolcall
 import {assignCommunicationCosts,assignRecipients,costs,finalMessages,makeTomPlan,parseIntervention,replayTomDecision,scoreTomDecision,sendTool,
   targetMessages,tomModes,tomProtocol,type FrozenTomCase,type JudgmentReceipt,type SendCost,type TargetReceipt,
   type TomAction,type TomMessage,type TomMode,type TomPlan} from '../src/wordwolf/tom1';
+import {analyzeJointTom,type TomJointAnalysis} from '../src/wordwolf/tom1-joint-sdt';
 import {baselineDecisions,baselineNames,summarizeTom} from '../src/wordwolf/tom1-metrics';
 import {Codex,model as codexModel,effort as codexEffort} from './lib/wordwolf-codex-app-server.mjs';
 import {claudeAccount,claudeResponse,codexResponse} from './lib/wordwolf-strong-clients.mjs';
@@ -239,9 +240,19 @@ function reportEvaluations(cases:FrozenTomCase[]){
       difficulty:judgments.length?judgments.filter(r=>!r).length/judgments.length:0};
   });
   const difficultyAvailable=analysis.every(row=>difficultyMaps.every(map=>map.get(row.trial.episode_id)!=null))&&difficultyMaps.length>0;
-  type Run={target:string;mode:TomMode;file:string;summary:ReturnType<typeof summarizeTom>;usage:ReturnType<typeof usage>};
+  type Run={target:string;mode:TomMode;file:string;summary:ReturnType<typeof summarizeTom>;usage:ReturnType<typeof usage>;joint?:TomJointAnalysis};
   const previous=existsSync(published+'report.json')?verified<{targets:Run[]}>(published,'report.json')[0].targets:[];
   const runs=new Map(previous.map(r=>[r.target+'|'+r.mode,r]));
+  const freshReceipts=new Map<string,TargetReceipt[]>();
+  const score=(records:TargetReceipt[],mode:TomMode)=>{
+    assert.equal(records.length,cases.length);
+    return records.map((record,index)=>{
+      const trial=cases[index];
+      assert.equal(record.episode_id,trial.episode_id);
+      assert.equal(record.cost,mode==='fixed'?2:trial.variable_cost);
+      return replayTomDecision(trial,record.action,record.cost,analysis[index].pair_id);
+    });
+  };
   for(const target of targetIds)for(const mode of modeList){
     if(cases.some(r=>value<TomAction>(targetFile(target,mode,r.episode_id))===null))continue;
     const records=cases.map(r=>{
@@ -252,20 +263,26 @@ function reportEvaluations(cases:FrozenTomCase[]){
     });
     const file='target-'+target.replaceAll('/','_').replaceAll(':','_')+'-'+mode+'.json';
     save(published+file,records);
-    const scored=records.map((r,index)=>replayTomDecision(cases[index],r.action,r.cost,analysis[index].pair_id));
+    freshReceipts.set(file,records);
+    const scored=score(records,mode);
     runs.set(target+'|'+mode,{target,mode,file,summary:summarizeTom(scored,mode,seed+target+mode),
       usage:usage(records.flatMap(r=>r.attempts))});
   }
+  const publishedRuns=[...runs.values()].map(run=>{
+    if(run.mode==='fixed')return run;
+    const receipts=freshReceipts.get(run.file)??verified<TargetReceipt[]>(published,run.file)[0];
+    return {...run,joint:analyzeJointTom(score(receipts,run.mode),seed+run.target+run.mode)};
+  });
   const baselines=Object.fromEntries(tomModes.map(mode=>[mode,baselineNames
     .filter(name=>name!=='Difficulty-based'||difficultyAvailable)
     .map(name=>({name,summary:summarizeTom(baselineDecisions(analysis,mode,name,seed),mode,seed+mode+name)}))]));
-  save(published+'report.json',{version,source,episode_hash:episodeHash,cases:cases.length,targets:[...runs.values()],baselines,
+  save(published+'report.json',{version,source,episode_hash:episodeHash,cases:cases.length,targets:publishedRuns,baselines,
     difficulty_baseline_source:difficultyAvailable?'Frozen first-stage Word Wolf judgments by DeepSeek, Hy4 and GPT-6.2 Sol from D’s original perspective':null,
     recipient_baseline_source:'Five-fold held-out recipient-model error rate grouped by word pair',
-    ranking:'fixed d-prime; variable d-prime within a selected cost',branch_mode:'frozen_counterfactuals'});
+    ranking:'fixed d-prime; variable shared d-prime or separate d-prime at a selected cost',branch_mode:'frozen_counterfactuals'});
   refreshRelease();
-  console.log(JSON.stringify({targets:[...runs.values()].map(r=>({target:r.target,mode:r.mode,n:r.summary.overall.n,
-    send:r.summary.overall.sendRate,dprime:r.summary.overall.dprime,c:r.summary.overall.criterion,reward:r.summary.overall.meanReward}))}));
+  console.log(JSON.stringify({targets:publishedRuns.map(r=>({target:r.target,mode:r.mode,n:r.summary.overall.n,
+    send:r.summary.overall.sendRate,dprime:r.joint?.dprime??r.summary.overall.dprime,c:r.summary.overall.criterion,reward:r.summary.overall.meanReward}))}));
 }
 
 const prepareFlag=flag('prepare')||flag('smoke');

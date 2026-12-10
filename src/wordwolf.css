@@ -111,3 +111,8 @@
 }
 .ww-research-section{scroll-margin-block-start:.75rem}
 .ww-research .ww-navigation{position:sticky;top:0;z-index:2;background:var(--bg)}
+.tom-joint{margin:1rem 0 1.8rem}
+.tom-criterion-curve{max-width:28rem;margin:1rem 0}
+.tom-criterion-curve svg{display:block;width:100%;height:auto}
+.tom-criterion-curve figcaption{font-size:.84rem;color:var(--muted)}
+.tom-criterion-line{stroke:#18806f;stroke-width:1.6}

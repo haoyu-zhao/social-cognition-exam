@@ -67,7 +67,12 @@ test('shows separate fixed and per-cost variable results with exact prompts and 
   await page.getByRole('link',{name:'Variable Payoff',exact:true}).click();
   await expect(page.getByRole('img',{name:'Communication rate by send cost'})).toBeVisible();
   await expect(page.getByRole('img',{name:'Observed hit and false-alarm rates by communication cost'})).toBeVisible();
-  await page.getByLabel('Send cost',{exact:true}).selectOption('5');
+  await expect(page.getByRole('columnheader',{name:'Joint d′',exact:true})).toBeVisible();
+  await expect(page.getByRole('img',{name:'Joint response criterion by send cost'})).toBeVisible();
+  await expect(page.getByText(/Bootstrap p/)).toBeVisible();
+  await page.getByText('Convergence and model adequacy',{exact:true}).click();
+  await expect(page.getByRole('columnheader',{name:'Cost-specific ML d′'})).toBeVisible();
+  await page.getByLabel('Sensitivity view',{exact:true}).selectOption('5');
   expect(await page.getByRole('row',{name:/DeepSeek/}).first().textContent()).toContain('120');
   await page.locator('.wordwolf').screenshot({path:info.outputPath('tom1-variable-results.png')});
   await page.getByRole('link',{name:/DeepSeek V4.1 Flash/}).click();
