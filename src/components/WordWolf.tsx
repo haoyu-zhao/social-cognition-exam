@@ -3,11 +3,8 @@ import {useEffect,useMemo,useState} from 'react';
 import {LockKeyhole} from 'lucide-react';
 import {useLocale} from '../i18n/Locale';
 import {download} from '../core/storage';
-import {WordWolfProtocolComparison,WordWolfTomResults} from './WordWolfTom1';
 import {WordWolfPlayEntries} from './WordWolfPlay';
 import {WordWolfNavigation} from './WordWolfNavigation';
-import {WordWolfHomeResults} from './WordWolfCandidate';
-import {WordWolfResultsNotice} from './WordWolfCurrent';
 // Original marks from cdn.ucl.ac.uk and the Huawei UK website header.
 import uclLogo from '../assets/affiliations/ucl.svg';
 import uclReversed from '../assets/affiliations/ucl-reversed.svg';
@@ -184,13 +181,6 @@ export function WordWolf({section,dark}:{section:string;dark:boolean}){
     </header>
     <WordWolfPlayEntries/>
     <HanabiEntry/>
-    <section aria-label={t('Experiment results','实验结果')}>
-      <WordWolfResultsNotice/>
-      <WordWolfHomeResults/>
-      <WordWolfTomResults t={t}/>
-      <p><a href="#/wordwolf/history">{t('Historical experiments and results','历史实验与结果')}</a></p>
-    </section>
-    <WordWolfProtocolComparison t={t}/>
   </article>;
   return <article className="page wordwolf">
     <header className="ww-header">

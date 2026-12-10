@@ -1,3 +1,4 @@
+import {StudyResults} from './components/StudyResults';
 import {Hanabi,ResearchArchive} from './hanabi/Hanabi';
 import {Delivery} from './delivery/Delivery';
 import {CognitiveUtility} from './components/CognitiveUtility';
@@ -15,7 +16,7 @@ import {MethodPage} from './components/MethodPage';
 import {LocalizedView} from './i18n/Locale';
 import {useLocale} from './i18n/Locale';
 import {useEffect,useState} from 'react';
-import {BookOpen,Check,Copy,FlaskConical,House,Moon,Play,Settings2,Sun} from 'lucide-react';
+import {BarChart3,BookOpen,Check,Copy,FlaskConical,House,Moon,Play,Settings2,Sun} from 'lucide-react';
 import type {Bank,Mode,Run} from './core/types';
 import {defaultSettings,type APISettings} from './core/api';
 import {loadRuns,persistRun,hydrateRuns,parseRun} from './core/storage';
@@ -51,17 +52,19 @@ export default function App(){
  else if(wordWolfPage==='tom1'&&isResearchSection(segments[2]))researchFocus=segments[2];
  else if(!archive){
    if(isResearchSection(wordWolfPage))researchFocus=wordWolfPage;
-   if(segments[0]==='results'&&!segments[1]||segments[0]==='llm'&&segments[1]==='meta')researchFocus='results';
+   if(segments[0]==='llm'&&segments[1]==='meta')researchFocus='results';
  }
  const showResearch=researchRoute||researchFocus!==undefined;
  const dashboardLinks=[
    ['#/','Home',House],
    [wordWolfPlayLobby,'Play the game',Play],
    [currentResearchHref(activeExperiment),'Research',BookOpen],
+   ['#/results','Results',BarChart3],
  ] as const;
  const selfPractice=segments[0]==='play'&&segments[1]==='meta'&&
   !taskOptions.has('dataset')&&taskOptions.get('task')!=='self_identity';
  if(segments[0]==='hanabi')page=<Hanabi key={route} tab={segments[1]??'protocol'}/>;
+ else if(segments[0]==='results'&&!segments[1]&&!archive)page=<StudyResults/>;
  else if(segments[0]==='research-archive')page=<ResearchArchive/>;
  else if(segments[0]==='delivery')page=<Delivery tab={segments[1]??'play'} settings={settings}/>;
  else if(segments[0]==='cognitive-utility')page=<CognitiveUtility/>;

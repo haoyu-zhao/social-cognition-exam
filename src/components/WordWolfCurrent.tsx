@@ -101,8 +101,8 @@ export function WordWolfCurrentTom({query}:{query:URLSearchParams}){
 
 export function WordWolfResultsNotice(){
   const {language}=useLocale();
-  return <p className="muted"><a href="#/hanabi/results">{language==='zh'?'查看当前正式评测结果与完成进度':'View current formal results and completion counts'}</a>. <span>{language==='zh'?'以下结果来自之前的实验，待重新评测后更新。':
-    'The results below are from earlier experiments and will be updated after the new evaluations.'}</span></p>;
+  return <p className="muted"><a href="#/results">{language==='zh'?'查看当前正式评测结果与完成进度':'View current formal results and completion counts'}</a>. <span>{language==='zh'?'以下表格保留了早期实验的结果。':
+    'These tables report results from earlier experiments.'}</span></p>;
 }
 
 function CurrentReplay({experiment,variable,t}:{experiment:WordWolfExperiment;variable:boolean;t:Text}){
@@ -156,7 +156,8 @@ export function WordWolfCurrentResearch({query}:{query:URLSearchParams}){
       </ol>
       <p>{tom?t('Fixed Payoff charges 2 points to send. Variable Payoff uses costs 1–5. A correct final teammate judgment earns 10 points.','固定奖惩的发送成本为 2 分，可变奖惩为 1–5 分。队友最终答对得 10 分。'):
         t('Fixed Payoff awards +10 for correct submissions and −20 for errors. Variable Payoff uses the existing five gain/loss pairs. Withholding earns 0.','固定奖惩下，答对并提交得 +10 分，答错并提交扣 20 分。可变奖惩沿用原有五组得失分，不提交为 0 分。')}</p>
-      <p>{t('Formal results and recorded model replays are pending.','正式结果和模型评测回放待发布。')}</p>
+      <p><a href="#/results">{t('View current formal results','查看本轮正式评测结果')}</a></p>
+      <p><a href="#/method">{t('Compare the two protocols','比较两种实验设计')}</a></p>
       <p><a href="#/wordwolf/history">{t('Historical experiments','历史实验')}</a></p>
     </section>}
   </article>;

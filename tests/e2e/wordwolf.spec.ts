@@ -100,7 +100,7 @@ test('shows paired strategic transcripts and all measured request settings',asyn
 
 test('plays self identity with hidden roles and preserves the historical model prompts',async({page})=>{
   await page.goto('/');
-  await expect(page.getByRole('heading',{name:'Metacognition results',exact:true})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Results',exact:true})).toBeVisible();
   await page.goto('/#/play/meta');
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Am I the undercover?',exact:true})).toBeVisible();
@@ -165,6 +165,7 @@ test('keeps the original Play route keyless and shows a variable payoff after ju
 
 test('shows all three reference conditions and replays the matched formal study in two stages',async({page})=>{
   await page.goto('/');
+  await page.getByRole('link',{name:'Results',exact:true}).click();
   await page.getByRole('link',{name:'Historical experiments and results',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Metacognition results',exact:true})).toBeVisible();
   await expect(page.getByRole('columnheader',{name:'Association-based Clue with Strong Reference Agents',exact:true})).toBeVisible();
@@ -247,7 +248,7 @@ test('shows all three reference conditions and replays the matched formal study 
 test('unifies results, dataset and method on one Research page for each experiment',async({page})=>{
   await page.goto('/');
   const main=page.getByRole('navigation',{name:'Main navigation'});
-  await expect(main.getByRole('link')).toHaveText(['Home','Play the game','Research']);
+  await expect(main.getByRole('link')).toHaveText(['Home','Play the game','Research','Results']);
   await main.getByRole('link',{name:'Research',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Metacognition in Word Wolf',exact:true})).toBeVisible();
   await page.getByRole('navigation',{name:'Switch experiment'}).getByRole('link',{name:'First-order ToM',exact:true}).click();
