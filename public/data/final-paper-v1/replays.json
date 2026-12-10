@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "players": 4,
+    "seed": 40001,
+    "phase": "smoke",
+    "file": "replays/smoke-deepseek_deepseek-v4.1-flash-1017-4p-40001.json"
+  }
+]

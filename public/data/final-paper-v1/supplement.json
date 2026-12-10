@@ -6949,14 +6949,7 @@
     },
     "blockers": {},
     "unresolved_stages": {
-      "meta": [
-        {
-          "episode": "wordwolf_candidate_balanced_v1_test_000527",
-          "stage": "judgment",
-          "error": "The operation was aborted due to timeout",
-          "attempts": 1
-        }
-      ],
+      "meta": [],
       "tom": []
     },
     "games": [],
