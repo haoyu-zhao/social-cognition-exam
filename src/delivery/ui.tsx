@@ -3,11 +3,11 @@ import {useLocale} from '../i18n/Locale';
 import {themes,zhThemes,type Game,type Task,type Choices,score} from './game';
 export function useCopy(){const zh=useLocale().language==='zh';return {zh,t:(en:string,cn:string)=>zh?cn:en};}
 export const base=import.meta.env.BASE_URL+'data/delivery-v1/';
-export function useFile<T>(file:string){
+export function useFile<T>(file:string,enabled=true){
   const [state,set]=useState<{file:string;value?:T;error?:boolean}>({file});
-  useEffect(()=>{const a=new AbortController();fetch(base+file,{signal:a.signal}).then(async r=>{
+  useEffect(()=>{if(!enabled)return;const a=new AbortController();fetch(base+file,{signal:a.signal}).then(async r=>{
     if(!r.ok)throw Error();const value=await r.json() as T;if(!a.signal.aborted)set({file,value});
-  }).catch(()=>{if(!a.signal.aborted)set({file,error:true});});return ()=>a.abort();},[file]);
+  }).catch(()=>{if(!a.signal.aborted)set({file,error:true});});return ()=>a.abort();},[file,enabled]);
   return state.file===file?state:{file};
 }
 export function theme(task:Task,zh:boolean){return zh?zhThemes[themes.indexOf(task.delivery_type)]:task.delivery_type.replaceAll('_',' ');}

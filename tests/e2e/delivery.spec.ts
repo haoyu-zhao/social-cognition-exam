@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 test('play a keyless delivery, inspect a real recording, and explore both banks',async({page})=>{
  const posts:string[]=[];page.on('request',r=>{if(r.method()==='POST')posts.push(r.url());});
- await page.goto('./');await page.getByRole('link',{name:'Play the Delivery Game'}).click();
+ await page.goto('./');await page.goto('./#/delivery/numeric');
  await expect(page.getByRole('button',{name:'Lock my three routes'})).toBeDisabled();
  for(const id of ['D1','D2','D3'])await page.getByRole('button',{name:id+' Route A',exact:true}).click();
  await page.getByRole('button',{name:'Lock my three routes'}).click();
@@ -21,7 +21,7 @@ test('play a keyless delivery, inspect a real recording, and explore both banks'
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(posts).toEqual([]);
 });
 test('Chinese play instructions and human input',async({page})=>{
- await page.addInitScript(()=>{localStorage.setItem('mindfold-language','zh');});await page.goto('./#/delivery');
+ await page.addInitScript(()=>{localStorage.setItem('mindfold-language','zh');});await page.goto('./#/delivery/numeric');
  await expect(page.getByRole('heading',{name:'为你的三项配送选择路线'})).toBeVisible();await expect(page.getByText(/可靠率 70% 表示/)).toBeVisible();
 });
 test('configured browser transport sends only each teammate’s view and forwards the human turn',async({page})=>{
@@ -38,7 +38,7 @@ test('configured browser transport sends only each teammate’s view and forward
    await route.fulfill({json:{model:req.model,choices:[{message:{tool_calls:[{function:{name:stage,arguments:JSON.stringify(action)}}]}}]}});
  });
  await page.goto('./#/settings');await page.locator('input[type=password]').first().fill('browser-test-placeholder');
- await page.evaluate(()=>{location.hash='/delivery';});await page.getByRole('button',{name:'Live AI teammates'}).click();
+ await page.evaluate(()=>{location.hash='/delivery/numeric';});await page.getByRole('button',{name:'Live AI teammates'}).click();
  for(const id of ['D1','D2','D3'])await page.getByRole('button',{name:id+' Route A',exact:true}).click();
  await page.getByRole('button',{name:'Lock my three routes'}).click();
  await page.getByLabel('Your message as D').fill('Please discuss C2');await page.getByRole('button',{name:'Send to team'}).click();

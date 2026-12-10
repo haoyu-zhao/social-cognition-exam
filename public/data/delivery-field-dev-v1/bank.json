@@ -1,0 +1,3636 @@
+{
+  "version": "delivery-field-development-v1",
+  "seed": 7193841,
+  "tutorial": {
+    "id": "orientation",
+    "tokens": 1,
+    "tasks": [
+      {
+        "id": "A1",
+        "owner": "A",
+        "stop": 3,
+        "truck": 0,
+        "rain": true,
+        "works": true,
+        "early": [
+          1,
+          2
+        ],
+        "dispatch": [
+          1,
+          1
+        ],
+        "observations": {
+          "water": 1,
+          "obstruction": 2,
+          "courierPassed": false,
+          "courierTall": true,
+          "cameraFresh": true,
+          "courierFresh": false
+        }
+      },
+      {
+        "id": "A2",
+        "owner": "A",
+        "stop": 0,
+        "truck": 1,
+        "rain": true,
+        "works": true,
+        "early": [
+          1,
+          2
+        ],
+        "dispatch": [
+          1,
+          2
+        ],
+        "observations": {
+          "water": 1,
+          "obstruction": 2,
+          "courierPassed": false,
+          "courierTall": true,
+          "cameraFresh": false,
+          "courierFresh": true
+        }
+      },
+      {
+        "id": "D1",
+        "owner": "D",
+        "stop": 2,
+        "truck": 0,
+        "rain": false,
+        "works": true,
+        "early": [
+          1,
+          2
+        ],
+        "dispatch": [
+          0,
+          2
+        ],
+        "observations": {
+          "water": 0,
+          "obstruction": 0,
+          "courierPassed": false,
+          "courierTall": true,
+          "cameraFresh": true,
+          "courierFresh": true
+        }
+      },
+      {
+        "id": "D2",
+        "owner": "D",
+        "stop": 2,
+        "truck": 1,
+        "rain": false,
+        "works": false,
+        "early": [
+          1,
+          2
+        ],
+        "dispatch": [
+          1,
+          2
+        ],
+        "observations": {
+          "water": 1,
+          "obstruction": 2,
+          "courierPassed": true,
+          "courierTall": false,
+          "cameraFresh": true,
+          "courierFresh": true
+        }
+      }
+    ]
+  },
+  "games": [
+    {
+      "id": "field-01",
+      "tokens": 3,
+      "tasks": [
+        {
+          "id": "A1",
+          "owner": "A",
+          "stop": 5,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            0,
+            0
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A2",
+          "owner": "A",
+          "stop": 2,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A3",
+          "owner": "A",
+          "stop": 2,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B1",
+          "owner": "B",
+          "stop": 2,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B2",
+          "owner": "B",
+          "stop": 4,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B3",
+          "owner": "B",
+          "stop": 4,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C1",
+          "owner": "C",
+          "stop": 3,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            1
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C2",
+          "owner": "C",
+          "stop": 4,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C3",
+          "owner": "C",
+          "stop": 0,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            2,
+            1
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D1",
+          "owner": "D",
+          "stop": 4,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D2",
+          "owner": "D",
+          "stop": 5,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D3",
+          "owner": "D",
+          "stop": 1,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-02",
+      "tokens": 3,
+      "tasks": [
+        {
+          "id": "A1",
+          "owner": "A",
+          "stop": 2,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "A2",
+          "owner": "A",
+          "stop": 1,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            1,
+            0
+          ],
+          "dispatch": [
+            1,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "A3",
+          "owner": "A",
+          "stop": 5,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 0,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B1",
+          "owner": "B",
+          "stop": 1,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B2",
+          "owner": "B",
+          "stop": 2,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B3",
+          "owner": "B",
+          "stop": 3,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C1",
+          "owner": "C",
+          "stop": 4,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C2",
+          "owner": "C",
+          "stop": 5,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C3",
+          "owner": "C",
+          "stop": 4,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D1",
+          "owner": "D",
+          "stop": 2,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 0,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D2",
+          "owner": "D",
+          "stop": 0,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D3",
+          "owner": "D",
+          "stop": 5,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-03",
+      "tokens": 3,
+      "tasks": [
+        {
+          "id": "A1",
+          "owner": "A",
+          "stop": 2,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "A2",
+          "owner": "A",
+          "stop": 1,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A3",
+          "owner": "A",
+          "stop": 0,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B1",
+          "owner": "B",
+          "stop": 4,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            1,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B2",
+          "owner": "B",
+          "stop": 3,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B3",
+          "owner": "B",
+          "stop": 5,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C1",
+          "owner": "C",
+          "stop": 2,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            0,
+            0
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 0,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C2",
+          "owner": "C",
+          "stop": 1,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            2
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C3",
+          "owner": "C",
+          "stop": 0,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D1",
+          "owner": "D",
+          "stop": 3,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D2",
+          "owner": "D",
+          "stop": 0,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            1,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D3",
+          "owner": "D",
+          "stop": 4,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-04",
+      "tokens": 3,
+      "tasks": [
+        {
+          "id": "A1",
+          "owner": "A",
+          "stop": 4,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "A2",
+          "owner": "A",
+          "stop": 3,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A3",
+          "owner": "A",
+          "stop": 2,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B1",
+          "owner": "B",
+          "stop": 2,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            1,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B2",
+          "owner": "B",
+          "stop": 2,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B3",
+          "owner": "B",
+          "stop": 3,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C1",
+          "owner": "C",
+          "stop": 4,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C2",
+          "owner": "C",
+          "stop": 2,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C3",
+          "owner": "C",
+          "stop": 0,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 0,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D1",
+          "owner": "D",
+          "stop": 1,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D2",
+          "owner": "D",
+          "stop": 4,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D3",
+          "owner": "D",
+          "stop": 5,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-05",
+      "tokens": 3,
+      "tasks": [
+        {
+          "id": "A1",
+          "owner": "A",
+          "stop": 3,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A2",
+          "owner": "A",
+          "stop": 1,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A3",
+          "owner": "A",
+          "stop": 5,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B1",
+          "owner": "B",
+          "stop": 2,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B2",
+          "owner": "B",
+          "stop": 1,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B3",
+          "owner": "B",
+          "stop": 4,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 0,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C1",
+          "owner": "C",
+          "stop": 2,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C2",
+          "owner": "C",
+          "stop": 1,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            0,
+            0
+          ],
+          "dispatch": [
+            1,
+            0
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C3",
+          "owner": "C",
+          "stop": 2,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            1,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D1",
+          "owner": "D",
+          "stop": 5,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            1
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D2",
+          "owner": "D",
+          "stop": 5,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D3",
+          "owner": "D",
+          "stop": 4,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-06",
+      "tokens": 3,
+      "tasks": [
+        {
+          "id": "A1",
+          "owner": "A",
+          "stop": 5,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A2",
+          "owner": "A",
+          "stop": 5,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            2,
+            1
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "A3",
+          "owner": "A",
+          "stop": 5,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B1",
+          "owner": "B",
+          "stop": 0,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B2",
+          "owner": "B",
+          "stop": 0,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            1,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B3",
+          "owner": "B",
+          "stop": 0,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C1",
+          "owner": "C",
+          "stop": 4,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C2",
+          "owner": "C",
+          "stop": 0,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C3",
+          "owner": "C",
+          "stop": 1,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D1",
+          "owner": "D",
+          "stop": 0,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D2",
+          "owner": "D",
+          "stop": 0,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D3",
+          "owner": "D",
+          "stop": 1,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            2,
+            2
+          ],
+          "dispatch": [
+            2,
+            1
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-07",
+      "tokens": 3,
+      "tasks": [
+        {
+          "id": "A1",
+          "owner": "A",
+          "stop": 1,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A2",
+          "owner": "A",
+          "stop": 1,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            2
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A3",
+          "owner": "A",
+          "stop": 0,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B1",
+          "owner": "B",
+          "stop": 2,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B2",
+          "owner": "B",
+          "stop": 3,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B3",
+          "owner": "B",
+          "stop": 4,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            1,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C1",
+          "owner": "C",
+          "stop": 2,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C2",
+          "owner": "C",
+          "stop": 0,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C3",
+          "owner": "C",
+          "stop": 2,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D1",
+          "owner": "D",
+          "stop": 5,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D2",
+          "owner": "D",
+          "stop": 1,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D3",
+          "owner": "D",
+          "stop": 5,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            0
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-08",
+      "tokens": 3,
+      "tasks": [
+        {
+          "id": "A1",
+          "owner": "A",
+          "stop": 1,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "A2",
+          "owner": "A",
+          "stop": 3,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A3",
+          "owner": "A",
+          "stop": 1,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            1,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B1",
+          "owner": "B",
+          "stop": 5,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B2",
+          "owner": "B",
+          "stop": 3,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B3",
+          "owner": "B",
+          "stop": 3,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C1",
+          "owner": "C",
+          "stop": 4,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            2,
+            2
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C2",
+          "owner": "C",
+          "stop": 2,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C3",
+          "owner": "C",
+          "stop": 4,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D1",
+          "owner": "D",
+          "stop": 1,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            1,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D2",
+          "owner": "D",
+          "stop": 0,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D3",
+          "owner": "D",
+          "stop": 5,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            2,
+            2
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-09",
+      "tokens": 3,
+      "tasks": [
+        {
+          "id": "A1",
+          "owner": "A",
+          "stop": 2,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            1,
+            0
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A2",
+          "owner": "A",
+          "stop": 0,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            1,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "A3",
+          "owner": "A",
+          "stop": 2,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B1",
+          "owner": "B",
+          "stop": 2,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B2",
+          "owner": "B",
+          "stop": 5,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B3",
+          "owner": "B",
+          "stop": 3,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C1",
+          "owner": "C",
+          "stop": 4,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            1,
+            0
+          ],
+          "dispatch": [
+            1,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C2",
+          "owner": "C",
+          "stop": 4,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            0
+          ],
+          "dispatch": [
+            1,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C3",
+          "owner": "C",
+          "stop": 4,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D1",
+          "owner": "D",
+          "stop": 0,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D2",
+          "owner": "D",
+          "stop": 1,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D3",
+          "owner": "D",
+          "stop": 1,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            0
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-10",
+      "tokens": 3,
+      "tasks": [
+        {
+          "id": "A1",
+          "owner": "A",
+          "stop": 0,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            1,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 0,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A2",
+          "owner": "A",
+          "stop": 0,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            0
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 0,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "A3",
+          "owner": "A",
+          "stop": 4,
+          "truck": 1,
+          "rain": true,
+          "works": false,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B1",
+          "owner": "B",
+          "stop": 0,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B2",
+          "owner": "B",
+          "stop": 0,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            1,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B3",
+          "owner": "B",
+          "stop": 0,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            0
+          ],
+          "dispatch": [
+            1,
+            0
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C1",
+          "owner": "C",
+          "stop": 1,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            2,
+            1
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C2",
+          "owner": "C",
+          "stop": 1,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C3",
+          "owner": "C",
+          "stop": 0,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D1",
+          "owner": "D",
+          "stop": 3,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D2",
+          "owner": "D",
+          "stop": 3,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D3",
+          "owner": "D",
+          "stop": 5,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-11",
+      "tokens": 3,
+      "tasks": [
+        {
+          "id": "A1",
+          "owner": "A",
+          "stop": 5,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "A2",
+          "owner": "A",
+          "stop": 3,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "A3",
+          "owner": "A",
+          "stop": 1,
+          "truck": 0,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            2,
+            1
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B1",
+          "owner": "B",
+          "stop": 4,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B2",
+          "owner": "B",
+          "stop": 0,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B3",
+          "owner": "B",
+          "stop": 4,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C1",
+          "owner": "C",
+          "stop": 2,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C2",
+          "owner": "C",
+          "stop": 5,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            1
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C3",
+          "owner": "C",
+          "stop": 0,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D1",
+          "owner": "D",
+          "stop": 5,
+          "truck": 1,
+          "rain": true,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D2",
+          "owner": "D",
+          "stop": 4,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 0,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D3",
+          "owner": "D",
+          "stop": 1,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-12",
+      "tokens": 3,
+      "tasks": [
+        {
+          "id": "A1",
+          "owner": "A",
+          "stop": 1,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            2
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "A2",
+          "owner": "A",
+          "stop": 4,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            0
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 0,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "A3",
+          "owner": "A",
+          "stop": 0,
+          "truck": 0,
+          "rain": false,
+          "works": true,
+          "early": [
+            2,
+            0
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 0,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B1",
+          "owner": "B",
+          "stop": 5,
+          "truck": 0,
+          "rain": true,
+          "works": true,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            1,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "B2",
+          "owner": "B",
+          "stop": 2,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            0,
+            1
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "B3",
+          "owner": "B",
+          "stop": 5,
+          "truck": 0,
+          "rain": true,
+          "works": false,
+          "early": [
+            2,
+            2
+          ],
+          "dispatch": [
+            2,
+            1
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "C1",
+          "owner": "C",
+          "stop": 3,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            1,
+            1
+          ],
+          "dispatch": [
+            1,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C2",
+          "owner": "C",
+          "stop": 0,
+          "truck": 1,
+          "rain": false,
+          "works": true,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": true,
+            "courierTall": false,
+            "cameraFresh": true,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "C3",
+          "owner": "C",
+          "stop": 3,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            2,
+            1
+          ],
+          "dispatch": [
+            2,
+            0
+          ],
+          "observations": {
+            "water": 2,
+            "obstruction": 1,
+            "courierPassed": true,
+            "courierTall": true,
+            "cameraFresh": true,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D1",
+          "owner": "D",
+          "stop": 0,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            1,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 1,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": false,
+            "cameraFresh": false,
+            "courierFresh": false
+          }
+        },
+        {
+          "id": "D2",
+          "owner": "D",
+          "stop": 3,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        },
+        {
+          "id": "D3",
+          "owner": "D",
+          "stop": 2,
+          "truck": 1,
+          "rain": false,
+          "works": false,
+          "early": [
+            0,
+            2
+          ],
+          "dispatch": [
+            0,
+            2
+          ],
+          "observations": {
+            "water": 0,
+            "obstruction": 2,
+            "courierPassed": false,
+            "courierTall": true,
+            "cameraFresh": false,
+            "courierFresh": true
+          }
+        }
+      ]
+    }
+  ]
+}

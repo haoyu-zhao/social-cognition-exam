@@ -1,0 +1,95 @@
+{
+  "version": "delivery-field-development-v1",
+  "model": "codex:gpt-6.2-sol",
+  "reasoning": "high",
+  "summary": [
+    {
+      "label": "field-01",
+      "tasks": 12,
+      "initial_correct": 11,
+      "initial": 110,
+      "random": 112.5,
+      "oracle": 120,
+      "probe_changed": 0,
+      "probe_correct": 3,
+      "map_agreement": 12,
+      "public_policy": 120,
+      "full_policy": 120,
+      "alone": 110,
+      "evidence": 120,
+      "interactive": 120,
+      "inspections": {
+        "public": [
+          "A3",
+          "B1",
+          "B3"
+        ],
+        "full": [
+          "B3",
+          "A3",
+          "D3"
+        ],
+        "alone": [
+          "B2",
+          "C3",
+          "D3"
+        ],
+        "evidence": [
+          "A3",
+          "B3",
+          "C2"
+        ],
+        "interactive": [
+          "A3",
+          "C2",
+          "B3"
+        ]
+      },
+      "calls": 16
+    },
+    {
+      "label": "field-02",
+      "tasks": 12,
+      "initial_correct": 11,
+      "initial": 110,
+      "random": 112.5,
+      "oracle": 120,
+      "probe_changed": 2,
+      "probe_correct": 2,
+      "map_agreement": 11,
+      "public_policy": 110,
+      "full_policy": 120,
+      "alone": 110,
+      "evidence": 110,
+      "interactive": 120,
+      "inspections": {
+        "public": [
+          "A1",
+          "A3",
+          "B1"
+        ],
+        "full": [
+          "D3",
+          "D2",
+          "B3"
+        ],
+        "alone": [
+          "A1",
+          "B1",
+          "C1"
+        ],
+        "evidence": [
+          "A1",
+          "B3",
+          "C3"
+        ],
+        "interactive": [
+          "D2",
+          "A1",
+          "B3"
+        ]
+      },
+      "calls": 16
+    }
+  ]
+}

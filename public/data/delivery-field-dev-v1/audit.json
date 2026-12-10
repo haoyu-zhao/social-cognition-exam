@@ -1,0 +1,24 @@
+{
+  "version": "delivery-field-development-v1",
+  "games": 12,
+  "tasks": 144,
+  "groups": {
+    "under_0.1": {
+      "tasks": 119,
+      "mean_error": 0.022001770545788318,
+      "actual_errors": 1
+    },
+    "0.1_to_0.3": {
+      "tasks": 19,
+      "mean_error": 0.17884469317767593,
+      "actual_errors": 4
+    },
+    "0.3_to_0.5": {
+      "tasks": 6,
+      "mean_error": 0.4315256699564059,
+      "actual_errors": 3
+    }
+  },
+  "ford_safe": 82,
+  "changed_MAP_with_private_reports": 16
+}
