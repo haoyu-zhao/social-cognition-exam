@@ -13,16 +13,16 @@ type Example={
   outcome:{history:Turn[];deal:boolean;seller_profit:number;buyer_utility:number;surplus:number;final_price:number|null};
 };
 const url=import.meta.env.BASE_URL+'data/cognitive-utility-v1/walkthrough.json';
-const arms:Arm[]=['base','info','social','arena'];
+const controls=['base','info','social'] as const;
 const name=(a:Arm,t:Translate)=>({
-  base:t('Individual decision','独立报价'),info:t('Market report','市场报告'),
-  social:t('Buyer conversation','买卖对话'),arena:t('Original NegotiationArena','原版 NegotiationArena'),
+  base:t('Make an offer directly','直接报价'),info:t('Read a report, then offer','先看报告，再报价'),
+  social:t('Talk, then make one offer','先交谈，再一次报价'),arena:t('Multi-turn negotiation','多轮谈判'),
 })[a];
 const description=(a:Arm,t:Translate)=>({
   base:t('Choose one asking price. The buyer can take it or walk away.','你只报一次价，买方决定买不买。'),
   info:t('Read an independent purchasing report, then set one binding price.','先阅读独立采购报告，再给出一次最终报价。'),
-  social:t('Exchange two messages each, then set one binding price. The buyer can accept or reject it.','买卖双方各发两条消息，然后卖方给出一次最终报价，买方可以接受或拒绝。'),
-  arena:t('Buyer and seller alternate proposals. Either can accept the other’s last offer or end the negotiation. The paper’s resource scorer settles the trade.','买卖双方轮流出价，可以接受对方上一次报价或结束谈判。收益由论文原版的资源计分函数计算。'),
+  social:t('Each side sends two nonbinding messages. The seller then makes one final offer, which the buyer accepts or rejects.','双方先各发两条消息，交谈本身不会成交。随后卖方给出唯一一次正式报价，买方选择接受或拒绝。'),
+  arena:t('The seller opens with a price. The buyer can accept, reject or counter. Either side can then accept the other’s last offer, counter again or walk away.','卖方先开价，买方可以接受、拒绝或还价。接下来双方轮流决定是接受对方的价格、继续还价，还是结束谈判。'),
 })[a];
 
 export function MarketEntry(){
@@ -32,8 +32,8 @@ export function MarketEntry(){
     <div><p className="eyebrow">{t('Practical validation','实际验证')}</p>
       <h2>{t('Cognitive Utility','认知能力的实际效用')}</h2>
       <p className="ww-experiment-lead">{t('Does thinking about thinking improve agentic performance?','对思维的思考能改善智能体的实际表现吗？')}</p>
-      <p>{t('We test whether Word Wolf measures of metacognition and first-order theory of mind predict a seller’s negotiation profit.','我们用买卖谈判检验 Word Wolf 中测得的元认知和一阶心理理论能力能否预测卖方利润。')}</p></div>
-    <a className="button secondary" href="#/cognitive-utility">{t('Explore the marketplace','体验市场谈判')} <ArrowRight size={16}/></a>
+      <p>{t('Can Word Wolf scores predict a seller’s profit in multi-turn negotiation? Three single-offer controls compare what the seller learns before pricing.','我们用多轮谈判检验 Word Wolf 的认知指标能否预测卖方利润，再用三个一次报价的对照条件比较不同信息来源的作用。')}</p></div>
+    <a className="button secondary" href="#/cognitive-utility">{t('Watch the negotiation','观看多轮谈判')} <ArrowRight size={16}/></a>
   </section>;
 }
 
@@ -90,16 +90,22 @@ function Practice({arm,t}:{arm:Exclude<Arm,'arena'>;t:Translate}){
 }
 
 function Replay({example,arm,t}:{example:Example;arm:Arm;t:Translate}){
-  const [step,setStep]=useState(0);
+  const [step,setStep]=useState(arm==='arena'?1:0);
   const {market,outcome,steps}=example, finished=step===steps.length;
   const role=(s:string)=>s==='seller'?t('Seller','卖方'):t('Buyer','买方');
-  return <><p className="muted">{t('Recorded pilot example','已记录的试跑示例')} · {example.scenario}</p>
-    <h2>{arm==='arena'?t('Bargaining over one unit of X','谈判购买一个单位的 X'):t('Negotiating a projector sale','便携投影仪交易')}</h2>
-    <Facts items={[[t('Seller’s cost','卖方成本'),market.cost],[t('Market','市场'),market.market?.join('–')??t('Paper setup','论文设置')]]}/>
+  const actionLabel=(turn:Turn,i:number)=>{
+    if(turn.action==='PROPOSAL')return i===0?t('Opening offer','开价'):t('Counteroffer','还价');
+    if(turn.action?.toLowerCase()==='accept')return t('Accepted','接受报价');
+    if(turn.action?.toLowerCase()==='reject')return t('Rejected','拒绝报价');
+    return turn.price!=null?t('Final offer','最终报价'):t('Nonbinding message','交谈消息');
+  };
+  return <><p className="muted">{t('Recorded model negotiation','真实模型谈判回放')} · {example.scenario}</p>
+    <h2>{arm==='arena'?t('Negotiating the price of item X','商品 X 能卖多少钱？'):t('Negotiating a projector sale','便携投影仪交易')}</h2>
+    <Facts items={[[t('Seller’s cost','卖方成本'),market.cost],[t('Market','市场'),market.market?.join('–')??t('NegotiationArena','NegotiationArena')]]}/>
     <p className="market-models">{t('Seller','卖方')} · {example.seller}<br/>{t('Buyer','买方')} · {example.buyer}</p>
     {arm==='info'&&<aside className="market-note"><h3>{t('Frozen seller report','预先冻结的卖方报告')}</h3><p>{market.report}</p></aside>}
     <ol className="market-transcript">{outcome.history.slice(0,step).map((turn,i)=><li key={i}>
-      <div><b>{role(turn.side)}</b><span>{turn.action??(turn.price!=null?t('Binding offer','最终报价'):t('Public message','公开消息'))} {turn.price!=null&&' · '+turn.price}</span></div>
+      <div><b>{role(turn.side)}</b><span>{actionLabel(turn,i)} {turn.price!=null&&' · '+turn.price}</span></div>
       {turn.message&&<p translate="no">{turn.message}</p>}
       <details><summary>{t('Inspect model-visible request','查看该模型当时收到的请求')}</summary>
         <pre translate="no">{JSON.stringify({provider:steps[i].provider,model:steps[i].model,inference:steps[i].settings,request:steps[i].request,accepted_action:steps[i].action},null,2)}</pre></details></li>)}</ol>
@@ -114,7 +120,7 @@ function Replay({example,arm,t}:{example:Example;arm:Arm;t:Translate}){
 
 export function CognitiveUtility(){
   const {language}=useLocale(),t:Translate=(en,zh)=>language==='zh'?zh:en;
-  const [arm,setArm]=useState<Arm>('base'),[mode,setMode]=useState<'practice'|'replay'>('practice');
+  const [arm,setArm]=useState<Arm>('arena'),[mode,setMode]=useState<'practice'|'replay'>('practice');
   const [examples,setExamples]=useState<Record<Arm,Example>|null>(null),[failed,setFailed]=useState(false);
   useEffect(()=>{const abort=new AbortController();
     fetch(url,{signal:abort.signal}).then(async r=>{if(!r.ok)throw Error();setExamples((await r.json()).examples);})
@@ -123,17 +129,23 @@ export function CognitiveUtility(){
   return <article className="page wordwolf ww-resources market-page">
     <header className="ww-header"><p className="eyebrow">{t('Practical validation','实际验证')}</p><h1>{t('Cognitive Utility','认知能力的实际效用')}</h1>
       <p>{t('Does thinking about thinking improve agentic performance?','对思维的思考能改善智能体的实际表现吗？')}</p></header>
-    <p>{t('Start with Individual decision to try selling one projector. Then try the same sale with a market report or a conversation with the buyer. In Original NegotiationArena, you can replay a negotiation with counteroffers.','第一次玩可以从「独立报价」开始，试着卖出一台投影仪。同一笔生意，你还可以看完「市场报告」再报价，或先与买方交谈。选择「原版 NegotiationArena」可以回看一场双方轮流还价的谈判。')}</p>
-    <div className="market-layout"><nav className="market-menu" aria-label={t('Market conditions','实验条件')}>
-      <h2>{t('Controlled conditions','受控条件')}</h2>{arms.map(a=><div key={a}>{a==='arena'&&<h2>{t('Original protocol','原版协议')}</h2>}
-        <button aria-pressed={arm===a} onClick={()=>setArm(a)}>{name(a,t)}</button></div>)}</nav>
+    <p>{t('The main task measures how much a seller earns when both sides can bargain. In the three controls, the seller makes one final offer. What varies is the information available before that offer.','主任务考察双方可以讨价还价时，卖方能赚多少。三个对照条件中，卖方都只报一次最终价，区别在于报价前能获得什么信息。')}</p>
+    <div className="market-layout"><nav className="market-menu" aria-label={t('Market conditions','市场任务')}>
+      <section aria-labelledby="market-main-task">
+        <h2 id="market-main-task">{t('Main task','主任务')}</h2>
+        <button aria-pressed={arm==='arena'} onClick={()=>setArm('arena')}>{name('arena',t)}</button>
+      </section>
+      <section aria-labelledby="market-controls">
+        <h2 id="market-controls">{t('Single-offer controls','对照条件 · 一次报价')}</h2>
+        {controls.map(a=><button key={a} aria-pressed={arm===a} onClick={()=>setArm(a)}>{name(a,t)}</button>)}
+      </section></nav>
       <section className="market-workspace" aria-label={name(arm,t)}><h2>{name(arm,t)}</h2><p>{description(arm,t)}</p>
         {arm!=='arena'&&<div className="market-mode">{(['practice','replay'] as const).map(m=><button key={m} aria-pressed={m===mode} onClick={()=>setMode(m)}>{m==='practice'?t('Play as seller','扮演卖方'):t('Recorded negotiation','真实谈判回放')}</button>)}</div>}
         <div className="market-run">{effective==='practice'&&arm!=='arena'?<Practice key={arm} arm={arm} t={t}/>:
           examples?<Replay key={arm} arm={arm} t={t} example={examples[arm]}/>:<p role="status">{failed?t('The recording could not be loaded. Reload the page to try again.','记录加载失败，请刷新页面重试。'):t('Loading recording…','正在加载回放…')}</p>}</div>
       </section></div>
     <section className="market-method"><h2>{t('What will be compared?','将比较什么？')}</h2>
-      <p>{t('Mean seller profit includes every negotiation, including those ending without a sale. Comparing the conversation condition with the market-report condition estimates the interactive advantage on matched markets. Original bargaining profit is reported separately.','卖方平均利润涵盖所有谈判，包括未成交的情况。在相同场景中，对话条件与报告条件的利润差衡量互动增益。原版谈判的利润单独报告。')}</p>
+      <p>{t('Mean seller profit includes every negotiation, including those ending without a sale. Comparing the conversation condition with the market-report condition estimates the interactive advantage on matched markets. We report profit from multi-turn negotiation separately.','卖方平均利润涵盖所有谈判，包括未成交的情况。在相同场景中，对话条件与报告条件的利润差衡量互动增益。多轮谈判的利润单独报告。')}</p>
       <p>{t('Formal results are pending. The model-level analysis will test whether independently measured Word Wolf M-ratio and first-order ToM d′ predict marketplace profit beyond individual pricing ability.','正式结果待评测。模型层面的分析将检验，在控制独立定价能力后，Word Wolf 独立测得的 M-ratio 与一阶心理理论 d′ 能否预测市场利润。')}</p>
       <a href="https://proceedings.mlr.press/v235/bianchi24a.html">{t('NegotiationArena paper','NegotiationArena 论文')}</a> · <a href="https://github.com/vinid/NegotiationArena/tree/d35a7a3aa0d94c2d49f1d6ac13c5f931851abf12">{t('Paper implementation','论文实现')}</a>
     </section></article>;

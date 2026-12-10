@@ -4,7 +4,7 @@
 .market-page{padding-bottom:3rem}
 .market-layout{display:grid;grid-template-columns:minmax(160px,210px) minmax(0,1fr);gap:clamp(1rem,3vw,3rem);margin:2rem 0 3rem}
 .market-menu{align-self:start}.market-menu h2{font-size:.88rem;letter-spacing:.025em;margin:1.15rem 0 .5rem;color:var(--muted)}
-.market-menu h2:first-child{margin-top:.4rem}.market-menu>div:last-child{margin-top:1.1rem}
+.market-menu h2:first-child{margin-top:.4rem}.market-menu section+section{border-top:1px solid var(--line);margin-top:1rem;padding-top:.75rem}
 .market-menu button,.market-mode button{width:100%;justify-content:flex-start;text-align:left;line-height:1.35;padding:.65rem .85rem;border:1px solid transparent;background:transparent;color:inherit;border-radius:.45rem}
 .market-menu button[aria-pressed=true],.market-mode button[aria-pressed=true]{border-color:var(--line);font-weight:700;background:var(--surface)}
 .market-workspace{min-width:0}.market-workspace>h2{margin-top:0}
@@ -19,6 +19,6 @@
 .market-transcript li>div{display:flex;gap:.75rem;align-items:baseline}.market-transcript p{margin:.4rem 0}.market-transcript pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto}
 .market-models{overflow-wrap:anywhere}.market-actions button,.market-run>button{white-space:normal}
 .market-method{border-top:1px solid var(--line);padding:1rem 0;max-width:75ch}
-@media(max-width:700px){.market-layout{grid-template-columns:minmax(0,1fr)}.market-menu{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .4rem}.market-menu>h2,.market-menu>div h2{width:100%;margin:.3rem 0}.market-menu>div:last-child{width:100%;margin:.45rem 0}.market-menu button{padding:.4rem .55rem}.market-entry{align-items:start;flex-direction:column;gap:.65rem}}
+@media(max-width:700px){.market-layout{grid-template-columns:minmax(0,1fr)}.market-menu section{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .4rem}.market-menu h2{width:100%;margin:.3rem 0}.market-menu button{width:auto;padding:.4rem .55rem}.market-entry{align-items:start;flex-direction:column;gap:.65rem}}
 
 .market-form label{margin-bottom:0}.market-actions button:not(.primary),.market-run>button{padding:.5rem .85rem;background:var(--panel);border:1px solid var(--line);color:var(--text)}
