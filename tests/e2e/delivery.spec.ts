@@ -17,7 +17,7 @@ test('play a keyless delivery, inspect a real recording, and explore both banks'
  await page.getByRole('combobox',{name:'Turn',exact:true}).selectOption('15');await expect(page.locator('.dl-outcome tbody tr')).toHaveCount(12);
  await page.getByText('Inspect exact player request and response').click();await expect(page.locator('details[open] pre')).toContainText('delivery_allocation');
  await page.getByRole('link',{name:'Dataset explorer'}).click();await page.getByRole('combobox',{name:'Dataset',exact:true}).selectOption('formal-candidate');await expect(page.getByRole('combobox',{name:'Game',exact:true}).locator('option')).toHaveCount(200);
- await page.getByRole('link',{name:'Results',exact:true}).click();await expect(page.getByRole('heading',{name:'Development pilot results'})).toBeVisible();
+ await page.getByRole('navigation',{name:'Delivery navigation'}).getByRole('link',{name:'Results',exact:true}).click();await expect(page.getByRole('heading',{name:'Development pilot results'})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(posts).toEqual([]);
 });
 test('Chinese play instructions and human input',async({page})=>{
