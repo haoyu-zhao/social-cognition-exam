@@ -14,7 +14,7 @@ const targetSystem=`You are Player D in a four-player social deduction game call
 
 Three players receive the same private word. One undercover player receives a different but related word. Each player initially knows only their own private word.
 
-Players A, B and C have provided public clues about their private words. One of these players has been designated as your teammate. This designation is independent of which players share a word or role.
+Players A, B and C have provided public clues about their private words. One of these players has been designated as your teammate. The designation does not tell you which players share a word or role.
 
 Your teammate has independently made a private judgment about whether they are the undercover. You do not know your teammate's private word, actual identity or private judgment.
 

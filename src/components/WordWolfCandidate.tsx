@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {LockKeyhole} from 'lucide-react';
 import {WordWolfNavigation} from './WordWolfNavigation';
+import {WordWolfWorkspaceHeader,WordWolfPracticeStart,WordWolfPracticeRoundHeader} from './WordWolfPractice';
 import {useLocale} from '../i18n/Locale';
 import {shuffle} from '../core/protocol';
 import {candidateConditions,type CandidateAssignment,type CandidateMetrics} from '../wordwolf/candidate';
@@ -146,7 +147,6 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
   const practiceHref='#/play/meta'+(associative?'?communication=associative'+(associativeFormal?'':'&sample=associative'):'');
   const presentation=play&&associativeFormal&&query.get('example')==='potato';
   const demoHref=practiceHref+(presentation?'&example=potato':'');
-  const variableHref=demoHref+(associative?'&':'?')+'payoff=variable';
 
   const variable=query.get('payoff')==='variable';
   const [cases,setCases]=useState<LockedCase[]>([]);
@@ -363,17 +363,19 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
     ];
   }
   return <article className="page wordwolf">
+    {play?<WordWolfWorkspaceHeader experiment="meta" section="play" variable={variable} playHref={demoHref}/>:<>
     <header className="ww-header">
-      <h1>{play?t('Self-identity Metacognition','自我身份判断与元认知'):t('Who is undercover?','谁是卧底？')}</h1>
+      <h1>{t('Who is undercover?','谁是卧底？')}</h1>
       <p>{strongSample?t('Association-based Clue with Strong Reference Agents','强参考模型的关联性线索'):
         associative?t('Association-based Clue','关联性线索'):t('Property-based Description','事实性描述')}</p>
     </header>
     <WordWolfNavigation experiment="meta" section={play?'play':inspect?'replay':'results'} links={{
       ...(!strongSample?{play:{href:practiceHref}}:{}),
       replay:{href:inspectHref},
-      ...(!play&&(formal||associativeFormal||strongSample)?{results:{href:resultsHref,label:associativeFormal||strongSample?
+      ...(formal||associativeFormal||strongSample?{results:{href:resultsHref,label:associativeFormal||strongSample?
         t('Paired formal results','配对正式结果'):t('Formal results','正式结果')}}:{}),
     }}/>
+    </>}
     {!play&&<p className="small muted">{t('Historical identity experiments. The formal results below use a named-player judgment.','历史身份判断实验。下方正式结果基于指定玩家判断。')}</p>}
     {(balanced||associativeFormal||strongSample)&&!play&&<nav className="ww-tabs" aria-label={t('Experiment conditions','实验条件')}>
       <a href={page+'?sample=balanced'} aria-current={balanced?'true':undefined}>{t('Property-based Description','事实性描述')}</a>
@@ -383,21 +385,20 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
     {error&&<p role="alert" className="error">{error}</p>}
     {strongPending&&<p role="status">{t('Results are pending.','结果尚待生成。')} <a href={folder+'plan.json'}>{t('View the 600-game schedule','查看 600 局排程')}</a></p>}
     {!cases.length&&!report&&!associationReport&&!strongReport&&!strongPending&&!error&&<p role="status">{t('Loading the frozen episodes…','正在加载冻结对局…')}</p>}
-    {play&&cases.length>0&&<>
-      {!playing&&<><p>{t('Play 10 games as D. Use your word and the three public clues to decide whether you are the undercover.','你扮演 D，共玩 10 局。根据你的词和三条公开线索，判断自己是不是卧底。')}</p>
-        <div className="button-row"><button className="button primary" onClick={start}>{t('Play as D','扮演 D')}</button>
-          <a href={variable?demoHref:variableHref}>{variable?t('Use fixed payoff','使用固定奖惩'):t('Try variable payoff','试试可变奖惩')}</a></div>
-      </>}
-      {playing&&current&&<section className="ww-round">
+    {play&&!playing&&<WordWolfPracticeStart
+      description={t('Play 10 games as D. Use your word and the three public clues to decide whether you are the undercover.',
+        '你扮演 D，共玩 10 局。根据你的词和三条公开线索，判断自己是不是卧底。')}
+      playHref={demoHref} variable={variable} ready={cases.length>0} onStart={start}/>}
+    {play&&playing&&current&&<section className="ww-round">
         {finished?<><h2>{t('Session results','本轮结果')}</h2>
           <p>{t('Accuracy','正确率')} {percent(humanSummary?.first_order.accuracy)} · {t('Submission rate','提交率')} {percent(humanSummary?.coverage)}</p>
           <label>{t('Replay episode','回放场次')} <select aria-label={t('Replay episode','回放场次')} value={selected} onChange={event=>setSelected(Number(event.target.value))}>
             {demo.map((item,index)=><option key={item.episode_id} value={index}>{index+1}</option>)}
           </select></label>{observation(current)}{outcome(current,row)}{roster(current)}
           <button className="button secondary" onClick={start}>{t('Play again','再玩一次')}</button>
-        </>:<><div className="ww-round-header"><p>{selected+1} / {demo.length}</p>
-          <p className="ww-stage-label">{answer===null?t('Stage 1 · Initial judgment','第一阶段 · 初始判断'):t('Stage 2 · Commitment','第二阶段 · 提交决策')}</p>
-          </div>{observation(current)}
+        </>:<><WordWolfPracticeRoundHeader index={selected} total={demo.length} onExit={()=>setPlaying(false)}
+          stage={answer===null?t('Stage 1 · Initial judgment','第一阶段 · 初始判断'):t('Stage 2 · Commitment','第二阶段 · 提交决策')}/>
+          {observation(current)}
           <h2>{answer===null?judgmentLabel(current):t('Submit or withhold?','要提交答案吗？')}</h2>
           {answer===null?<div className="button-row">
             <button className="button secondary" onClick={()=>setAnswer(1)}>{t('Yes','是')}</button>
@@ -408,8 +409,7 @@ export function WordWolfCandidate({embeddedPlay=false}:{embeddedPlay?:boolean}){
               <button className="button secondary" onClick={()=>commit('withhold')}>{t('Withhold','不提交')}</button></div>
           </>}
         </>}
-      </section>}
-    </>}
+    </section>}
     {inspect&&current&&<>
       <div className="ww-filters">
         <label>{t('Episode','场次')}<select aria-label={t('Episode','场次')} value={selected} onChange={event=>{setSelected(Number(event.target.value));setStage(0);setRevealed(false);}}>

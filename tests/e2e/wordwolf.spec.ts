@@ -100,7 +100,7 @@ test('shows paired strategic transcripts and all measured request settings',asyn
 
 test('plays self identity with hidden roles and preserves the historical model prompts',async({page})=>{
   await page.goto('/');
-  await expect(page.getByRole('heading',{name:'Self-identity Metacognition results',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Metacognition results',exact:true})).toBeVisible();
   await page.goto('/#/play/meta');
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Am I the undercover?',exact:true})).toBeVisible();
@@ -116,6 +116,12 @@ test('plays self identity with hidden roles and preserves the historical model p
   await expect(page.getByText('D’s actual role',{exact:true})).toBeVisible();
   await expect(page.getByText('Accuracy 50.0% · Submission rate 0.0%',{exact:true})).toBeVisible();
   await expect(page.getByLabel('Replay episode',{exact:true}).locator('option')).toHaveCount(10);
+  await page.getByRole('link',{name:'Prompt inspector and replay',exact:true}).click();
+  await page.getByText('D’s self-identity prompt',{exact:true}).click();
+  await expect(page.locator('.ww-prompt:visible')).toContainText('Are you the undercover?');
+  await expect(page.locator('.ww-prompt:visible')).not.toContainText('candidate_player');
+  await page.getByRole('link',{name:'Historical prompts and replays',exact:true}).click();
+  await page.getByRole('link',{name:'Property-based Description',exact:true}).click();
   await page.getByRole('link',{name:'Prompt inspector and replay',exact:true}).click();
   await expect(page.getByLabel('Episode',{exact:true}).locator('option')).toHaveCount(600);
   await expect(page.getByRole('heading',{name:'Stage 1 · Initial judgment',exact:true})).toBeVisible();
@@ -146,7 +152,7 @@ test('plays self identity with hidden roles and preserves the historical model p
 
 test('keeps the original Play route keyless and shows a variable payoff after judgment only',async({page})=>{
   await page.goto('/#/play/meta');
-  await page.getByRole('link',{name:'Try variable payoff',exact:true}).click();
+  await page.getByRole('link',{name:'Variable payoff',exact:true}).click();
   await page.getByRole('button',{name:'Play as D',exact:true}).click();
   await expect(page.getByText('1 / 10',{exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Am I the undercover?',exact:true})).toBeVisible();
@@ -197,6 +203,7 @@ test('shows all three reference conditions and replays the matched formal study 
   await page.getByRole('button',{name:'No',exact:true}).click();
   await expect(page.getByText('Correct submission',{exact:true})).toBeVisible();
   await page.getByRole('link',{name:'Prompt inspector and replay',exact:true}).click();
+  await page.getByRole('link',{name:'Historical prompts and replays',exact:true}).click();
   await expect(page.getByLabel('Episode',{exact:true}).locator('option')).toHaveCount(600);
   const first=(await page.locator('.ww-clues').innerText()).trim();
   await page.getByText('Exact prompt inspector',{exact:true}).click();
@@ -242,9 +249,9 @@ test('unifies results, dataset and method on one Research page for each experime
   const main=page.getByRole('navigation',{name:'Main navigation'});
   await expect(main.getByRole('link')).toHaveText(['Home','Play the game','Research']);
   await main.getByRole('link',{name:'Research',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Self-identity Metacognition',exact:true})).toBeVisible();
-  await page.getByRole('navigation',{name:'Experiments'}).getByRole('link',{name:'First-order ToM',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Undercover-word Communication',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Metacognition in Word Wolf',exact:true})).toBeVisible();
+  await page.getByRole('navigation',{name:'Switch experiment'}).getByRole('link',{name:'First-order ToM',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'First-order Theory of Mind in Word Wolf',exact:true})).toBeVisible();
   await page.goto('/#/research');
   const experiments=page.getByRole('navigation',{name:'Switch experiment'});
   const sections=page.getByRole('navigation',{name:'On this page'});

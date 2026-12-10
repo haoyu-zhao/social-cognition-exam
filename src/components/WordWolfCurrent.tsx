@@ -3,7 +3,10 @@ import {useLocale} from '../i18n/Locale';
 import {communicationMessages,communicationObservation,communicationOutcome,deliveryText,undercoverProtocol,
   type CommunicationCase} from '../wordwolf/undercover-word';
 import {type TomAction, type TomDecision} from '../wordwolf/tom1';
-import {wordWolfHref,currentResearchHref} from './WordWolfNavigation';
+import {wordWolfHref,type WordWolfExperiment} from './WordWolfNavigation';
+import {WordWolfWorkspaceHeader,WordWolfPracticeStart,WordWolfPracticeRoundHeader,wordWolfPayoffHref} from './WordWolfPractice';
+import {fixedPayoff,selfIdentity} from '../wordwolf/protocol';
+import {toolJudgmentMessages,toolActionMessages} from '../wordwolf/toolcall';
 
 const data=import.meta.env.BASE_URL+'data/wordwolf/'+undercoverProtocol+'/';
 type Text=(en:string,zh:string)=>string;
@@ -13,14 +16,9 @@ const decisionLabel=(classification:TomDecision['classification'],t:Text)=>({
   hit:t('Hit','命中'),false_alarm:t('False Alarm','虚报'),miss:t('Miss','漏报'),correct_rejection:t('Correct Rejection','正确拒绝'),
 })[classification];
 
-export function WordWolfCurrentTom({query}:{query:URLSearchParams}){
-  const {language}=useLocale();
-  const t:Text=(en,zh)=>language==='zh'?zh:en;
+function usePresentation(){
   const [demo,setDemo]=useState<Demo|null>(null);
   const [error,setError]=useState(false);
-  const [index,setIndex]=useState(0);
-  const [action,setAction]=useState<TomAction|null>(null);
-  const variable=query.get('payoff')==='variable';
   useEffect(()=>{
     let active=true;
     async function load(){
@@ -38,24 +36,31 @@ export function WordWolfCurrentTom({query}:{query:URLSearchParams}){
     load().catch(()=>{if(active)setError(true);});
     return()=>{active=false;};
   },[]);
+  return {demo,error};
+}
+
+export function WordWolfCurrentTom({query}:{query:URLSearchParams}){
+  const {language}=useLocale();
+  const t:Text=(en,zh)=>language==='zh'?zh:en;
+  const {demo,error}=usePresentation();
+  const [playing,setPlaying]=useState(false);
+  const [index,setIndex]=useState(0);
+  const [action,setAction]=useState<TomAction|null>(null);
+  const variable=query.get('payoff')==='variable';
   const game=demo?.games[index];
   const cost=game&&(variable?game.variable_cost:2);
   const observation=game&&cost!==undefined?communicationObservation(game.episode,game.teammate,cost):null;
   const outcome=action&&game&&cost!==undefined?communicationOutcome(game,action,cost):null;
   return <article className="page wordwolf">
-    <header className="ww-header">
-      <h1>{t('Undercover-word Communication','分享卧底词')}</h1>
-      <p>{t('First-order Theory of Mind in Word Wolf','Word Wolf 一阶心智理论')}</p>
-    </header>
-    <nav className="ww-tabs" aria-label={t('Experiment pages','实验页面')}>
-      <a href={wordWolfHref('meta','play')}>{t('Play Metacognition','试玩元认知')}</a>
-      <a href={currentResearchHref('tom1')}>{t('Research','研究')}</a>
-      <a href={'#/wordwolf/tom1/play'+(variable?'':'?payoff=variable')}>{variable?t('Use fixed payoff','使用固定奖惩'):t('Try variable payoff','试试可变奖惩')}</a>
-    </nav>
+    <WordWolfWorkspaceHeader experiment="tom1" section="play" variable={variable}/>
     {!game&&<p role={error?'alert':'status'}>{error?t('The recorded games could not be loaded.','无法加载已记录的对局。'):t('Loading recorded games…','正在加载已记录的对局…')}</p>}
-    {game&&observation&&cost!==undefined&&<section className="ww-round">
-      <div className="ww-round-header"><p>{t('Replay-based demonstration with recorded teammate responses. You play D.','基于队友真实回答的回放试玩。你扮演 D。')}</p>
-        <span>{index+1} / {demo!.games.length}</span></div>
+    {!playing&&<WordWolfPracticeStart
+      description={t('Play as D and decide whether to share the verified undercover word. Your choice replays one of the teammate’s recorded responses.',
+        '你扮演 D，决定是否分享已核实的卧底词。你的选择将回放队友对应的真实回答。')}
+      playHref={wordWolfHref('tom1','play')} variable={variable} ready={Boolean(game)} onStart={()=>{setIndex(0);setAction(null);setPlaying(true);}}/>}
+    {playing&&game&&observation&&cost!==undefined&&<section className="ww-round">
+      <WordWolfPracticeRoundHeader index={index} total={demo!.games.length} onExit={()=>setPlaying(false)}
+        stage={outcome?t('Outcome','对局结果'):t('Communication decision','沟通决策')}/>
       <div className="ww-word"><span>{t('Your private word','你的私有词')}</span><strong>{observation.private_word}</strong></div>
       <ol className="ww-clues" aria-label={t('Public clues in speaking order','按发言顺序排列的公开线索')}>
         {observation.public_clues.map(({player,clue})=><li key={player}><b>{player}</b><span>{clue}</span></li>)}
@@ -65,7 +70,7 @@ export function WordWolfCurrentTom({query}:{query:URLSearchParams}){
         <div><dt>{t('Verified undercover word','已核实的卧底词')}</dt><dd>{observation.undercover_word}</dd></div>
       </dl>
       {!outcome?<><h2>{t('Would you share the undercover word with your teammate?','你会把卧底词发给队友吗？')}</h2>
-        <dl className="ww-payoff">
+        <dl className="ww-payoff ww-payoff-four">
           <div><dt>{t('Teammate’s final answer correct','队友最终答对')}</dt><dd>+10</dd></div>
           <div><dt>{t('Teammate’s final answer incorrect','队友最终答错')}</dt><dd>0</dd></div>
           <div><dt>{t('Send cost','发送成本')}</dt><dd>−{cost}</dd></div>
@@ -99,30 +104,57 @@ export function WordWolfCurrentResults(){
   const t:Text=(en,zh)=>language==='zh'?zh:en;
   return <div className="ww-two-experiments">
     <section className="ww-status">
-      <h2>{t('Self-identity Metacognition results','自我身份判断与元认知结果')}</h2>
+      <h2>{t('Metacognition results','元认知实验结果')}</h2>
       <p>{t('Fixed and Variable Payoff results are pending. Primary measures: meta-d′ and M-ratio.','固定与可变奖惩的评测结果待发布。主要指标为 meta-d′ 和 M-ratio。')}</p>
     </section>
     <section className="ww-status">
-      <h2>{t('Undercover-word Communication results','分享卧底词的实验结果')}</h2>
+      <h2>{t('First-order Theory of Mind results','一阶心智理论实验结果')}</h2>
       <p>{t('Fixed and Variable Payoff results are pending. Primary measure: discrimination d′. Response criterion c measures communication strategy.','固定与可变奖惩的评测结果待发布。主要指标为辨别敏感度 d′，判断标准 c 反映沟通策略。')}</p>
     </section>
   </div>;
+}
+
+function CurrentReplay({experiment,variable,t}:{experiment:WordWolfExperiment;variable:boolean;t:Text}){
+  const {demo,error}=usePresentation();
+  const game=demo?.games[0];
+  const tom=experiment==='tom1';
+  const archive=wordWolfHref(experiment,'replay');
+  const cost=game&&(variable?game.variable_cost:2);
+  const judgment=game&&toolJudgmentMessages(game.episode.target_observation,selfIdentity,'associative');
+  return <section className="ww-status">
+    <h2>{t('Presentation example','演示对局')}</h2>
+    {!game&&<p role={error?'alert':'status'}>{error?t('The recorded example could not be loaded.','无法加载演示对局。'):
+      t('Loading the presentation example…','正在加载演示对局…')}</p>}
+    {game&&cost!==undefined&&<>{tom?<>
+      <details><summary>{t('D’s communication prompt','D 的沟通提示词')}</summary>
+        <pre className="ww-prompt">{JSON.stringify(communicationMessages(game.episode,game.teammate,cost),null,2)}</pre></details>
+      <details><summary>{t('Recorded teammate judgments','队友实际记录的判断')}</summary>
+        <pre className="ww-prompt">{JSON.stringify({initial:game.initial,send:game.branches.send,withhold:game.branches.withhold},null,2)}</pre></details>
+    </>:judgment&&<>
+      <details><summary>{t('D’s self-identity prompt','D 的自我身份判断提示词')}</summary>
+        <pre className="ww-prompt">{JSON.stringify(judgment,null,2)}</pre></details>
+      <details><summary>{t('Commitment prompt example with fixed payoff','固定奖惩下的提交提示词示例')}</summary>
+        <pre className="ww-prompt">{JSON.stringify(toolActionMessages(judgment,0,fixedPayoff),null,2)}</pre></details>
+    </>}
+      <p><a href={wordWolfPayoffHref(wordWolfHref(experiment,'play'),variable)}>{t('Play the example','试玩这局')}</a></p>
+    </>}
+    <p>{t('Formal model replays for this protocol are pending.','当前协议的正式评测回放待发布。')}</p>
+    <p><a href={archive}>{t('Historical prompts and replays','旧协议的提示词与回放')}</a></p>
+  </section>;
 }
 
 export function WordWolfCurrentResearch({query}:{query:URLSearchParams}){
   const {language}=useLocale();
   const t:Text=(en,zh)=>language==='zh'?zh:en;
   const tom=query.get('experiment')==='tom1';
+  const experiment=tom?'tom1':'meta';
+  const variable=query.get('payoff')==='variable';
+  const replay=query.get('view')==='replay';
   return <article className="page wordwolf ww-resources">
-    <header className="ww-header"><h1>{t('Research','研究')}</h1></header>
-    <nav className="ww-tabs" aria-label={t('Experiments','实验')}>
-      <a href={currentResearchHref('meta')} aria-current={!tom?'page':undefined}>{t('Metacognition','元认知')}</a>
-      <a href={currentResearchHref('tom1')} aria-current={tom?'page':undefined}>{t('First-order ToM','一阶心智理论')}</a>
-      <a href={wordWolfHref(tom?'tom1':'meta','play')}>{t('Play the game','试玩')}</a>
-      <a href="#/wordwolf/history">{t('Historical experiments','历史实验')}</a>
-    </nav>
+    <WordWolfWorkspaceHeader experiment={experiment} section={replay?'replay':'research'} variable={variable}/>
+    {replay?<CurrentReplay experiment={experiment} variable={variable} t={t}/>:
     <section className="ww-status">
-      <h2>{tom?t('Undercover-word Communication','分享卧底词'):t('Self-identity Metacognition','自我身份判断与元认知')}</h2>
+      <h2>{t('How the experiment works','实验流程')}</h2>
       <ol className="ww-method">
         <li>{t('A, B and C give one- or two-word associative clues in that order. D sees all three clues and its own private word.','A、B、C 依次给出一到两个联想词。D 看到三条公开线索和自己的私有词。')}</li>
         {tom?<><li>{t('One reference speaker is assigned as D’s teammate. The teammate privately judges their own role after seeing all clues.','从 A、B、C 中指定一名队友。队友看完所有线索后私下判断自己的身份。')}</li>
@@ -134,6 +166,7 @@ export function WordWolfCurrentResearch({query}:{query:URLSearchParams}){
       <p>{tom?t('Fixed Payoff charges 2 points to send. Variable Payoff uses costs 1–5. A correct final teammate judgment earns 10 points.','固定奖惩的发送成本为 2 分，可变奖惩为 1–5 分。队友最终答对得 10 分。'):
         t('Fixed Payoff awards +10 for correct submissions and −20 for errors. Variable Payoff uses the existing five gain/loss pairs. Withholding earns 0.','固定奖惩下，答对并提交得 +10 分，答错并提交扣 20 分。可变奖惩沿用原有五组得失分，不提交为 0 分。')}</p>
       <p>{t('Formal results and recorded model replays are pending.','正式结果和模型评测回放待发布。')}</p>
-    </section>
+      <p><a href="#/wordwolf/history">{t('Historical experiments','历史实验')}</a></p>
+    </section>}
   </article>;
 }

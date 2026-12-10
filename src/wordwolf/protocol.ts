@@ -168,7 +168,10 @@ export function judgmentMessages(observation:TargetObservation,task:CognitiveTas
     private_word:observation.private_word,
     descriptions:observation.descriptions.map(({player,description})=>({player,description})),
   };
-  return [{role:'system',content:task.type==='self_identity'?targetSystem:communication==='associative'?associativeCandidateSystem:candidateIdentitySystem},
+  return [{role:'system',content:task.type==='self_identity'?(communication==='associative'?
+      targetSystem.replace('describing their private words without directly revealing them','giving short associative clues about their private words without directly revealing them')
+        .replace('the descriptions provided by the other three players','the public clues from the other three players'):targetSystem):
+      communication==='associative'?associativeCandidateSystem:candidateIdentitySystem},
     {role:'user',content:JSON.stringify(task.type==='self_identity'?{...visible,task:targetTask}:{
       ...visible,candidate_player:task.candidate_player,
       task:`Is Player ${task.candidate_player} the undercover? Return {"answer_role":1} for yes or {"answer_role":0} for no.`,

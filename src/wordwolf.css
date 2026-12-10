@@ -116,3 +116,14 @@
 .tom-criterion-curve svg{display:block;width:100%;height:auto}
 .tom-criterion-curve figcaption{font-size:.84rem;color:var(--muted)}
 .tom-criterion-line{stroke:#18806f;stroke-width:1.6}
+
+.ww-workspace-heading h1{font-size:clamp(1.8rem,5vw,3.15rem);line-height:1.1;letter-spacing:-.045em;margin:0}
+.ww-workspace-heading>p:last-child{font-size:clamp(1rem,2.5vw,1.25rem);margin:.55rem 0 0}
+@media(max-width:540px){.ww-workspace-heading h1{min-block-size:2.2em}}
+.ww-practice-start{max-width:720px;margin:2rem auto;padding:clamp(1rem,4vw,1.75rem);border:1px solid var(--border);border-radius:14px}
+.ww-practice-start>p{margin:0 0 1.2rem}
+.ww-practice-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.9rem 1.25rem}
+.ww-practice-controls .tom-mode a{padding-inline:.65rem;font-size:.95rem}
+.ww-practice-round-header .text-link{font-size:.85rem}
+.ww-payoff-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:520px){.ww-payoff-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
