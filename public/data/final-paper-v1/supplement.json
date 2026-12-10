@@ -1531,8 +1531,8 @@
     },
     "hanabi": {
       "2": {
-        "n": 0,
-        "mean": null,
+        "n": 1,
+        "mean": 21.0,
         "sd": null,
         "ci": null
       },
@@ -1560,8 +1560,25 @@
       "meta": [],
       "tom": []
     },
-    "games": [],
-    "termination": {}
+    "games": [
+      {
+        "players": 2,
+        "seed": 3,
+        "score": 21,
+        "termination": "deck",
+        "turns": 73,
+        "actions": {
+          "Reveal": 31,
+          "failed_plays": 0,
+          "information_tokens_spent": 31,
+          "Play": 21,
+          "Discard": 21
+        }
+      }
+    ],
+    "termination": {
+      "deck": 1
+    }
   },
   "openai/gpt-6-luna": {
     "wordwolf": {},
@@ -8442,14 +8459,7 @@
     "blockers": {},
     "unresolved_stages": {
       "meta": [],
-      "tom": [
-        {
-          "episode": "wordwolf_candidate_balanced_v1_test_000254",
-          "stage": "fixed",
-          "error": "The operation was aborted due to timeout",
-          "attempts": 1
-        }
-      ]
+      "tom": []
     },
     "games": [],
     "termination": {}

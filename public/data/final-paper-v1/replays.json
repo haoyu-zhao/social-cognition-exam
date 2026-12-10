@@ -1,5 +1,12 @@
 [
   {
+    "model": "openai/gpt-6.2-sol",
+    "players": 2,
+    "seed": 3,
+    "phase": "formal",
+    "file": "replays/formal-openai_gpt-6.2-sol-2p-3.json"
+  },
+  {
     "model": "deepseek/deepseek-v4.1-flash-1017",
     "players": 4,
     "seed": 40001,
