@@ -1,8 +1,8 @@
 # Thinking about Thinking
 
-Formal evaluation snapshot, 2026-12-11T01:37:43+00:00.
+Formal evaluation snapshot, 2026-12-11T02:01:56+00:00.
 
-Completed Hanabi games: 90/120. Smoke tests are excluded.
+Completed Hanabi games: 95/120. Smoke tests are excluded.
 
 - DeepSeek V4.1 Flash 1017 achieved 78.8% initial accuracy in 600 games, with task d′ 1.606, meta-d′ 1.690 and M-ratio 1.052. It submitted 91.3% of judgments. The supplementary table gives fit status and uncertainty.
 - DeepSeek V4.1 Flash 1017 had fixed-cost ToM d′ 0.679 and criterion -0.910.
@@ -13,8 +13,8 @@ Completed Hanabi games: 90/120. Smoke tests are excluded.
 
 Primary model-level correlations:
 
-- fixed_task: n = 1, rho = —, Holm-adjusted p = —.
-- fixed_m: n = 1, rho = —, Holm-adjusted p = —.
-- fixed_tom: n = 1, rho = —, Holm-adjusted p = —.
+- fixed_task: n = 2, rho = —, Holm-adjusted p = —.
+- fixed_m: n = 2, rho = —, Holm-adjusted p = —.
+- fixed_tom: n = 2, rho = —, Holm-adjusted p = —.
 
 The supplement reports exact included configurations, partial and leave-family-out analyses. Missing measurements and non-estimable fits remain blank. The number of model configurations limits precision. Homogeneous self-play also involves memory, game strategy and general reasoning. Observational associations cannot establish causation.

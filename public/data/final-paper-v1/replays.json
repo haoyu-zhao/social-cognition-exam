@@ -506,9 +506,37 @@
   {
     "model": "openai/gpt-6.2-sol",
     "players": 5,
+    "seed": 13,
+    "phase": "formal",
+    "file": "replays/formal-openai_gpt-6.2-sol-5p-13.json"
+  },
+  {
+    "model": "openai/gpt-6.2-sol",
+    "players": 5,
+    "seed": 17,
+    "phase": "formal",
+    "file": "replays/formal-openai_gpt-6.2-sol-5p-17.json"
+  },
+  {
+    "model": "openai/gpt-6.2-sol",
+    "players": 5,
+    "seed": 19,
+    "phase": "formal",
+    "file": "replays/formal-openai_gpt-6.2-sol-5p-19.json"
+  },
+  {
+    "model": "openai/gpt-6.2-sol",
+    "players": 5,
     "seed": 2,
     "phase": "formal",
     "file": "replays/formal-openai_gpt-6.2-sol-5p-2.json"
+  },
+  {
+    "model": "openai/gpt-6.2-sol",
+    "players": 5,
+    "seed": 23,
+    "phase": "formal",
+    "file": "replays/formal-openai_gpt-6.2-sol-5p-23.json"
   },
   {
     "model": "openai/gpt-6.2-sol",
@@ -614,6 +642,13 @@
     "seed": 11,
     "phase": "formal",
     "file": "replays/formal-tencent_hy4-flash-3p-11.json"
+  },
+  {
+    "model": "tencent/hy4-flash",
+    "players": 3,
+    "seed": 13,
+    "phase": "formal",
+    "file": "replays/formal-tencent_hy4-flash-3p-13.json"
   },
   {
     "model": "tencent/hy4-flash",

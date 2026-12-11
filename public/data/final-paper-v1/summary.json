@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T01:37:43+00:00",
+  "timestamp": "2026-12-11T02:01:56+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -82,7 +82,7 @@
       ],
       "hanabi": [
         10,
-        4,
+        5,
         0,
         0
       ],
@@ -152,15 +152,15 @@
         10,
         10,
         10,
-        6
+        10
       ],
       "mean": [
         15.8,
         18.2,
         18.0,
-        null
+        16.6
       ],
-      "average": null,
+      "average": 17.15,
       "fixed_task": 2.2961044417609466,
       "fixed_meta": 2.8121667745459153,
       "fixed_m": 1.2247556005724138,
@@ -201,8 +201,9 @@
       "p2": 15.8,
       "p3": 18.2,
       "p4": 18.0,
-      "p5": null,
-      "status": "partial"
+      "p5": 16.6,
+      "sd": 1.7910031568069074,
+      "status": "complete"
     }
   ],
   "correlations": [
@@ -212,9 +213,10 @@
       "control": null,
       "omitted_family": null,
       "models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1017",
+        "openai/gpt-6.2-sol"
       ],
-      "n": 1,
+      "n": 2,
       "rho": null,
       "ci": null,
       "p": null,
@@ -226,9 +228,10 @@
       "control": null,
       "omitted_family": null,
       "models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1017",
+        "openai/gpt-6.2-sol"
       ],
-      "n": 1,
+      "n": 2,
       "rho": null,
       "ci": null,
       "p": null,
@@ -240,9 +243,10 @@
       "control": null,
       "omitted_family": null,
       "models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1017",
+        "openai/gpt-6.2-sol"
       ],
-      "n": 1,
+      "n": 2,
       "rho": null,
       "ci": null,
       "p": null,
