@@ -709,6 +709,20 @@
   {
     "model": "tencent/hy4-flash",
     "players": 4,
+    "seed": 11,
+    "phase": "formal",
+    "file": "replays/formal-tencent_hy4-flash-4p-11.json"
+  },
+  {
+    "model": "tencent/hy4-flash",
+    "players": 4,
+    "seed": 19,
+    "phase": "formal",
+    "file": "replays/formal-tencent_hy4-flash-4p-19.json"
+  },
+  {
+    "model": "tencent/hy4-flash",
+    "players": 4,
     "seed": 2,
     "phase": "formal",
     "file": "replays/formal-tencent_hy4-flash-4p-2.json"
@@ -726,6 +740,34 @@
     "seed": 7,
     "phase": "formal",
     "file": "replays/formal-tencent_hy4-flash-4p-7.json"
+  },
+  {
+    "model": "tencent/hy4-flash",
+    "players": 5,
+    "seed": 17,
+    "phase": "formal",
+    "file": "replays/formal-tencent_hy4-flash-5p-17.json"
+  },
+  {
+    "model": "tencent/hy4-flash",
+    "players": 5,
+    "seed": 23,
+    "phase": "formal",
+    "file": "replays/formal-tencent_hy4-flash-5p-23.json"
+  },
+  {
+    "model": "tencent/hy4-flash",
+    "players": 5,
+    "seed": 5,
+    "phase": "formal",
+    "file": "replays/formal-tencent_hy4-flash-5p-5.json"
+  },
+  {
+    "model": "tencent/hy4-flash",
+    "players": 5,
+    "seed": 7,
+    "phase": "formal",
+    "file": "replays/formal-tencent_hy4-flash-5p-7.json"
   },
   {
     "model": "deepseek/deepseek-v4.1-flash-1017",

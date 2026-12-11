@@ -1,8 +1,8 @@
 # Thinking about Thinking
 
-Formal evaluation snapshot, 2026-12-11T03:52:07+00:00.
+Formal evaluation snapshot, 2026-12-11T08:35:28+00:00.
 
-Completed Hanabi games: 104/120. Smoke tests are excluded.
+Completed Hanabi games: 110/120. Smoke tests are excluded.
 
 - DeepSeek V4.1 Flash 1017 achieved 78.8% initial accuracy in 600 games, with task d′ 1.606, meta-d′ 1.690 and M-ratio 1.052. It submitted 91.3% of judgments. The supplementary table gives fit status and uncertainty.
 - DeepSeek V4.1 Flash 1017 had fixed-cost ToM d′ 0.679 and criterion -0.910.
