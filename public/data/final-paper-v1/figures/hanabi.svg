@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-10T23:58:52.008064</dc:date>
+    <dc:date>2026-12-11T00:25:04.438360</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -184,6 +184,26 @@ z
     </g>
    </g>
    <g id="line2d_12">
+    <path d="M 52.794773 69.388175
+" clip-path="url(#p269c3d219a)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5; stroke-linecap: square"/>
+    <defs>
+     <path id="m7eb62cd1f5" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #ff7f0e"/>
+    </defs>
+    <g clip-path="url(#p269c3d219a)">
+     <use xlink:href="#m7eb62cd1f5" x="52.794773" y="69.388175" style="fill: #ff7f0e; stroke: #ff7f0e"/>
+    </g>
+   </g>
+   <g id="line2d_13">
     <path d="M 52.794773 78.260495
 L 163.943258 60.515855
 " clip-path="url(#p269c3d219a)" style="fill: none; stroke: #aec7e8; stroke-width: 1.5; stroke-linecap: square"/>
@@ -217,19 +237,19 @@ L 402.9125 195.079375
    </g>
    <g id="legend_1">
     <g id="patch_5">
-     <path d="M 407.1125 32.653125
-L 507.152187 32.653125
-Q 508.352187 32.653125 508.352187 31.453125
+     <path d="M 407.1125 41.46
+L 507.152187 41.46
+Q 508.352187 41.46 508.352187 40.26
 L 508.352187 14.439375
 Q 508.352187 13.239375 507.152187 13.239375
 L 407.1125 13.239375
 Q 405.9125 13.239375 405.9125 14.439375
-L 405.9125 31.453125
-Q 405.9125 32.653125 407.1125 32.653125
+L 405.9125 40.26
+Q 405.9125 41.46 407.1125 41.46
 z
 " style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"/>
     </g>
-    <g id="line2d_13">
+    <g id="line2d_14">
      <path d="M 408.3125 18.098437
 L 414.3125 18.098437
 L 420.3125 18.098437
@@ -241,17 +261,29 @@ L 420.3125 18.098437
     <g id="text_13">
      <text style="font: 6px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="425.1125" y="20.198437" transform="rotate(-0 425.1125 20.198437)">DeepSeek V4.1 Flash 1017</text>
     </g>
-    <g id="line2d_14">
+    <g id="line2d_15">
      <path d="M 408.3125 26.905312
 L 414.3125 26.905312
 L 420.3125 26.905312
-" style="fill: none; stroke: #aec7e8; stroke-width: 1.5; stroke-linecap: square"/>
+" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5; stroke-linecap: square"/>
      <g>
-      <use xlink:href="#m71222f8724" x="414.3125" y="26.905312" style="fill: #aec7e8; stroke: #aec7e8"/>
+      <use xlink:href="#m7eb62cd1f5" x="414.3125" y="26.905312" style="fill: #ff7f0e; stroke: #ff7f0e"/>
      </g>
     </g>
     <g id="text_14">
-     <text style="font: 6px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="425.1125" y="29.005312" transform="rotate(-0 425.1125 29.005312)">GPT-6.2 Sol</text>
+     <text style="font: 6px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="425.1125" y="29.005312" transform="rotate(-0 425.1125 29.005312)">Hy4 Flash</text>
+    </g>
+    <g id="line2d_16">
+     <path d="M 408.3125 35.712187
+L 414.3125 35.712187
+L 420.3125 35.712187
+" style="fill: none; stroke: #aec7e8; stroke-width: 1.5; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m71222f8724" x="414.3125" y="35.712187" style="fill: #aec7e8; stroke: #aec7e8"/>
+     </g>
+    </g>
+    <g id="text_15">
+     <text style="font: 6px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="425.1125" y="37.812187" transform="rotate(-0 425.1125 37.812187)">GPT-6.2 Sol</text>
     </g>
    </g>
   </g>
