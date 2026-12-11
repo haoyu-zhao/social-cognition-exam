@@ -17,9 +17,9 @@
     "ToM d′": 0.4431781840951281,
     "Hanabi 2P": 17.0,
     "Hanabi 3P": 17.9,
-    "Hanabi 4P": null,
+    "Hanabi 4P": 18.3,
     "Hanabi 5P": 16.6,
-    "Hanabi mean ± SD": null
+    "Hanabi mean ± SD": "17.450 ± 1.518"
   },
   {
     "Model": "GPT-6.2 Sol",

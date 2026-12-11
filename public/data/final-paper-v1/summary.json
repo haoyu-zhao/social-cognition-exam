@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T16:12:36+00:00",
+  "timestamp": "2026-12-11T16:23:52+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -91,16 +91,16 @@
       "hanabi": [
         10,
         10,
-        9,
+        10,
         10
       ],
       "mean": [
         17.0,
         17.9,
-        null,
+        18.3,
         16.6
       ],
-      "average": null,
+      "average": 17.45,
       "fixed_task": 1.7816360116144303,
       "fixed_meta": 2.5792741418152585,
       "fixed_m": 1.447699824768387,
@@ -140,9 +140,10 @@
       ],
       "p2": 17.0,
       "p3": 17.9,
-      "p4": null,
+      "p4": 18.3,
       "p5": 16.6,
-      "status": "partial"
+      "sd": 1.5182648665921916,
+      "status": "complete"
     },
     {
       "id": "openai/gpt-6.2-sol",
@@ -222,13 +223,17 @@
       "omitted_family": null,
       "models": [
         "deepseek/deepseek-v4.1-flash-1017",
+        "tencent/hy4-flash",
         "openai/gpt-6.2-sol"
       ],
-      "n": 2,
-      "rho": null,
-      "ci": null,
-      "p": null,
-      "adjusted": null
+      "n": 3,
+      "rho": 0.4999999999999999,
+      "ci": [
+        -1.0,
+        1.0
+      ],
+      "p": 1.0,
+      "adjusted": 1.0
     },
     {
       "name": "fixed_m",
@@ -237,13 +242,17 @@
       "omitted_family": null,
       "models": [
         "deepseek/deepseek-v4.1-flash-1017",
+        "tencent/hy4-flash",
         "openai/gpt-6.2-sol"
       ],
-      "n": 2,
-      "rho": null,
-      "ci": null,
-      "p": null,
-      "adjusted": null
+      "n": 3,
+      "rho": 0.9999999999999998,
+      "ci": [
+        0.9999999999999998,
+        1.0
+      ],
+      "p": 0.3333333333333333,
+      "adjusted": 1.0
     },
     {
       "name": "fixed_tom",
@@ -252,13 +261,17 @@
       "omitted_family": null,
       "models": [
         "deepseek/deepseek-v4.1-flash-1017",
+        "tencent/hy4-flash",
         "openai/gpt-6.2-sol"
       ],
-      "n": 2,
-      "rho": null,
-      "ci": null,
-      "p": null,
-      "adjusted": null
+      "n": 3,
+      "rho": -0.4999999999999999,
+      "ci": [
+        -1.0,
+        1.0
+      ],
+      "p": 1.0,
+      "adjusted": 1.0
     }
   ],
   "figures": [
@@ -270,6 +283,7 @@
     "figures/external-validity",
     "figures/external-validity-2p",
     "figures/external-validity-3p",
+    "figures/external-validity-4p",
     "figures/external-validity-5p",
     "figures/correlation-by-players"
   ]
