@@ -1549,12 +1549,12 @@
         ]
       },
       "4": {
-        "n": 6,
+        "n": 9,
         "mean": 18.0,
-        "sd": 1.4142135623730951,
+        "sd": 1.224744871391589,
         "ci": [
-          17.0,
-          19.0
+          17.22222222222222,
+          18.77777777777778
         ]
       },
       "5": {
@@ -1880,6 +1880,48 @@
       },
       {
         "players": 4,
+        "seed": 13,
+        "score": 17,
+        "termination": "deck",
+        "turns": 66,
+        "actions": {
+          "Reveal": 29,
+          "failed_plays": 1,
+          "information_tokens_spent": 29,
+          "Play": 18,
+          "Discard": 19
+        }
+      },
+      {
+        "players": 4,
+        "seed": 17,
+        "score": 19,
+        "termination": "deck",
+        "turns": 64,
+        "actions": {
+          "Reveal": 27,
+          "failed_plays": 0,
+          "information_tokens_spent": 27,
+          "Play": 19,
+          "Discard": 18
+        }
+      },
+      {
+        "players": 4,
+        "seed": 19,
+        "score": 18,
+        "termination": "deck",
+        "turns": 63,
+        "actions": {
+          "Reveal": 26,
+          "failed_plays": 1,
+          "information_tokens_spent": 26,
+          "Play": 19,
+          "Discard": 18
+        }
+      },
+      {
+        "players": 4,
         "seed": 2,
         "score": 18,
         "termination": "deck",
@@ -1936,7 +1978,7 @@
       }
     ],
     "termination": {
-      "deck": 26
+      "deck": 29
     }
   },
   "openai/gpt-6-luna": {
@@ -10109,8 +10151,8 @@
         ]
       },
       "3": {
-        "n": 0,
-        "mean": null,
+        "n": 1,
+        "mean": 17.0,
         "sd": null,
         "ci": null
       },
@@ -10278,10 +10320,25 @@
           "Discard": 24,
           "Invalid": 3
         }
+      },
+      {
+        "players": 3,
+        "seed": 2,
+        "score": 17,
+        "termination": "deck",
+        "turns": 66,
+        "actions": {
+          "Reveal": 26,
+          "failed_plays": 2,
+          "information_tokens_spent": 26,
+          "Play": 19,
+          "Invalid": 2,
+          "Discard": 19
+        }
       }
     ],
     "termination": {
-      "deck": 10
+      "deck": 11
     }
   },
   "x-ai/grok-4.7": {
