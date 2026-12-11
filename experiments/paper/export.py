@@ -178,7 +178,7 @@ by_id = {r['id']: r for r in rows}
 rows = [by_id[r['id']] for r in active_roster(plan)]
 analysis=analyze(rows)
 save('analysis.json',analysis);save('supplement.json',supp);save('records.json',records)
-figures=render(out,rows,analysis['primary'],curves)
+figures=render(out,rows,analysis,curves)
 timestamp=datetime.now(timezone.utc).isoformat(timespec='seconds')
 save('summary.json',dict(timestamp=timestamp,rows=rows,correlations=analysis['primary'],figures=figures))
 def export_table(number,headers,values):

@@ -41,7 +41,7 @@ export function StudyResults({experiment}:{experiment:string}){
   const selected=tabs.find(([key])=>key===experiment)??tabs[0];
   const [kind,title]=selected;
   const plotNames:Record<string,string[]>={
-    meta:['metacognition','variable-payoff'],tom:['theory-of-mind','variable-cost'],hanabi:['hanabi','external-validity']
+    meta:['metacognition','variable-payoff'],tom:['theory-of-mind','variable-cost'],hanabi:['hanabi']
   };
   const tableNumber=kind==='meta'?1:kind==='tom'?2:3;
   return <article className="page study-results">
@@ -76,6 +76,18 @@ export function StudyResults({experiment}:{experiment:string}){
           {rows.map(r=><tr key={r.id}><th scope="row">{r.name}</th>{r.hanabi.map((n,i)=><td key={i}>{r.mean[i]!=null&&<strong>{r.mean[i]?.toFixed(1)} · </strong>}{n}/10</td>)}<td>{games(r)}/40</td><td>{r.average?.toFixed(2)??'—'}</td></tr>)}
         </ResultTable>
         <p><a href="#/hanabi/replay">{t('Watch recorded games','观看真实对局回放')}</a></p>
+        <h3>{t('Cognitive scores and Hanabi performance','认知指标与 Hanabi 表现')}</h3>
+        <p>{t('Each point in a scatter plot represents one model configuration. The primary comparison uses the mean across all 40 games.','散点图中每个点代表一种模型配置。主分析采用每个模型全部 40 局的平均分。')}</p>
+        {release.value.figures.filter(f=>f.endsWith('/external-validity')||f.endsWith('/correlation-by-players')).map(f=>{
+          const primary=f.endsWith('/external-validity');
+          const title=primary?t('Overall Hanabi score','Hanabi 总体均分'):t('Supplementary · Rank correlations by player count','补充分析 · 各人数条件的秩相关系数');
+          return <figure key={f}><img loading="lazy" alt={title} src={data+f+'.svg?v='+encodeURIComponent(release.value!.timestamp)}/><figcaption>{title} · <a href={data+f+'.pdf'}>PDF</a> · <a href={data+f+'.svg'}>SVG</a></figcaption></figure>;
+        })}
+        <p>{t('The player-count curve shows a coefficient only when every model has finished the same ten games and the correlation can be estimated.','人数曲线只在全部模型都完成同一组十局且相关系数可估计时显示数据点。')}</p>
+        {release.value.figures.filter(f=>/external-validity-[2-5]p$/.test(f)).map(f=>{
+          const players=f.slice(-2,-1),label=t(players+'-player scatter plots',players+' 人组散点图');
+          return <details key={f}><summary>{label}</summary><figure><img loading="lazy" alt={label} src={data+f+'.svg?v='+encodeURIComponent(release.value!.timestamp)}/><figcaption><a href={data+f+'.pdf'}>PDF</a> · <a href={data+f+'.svg'}>SVG</a></figcaption></figure></details>;
+        })}
       </section>}
       <details className="study-details"><summary>{t('Detailed results and uncertainty','详细结果与不确定性')}</summary>
         {kind==='meta'&&<ResultTable headers={[model,'Meta-d′ · 95% CI','M-ratio · 95% CI','AUROC₂']}>
