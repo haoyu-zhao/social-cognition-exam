@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T03:09:34+00:00",
+  "timestamp": "2026-12-11T03:37:50+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -82,13 +82,13 @@
       ],
       "hanabi": [
         10,
-        9,
-        1,
+        10,
+        3,
         0
       ],
       "mean": [
         17.0,
-        null,
+        17.9,
         null,
         null
       ],
@@ -131,7 +131,7 @@
         0.49455823287429823
       ],
       "p2": 17.0,
-      "p3": null,
+      "p3": 17.9,
       "p4": null,
       "p5": null,
       "status": "partial"
@@ -261,6 +261,7 @@
     "figures/hanabi",
     "figures/external-validity",
     "figures/external-validity-2p",
+    "figures/external-validity-3p",
     "figures/correlation-by-players"
   ]
 }
