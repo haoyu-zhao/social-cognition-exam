@@ -112,18 +112,18 @@
     },
     "tencent/hy4-flash": {
       "file": "records/tencent_hy4-flash-watson.ndjson.gz",
-      "sha256": "a68bbc6da1ead45e12713d7ef249ec28deb763a497175636ce3c32ab2cf47547",
-      "calls": 3282
+      "sha256": "456350496a92deaeb0a4624357dfb8cb12436902a32c99d02ea2724714c4b08a",
+      "calls": 3302
     }
   },
   "hanabi_usage": {
     "formal": {
-      "requests": 8624,
-      "responses_with_cost": 5310,
-      "cost": 16.091906501179974,
-      "prompt_tokens": 25104291,
-      "completion_tokens": 65906609,
-      "reasoning_tokens": 57574507
+      "requests": 8644,
+      "responses_with_cost": 5327,
+      "cost": 16.130953783679985,
+      "prompt_tokens": 25124148,
+      "completion_tokens": 66181811,
+      "reasoning_tokens": 57791750
     },
     "smoke": {
       "requests": 67,
