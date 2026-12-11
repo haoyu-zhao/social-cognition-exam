@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T03:37:50+00:00",
+  "timestamp": "2026-12-11T03:52:07+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -7,7 +7,7 @@
       "family": "DeepSeek",
       "meta": [
         600,
-        599
+        600
       ],
       "tom": [
         600,
@@ -31,9 +31,9 @@
       "fixed_m": 1.0519064637261586,
       "fixed_tom": 0.6792699933842282,
       "fixed_c": -0.9104524467893913,
-      "variable_task": null,
-      "variable_meta": null,
-      "variable_m": null,
+      "variable_task": 1.6063604774808686,
+      "variable_meta": 1.9410513780900631,
+      "variable_m": 1.208353545359921,
       "variable_tom": 0.5120437442338913,
       "variable_c": null,
       "fixed_meta_ci": [
@@ -43,6 +43,14 @@
       "fixed_m_ci": [
         0.625118268475449,
         1.4470893493056958
+      ],
+      "variable_meta_ci": [
+        1.4064289959833496,
+        2.543253467125389
+      ],
+      "variable_m_ci": [
+        0.8789710788248011,
+        1.643355130877785
       ],
       "fixed_tom_ci": [
         0.4406797225726652,
@@ -66,7 +74,7 @@
       "p4": 16.4,
       "p5": 15.3,
       "sd": 1.8904279803044466,
-      "status": "partial / blocked"
+      "status": "complete"
     },
     {
       "id": "tencent/hy4-flash",
@@ -83,7 +91,7 @@
       "hanabi": [
         10,
         10,
-        3,
+        4,
         0
       ],
       "mean": [
