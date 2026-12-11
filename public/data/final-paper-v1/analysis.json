@@ -139,12 +139,13 @@
       "omitted_family": null,
       "models": [
         "deepseek/deepseek-v4.1-flash-1017",
+        "tencent/hy4-flash",
         "openai/gpt-6.2-sol"
       ],
-      "n": 2,
-      "rho": null,
+      "n": 3,
+      "rho": 0.8660254037844387,
       "ci": null,
-      "p": null,
+      "p": 0.6666666666666666,
       "adjusted": null
     },
     {
@@ -207,12 +208,13 @@
       "omitted_family": null,
       "models": [
         "deepseek/deepseek-v4.1-flash-1017",
+        "tencent/hy4-flash",
         "openai/gpt-6.2-sol"
       ],
-      "n": 2,
-      "rho": null,
+      "n": 3,
+      "rho": 0.8660254037844387,
       "ci": null,
-      "p": null,
+      "p": 0.6666666666666666,
       "adjusted": null
     },
     {
@@ -275,12 +277,13 @@
       "omitted_family": null,
       "models": [
         "deepseek/deepseek-v4.1-flash-1017",
+        "tencent/hy4-flash",
         "openai/gpt-6.2-sol"
       ],
-      "n": 2,
-      "rho": null,
+      "n": 3,
+      "rho": 0.0,
       "ci": null,
-      "p": null,
+      "p": 1.0,
       "adjusted": null
     }
   ],
