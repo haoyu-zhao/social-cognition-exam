@@ -687,6 +687,13 @@
   },
   {
     "model": "tencent/hy4-flash",
+    "players": 3,
+    "seed": 7,
+    "phase": "formal",
+    "file": "replays/formal-tencent_hy4-flash-3p-7.json"
+  },
+  {
+    "model": "tencent/hy4-flash",
     "players": 4,
     "seed": 1,
     "phase": "formal",
