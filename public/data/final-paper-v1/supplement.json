@@ -10319,21 +10319,21 @@
         ]
       },
       "4": {
-        "n": 6,
+        "n": 8,
         "mean": 18.5,
-        "sd": 0.5477225575051661,
+        "sd": 0.9258200997725514,
         "ci": [
-          18.166666666666668,
-          18.833333333333332
+          17.875,
+          19.125
         ]
       },
       "5": {
-        "n": 4,
-        "mean": 17.5,
-        "sd": 1.2909944487358056,
+        "n": 6,
+        "mean": 16.833333333333332,
+        "sd": 1.4719601443879746,
         "ci": [
-          16.5,
-          18.5
+          15.833333333333334,
+          17.833333333333332
         ]
       }
     },
@@ -10670,6 +10670,21 @@
       },
       {
         "players": 4,
+        "seed": 13,
+        "score": 17,
+        "termination": "deck",
+        "turns": 69,
+        "actions": {
+          "Reveal": 27,
+          "failed_plays": 1,
+          "information_tokens_spent": 27,
+          "Invalid": 5,
+          "Play": 18,
+          "Discard": 19
+        }
+      },
+      {
+        "players": 4,
         "seed": 19,
         "score": 19,
         "termination": "deck",
@@ -10699,6 +10714,21 @@
       },
       {
         "players": 4,
+        "seed": 23,
+        "score": 20,
+        "termination": "deck",
+        "turns": 63,
+        "actions": {
+          "Reveal": 25,
+          "failed_plays": 1,
+          "information_tokens_spent": 25,
+          "Play": 21,
+          "Discard": 15,
+          "Invalid": 2
+        }
+      },
+      {
+        "players": 4,
         "seed": 3,
         "score": 18,
         "termination": "deck",
@@ -10723,6 +10753,36 @@
           "information_tokens_spent": 27,
           "Play": 19,
           "Discard": 18
+        }
+      },
+      {
+        "players": 5,
+        "seed": 11,
+        "score": 16,
+        "termination": "deck",
+        "turns": 59,
+        "actions": {
+          "Reveal": 24,
+          "failed_plays": 1,
+          "information_tokens_spent": 24,
+          "Play": 17,
+          "Invalid": 2,
+          "Discard": 16
+        }
+      },
+      {
+        "players": 5,
+        "seed": 13,
+        "score": 15,
+        "termination": "deck",
+        "turns": 61,
+        "actions": {
+          "Reveal": 26,
+          "failed_plays": 2,
+          "information_tokens_spent": 26,
+          "Play": 17,
+          "Discard": 17,
+          "Invalid": 1
         }
       },
       {
@@ -10787,7 +10847,7 @@
       }
     ],
     "termination": {
-      "deck": 29,
+      "deck": 33,
       "lives": 1
     }
   },
