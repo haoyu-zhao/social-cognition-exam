@@ -10319,12 +10319,12 @@
         ]
       },
       "4": {
-        "n": 8,
-        "mean": 18.5,
-        "sd": 0.9258200997725514,
+        "n": 9,
+        "mean": 18.333333333333332,
+        "sd": 1.0,
         "ci": [
-          17.875,
-          19.125
+          17.77777777777778,
+          18.88888888888889
         ]
       },
       "5": {
@@ -10743,6 +10743,21 @@
       },
       {
         "players": 4,
+        "seed": 5,
+        "score": 17,
+        "termination": "deck",
+        "turns": 70,
+        "actions": {
+          "Reveal": 28,
+          "failed_plays": 0,
+          "information_tokens_spent": 28,
+          "Play": 17,
+          "Invalid": 5,
+          "Discard": 20
+        }
+      },
+      {
+        "players": 4,
         "seed": 7,
         "score": 18,
         "termination": "deck",
@@ -10847,7 +10862,7 @@
       }
     ],
     "termination": {
-      "deck": 33,
+      "deck": 34,
       "lives": 1
     }
   },
