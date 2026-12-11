@@ -1,6 +1,6 @@
 # Thinking about Thinking
 
-Formal evaluation snapshot, 2026-12-11T14:12:27+00:00.
+Formal evaluation snapshot, 2026-12-11T14:58:19+00:00.
 
 Completed Hanabi games: 115/120. Smoke tests are excluded.
 
