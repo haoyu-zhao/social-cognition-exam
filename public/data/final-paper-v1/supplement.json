@@ -10317,17 +10317,17 @@
         ]
       },
       "3": {
-        "n": 5,
-        "mean": 17.2,
-        "sd": 0.8366600265340756,
+        "n": 8,
+        "mean": 18.0,
+        "sd": 1.6903085094570331,
         "ci": [
-          16.6,
-          17.8
+          17.0,
+          19.25
         ]
       },
       "4": {
-        "n": 0,
-        "mean": null,
+        "n": 1,
+        "mean": 19.0,
         "sd": null,
         "ci": null
       },
@@ -10537,6 +10537,36 @@
       },
       {
         "players": 3,
+        "seed": 17,
+        "score": 17,
+        "termination": "deck",
+        "turns": 64,
+        "actions": {
+          "Reveal": 26,
+          "failed_plays": 2,
+          "information_tokens_spent": 26,
+          "Invalid": 1,
+          "Play": 19,
+          "Discard": 18
+        }
+      },
+      {
+        "players": 3,
+        "seed": 19,
+        "score": 20,
+        "termination": "deck",
+        "turns": 64,
+        "actions": {
+          "Reveal": 26,
+          "failed_plays": 0,
+          "information_tokens_spent": 26,
+          "Play": 20,
+          "Discard": 17,
+          "Invalid": 1
+        }
+      },
+      {
+        "players": 3,
         "seed": 2,
         "score": 17,
         "termination": "deck",
@@ -10564,10 +10594,39 @@
           "Discard": 17,
           "Invalid": 3
         }
+      },
+      {
+        "players": 3,
+        "seed": 5,
+        "score": 21,
+        "termination": "deck",
+        "turns": 63,
+        "actions": {
+          "Reveal": 25,
+          "failed_plays": 0,
+          "information_tokens_spent": 25,
+          "Play": 21,
+          "Discard": 16,
+          "Invalid": 1
+        }
+      },
+      {
+        "players": 4,
+        "seed": 1,
+        "score": 19,
+        "termination": "deck",
+        "turns": 63,
+        "actions": {
+          "Reveal": 25,
+          "failed_plays": 1,
+          "information_tokens_spent": 25,
+          "Play": 20,
+          "Discard": 18
+        }
       }
     ],
     "termination": {
-      "deck": 14,
+      "deck": 18,
       "lives": 1
     }
   },

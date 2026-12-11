@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T02:01:56+00:00",
+  "timestamp": "2026-12-11T02:31:19+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -82,8 +82,8 @@
       ],
       "hanabi": [
         10,
-        5,
-        0,
+        8,
+        1,
         0
       ],
       "mean": [
@@ -259,6 +259,8 @@
     "figures/variable-payoff",
     "figures/variable-cost",
     "figures/hanabi",
-    "figures/external-validity"
+    "figures/external-validity",
+    "figures/external-validity-2p",
+    "figures/correlation-by-players"
   ]
 }
