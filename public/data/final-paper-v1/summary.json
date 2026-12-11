@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T00:51:18+00:00",
+  "timestamp": "2026-12-11T00:52:30+00:00",
   "rows": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -151,13 +151,13 @@
       "hanabi": [
         10,
         10,
-        9,
+        10,
         0
       ],
       "mean": [
         15.8,
         18.2,
-        null,
+        18.0,
         null
       ],
       "average": null,
@@ -200,7 +200,7 @@
       ],
       "p2": 15.8,
       "p3": 18.2,
-      "p4": null,
+      "p4": 18.0,
       "p5": null,
       "status": "partial"
     }

@@ -1549,12 +1549,12 @@
         ]
       },
       "4": {
-        "n": 9,
+        "n": 10,
         "mean": 18.0,
-        "sd": 1.224744871391589,
+        "sd": 1.1547005383792515,
         "ci": [
-          17.22222222222222,
-          18.77777777777778
+          17.3,
+          18.7
         ]
       },
       "5": {
@@ -1936,6 +1936,20 @@
       },
       {
         "players": 4,
+        "seed": 23,
+        "score": 18,
+        "termination": "deck",
+        "turns": 64,
+        "actions": {
+          "Reveal": 26,
+          "failed_plays": 0,
+          "information_tokens_spent": 26,
+          "Play": 18,
+          "Discard": 20
+        }
+      },
+      {
+        "players": 4,
         "seed": 3,
         "score": 16,
         "termination": "deck",
@@ -1978,7 +1992,7 @@
       }
     ],
     "termination": {
-      "deck": 29
+      "deck": 30
     }
   },
   "openai/gpt-6-luna": {

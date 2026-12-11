@@ -102,8 +102,8 @@
   "hanabi": {
     "openai/gpt-6.2-sol": {
       "file": "records/openai_gpt-6.2-sol-watson.ndjson.gz",
-      "sha256": "20d2a6859776fd593b6ec07000c6b9d9b0d9c997564cd34e934c5f9dbce791d2",
-      "calls": 2151
+      "sha256": "19a74c352627dbfe906d5d7992a2a13698a2ea453926760b73471f8482ffbf5f",
+      "calls": 2161
     },
     "deepseek/deepseek-v4.1-flash-1017": {
       "file": "records/deepseek_deepseek-v4.1-flash-1017-watson.ndjson.gz",
@@ -112,18 +112,18 @@
     },
     "tencent/hy4-flash": {
       "file": "records/tencent_hy4-flash-watson.ndjson.gz",
-      "sha256": "85fac947f7b1cc426cb27587773c204edb522c0b17017c7c6b3fe890c5de8680",
-      "calls": 1539
+      "sha256": "2cec00953b521cf7e1d124e8412fce624c7085c8731f93f3c1820384f2d74b6d",
+      "calls": 1550
     }
   },
   "hanabi_usage": {
     "formal": {
-      "requests": 6390,
-      "responses_with_cost": 3983,
-      "cost": 13.273835583179983,
-      "prompt_tokens": 20018895,
-      "completion_tokens": 45486607,
-      "reasoning_tokens": 40963463
+      "requests": 6411,
+      "responses_with_cost": 3992,
+      "cost": 13.293326822679985,
+      "prompt_tokens": 20101516,
+      "completion_tokens": 45640911,
+      "reasoning_tokens": 41087577
     },
     "smoke": {
       "requests": 67,

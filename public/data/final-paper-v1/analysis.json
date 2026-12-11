@@ -114,9 +114,10 @@
       "control": null,
       "omitted_family": null,
       "models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1017",
+        "openai/gpt-6.2-sol"
       ],
-      "n": 1,
+      "n": 2,
       "rho": null,
       "ci": null,
       "p": null,
@@ -176,9 +177,10 @@
       "control": null,
       "omitted_family": null,
       "models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1017",
+        "openai/gpt-6.2-sol"
       ],
-      "n": 1,
+      "n": 2,
       "rho": null,
       "ci": null,
       "p": null,
@@ -238,9 +240,10 @@
       "control": null,
       "omitted_family": null,
       "models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1017",
+        "openai/gpt-6.2-sol"
       ],
-      "n": 1,
+      "n": 2,
       "rho": null,
       "ci": null,
       "p": null,
