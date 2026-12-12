@@ -1,3 +1,4 @@
+import {WordWolfItemBank} from './components/WordWolfItemBank';
 import {StudyResearch} from './components/StudyResearch';
 import {StudyResults} from './components/StudyResults';
 import {Hanabi,ResearchArchive} from './hanabi/Hanabi';
@@ -17,7 +18,7 @@ import {MethodPage} from './components/MethodPage';
 import {LocalizedView} from './i18n/Locale';
 import {useLocale} from './i18n/Locale';
 import {useEffect,useState} from 'react';
-import {BarChart3,BookOpen,Check,Copy,FlaskConical,House,Moon,Play,Settings2,Sun,Users} from 'lucide-react';
+import {BarChart3,BookOpen,Library,Check,Copy,FlaskConical,House,Moon,Play,Settings2,Sun,Users} from 'lucide-react';
 import type {Bank,Mode,Run} from './core/types';
 import {defaultSettings,type APISettings} from './core/api';
 import {loadRuns,persistRun,hydrateRuns,parseRun} from './core/storage';
@@ -61,6 +62,7 @@ export default function App(){
    [wordWolfPlayLobby,'Play the game',Play],
    ['#/research','Research',BookOpen],
    ['#/results','Results',BarChart3],
+   ['#/item-bank',language==='zh'?'题库':'Item bank',Library],
    ['#/team',language==='zh'?'团队':'Team',Users],
  ] as const;
  const selfPractice=segments[0]==='play'&&segments[1]==='meta'&&
@@ -68,6 +70,7 @@ export default function App(){
  if(segments[0]==='hanabi'&&segments[1]==='results')page=<StudyResults experiment="hanabi"/>;
  else if(segments[0]==='hanabi')page=<Hanabi key={route} tab={segments[1]??'protocol'}/>;
  else if(segments[0]==='results'&&!segments[1]&&!archive)page=<StudyResults experiment={taskOptions.get('experiment')??'meta'}/>;
+ else if(segments[0]==='item-bank')page=<WordWolfItemBank/>;
  else if(segments[0]==='team')page=<article className="page wordwolf ww-resources ww-compact-heading"><header className="ww-header"><h1>{language==='zh'?'团队':'Team'}</h1></header><p className="team-placeholder" translate="no">TBD</p></article>;
  else if(segments[0]==='research-archive')page=<ResearchArchive/>;
  else if(segments[0]==='delivery')page=<Delivery tab={segments[1]??'play'} settings={settings}/>;
