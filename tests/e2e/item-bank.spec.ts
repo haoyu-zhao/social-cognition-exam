@@ -23,3 +23,37 @@ test('formal item bank links difficulty to judgments, clues and original sources
   await expect(item).toContainText('mashed');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test('difficulty analysis traces fixed errors, matched recipients and exploratory weights',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('mindfold-language','en'));
+  await page.goto('/#/item-bank');
+  await page.getByRole('link',{name:'Difficulty & errors'}).click();
+  await expect(page).toHaveURL(/item-bank\?view=analysis/);
+  const audit=page.locator('.ia');
+  await expect(audit).toContainText('1476/1800');
+  await expect(audit).toContainText('111/129');
+  await expect(audit.locator('.ia-path strong')).toHaveText(['450','312','91','88']);
+  await expect(audit).toContainText('79.68%');
+  await expect(audit).toContainText('−1.28 to +0.69');
+  await audit.getByText('Do the same games challenge other models?').click();
+  await expect(audit.getByText(/410\/463/)).toBeVisible();
+  await audit.getByText('Compare recorded Send and Withhold outcomes').click();
+  await expect(audit.getByRole('cell',{name:'205',exact:true})).toBeVisible();
+  await audit.locator('.ia-case summary').filter({hasText:'#587'}).click();
+  await expect(audit.getByLabel('Experiment')).toHaveValue('tom');
+  await expect(audit.locator('.ib-details')).toContainText('Send cost 2');
+  await audit.locator('.ia-case summary').filter({hasText:'#044'}).click();
+  await audit.getByLabel('Payoff').selectOption('1');
+  await expect(audit.locator('.ib-details tbody')).toContainText('Withhold');
+  await page.getByRole('button',{name:'切换为中文'}).click();
+  await expect(audit).toContainText('离线模拟');
+  await expect(audit.locator('.ib-details')).toContainText('不提交');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await audit.locator('.ia-chart a').last().click();
+  await expect(page.locator('#ib-list [aria-live]')).toContainText('43 道');
+  await page.goBack();
+  await expect(page.getByRole('heading',{name:'这些题太简单了吗？'})).toBeVisible();
+  const response=await page.request.get((await page.locator('.ia-resources a').first().evaluate(a=>(a as HTMLAnchorElement).href)));
+  expect(response.ok()).toBe(true);
+  expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-');
+});

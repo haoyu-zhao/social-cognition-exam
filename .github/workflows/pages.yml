@@ -57,6 +57,7 @@ jobs:
           node --import tsx scripts/field-development.ts
           node --import tsx scripts/field-validation.ts
           python scripts/wordwolf-item-bank.py
+          python scripts/wordwolf-item-analysis.py
           git diff --exit-code -- public/data
       - name: Test marketplace rules offline
         run: python -m unittest discover -s experiments/cognitive_utility
